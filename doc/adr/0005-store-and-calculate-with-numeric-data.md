@@ -37,3 +37,4 @@ arithmetical operations can be different from data types of operations (integer 
 JUDO scripting language will get all numeric input data as BigDecimal and precision must be set based on model 
 definition.
 
+References: https://www.h-schmidt.net/FloatConverter/IEEE754.html, http://www.binaryconvert.com/result_float.html?decimal=049048
