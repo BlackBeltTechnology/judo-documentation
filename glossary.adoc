@@ -1,0 +1,39 @@
+Glossary
+========
+
+= Modeling =
+
+* *Architecture Specific Model (ASM)*: normalized (Ecore) model used as input of application PSM transformations that can be viewed by standard tools, this model is equivalent to JUDO PSM
+* *JUDO PSM*: PSM providing JUDO application features
+* *JUDO PSM skeleton*: base JUDO PSM model containing common elements (ie. data types)
+* *Layer Specific Model (LSM)*: layer-specific model that is used by runtime (ie. SQL, OData, ...)
+* *Meta service*: part is JUDO platform providing application PSMs at runtime
+* *PIM*: model from various modeling tools, ie. MagicDraw
+* *Runtime model*: aggregated model that is used by runtime (ASM + LSM)
+* *Runtime types*: data types that can be used by application PSM models (not visible by JUDO PSM!)
+
+
+[ditaa]
+....
+PIM             |                   | JUDO runtime model
+                |                   |
++-----------+   |    +----------+   |
+| MagicDraw | ~~+~~> |          |   |    +---------+
++-----------+   |    | JUDO     | ~~+~~> | ASM     |
+                |    | PSM      |   |    +---------+
++-----------+   |    |          | ~~|~~> | LSMs    |
+| Modelio   | ~~+~~> |          |   |    +---------+
++-----------+   |    +----------+   |        |
+                |          |        |        v
+...             |          v        |    +---------+
+                |    +----------+   |    | Runtime |
+                |    | JUDO     |   |    | types   |
+                |    | PSM      |   |    +---------+
+                |    | skeleton |   |
+                |    +----------+   | +==============+
+                |                   | | Meta service |
+                |                   | +==============+
+
+~~> transformation
+--> dependeny
+....
