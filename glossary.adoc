@@ -11,7 +11,7 @@ Glossary
 * *PIM*: model from various modeling tools, ie. MagicDraw
 * *Runtime model*: aggregated model that is used by runtime (ASM + LSM)
 * *Runtime types*: data types that can be used by application PSM models (not visible by JUDO PSM!)
-
+* *Model scripting*: _expressions_ and _scripts_ build on JUDO PSM and used by JUDO runtime too
 
 [ditaa]
 ....
@@ -33,6 +33,11 @@ PIM             |                   | JUDO runtime model
                 |    +----------+   | +==============+
                 |                   | | Meta service |
                 |                   | +==============+
+                |
+                |          +----------------+
+                |          | JUDO scripting |
+                |          +----------------+
+                |
 
 ~~> transformation
 --> dependeny
