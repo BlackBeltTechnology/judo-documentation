@@ -9,39 +9,21 @@ JUDO2 Specification
 Introduction
 ------------
 
-A JUDO keretrendszer egy közép- és nagyvállalati környezetre
-optimalizált, egyedi ügyviteli alkalmazások létrehozását és működtetését
-lehetővé tevő, alacsony kódolási igényű fejlesztési és végrehajtási
-platform.
+A JUDO keretrendszer egy közép- és nagyvállalati környezetre optimalizált, egyedi ügyviteli alkalmazások létrehozását és működtetését lehetővé tevő, alacsony kódolási igényű fejlesztési és végrehajtási platform.
 
-A JUDO keretrendszer két, egymástól jól elkülönülő, de egységes
-rendszert alkotó részegységből áll:
+A JUDO keretrendszer két, egymástól jól elkülönülő, de egységes rendszert alkotó részegységből áll:
 
-* a JUDO fejlesztési környezet modell-vezérelt alapokon támogatja az
-  egyedi alkalmazást kialakító csapat munkáját,
-* a JUDO alkalmazásfuttató környezet pedig az OSGi szabványnak
-  megfelelően biztosítja a futó alkalmazás moduljainak teljes
-  életciklusát.
+* a JUDO fejlesztési környezet modell-vezérelt alapokon támogatja az egyedi alkalmazást kialakító csapat munkáját,
+* a JUDO alkalmazásfuttató környezet pedig az OSGi szabványnak megfelelően biztosítja a futó alkalmazás moduljainak teljes életciklusát.
 
-A JUDO fejlesztési környezet lehetővé teszi, hogy az alkalmazás
-kialakításában résztvevő szakemberek a megvalósító projekt során
-kizárólag a legfontosabb feladataikra összpontosítsanak. A fejlesztési
-környezet jól látható módon szétválasztja az elemzői, tervezői,
-architekturális és programozói feladatokat:
+A JUDO fejlesztési környezet lehetővé teszi, hogy az alkalmazás kialakításában résztvevő szakemberek a megvalósító projekt során kizárólag a legfontosabb feladataikra összpontosítsanak. A fejlesztési környezet jól látható módon szétválasztja az elemzői, tervezői, architekturális és programozói feladatokat:
 
-* [{TBD}]#az üzleti elemzők a követelményeket az integrált JIRA
-  alkalmazásban vezetik#
-* az üzleti elemzők formális leírásokkal határozzák meg a készülő
-  alkalmazás üzleti logikáját;
-* az architekturális döntések a modell transzformátorokban valósulnak
-  meg és az üzleti logika módosítása nélkül változhatnak;
-* a szoftverfejlesztők csak az alkalmazás fontos, egyedi moduljait (pl.
-  egyedi felületi komponensek, speciális adattárolási megoldások)
-  alakítják ki hagyományos programozási munkával.
+* [{TBD}]#az üzleti elemzők a követelményeket az integrált JIRA alkalmazásban vezetik#
+* az üzleti elemzők formális leírásokkal határozzák meg a készülő alkalmazás üzleti logikáját;
+* az architekturális döntések a modell transzformátorokban valósulnak meg és az üzleti logika módosítása nélkül változhatnak;
+* a szoftverfejlesztők csak az alkalmazás fontos, egyedi moduljait (pl. egyedi felületi komponensek, speciális adattárolási megoldások) alakítják ki hagyományos programozási munkával.
 
-A futtatókörnyezet az Apache termékcsalád OSGi megvalósításán alapul,
-lehetővé téve az elkészült alkalmazás leállítás nélküli menedzselését,
-módosítását, felügyeletét és skálázását.
+A futtatókörnyezet az Apache termékcsalád OSGi megvalósításán alapul, lehetővé téve az elkészült alkalmazás leállítás nélküli menedzselését, módosítását, felügyeletét és skálázását.
 
 Glossary
 --------
@@ -60,22 +42,14 @@ Data modeling
 Named element
 ^^^^^^^^^^^^^
 
-Named element is an abstract element that must have a name. The name is
-used for identification of the named element within the namespaces.
+Named element is an abstract element that must have a name. The name is used for identification of the named element within the namespaces.
 
 Namespace
 ^^^^^^^^^
 
-Namespace is an abstract named element that contains a set of named
-elements. Named elements are identified by their name within a
-namespace. In other words, namespace is a container for other named
-elements.
+Namespace is an abstract named element that contains a set of named elements. Named elements are identified by their name within a namespace. In other words, namespace is a container for other named elements.
 
-A named element also has a qualified name that allows it to be
-unambiguously identified within a hierarchy of nested namespaces.
-Qualified name is constructed from the names of the containing
-namespaces starting at the root of the hierarchy and ending with the
-name of the named element itself.
+A named element also has a qualified name that allows it to be unambiguously identified within a hierarchy of nested namespaces. Qualified name is constructed from the names of the containing namespaces starting at the root of the hierarchy and ending with the name of the named element itself.
 
 The names in a qualified name are separated by “::”.
 
@@ -87,10 +61,7 @@ Namespaces are:
 Package
 ^^^^^^^
 
-Package is a named element used to group together elements that are
-semantically related. It is a general purpose mechanism to organize
-elements into groups to provide better structure for system model. The
-packages are organized into hierarchical groups.
+Package is a named element used to group together elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model. The packages are organized into hierarchical groups.
 
 Owned members of a package should all be of the following elements:
 
@@ -101,28 +72,19 @@ Owned members of a package should all be of the following elements:
 * PropertySets
 * Packages
 
-If a package is removed from a model, so are all the elements owned by
-the package. Package by itself is could be also a member of other
-package.
+If a package is removed from a model, so are all the elements owned by the package. Package by itself is could be also a member of other package.
 
-Elements should have unique names within the enclosing package.
-Different types of elements are also not allowed to have the same name.
+Elements should have unique names within the enclosing package. Different types of elements are also not allowed to have the same name.
 
-[{TBD}]#Owned elements may have a visibility that determines whether they are
-available outside the package. If an element that is owned by a package
-has visibility, it could be only public or private visibility. The
-public elements of a package are always accessible outside the package
-through the use of qualified names. (create/delete operations on
-entities only)#
+[{TBD}]#Owned elements may have a visibility that determines whether they are available outside the package. If an element that is owned by a package has visibility, it could be only public or private visibility. The
+public elements of a package are always accessible outside the package through the use of qualified names. (create/delete operations on entities only)#
 
 Model
 ^^^^^
 
-Model is a named element. The name of the model element used to identify
-the system.
+Model is a named element. The name of the model element used to identify the system.
 
-The root element of the package hierarchy is always the model itself.
-With other words, the model is the topmost package.
+The root element of the package hierarchy is always the model itself. With other words, the model is the topmost package.
 
 A system always has one model element.
 
@@ -131,38 +93,96 @@ Data type
 
 //Huh, itt van azért egy kis gubanc a leírásban. Ezt ki kell tisztázni!
 
-DataType is an abstract named element. Each subclass of Datatype is a
-set of values and is used as a constraint on the range of values
-represented by its instances. An instances of a subclass of Datatype may
-further constrain on the range of values represented by associated typed
-element.
+DataType is an abstract named element. Each subclass of Datatype is a set of values and is used as a constraint on the range of values represented by its instances. Instances of Datatype subclasses may further constrain on the range of values represented by associated typed element.
 
-A typed element that has this type is constrained to represent values
-within the set of values. For example height, email, gender, currency,
-address could be defined as data types.
+A typed element that has this type is constrained to represent values within the set of values. For example height, email, gender, currency, address could be defined as data types.
 
-Instances of data types are used for representing value types from a
-business domain.
+[NOTE]
+====
+Instances of data types are used for representing value types from a business domain.
+====
 
-Subclasses of data types can not be referred directly by model elements
-(e.g. attributes) but data type subclasses instances only. (i.e.
-StringType(255))
+Subclasses of data types can not be referred directly by model elements (e.g. attributes) but data type subclasses instances only. (i.e. StringType(255))
 
 JUDO provides some default data type instances (string, integer, etc.).
 
-Values of an instance of a data type are "identified only by their
-value".
+Values of an instance of a data type are "identified only by their value".
 
-[{TBD}]#All copies of an instance of a data type and any instances of that data
-type with the same value are considered to be equal instances.#
+[{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.#
+
+===== Undefined value
+
+`undefined` is a special marker used in JUDO to indicate that data is not set.
+
+Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type.
+
+Since `undefined` is not a possible value of any data type, it is not considered a "value", but rather a marker (or placeholder) indicating the absence of value. Because of this, comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`.
+
+////
+Numerikus kifejezésekben
+
+     NULL ( + | - | * | / ) 2 => NULL
+
+Változók esetében a változó deklarációban lehet jelölni, hogy a változó 
+vehet-e fel NULL értéket
+
+     var a integer not NULL
+
+Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik 
+ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű 
+hiba történik.
+
+String összehasonlítás:
+
+     NULL == "" => false
+
+Összehasonlító kifejezésekben, minde számra a 0-át beleértve:
+
+     NULL (== | >= | <= | etc.) 0 => false
+
+Logikai összehasonlításban
+
+     NULL == false => false
+
+     NULL == true => FALSE
+
+NULL-al törénő összehasonlításbam:
+
+     NULL == NULL => true
+
+Logikai kifejezésekben (and, or) a Kleene algebra-t követjük.
+
+Referenciában:
+
+     NULL-ból törénő navigálás NULL-t ad vissza.
+
+Referencia set:
+
+     a set értéke lehet NULL
+
+     (head | tail) {} => NULL
+
+     (head | tail) NULL => NULL
+
+     A NULL értékű set nem iterálható (??? ezt miért írtuk fel??? ez nem jó)
+
+     count NULL => 0
+
+     A count a nem NULL értékű referenciákat számolja egy set-ben.
+
+List:
+
+     ha a list-ben van NULL érték, akkor a statisztikai függvények (sum, 
+avg,min, max) visszatérési értéke NULL.
+
+A NULL-t a nyelvben UNDEFINED-nak nevezzük.
+////
 
 ===== Primitive type
 
-A primitive type represents atomic data values. All primitive types have
-precise semantics and operations defined in JUDO.
+A primitive type represents atomic data values. All primitive types have precise semantics and operations defined in JUDO.
 
-Instances of primitive types do not have identity. If two instances have
-the same representation, then they are indistinguishable.
+Instances of primitive types do not have identity. If two instances have the same representation, then they are indistinguishable.
 
 Primitive types are
 
@@ -172,8 +192,13 @@ StringType represents a sequence of characters.
 
 Instances of StringType are constrained to a maximum.
 
-StringType has one default instance in JUDO. Default instance of
-StringType called String with the maximum length of 255 characters.
+StringType has one default instance in JUDO. Default instance of StringType called String with the maximum length of 255 characters.
+
+The string value that is zero length 
+
+StringType elements may have UNDEFINED value.
+
+The empty string value is not equal to UNDEFINED.
 
 // undefined
 
@@ -187,18 +212,11 @@ NumericType represents fixed precision and scale numbers.
 
 Instances of NumericType are constrained to a precision and a scale.
 
-Precision is the maximum total number of decimal digits that will be
-stored, both to the left and to the right of the decimal point. The
-precision must be greater than 0.
+Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
 
-Scale is the number of decimal digits that will be stored to the right
-of the decimal point. This number is subtracted from precision to
-determine the maximum number of digits to the left of the decimal point.
-Scale must be a value from 0 through precision.
+Scale is the number of decimal digits that will be stored to the right of the decimal point. This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
 
-NumericType has two default instances in JUDO. One is Integer with the
-precision of 0 and scale of 9. The other is Double with the precision 4
-and scale of 15.
+NumericType has two default instances in JUDO. One is Integer with the precision of 0 and scale of 9. The other is Double with the precision 4 and scale of 15.
 
 // undefined
 
@@ -206,18 +224,49 @@ and scale of 15.
 
 .BooleanType
 
-BooleanType is a data type that has one of three possible values (true,
-false and undefined), intended to represent the values of logic.
+BooleanType is a data type that has one of three possible values (`true`, `false` and `undefined`), intended to represent the values of logic.
+
+The supported operations of BooleanType are the followings:
+
+[options="header"]
+|========================================
+|Keyword |Meaning
+|`not`   |logical negation
+|`and`   |logical and
+|`or`    |inclusive logical or
+|`xor`   |exclusive logical or
+|========================================
+
+JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
+
+[options="header"]
+|=========================================================
+|__p__          |q          |p or q     |p and q	|p xor q
+|true	    |true	    |true	    |true	    |true
+|true	    |false	    |true	    |false	    |false
+|true	    |undefined	|true	    |undefined	|undefined
+|false	    |true	    |true	    |false	    |false
+|false	    |false	    |false	    |false	    |true
+|false	    |undefined	|undefined	|false	    |undefined
+|undefined	|true	    |true	    |undefined	|undefined
+|undefined	|false	    |undefined	|false	    |undefined
+|undefined	|undefined	|undefined	|undefined	|undefined
+|=========================================================
+
+[options="header"]
+|=====================
+|p          |NOT p
+|True	    |False
+|False	    |True
+|undefined  |undefined
+|=====================
 
 BooleanType has one default instance in JUDO called Boolean.
 
-// List of operations: and, or, not (Kleene algebra), =, <>
 
 .EnumerationType
 
-An enumeration is a primitive data type whose values are called members.
-Members are enumerated in the model as a pair of a literal and an
-integer.
+An enumeration is a primitive data type whose values are called members. Members are enumerated in the model as a pair of a literal and an integer.
 
 Enumeration members are ordered by their numeric part.
 
@@ -253,41 +302,30 @@ Enumeration has no default instance in JUDO.
 ===== Complex type
 
 
-===== Undefined value
-
-// Separate section / paragraph under Data types?
-
 Entity model
 ^^^^^^^^^^^^
 
 ===== EntityType
 
-An EntityType (class) is a named element describes a set of instances
-(objects) that share the same structural features (attributes and
-references), constraints and semantics (meaning).
+An EntityType (class) is a named element describes a set of instances (objects) that share the same structural features (attributes and references), constraints and semantics (meaning).
 
 An EntityType must be owned by a package.
 
 ===== Attribute
 
-An EntityType may contain data field descriptions called attributes. An
-attribute is a named element and it has an associated data type.
+An EntityType may contain data field descriptions called attributes. An attribute is a named element and it has an associated data type.
 
-Instances of an EntityType must contain values for each attribute that
-is a member of that EntityType, in accordance with the characteristics
-of the attribute (data type, required).
+Instances of an EntityType must contain values for each attribute that is a member of that EntityType, in accordance with the characteristics of the attribute (data type, required).
 
 // Visibility?
 
 ===== References
 
-Relationship is an abstract element which represents a concept of
-relationship between EntityTypes.
+Relationship is an abstract element which represents a concept of relationship between EntityTypes.
 
 A relationship references one EntityTypes.
 
-Specific subclasses of the relationship define their own behavior.
-Subclasses of relationship are:
+Specific subclasses of the relationship define their own behavior. Subclasses of relationship are:
 
 * association
 * directed relationship
@@ -308,18 +346,13 @@ Subclasses of relationship are:
 Facade model
 ^^^^^^^^^^^^
 
-Az entitás-modell közvetlenül nem érhető el a külvilág számára.
-Külvilágon értjük az alkalmazás grafikus felhasználói felületét is.
+Az entitás-modell közvetlenül nem érhető el a külvilág számára. Külvilágon értjük az alkalmazás grafikus felhasználói felületét is.
 
-A facade-modell teszi elérhetővé a külvilág számára a modellezett
-entitásokat. A külvilág számára kizárólag a facade-modellen keresztül
-lekérdezhető és módosítható az entitás modell.
+A facade-modell teszi elérhetővé a külvilág számára a modellezett entitásokat. A külvilág számára kizárólag a facade-modellen keresztül lekérdezhető és módosítható az entitás modell.
 
 ===== Property set
 
-A PropertySet egy a külvilág számára elérhető adatleíró halmaz. A
-halmazon belül az adatleírók mindegyike típussal rendelkezik.
-Megkülönböztetünk egyszerű és navigációs adatleírókat.
+A PropertySet egy a külvilág számára elérhető adatleíró halmaz. A halmazon belül az adatleírók mindegyike típussal rendelkezik. Megkülönböztetünk egyszerű és navigációs adatleírókat.
 
 Az egyszerű adatleírók típusa primitív és összetett adattípus lehet.
 
@@ -341,12 +374,15 @@ Az egyszerű adatleírók típusa primitív és összetett adattípus lehet.
 Diagrams
 ^^^^^^^^
 
-[{TBD}]#Diagrams allow to show different views of a system. Entity diagram shows
-some abstraction or specific view of a system, to describe some logical
-aspects of the system.#
+[{TBD}]#Diagrams allow to show different views of a system. Entity diagram shows some abstraction or specific view of a system, to describe some logical aspects of the system.#
 
 Actions
 ~~~~~~~
+
+JUDO provides an implementation independent action language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system.
+
+Local Variable Assignment
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Timers
 ~~~~~~
