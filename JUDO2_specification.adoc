@@ -188,23 +188,47 @@ Primitive types are
 
 .StringType
 
-StringType represents a sequence of characters.
+StringType represents a sequence of UTF-8 characters.
+
+StringType elements may have `undefined` value.
+
+The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
+
+// List of operations: concat, like, <, <=, = >=, >, <>
+
+A string operation is any operation that evaluates to a string value. The supported operations of StringType are the followings:
+
+[options="header"]
+|========================================
+|Keyword |Meaning
+|`+`     |concatenation of string values
+|`like`  |like
+|========================================
+
+////
+concat(str1, str2) - Concatenates str1 to str2 into a single result
+
+lower(str) - Returns the original string with all alphabetic characters in lowercase. (SQL-unicode???)
+
+upper(str)- Returns the original string with all alphabetic characters in uppercase. (SQL-unicode???)
+
+length(str) - Returns the length of the string in characters.
+
+substring(str, position, length) - Returns a substring of the supplied value. The position argument is an integer specifying the starting position of the substring, with position = 1 indicating the first character or byte. The length argument is the maximum number of characters for STRING arguments, or bytes for BYTES arguments. If position is negative, the function counts from the end of value, with -1 indicating the last character. If position is a position off the left end of the STRING (position = 0 or position < -LENGTH(value)), the function starts from position = 1. If length exceeds the length of value, returns fewer than length characters. If length is less than 0, the function returns an error.
+
+position(str1, str2) - Returns the 1-based index of the first occurrence of str2 inside str1. Returns 0 if str2 is not found.
+
+match - regexp
+
+replace(str, regex, replacement) - Returns a string where all substrings of str that match regular expression regex are replaced with replacement.
+
+trim(str) - Returns the original string with all leading and trailing whitespace characters removed.
+
+////
 
 Instances of StringType are constrained to a maximum.
 
 StringType has one default instance in JUDO. Default instance of StringType called String with the maximum length of 255 characters.
-
-The string value that is zero length 
-
-StringType elements may have UNDEFINED value.
-
-The empty string value is not equal to UNDEFINED.
-
-// undefined
-
-// Encoding? UTF-8 character encoding is applied by default.
-
-// List of operations: concat, like, <, <=, = >=, >, <>
 
 .NumericType
 
@@ -241,7 +265,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 
 [options="header"]
 |=========================================================
-|__p__          |q          |p or q     |p and q	|p xor q
+|_p_        |_q_        |_p_ or _q_ |_p_ and _q_|_p_ xor _q_
 |true	    |true	    |true	    |true	    |true
 |true	    |false	    |true	    |false	    |false
 |true	    |undefined	|true	    |undefined	|undefined
@@ -255,9 +279,9 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 
 [options="header"]
 |=====================
-|p          |NOT p
-|True	    |False
-|False	    |True
+|_p_        |not _p_
+|true       |false
+|false      |true
 |undefined  |undefined
 |=====================
 
@@ -301,6 +325,10 @@ Enumeration has no default instance in JUDO.
 
 ===== Complex type
 
+// equal operator
+
+
+// partial equal operator, maybe match(?) operator
 
 Entity model
 ^^^^^^^^^^^^
@@ -311,6 +339,8 @@ An EntityType (class) is a named element describes a set of instances (objects) 
 
 An EntityType must be owned by a package.
 
+// EntityType scope-ban szükséges lehet validáció az attributumokra és/vagy a referenciákra vonatkozóan
+
 ===== Attribute
 
 An EntityType may contain data field descriptions called attributes. An attribute is a named element and it has an associated data type.
@@ -319,28 +349,55 @@ Instances of an EntityType must contain values for each attribute that is a memb
 
 // Visibility?
 
-===== References
+===== Reference
 
-Relationship is an abstract element which represents a concept of relationship between EntityTypes.
+Reference is a relation between EntityTypes in which instances of an EntityType designates to a (unique and unordered) set of instances of another EntityType. The first EntiyType, the one whose instances refer to the set of instances of the second EntityType, is called the owner (of the Reference). The second EntityType is called the target (of the Reference).
 
-A relationship references one EntityTypes.
+Reference is an abstract named element. The name of the Reference is commonly referred to as role name.
 
-Specific subclasses of the relationship define their own behavior. Subclasses of relationship are:
+Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target EntityType instances. Multiplicity interval has a lower bound and an upper bound.
 
-* association
-* directed relationship
-* containment
+Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 
-.Tartalmazás
--
+===== Association
+
+Association is a relationship between EntityTypes which is used to show that instances of EntityTypes could be linked to each other. An association may have one or two endpoints. An endpoint identifies the EntityType on one end of an association and the number of entity type instances that can exist at that end of an association. An endpoint is realized by a Reference.
+
+An association is navigable from the opposite end of association if instances of the EnityType at this end of the association can be accessed at runtime from instances at the other end of the association.
+
+Associations can be uni-directinal or bi-directional associations.
+
+An uni-directional association is realized by one Reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction.
+
+A bi-directional association is realized by a pair of References, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
+
+A specific type of the association is the containment.
+
+===== Containment
+
+Containment is an uni-directional association representing a whole/part relationship, where a containment (part) could be included in at most one container (whole) at a time.
+
+Usually, any deletion of the container is considered to cascade to its containments. If the lower bound of the containment multiplicity is greater than 0 then the deletion of the container is always considered to cascade to its containments. Otherwise, this behavior can be switched off.
+
+The container endpoint of the containment association is always considered to be **0..1** ("at most one") which means that containments are allowed to be "stand alone", not owned by any specific containment.
+
+Once n instance of an EntityType has been created... 
+////
+a container nem módosítható, de lehet nem tartalmazott
+////
+
+
+===== Cascade delete
+
+Cascade delete behavior may be applied to an association which means that deletion of the one end of the association is considered to cascade to the instances on the other end of the association.
+
+Cascade delete behavior are only allowed from endpoints having 1 in their upper bound.  
+
 
 .Inheritance
 -
 
 .Számosság megszorítás
--
-
-.Kaszkád törlés
 -
 
 Facade model
@@ -383,6 +440,20 @@ JUDO provides an implementation independent action language for specifying proce
 
 Local Variable Assignment
 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Query langauge
+^^^^^^^^^^^^^^
+
+Trigger
+^^^^^^^
+
+////
+for delete object create object
+
+event bus (tranzakción belül és tranzakción kívül)
+Tranzakción belül szinkron?
+Tranzakción kívül aszinkron?
+////
 
 Timers
 ~~~~~~
