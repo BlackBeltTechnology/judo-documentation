@@ -6,6 +6,13 @@
 JUDO2 Specification
 ===================
 
+Vision
+------
+
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise software products.
+
+The JUDO framework is a low-code development platform optimized for creating and operating enterprise automation applications.
+
 Introduction
 ------------
 
@@ -36,18 +43,38 @@ Abstract element;; Abstract elements are not allowed to be instantiated directly
 Modeling
 --------
 
-Data modeling
-~~~~~~~~~~~~~
+Model structure
+~~~~~~~~~~~~~~~
 
-Named element
-^^^^^^^^^^^^^
+Named element (NamedElement)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Named element is an abstract element that must have a name. The name is used for identification of the named element within the namespaces.
+
+The rules for the name of a named element are the followings:
+
+* Names are case-sensitive.
+
+* A name can be an unlimited-length sequence of uppercase and lowercase english letters (A-Z, a-z), digits (0-9) and underscore characters (_).
+
+* A name shall have at least one character.
+
+* The first character of a name shall be a letter or the underscore character.
+
+* The last character of a name can not be the underscore character.
+
+* Two subsequent underscore characters are not allowed in name.
 
 Namespace
 ^^^^^^^^^
 
 Namespace is an abstract named element that contains a set of named elements. Named elements are identified by their name within a namespace. In other words, namespace is a container for other named elements.
+
+The namespaces can be organized into a hierarchy.
+
+Elements can have one container namespace at most.
+
+The names of the contained named elements in a namespace must be unique in case-insensitive manner. 
 
 A named element also has a qualified name that allows it to be unambiguously identified within a hierarchy of nested namespaces. Qualified name is constructed from the names of the containing namespaces starting at the root of the hierarchy and ending with the name of the named element itself.
 
@@ -61,7 +88,12 @@ Namespaces are:
 Package
 ^^^^^^^
 
-Package is a named element used to group together elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model. The packages are organized into hierarchical groups.
+Package is a namespace used to group together named elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model.
+
+A package must have exactly one container namespace.
+
+////
+If a package is removed from a model, so are all the elements owned by the package.
 
 Owned members of a package should all be of the following elements:
 
@@ -72,30 +104,28 @@ Owned members of a package should all be of the following elements:
 * PropertySets
 * Packages
 
-If a package is removed from a model, so are all the elements owned by the package. Package by itself is could be also a member of other package.
+Package by itself could also be a member of other package.
 
 Elements should have unique names within the enclosing package. Different types of elements are also not allowed to have the same name.
+////
 
-[{TBD}]#Owned elements may have a visibility that determines whether they are available outside the package. If an element that is owned by a package has visibility, it could be only public or private visibility. The
-public elements of a package are always accessible outside the package through the use of qualified names. (create/delete operations on entities only)#
+[{TBD}]#Owned elements may have a visibility that determines whether they are available outside the package. If an element that is owned by a package has visibility, it could be only public or private visibility. The public elements of a package are always accessible outside the package through the use of qualified names. (create/delete operations on entities only)#
 
 Model
 ^^^^^
 
-Model is a named element. The name of the model element used to identify the system.
+Model is a namespace. The name of the model element used to identify the system.
 
-The root element of the package hierarchy is always the model itself. With other words, the model is the topmost package.
+A model must not have a container namespace, the root element of a namespace hierarchy is always the model. With other words, the model is the topmost namespace.
 
-A system always has one model element.
+A system always has exactly one model element.
 
-Data type
-^^^^^^^^^
+Data type (DataType)
+~~~~~~~~~~~~~~~~~~~~
 
-//Huh, itt van azért egy kis gubanc a leírásban. Ezt ki kell tisztázni!
+Data type is an attribute of data which defines how the designer intends to use the data. Data which has a data type attribute is called typed element.
 
-DataType is an abstract named element. Each subclass of Datatype is a set of values and is used as a constraint on the range of values represented by its instances. Instances of Datatype subclasses may further constrain on the range of values represented by associated typed element.
-
-A typed element that has this type is constrained to represent values within the set of values. For example height, email, gender, currency, address could be defined as data types.
+Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
 
 [NOTE]
 ====
@@ -104,17 +134,365 @@ Instances of data types are used for representing value types from a business do
 
 Subclasses of data types can not be referred directly by model elements (e.g. attributes) but data type subclasses instances only. (i.e. StringType(255))
 
-JUDO provides some default data type instances (string, integer, etc.).
+Primitive type (Primitive)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Values of an instance of a data type are "identified only by their value".
+Primitive types are data types. A primitive type represents atomic data values. All primitive types have precise semantics and operations defined in JUDO.
 
-[{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.#
+JUDO provides some default data type instances (string, integer, etc.) detailed in this chapter.
+
+////
+Instances of primitive types do not have identity. If two instances have the same representation, then they are indistinguishable.
+////
+
+String (StringType)
++++++++++++++++++++
+
+String represents a sequence of UTF-8 characters.
+
+Strings are constrained to a maximum length.
+
+The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
+
+//A string operation is any operation that evaluates to a string value.
+The supported operations of string are the followings:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|<, >, =                |Case-sensitive comparison.
+|concat                 |Concatenates two strings into a single string result.
+|length                 |Returns the length of the string in characters.
+|first                  |Returns the first n characters of the original string, or the original string if its size is less than n.
+|last                   |Returns the last n characters of the original string, or the original string if its size is less than n.
+|position               |Returns the position of the first occurence of a substring in the original string, or 0 if the original string does not contain the substring.
+|lower                  |Returns the original string with all alphabetic characters in lowercase.
+|upper                  |Returns the original string with all alphabetic characters in uppercase.
+|match                  |Returns true if the string matches a given regular expression pattern, false otherwise.
+|replace                |Returns a string where all substrings of the original string that match a regular expression pattern are replaced with a string.
+|trim                   |Returns the original string with all leading and trailing whitespace characters removed.
+|======================================================================
+
+[NOTE]
+====
+String has one default instance in JUDO. Default instance of StringType constrained to the maximum length of 255 characters.
+====
+
+Numeric (NumericType)
++++++++++++++++++++++
+
+NumericType represents fixed precision and scale numbers.
+
+Instances of NumericType are constrained to a precision and a scale.
+
+Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
+
+Scale is the number of decimal digits that will be stored to the right of the decimal point. This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
+
+The supported operations of numeric are the followings:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|<, >, =, <>, <=, >=    |Comparison.
+|+, -, *, /             |Arithmetic operations.
+|mod, div               |Integer arithmetic operations, scale of both arguments must be 0.
+|======================================================================
+
+[NOTE]
+====
+Numeric has two default instances in JUDO. One is Integer with the sclae of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
+====
+
+Boolean (BooleanType)
++++++++++++++++++++++
+
+BooleanType is a data type that has one of two possible values (`true`, `false`), intended to represent the values of logic.
+
+The supported operations of BooleanType are the followings:
+
+[options="header"]
+|========================================
+|Keyword   |Meaning
+|`not`     |logical negation
+|`and`     |logical and
+|`or`      |inclusive logical or
+|`xor`     |exclusive logical or
+|`implies` |logical material implication
+|========================================
+
+// ? operator should be in expression
+
+// IN operator should be in expression
+
+JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
+
+[options="header"]
+|============================================================================
+|_p_        |_q_        |_p_ or _q_ |_p_ and _q_|_p_ xor _q_|_p_ implies _q_
+|true	    |true	    |true	    |true	    |true       |true
+|true	    |false	    |true	    |false	    |false      |false
+|true	    |undefined	|true	    |undefined	|undefined  |undefined
+|false	    |true	    |true	    |false	    |false      |true
+|false	    |false	    |false	    |false	    |true       |true
+|false	    |undefined	|undefined	|false	    |undefined  |true
+|undefined	|true	    |true	    |undefined	|undefined  |true
+|undefined	|false	    |undefined	|false	    |undefined  |undefined
+|undefined	|undefined	|undefined	|undefined	|undefined  |undefined
+|============================================================================
+
+[options="header"]
+|=====================
+|_p_        |not _p_
+|true       |false
+|false      |true
+|undefined  |undefined
+|=====================
+
+[NOTE]
+====
+BooleanType has one default instance in JUDO called Boolean.
+====
+
+Enumeration (EnumerationType)
++++++++++++++++++++++++++++++
+
+An enumeration is a primitive data type whose values are called members. Members are enumerated in the model as a pair of a literal and an integer.
+
+Enumeration members are not ordered by their numeric part. Numeric part is only for runtime storage and to help refactoring. 
+
+The supported operations of enumeration are the followings:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|=, <>                  |Comparison. Two different enumerations are not comaparable.
+|======================================================================
+
+[NOTE]
+====
+Enumeration has no default instance in JUDO.
+====
+
+Date (DateType)
++++++++++++++++
+
+DateType represents calendar dates with no time and timezone information.
+
+The supported operations of date are the followings:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|<, >, =, <>, <=, >=    |Comparison.
+|+                      |Adds n days to the original date where n must be a day architecture unit.
+|-                      |Subtracts n days from the original date  where n must be a day architecture unit.
+|Difference             |Returns the difference between a date and an other date expressed in day architecture unit. 
+|======================================================================
+
+[NOTE]
+====
+DateType has one default instance in JUDO called Date.
+====
+
+Timestamp (TimestampType)
++++++++++++++++++++++++++
+
+A timestamp represents information identifying when a certain event occurred or when a certain event will occure.
+
+The accuracy of timestamp is the smallest unit of duration supported by the architecture (millisecond).
+
+The supported operations of timestamp are the followings:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|<, >, =, <>, <=, >=    |Comparison.
+|+                      |Adds duration to the original timestamp where duration must be a number expressed in architecture duration unit.
+|-                      |Subtracts duration from the original timestamp where duration must be a number expressed in architecture duration unit.
+|Difference             |Returns the difference between a timestamp and an other timestamp expressed in millisecond architecture unit. 
+|======================================================================
+
+[NOTE]
+====
+TimestampType has one default instance in JUDO called Timestamp.
+====
+
+.Media
+-
+
+// List of operations:
+
+.Custom
+-
+
+.XML
+-
+
+.Autonumber
+-
+
+.Hash
+-
+
+Primitive typed element
+^^^^^^^^^^^^^^^^^^^^^^^
+
+A primitive typed element (e.g. an attribute of an entiy type) that has primitve type is constrained to represent values within the set of values. For example height, email, gender, currency, address could be defined as data types.
 
 ===== Undefined value
 
 `undefined` is a special marker used in JUDO to indicate that data is not set.
 
 Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type.
+
+// List of operations:
+
+===== Complex type
+
+// equal operator
+
+
+// partial equal operator, maybe match(?) operator
+
+Entity model
+^^^^^^^^^^^^
+
+===== EntityType
+
+An EntityType (class) is a named element describes a set of instances (objects) that share the same structural features (attributes and references), constraints and semantics (meaning).
+
+An EntityType must be owned by a package.
+
+// EntityType scope-ban szükséges lehet validáció az attributumokra és/vagy a referenciákra vonatkozóan
+
+===== Attribute
+
+An EntityType may contain data field descriptions called attributes. An attribute is a named element and it has an associated data type.
+
+Instances of an EntityType must contain values for each attribute that is a member of that EntityType, in accordance with the characteristics of the attribute (data type, required).
+
+// Visibility?
+
+===== Reference
+
+Reference is a relation between EntityTypes in which instances of an EntityType designates to a (unique and unordered) set of instances of another EntityType. The first EntiyType, the one whose instances refer to the set of instances of the second EntityType, is called the owner (of the Reference). The second EntityType is called the target (of the Reference).
+
+Reference is an abstract named element. The name of the Reference is commonly referred to as role name.
+
+Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target EntityType instances. Multiplicity interval has a lower bound and an upper bound.
+
+Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+
+===== Association
+
+Association is a relationship between EntityTypes which is used to show that instances of EntityTypes could be linked to each other. An association may have one or two endpoints. An endpoint identifies the EntityType on one end of an association and the number of entity type instances that can exist at that end of an association. An endpoint is realized by a Reference.
+
+An association is navigable from the opposite end of association if instances of the EnityType at this end of the association can be accessed at runtime from instances at the other end of the association.
+
+Associations can be uni-directinal or bi-directional associations.
+
+An uni-directional association is realized by one Reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction.
+
+A bi-directional association is realized by a pair of References, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
+
+A specific type of the association is the containment.
+
+===== Composition
+
+Composition is an uni-directional association representing a whole/part relationship, where a containment (part) could be included in at most one container (whole) at a time.
+
+Usually, any deletion of the container is considered to cascade to its containments. If the lower bound of the containment multiplicity is greater than 0 then the deletion of the container is always considered to cascade to its containments. Otherwise, this behavior can be switched off.
+
+The container in a composition is always considered to be **0..1** ("at most one") which means that containments are allowed to be "stand alone", not owned by any specific container.
+
+Once a containment takes place in a container, the containement is not allowed to be removed from its container.
+Once an EntityType instance has been created it is not allowed to put into a container. With other words, an EntityType instance can take place in a composition only at its creation time.
+
+===== Cascade delete
+
+Cascade delete behavior may be applied to an association which means that deletion of the one end of the association is considered to cascade to the instances on the other end of the association.
+
+Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+
+
+===== Inheritance
+
+Inheritance is a mechanism by which more specific EntityTypes (called derived EntityTypes) incorporate structure of the more general EntityTypes (called parent or super EntityTpes).
+
+Inherited members as some members of a parent EntityType which were defined in the parent but behave as if they were defined in the inheriting EntityType itself. An inherited member that is an attribute (or reference) may have a value in any instance of the inheriting EntityType.
+
+An EntityType may have any number of derived EntityTypes.
+
+An EntityType may have any number of parent EntityTypes.
+
+It is not allowed that an EntityType inherits two inherited members with the same name. Note, that inherited attributes and references are also not allowed to have the same name.
+
+// visibility? private?
+
+.Számosság megszorítás
+-
+
+Facade model
+^^^^^^^^^^^^
+
+The entity modell is not accessible outside the system. The facade model serves as a front-facing interface masking the underlying entity model.
+
+The main building blocks of the facade model are
+
+* EntitySelector
+* EntityFacde
+* PropertySet
+
+===== EntityFacade
+
+Facade is an abstract named element. A Facade implements an interface that maps some parts of the underlying entity model.
+
+A Facade must refer to a PropertySet. A PropertySet is a collection of data properties and navigation properties. A properties provide a flexible mechanism to read, write, or compute the value of an entity attribute in the entity model. 
+
+Properties can be used outise the system as if they are simple data members, but they are actually special methods called accessors. 
+
+A data property can be readable and writeable. 
+
+
+
+===== PropertySet
+
+A PropertySet egy a külvilág számára elérhető adatleíró halmaz. A halmazon belül az adatleírók mindegyike típussal rendelkezik. Megkülönböztetünk egyszerű és navigációs adatleírókat.
+
+Az egyszerű adatleírók típusa primitív és összetett adattípus lehet.
+
+===== Standalone facade
+
+===== Navigációk
+
+===== Operations
+
+.Létrehozás
+-
+
+.Törlés
+-
+
+.Módosítás
+-
+
+Diagrams
+^^^^^^^^
+
+[{TBD}]#Diagrams allow to show different views of a system. Entity diagram shows some abstraction or specific view of a system, to describe some logical aspects of the system.#
+
+////
+Diagram layout tanuló algoritmussal?
+////
+
+
+Expressions
+~~~~~~~~~~~
+
+[{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.
+Values of an instance of a data type are "identified only by their value.
+(Should be in expression chapter.)#
 
 Since `undefined` is not a possible value of any data type, it is not considered a "value", but rather a marker (or placeholder) indicating the absence of value. Because of this, comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`.
 
@@ -173,265 +551,14 @@ Referencia set:
 List:
 
      ha a list-ben van NULL érték, akkor a statisztikai függvények (sum, 
-avg,min, max) visszatérési értéke NULL.
+avg,min, max) a NULL értékeket kihagyják.
 
 A NULL-t a nyelvben UNDEFINED-nak nevezzük.
+
+Rendezéskor a NULL +végtelen???
+
+a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
 ////
-
-===== Primitive type
-
-A primitive type represents atomic data values. All primitive types have precise semantics and operations defined in JUDO.
-
-Instances of primitive types do not have identity. If two instances have the same representation, then they are indistinguishable.
-
-Primitive types are
-
-.StringType
-
-StringType represents a sequence of UTF-8 characters.
-
-StringType elements may have `undefined` value.
-
-The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
-
-// List of operations: concat, like, <, <=, = >=, >, <>
-
-A string operation is any operation that evaluates to a string value. The supported operations of StringType are the followings:
-
-[options="header"]
-|========================================
-|Keyword |Meaning
-|`+`     |concatenation of string values
-|`like`  |like
-|========================================
-
-////
-concat(str1, str2) - Concatenates str1 to str2 into a single result
-
-lower(str) - Returns the original string with all alphabetic characters in lowercase. (SQL-unicode???)
-
-upper(str)- Returns the original string with all alphabetic characters in uppercase. (SQL-unicode???)
-
-length(str) - Returns the length of the string in characters.
-
-substring(str, position, length) - Returns a substring of the supplied value. The position argument is an integer specifying the starting position of the substring, with position = 1 indicating the first character or byte. The length argument is the maximum number of characters for STRING arguments, or bytes for BYTES arguments. If position is negative, the function counts from the end of value, with -1 indicating the last character. If position is a position off the left end of the STRING (position = 0 or position < -LENGTH(value)), the function starts from position = 1. If length exceeds the length of value, returns fewer than length characters. If length is less than 0, the function returns an error.
-
-position(str1, str2) - Returns the 1-based index of the first occurrence of str2 inside str1. Returns 0 if str2 is not found.
-
-match - regexp
-
-replace(str, regex, replacement) - Returns a string where all substrings of str that match regular expression regex are replaced with replacement.
-
-trim(str) - Returns the original string with all leading and trailing whitespace characters removed.
-
-////
-
-Instances of StringType are constrained to a maximum.
-
-StringType has one default instance in JUDO. Default instance of StringType called String with the maximum length of 255 characters.
-
-.NumericType
-
-NumericType represents fixed precision and scale numbers.
-
-Instances of NumericType are constrained to a precision and a scale.
-
-Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
-
-Scale is the number of decimal digits that will be stored to the right of the decimal point. This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
-
-NumericType has two default instances in JUDO. One is Integer with the precision of 0 and scale of 9. The other is Double with the precision 4 and scale of 15.
-
-// undefined
-
-// List of operations: +, -, *, /, mod, div, negation, <, <=, = >=, >, <>
-
-.BooleanType
-
-BooleanType is a data type that has one of three possible values (`true`, `false` and `undefined`), intended to represent the values of logic.
-
-The supported operations of BooleanType are the followings:
-
-[options="header"]
-|========================================
-|Keyword |Meaning
-|`not`   |logical negation
-|`and`   |logical and
-|`or`    |inclusive logical or
-|`xor`   |exclusive logical or
-|========================================
-
-JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
-
-[options="header"]
-|=========================================================
-|_p_        |_q_        |_p_ or _q_ |_p_ and _q_|_p_ xor _q_
-|true	    |true	    |true	    |true	    |true
-|true	    |false	    |true	    |false	    |false
-|true	    |undefined	|true	    |undefined	|undefined
-|false	    |true	    |true	    |false	    |false
-|false	    |false	    |false	    |false	    |true
-|false	    |undefined	|undefined	|false	    |undefined
-|undefined	|true	    |true	    |undefined	|undefined
-|undefined	|false	    |undefined	|false	    |undefined
-|undefined	|undefined	|undefined	|undefined	|undefined
-|=========================================================
-
-[options="header"]
-|=====================
-|_p_        |not _p_
-|true       |false
-|false      |true
-|undefined  |undefined
-|=====================
-
-BooleanType has one default instance in JUDO called Boolean.
-
-
-.EnumerationType
-
-An enumeration is a primitive data type whose values are called members. Members are enumerated in the model as a pair of a literal and an integer.
-
-Enumeration members are ordered by their numeric part.
-
-Enumeration has no default instance in JUDO.
-
-// undefined
-
-// List of operations: <, <=, = >=, >, <>
-
-.Date
--
-
-// List of operations:
-
-.Datetime
--
-
-// List of operations:
-
-.Media
--
-
-// List of operations:
-
-.Custom
--
-
-.XML
--
-
-// List of operations:
-
-===== Complex type
-
-// equal operator
-
-
-// partial equal operator, maybe match(?) operator
-
-Entity model
-^^^^^^^^^^^^
-
-===== EntityType
-
-An EntityType (class) is a named element describes a set of instances (objects) that share the same structural features (attributes and references), constraints and semantics (meaning).
-
-An EntityType must be owned by a package.
-
-// EntityType scope-ban szükséges lehet validáció az attributumokra és/vagy a referenciákra vonatkozóan
-
-===== Attribute
-
-An EntityType may contain data field descriptions called attributes. An attribute is a named element and it has an associated data type.
-
-Instances of an EntityType must contain values for each attribute that is a member of that EntityType, in accordance with the characteristics of the attribute (data type, required).
-
-// Visibility?
-
-===== Reference
-
-Reference is a relation between EntityTypes in which instances of an EntityType designates to a (unique and unordered) set of instances of another EntityType. The first EntiyType, the one whose instances refer to the set of instances of the second EntityType, is called the owner (of the Reference). The second EntityType is called the target (of the Reference).
-
-Reference is an abstract named element. The name of the Reference is commonly referred to as role name.
-
-Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target EntityType instances. Multiplicity interval has a lower bound and an upper bound.
-
-Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
-
-===== Association
-
-Association is a relationship between EntityTypes which is used to show that instances of EntityTypes could be linked to each other. An association may have one or two endpoints. An endpoint identifies the EntityType on one end of an association and the number of entity type instances that can exist at that end of an association. An endpoint is realized by a Reference.
-
-An association is navigable from the opposite end of association if instances of the EnityType at this end of the association can be accessed at runtime from instances at the other end of the association.
-
-Associations can be uni-directinal or bi-directional associations.
-
-An uni-directional association is realized by one Reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction.
-
-A bi-directional association is realized by a pair of References, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
-
-A specific type of the association is the containment.
-
-===== Containment
-
-Containment is an uni-directional association representing a whole/part relationship, where a containment (part) could be included in at most one container (whole) at a time.
-
-Usually, any deletion of the container is considered to cascade to its containments. If the lower bound of the containment multiplicity is greater than 0 then the deletion of the container is always considered to cascade to its containments. Otherwise, this behavior can be switched off.
-
-The container endpoint of the containment association is always considered to be **0..1** ("at most one") which means that containments are allowed to be "stand alone", not owned by any specific containment.
-
-Once n instance of an EntityType has been created... 
-////
-a container nem módosítható, de lehet nem tartalmazott
-////
-
-
-===== Cascade delete
-
-Cascade delete behavior may be applied to an association which means that deletion of the one end of the association is considered to cascade to the instances on the other end of the association.
-
-Cascade delete behavior are only allowed from endpoints having 1 in their upper bound.  
-
-
-.Inheritance
--
-
-.Számosság megszorítás
--
-
-Facade model
-^^^^^^^^^^^^
-
-Az entitás-modell közvetlenül nem érhető el a külvilág számára. Külvilágon értjük az alkalmazás grafikus felhasználói felületét is.
-
-A facade-modell teszi elérhetővé a külvilág számára a modellezett entitásokat. A külvilág számára kizárólag a facade-modellen keresztül lekérdezhető és módosítható az entitás modell.
-
-===== Property set
-
-A PropertySet egy a külvilág számára elérhető adatleíró halmaz. A halmazon belül az adatleírók mindegyike típussal rendelkezik. Megkülönböztetünk egyszerű és navigációs adatleírókat.
-
-Az egyszerű adatleírók típusa primitív és összetett adattípus lehet.
-
-===== Standalone facade
-
-===== Navigációk
-
-===== Operations
-
-.Létrehozás
--
-
-.Törlés
--
-
-.Módosítás
--
-
-Diagrams
-^^^^^^^^
-
-[{TBD}]#Diagrams allow to show different views of a system. Entity diagram shows some abstraction or specific view of a system, to describe some logical aspects of the system.#
 
 Actions
 ~~~~~~~
@@ -440,9 +567,6 @@ JUDO provides an implementation independent action language for specifying proce
 
 Local Variable Assignment
 ^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Query langauge
-^^^^^^^^^^^^^^
 
 Trigger
 ^^^^^^^
@@ -485,6 +609,11 @@ Workflow
 Document modeling
 ~~~~~~~~~~~~~~~~~
 
+////
+document generálás asiidoc alapon?
+
+////
+
 Language support
 ~~~~~~~~~~~~~~~~
 
@@ -505,6 +634,10 @@ Model testing
 
 Graphical user interface
 ~~~~~~~~~~~~~~~~~~~~~~~~
+
+////
+UI tervezés tanuló algoritmussal?
+////
 
 Java fejlesztés
 ---------------
