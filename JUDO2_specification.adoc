@@ -68,13 +68,13 @@ The rules for the name of a named element are the followings:
 Namespace
 ^^^^^^^^^
 
-Namespace is an abstract named element that contains a set of named elements. Named elements are identified by their name within a namespace. In other words, namespace is a container for other named elements.
+Namespace is an abstract named element that contains a set of named elements called namespace elements. Named elements are identified by their name within a namespace. In other words, namespace is a container for other named elements.
 
 The namespaces can be organized into a hierarchy.
 
 Elements can have one container namespace at most.
 
-The names of the contained named elements in a namespace must be unique in case-insensitive manner. 
+The names of the contained named elements in a namespace must be unique in case-insensitive manner.
 
 A named element also has a qualified name that allows it to be unambiguously identified within a hierarchy of nested namespaces. Qualified name is constructed from the names of the containing namespaces starting at the root of the hierarchy and ending with the name of the named element itself.
 
@@ -120,6 +120,15 @@ A model must not have a container namespace, the root element of a namespace hie
 
 A system always has exactly one model element.
 
+////
+Project
+^^^^^^^
+
+The project is a collection of models. A project may refer to several other models with version number.
+A project has a main model.
+
+////
+
 Data type (DataType)
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -127,12 +136,21 @@ Data type is an attribute of data which defines how the designer intends to use 
 
 Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
 
+The names of the data types in the model should be unique in case-insensitive manner.
+
 [NOTE]
 ====
 Instances of data types are used for representing value types from a business domain.
 ====
 
 Subclasses of data types can not be referred directly by model elements (e.g. attributes) but data type subclasses instances only. (i.e. StringType(255))
+
+Undefined value
+^^^^^^^^^^^^^^^
+
+`undefined` is a special marker used in JUDO to indicate that data is not set.
+
+Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type.
 
 Primitive type (Primitive)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -150,7 +168,7 @@ String (StringType)
 
 String represents a sequence of UTF-8 characters.
 
-Strings are constrained to a maximum length.
+Strings are constrained to a maximum length. The maximum length must be greater then 0.
 
 The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
 
@@ -257,16 +275,26 @@ BooleanType has one default instance in JUDO called Boolean.
 Enumeration (EnumerationType)
 +++++++++++++++++++++++++++++
 
-An enumeration is a primitive data type whose values are called members. Members are enumerated in the model as a pair of a literal and an integer.
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal and an integer.
 
-Enumeration members are not ordered by their numeric part. Numeric part is only for runtime storage and to help refactoring. 
+Enumeration members must have exactly one container enumeration.
+
+Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help refactoring.
+
+The numeric parts of the enumeration members within an enumeration must be unique.
+
+The names of the enumeration members within an enumeration must be unique in case-insensitive manner.
+
+An enumeration must have at least one enumeration member.
+
+An enumeration should have at least two enumeration members.
 
 The supported operations of enumeration are the followings:
 
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|=, <>                  |Comparison. Two different enumerations are not comaparable.
+|=, <>                  |Comparison. Two different enumerations are not comparable.
 |======================================================================
 
 [NOTE]
@@ -318,96 +346,174 @@ The supported operations of timestamp are the followings:
 TimestampType has one default instance in JUDO called Timestamp.
 ====
 
-.Media
--
+Media (MediaType)
++++++++++++++++++
 
+Media represents binary information that is stored internally by the JUDO architecture or stored by an external binary storage.
+
+Media are constrained to a MIIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
+
+There are no supported operations of media.
+
+[NOTE]
+====
+Media has one default instance in JUDO called Binary. The MIME type of Binary is `application/octet-stream`.
+====
+
+XML
++++
 // List of operations:
 
-.Custom
--
+Custom
+++++++
 
-.XML
--
+Custom is a placeholder type. Custom type is used for types that are not supported by the architecture. Developers should implement the custom type in all layers of the architecture (Java, SQL, etc.).
 
-.Autonumber
--
+There are no supported operations of custom type.
 
-.Hash
--
+[NOTE]
+====
+Custom type has no default instance in JUDO.
+====
 
-Primitive typed element
-^^^^^^^^^^^^^^^^^^^^^^^
+Hash (HashType)
++++++++++++++++
 
-A primitive typed element (e.g. an attribute of an entiy type) that has primitve type is constrained to represent values within the set of values. For example height, email, gender, currency, address could be defined as data types.
+A hash is a write-only type that stores a hash value of a string.
 
-===== Undefined value
+The set method of hash typed element calls a hash function and stores the resulted hash value for later use.
 
-`undefined` is a special marker used in JUDO to indicate that data is not set.
+The stored hash value is not accessible anymore. The stored hash value can be used only in comparison.
 
-Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type.
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|=                      |Comparison. It compares a hash typed element to a string. It returns true if the hash value of the string equals to the original hash value, otherwise false.
+|======================================================================
 
-// List of operations:
+[NOTE]
+====
+HashType has one default instance in JUDO called Hash.
+====
 
-===== Complex type
+////
+Complex type
+^^^^^^^^^^^^
+////
 
 // equal operator
 
 
 // partial equal operator, maybe match(?) operator
 
-Entity model
-^^^^^^^^^^^^
+Data model
+~~~~~~~~~~
 
-===== EntityType
+Entity (EntityType)
+^^^^^^^^^^^^^^^^^^^
 
-An EntityType (class) is a named element describes a set of instances (objects) that share the same structural features (attributes and references), constraints and semantics (meaning).
+The persistent data of an application is stored in the form of entities. An entity is a named element describes a set of instances that share the same structural features (attributes, references), constraints, sequences and semantics. Attributes, references, conatraints and seqences are referred to as members of an entity.
 
-An EntityType must be owned by a package.
+An entity must be owned by a namespace.
 
-// EntityType scope-ban szükséges lehet validáció az attributumokra és/vagy a referenciákra vonatkozóan
+The names of the entities in the model should be unique in case-insensitive manner.
 
-===== Attribute
+An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
 
-An EntityType may contain data field descriptions called attributes. An attribute is a named element and it has an associated data type.
+===== Inheritance
 
-Instances of an EntityType must contain values for each attribute that is a member of that EntityType, in accordance with the characteristics of the attribute (data type, required).
+Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
+
+Derived entities inherits attributes, references, sequences and entity constraints from their parent entities.
+
+Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a reference may have a value in any instance of the derived entity.
+
+An entity may have any number of derived entities.
+
+An entity may have any number of parent entities.
+
+It is not allowed that an entity has two different inherited or non inherited members with the same name. Thus, member overriding is not allowed. Two members are considered to be different if they are defined in two separate entities or if they have different names.
+
+// visibility? private?
+
+Attribute
+^^^^^^^^^
+
+An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitve data type or with other words, the attribute is a typed element.
+
+An attribute must be owned by an entity.
+
+Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier):
+
+* if an attribute is required, the value of the attribute must exist at any time once the entity instance has been created,
+
+* if an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different. The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+
+// Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters. 
 
 // Visibility?
 
-===== Reference
+Sequence
+^^^^^^^^
 
-Reference is a relation between EntityTypes in which instances of an EntityType designates to a (unique and unordered) set of instances of another EntityType. The first EntiyType, the one whose instances refer to the set of instances of the second EntityType, is called the owner (of the Reference). The second EntityType is called the target (of the Reference).
+Sequence is a named element to produce unique, integer numeric values on demand.
 
-Reference is an abstract named element. The name of the Reference is commonly referred to as role name.
+The sequence of numeric values is generated in an ascending order at defined increment and may restart when exceeds its maximum value.
 
-Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target EntityType instances. Multiplicity interval has a lower bound and an upper bound.
+The initial value may specify the starting value for the sequence. If it is not defined, the starting value is 0.
+
+The increment is the value by which sequence will be incremented.
+
+The maximum value specifies the upper limit or the maximum value upto which sequence will increment itself.
+
+The cyclic behavior of the sequence is configurable. If the sequence exceeds the maximum value, the sequence may restart its cycle from the beginning or an error will be thrown.
+
+A sequence must be owned by an entity or by a namespace.
+
+A sequence owned by an entity is reset when the entity is created.
+
+A sequence owned by a namespace is reset when the application starts first time.
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|current                |Returns most recently obtained value with 'next'
+|next                   |Advances the sequence and returns the new value
+|reset                  |Sets the sequence to initial value
+|======================================================================
+
+Entity constraint
+^^^^^^^^^^^^^^^^^
+
+An entity constraint is a named element which represents some condition, restriction or assertion related to an entity. Entity constraint is specified by a logical expression which must evaluate to a true or false.
+
+An entity constraint must be owned by an entity.
+
+Entity constraints are evaluated on transaction closing or on call of validation.
+
+Reference
+^^^^^^^^^
+
+Reference is a relation between entities in which instances of an entity designates to a (unique and unordered) set of instances of another entity. The first entity, the one whose instances refer to the set of instances of the second entity, is called the owner (of the reference). The second entity is called the target (of the reference).
+
+Reference is an abstract named element. The name of the reference is commonly referred to as role name.
+
+Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target entity instances. Multiplicity interval has a lower bound and an upper bound.
 
 Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 
-===== Association
+Association
+^^^^^^^^^^^
 
-Association is a relationship between EntityTypes which is used to show that instances of EntityTypes could be linked to each other. An association may have one or two endpoints. An endpoint identifies the EntityType on one end of an association and the number of entity type instances that can exist at that end of an association. An endpoint is realized by a Reference.
+Association is a relationship between entites which is used to show that instances of entities could be linked to each other. An association may have one or two endpoints. An endpoint identifies the entity on one end of an association and the number of entity instances that can exist at that end of an association. An endpoint is realized by a reference.
 
-An association is navigable from the opposite end of association if instances of the EnityType at this end of the association can be accessed at runtime from instances at the other end of the association.
+An association is navigable from the opposite end of association if instances of the entity at this end of the association can be accessed at runtime from instances at the other end of the association.
 
 Associations can be uni-directinal or bi-directional associations.
 
-An uni-directional association is realized by one Reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction.
+An uni-directional association is realized by one reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction.
 
-A bi-directional association is realized by a pair of References, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
-
-A specific type of the association is the containment.
-
-===== Composition
-
-Composition is an uni-directional association representing a whole/part relationship, where a containment (part) could be included in at most one container (whole) at a time.
-
-Usually, any deletion of the container is considered to cascade to its containments. If the lower bound of the containment multiplicity is greater than 0 then the deletion of the container is always considered to cascade to its containments. Otherwise, this behavior can be switched off.
-
-The container in a composition is always considered to be **0..1** ("at most one") which means that containments are allowed to be "stand alone", not owned by any specific container.
-
-Once a containment takes place in a container, the containement is not allowed to be removed from its container.
-Once an EntityType instance has been created it is not allowed to put into a container. With other words, an EntityType instance can take place in a composition only at its creation time.
+A bi-directional association is realized by a pair of references, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
 
 ===== Cascade delete
 
@@ -415,28 +521,31 @@ Cascade delete behavior may be applied to an association which means that deleti
 
 Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
+Composition
+^^^^^^^^^^^
 
-===== Inheritance
+A specific type of the association is the composition.
 
-Inheritance is a mechanism by which more specific EntityTypes (called derived EntityTypes) incorporate structure of the more general EntityTypes (called parent or super EntityTpes).
+Composition is an uni-directional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
 
-Inherited members as some members of a parent EntityType which were defined in the parent but behave as if they were defined in the inheriting EntityType itself. An inherited member that is an attribute (or reference) may have a value in any instance of the inheriting EntityType.
+A containement is not allowed to be removed from its container.
 
-An EntityType may have any number of derived EntityTypes.
+Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
 
-An EntityType may have any number of parent EntityTypes.
+////
+Validation
+^^^^^^^^^^
 
-It is not allowed that an EntityType inherits two inherited members with the same name. Note, that inherited attributes and references are also not allowed to have the same name.
+- automatically on end of transaction
+- validate the full entity model
+- validate an entity instance
+////
 
-// visibility? private?
 
-.Számosság megszorítás
--
+Service model
+~~~~~~~~~~~~~
 
-Facade model
-^^^^^^^^^^^^
-
-The entity modell is not accessible outside the system. The facade model serves as a front-facing interface masking the underlying entity model.
+The data model is not accessible outside the system. The services model acts as a front-facing interface masking the underlying data model.
 
 The main building blocks of the facade model are
 
@@ -449,6 +558,8 @@ The main building blocks of the facade model are
 Facade is an abstract named element. A Facade implements an interface that maps some parts of the underlying entity model.
 
 A Facade must refer to a PropertySet. A PropertySet is a collection of data properties and navigation properties. A properties provide a flexible mechanism to read, write, or compute the value of an entity attribute in the entity model. 
+
+The names of the facades in the model should be unique in case-insensitive manner.
 
 Properties can be used outise the system as if they are simple data members, but they are actually special methods called accessors. 
 
@@ -602,6 +713,9 @@ Provided interface
 
 Notifications
 ^^^^^^^^^^^^^
+
+Logging
+~~~~~~~
 
 Workflow
 ~~~~~~~~
