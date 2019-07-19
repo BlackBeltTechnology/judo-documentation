@@ -360,8 +360,34 @@ There are no supported operations of media.
 Media has one default instance in JUDO called Binary. The MIME type of Binary is `application/octet-stream`.
 ====
 
-XML
-+++
+XML (XMLType)
++++++++++++++
+
+The XML data type is used to define types that store XML values, where all stored XML values must be well-formed and valid XML documents.
+
+XML values are not directly comparable to string values.
+
+An XML value can be transformed into a serialized string value representing the XML document.
+
+A string value that represents an XML document can be transformed to an XML value.
+
+Validation of an XML document against an XML schema performed during attribute set.
+
+The system provides mechanisms for constructing and selecting nodes or node-sets in an XML document.
+
+XML has two mandatory attributes. The targetNamespace attribute defines the namespace that this schema is intended to validate. The xmlElement attribute defines the element name which is the type of the topmost element of the stored XML value. 
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|TBD                    |TBD
+|======================================================================
+
+[NOTE]
+====
+XMLType has one default instance in JUDO called XML. The default XML type is used to store well-formed XML data.
+====
+
 // List of operations:
 
 Custom
@@ -412,13 +438,21 @@ Data model
 Entity (EntityType)
 ^^^^^^^^^^^^^^^^^^^
 
-The persistent data of an application is stored in the form of entities. An entity is a named element describes a set of instances that share the same structural features (attributes, references), constraints, sequences and semantics. Attributes, references, conatraints and seqences are referred to as members of an entity.
+The persistent data of an application is stored in the form of entities. An entity is a named element describes a set of instances that share the same structural features (attributes, references), constraints, sequences, properties and semantics.
 
 An entity must be owned by a namespace.
 
 The names of the entities in the model should be unique in case-insensitive manner.
 
 An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
+
+===== Members
+
+Attributes, references, constraints, properties and sequences are referred to as members of an entity.
+
+The members are named elements.
+
+The names of the members in an entity should be unique in case-insensitive manner.
 
 ===== Inheritance
 
@@ -431,6 +465,8 @@ Inherited members of an entity which were defined in the parent behave as if the
 An entity may have any number of derived entities.
 
 An entity may have any number of parent entities.
+
+An entity is not allowed to be directly or indirectly inherited from itself.
 
 It is not allowed that an entity has two different inherited or non inherited members with the same name. Thus, member overriding is not allowed. Two members are considered to be different if they are defined in two separate entities or if they have different names.
 
@@ -498,6 +534,8 @@ Reference is a relation between entities in which instances of an entity designa
 
 Reference is an abstract named element. The name of the reference is commonly referred to as role name.
 
+A reference must be owned by an entity.
+
 Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target entity instances. Multiplicity interval has a lower bound and an upper bound.
 
 Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
@@ -505,15 +543,19 @@ Lower bound must be zero or a positive integer constant. Upper bound must be a p
 Association
 ^^^^^^^^^^^
 
-Association is a relationship between entites which is used to show that instances of entities could be linked to each other. An association may have one or two endpoints. An endpoint identifies the entity on one end of an association and the number of entity instances that can exist at that end of an association. An endpoint is realized by a reference.
+Association is a relationship between entites which is used to show that instances of entities could be linked to each other in runtime.
 
-An association is navigable from the opposite end of association if instances of the entity at this end of the association can be accessed at runtime from instances at the other end of the association.
+Associations can be uni-directional or bi-directional associations.
 
-Associations can be uni-directinal or bi-directional associations.
+An uni-directional association is realized by one reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction: from the owner of the reference to the target of the reference. Navigation means that at runtime an instance of the owner of the reference knows about instance(s) of the target of the reference.
 
-An uni-directional association is realized by one reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction.
+A bi-directional association is realized by a pair of two different references, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
 
-A bi-directional association is realized by a pair of references, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
+A reference can only take part at most in one bi-directional association.
+
+In a bi-directional association the owner entity of one reference must be the same that the target entity of the other reference and the other way around.
+
+At least one reference of a bi-directional association should have 0 value in its lower bound.
 
 ===== Cascade delete
 
@@ -531,6 +573,45 @@ Composition is an uni-directional association representing a whole/part relation
 A containement is not allowed to be removed from its container.
 
 Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
+
+Property
+^^^^^^^^
+
+A property is an entity member that provides a flexible mechanism to read and write its value.
+
+A property must be owned by an entity.
+
+Properties can be used as if they are ordinary attributes or uni-directional associations, but they have special expressions called accessors. A property may have two accessors; a getter and a setter accessor. The getter accessor is used to return the property value, and the setter accessor is used to change property value.
+
+Properties can be read-write (they have both a getter and a setter accessor) and read-only (they have a getter accessor but no setter accessor).
+
+The getter accessor of a property calculates the value of the property using an expression.
+
+The setter accessor of a property designates an attribute or an association using a selector expression. Once a read-write property is set in runtime, the member selected by the expression will store the actual value. Note that the member selected by the expression can be a read-write property as well.
+
+Neither the expression in a setter accessor nor the expression in a getter expression are allowed to refer directly or indirectly to their properties. 
+
+===== Data property
+
+Data property is a property that has an associated primitve data type or with other words, the data property is a typed element.
+
+The getter accessor of a data property calculates the value of the property using a data expression. The result of the data expression must be the same data type that the property has.  
+
+The setter accessor designates an other attribute using an attribute selector expression. The type of the attribute selected by the attribute selector expression must be the same type that the property has.
+
+===== Navigation property
+
+Navigation property is a property that works as an uni-directional association.
+
+The getter accessor of a navigation property calculates the value of the property using a reference expression. The reference expression must return the same type of entity or entity list that the property refers to.  
+
+The setter accessor designates an association using a reference selector expression. The referred entity of the association selected by the reference selector expression must be the same entity that the property refers to.
+
+Static navigation
+^^^^^^^^^^^^^^^^^
+
+Static data
+^^^^^^^^^^^
 
 ////
 Validation
@@ -600,6 +681,14 @@ Diagram layout tanuló algoritmussal?
 
 Expressions
 ~~~~~~~~~~~
+
+Types of expression are the followings:
+
+* Data expression
+* Attribute selector expression
+* Reference expression
+* Reference selector expression
+* Logical expression
 
 [{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.
 Values of an instance of a data type are "identified only by their value.
