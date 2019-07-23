@@ -134,7 +134,7 @@ Data type (DataType)
 
 Data type is an attribute of data which defines how the designer intends to use the data. Data which has a data type attribute is called typed element.
 
-Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
+Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the data type may further constrain on the range of values represented by associated typed element.
 
 The names of the data types in the model should be unique in case-insensitive manner.
 
@@ -168,7 +168,7 @@ String (StringType)
 
 String represents a sequence of UTF-8 characters.
 
-Strings are constrained to a maximum length. The maximum length must be greater then 0.
+Strings are constrained to a maximum length. The maximum length must be greater than 0.
 
 The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
 
@@ -212,14 +212,14 @@ The supported operations of numeric are the followings:
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
+|<, >, =, <>, \<=, >=    |Comparison.
 |+, -, *, /             |Arithmetic operations.
 |mod, div               |Integer arithmetic operations, scale of both arguments must be 0.
 |======================================================================
 
 [NOTE]
 ====
-Numeric has two default instances in JUDO. One is Integer with the sclae of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
+Numeric has two default instances in JUDO. One is Integer with the scale of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
 ====
 
 Boolean (BooleanType)
@@ -326,7 +326,7 @@ DateType has one default instance in JUDO called Date.
 Timestamp (TimestampType)
 +++++++++++++++++++++++++
 
-A timestamp represents information identifying when a certain event occurred or when a certain event will occure.
+A timestamp represents information identifying when a certain event occurred or when a certain event will occur.
 
 The accuracy of timestamp is the smallest unit of duration supported by the architecture (millisecond).
 
@@ -335,7 +335,7 @@ The supported operations of timestamp are the followings:
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
+|<, >, =, <>, \<=, >=    |Comparison.
 |+                      |Adds duration to the original timestamp where duration must be a number expressed in architecture duration unit.
 |-                      |Subtracts duration from the original timestamp where duration must be a number expressed in architecture duration unit.
 |Difference             |Returns the difference between a timestamp and an other timestamp expressed in millisecond architecture unit. 
@@ -351,7 +351,7 @@ Media (MediaType)
 
 Media represents binary information that is stored internally by the JUDO architecture or stored by an external binary storage.
 
-Media are constrained to a MIIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
+Media are constrained to a MIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
 
 There are no supported operations of media.
 
@@ -500,7 +500,7 @@ The initial value may specify the starting value for the sequence. If it is not 
 
 The increment is the value by which sequence will be incremented.
 
-The maximum value specifies the upper limit or the maximum value upto which sequence will increment itself.
+The maximum value specifies the upper limit or the maximum value up to which sequence will increment itself.
 
 The cyclic behavior of the sequence is configurable. If the sequence exceeds the maximum value, the sequence may restart its cycle from the beginning or an error will be thrown.
 
@@ -642,7 +642,7 @@ A Facade must refer to a PropertySet. A PropertySet is a collection of data prop
 
 The names of the facades in the model should be unique in case-insensitive manner.
 
-Properties can be used outise the system as if they are simple data members, but they are actually special methods called accessors. 
+Properties can be used outside the system as if they are simple data members, but they are actually special methods called accessors. 
 
 A data property can be readable and writeable. 
 
