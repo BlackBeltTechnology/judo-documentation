@@ -500,7 +500,7 @@ The initial value may specify the starting value for the sequence. If it is not 
 
 The increment is the value by which sequence will be incremented.
 
-The maximum value specifies the upper limit or the maximum value up to which sequence will increment itself.
+The maximum value specifies the upper limit or the maximum value up to which the sequence will increment itself.
 
 The cyclic behavior of the sequence is configurable. If the sequence exceeds the maximum value, the sequence may restart its cycle from the beginning or an error will be thrown.
 
