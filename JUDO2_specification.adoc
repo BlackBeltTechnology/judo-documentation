@@ -46,12 +46,19 @@ Modeling
 Model structure
 ~~~~~~~~~~~~~~~
 
+Element
+^^^^^^^
+
+Element is an abstract root, it is the superclass of all metaclasses in JUDO. All other metaclasses directly or indirectly inherited from element. Element has no properties.
+
+Elements can be part of other metaclasses called container. Elements can have one container at most.
+
 Named element (NamedElement)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Named element is an abstract element that must have a name. The name is used for identification of the named element within the namespaces.
+Named element is an abstract element that must have a name. The name is used for identification of the named element within its container. Named elements (except model) must have exactly one container.
 
-The rules for the name of a named element are the followings:
+The rules for the name of a named element are the following:
 
 * Names are case-sensitive.
 
@@ -65,14 +72,16 @@ The rules for the name of a named element are the followings:
 
 * Two subsequent underscore characters are not allowed in name.
 
+* Name of named elements must be unique within their container in a case-insensitive manner.
+
 Namespace
 ^^^^^^^^^
 
-Namespace is an abstract named element that contains a set of named elements called namespace elements. Named elements are identified by their name within a namespace. In other words, namespace is a container for other named elements.
+Namespace is an abstract named element that contains a set of named elements called namespace elements. A named element can be identified by its  name within a namespace. In other words, namespace is a container for certain named elements (called namespace elements).
 
 The namespaces can be organized into a hierarchy.
 
-Elements can have one container namespace at most.
+Namespace elements must have exactly one container namespace.
 
 The names of the contained named elements in a namespace must be unique in case-insensitive manner.
 
@@ -134,9 +143,9 @@ Data type (DataType)
 
 Data type is an attribute of data which defines how the designer intends to use the data. Data which has a data type attribute is called typed element.
 
-Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the data type may further constrain on the range of values represented by associated typed element.
+Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
 
-The names of the data types in the model should be unique in case-insensitive manner.
+The names of the data types in the whole model should be unique in case-insensitive manner.
 
 [NOTE]
 ====
@@ -150,7 +159,7 @@ Undefined value
 
 `undefined` is a special marker used in JUDO to indicate that data is not set.
 
-Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type.
+Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type. The `undefined` value cannot be used directly but by operations (set/unset data to undefined, check if a data is undefined).
 
 Primitive type (Primitive)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -168,22 +177,23 @@ String (StringType)
 
 String represents a sequence of UTF-8 characters.
 
-Strings are constrained to a maximum length. The maximum length must be greater than 0.
+Strings are constrained to a maximum length. The maximum length must be greater then 0.
 
 The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
 
 //A string operation is any operation that evaluates to a string value.
-The supported operations of string are the followings:
+The supported operations of string are the following:
 
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|<, >, =                |Case-sensitive comparison.
+|=                      |Case-sensitive comparison.
+|<, >                   |Case-insensitive ordering.
 |concat                 |Concatenates two strings into a single string result.
 |length                 |Returns the length of the string in characters.
 |first                  |Returns the first n characters of the original string, or the original string if its size is less than n.
 |last                   |Returns the last n characters of the original string, or the original string if its size is less than n.
-|position               |Returns the position of the first occurence of a substring in the original string, or 0 if the original string does not contain the substring.
+|position               |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1.
 |lower                  |Returns the original string with all alphabetic characters in lowercase.
 |upper                  |Returns the original string with all alphabetic characters in uppercase.
 |match                  |Returns true if the string matches a given regular expression pattern, false otherwise.
@@ -207,19 +217,19 @@ Precision is the maximum total number of decimal digits that will be stored, bot
 
 Scale is the number of decimal digits that will be stored to the right of the decimal point. This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
 
-The supported operations of numeric are the followings:
+The supported operations of numeric are the following:
 
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|<, >, =, <>, \<=, >=    |Comparison.
+|<, >, =, <>, <=, >=    |Comparison.
 |+, -, *, /             |Arithmetic operations.
 |mod, div               |Integer arithmetic operations, scale of both arguments must be 0.
 |======================================================================
 
 [NOTE]
 ====
-Numeric has two default instances in JUDO. One is Integer with the scale of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
+Numeric has two default instances in JUDO. One is Integer with the sclae of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
 ====
 
 Boolean (BooleanType)
@@ -227,7 +237,7 @@ Boolean (BooleanType)
 
 BooleanType is a data type that has one of two possible values (`true`, `false`), intended to represent the values of logic.
 
-The supported operations of BooleanType are the followings:
+The supported operations of BooleanType are the following:
 
 [options="header"]
 |========================================
@@ -279,7 +289,7 @@ An enumeration is a primitive data type whose values are called enumeration memb
 
 Enumeration members must have exactly one container enumeration.
 
-Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help refactoring.
+Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
 
 The numeric parts of the enumeration members within an enumeration must be unique.
 
@@ -289,12 +299,12 @@ An enumeration must have at least one enumeration member.
 
 An enumeration should have at least two enumeration members.
 
-The supported operations of enumeration are the followings:
+The supported operations of enumeration are the following:
 
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|=, <>                  |Comparison. Two different enumerations are not comparable.
+|=, <>                  |Comparison. Two different enumerations are not comparable. Enumeration members are unordered.
 |======================================================================
 
 [NOTE]
@@ -305,9 +315,9 @@ Enumeration has no default instance in JUDO.
 Date (DateType)
 +++++++++++++++
 
-DateType represents calendar dates with no time and timezone information.
+DateType represents calendar dates with no time nor timezone information.
 
-The supported operations of date are the followings:
+The supported operations of date are the following:
 
 [options="header"]
 |======================================================================
@@ -315,7 +325,7 @@ The supported operations of date are the followings:
 |<, >, =, <>, <=, >=    |Comparison.
 |+                      |Adds n days to the original date where n must be a day architecture unit.
 |-                      |Subtracts n days from the original date  where n must be a day architecture unit.
-|Difference             |Returns the difference between a date and an other date expressed in day architecture unit. 
+|Difference             |Returns the difference between a date and another date expressed in day architecture unit.
 |======================================================================
 
 [NOTE]
@@ -326,24 +336,37 @@ DateType has one default instance in JUDO called Date.
 Timestamp (TimestampType)
 +++++++++++++++++++++++++
 
-A timestamp represents information identifying when a certain event occurred or when a certain event will occur.
+A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
 
-The accuracy of timestamp is the smallest unit of duration supported by the architecture (millisecond).
-
-The supported operations of timestamp are the followings:
+The supported operations of timestamp are the following:
 
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|<, >, =, <>, \<=, >=    |Comparison.
+|<, >, =, <>, <=, >=    |Comparison.
 |+                      |Adds duration to the original timestamp where duration must be a number expressed in architecture duration unit.
 |-                      |Subtracts duration from the original timestamp where duration must be a number expressed in architecture duration unit.
-|Difference             |Returns the difference between a timestamp and an other timestamp expressed in millisecond architecture unit. 
+|Difference             |Returns the difference between a timestamp and an other timestamp expressed in the defined base unit.
 |======================================================================
+
+The possible base units are the following:
+
+[options="header"]
+|================
+|year
+|month
+|week
+|day
+|hour
+|minute
+|second
+|millisecond
+|nanosecond
+|================
 
 [NOTE]
 ====
-TimestampType has one default instance in JUDO called Timestamp.
+TimestampType has one default instance in JUDO called Timestamp (based on second).
 ====
 
 Media (MediaType)
@@ -351,7 +374,7 @@ Media (MediaType)
 
 Media represents binary information that is stored internally by the JUDO architecture or stored by an external binary storage.
 
-Media are constrained to a MIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
+Media are constrained to a MIIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
 
 There are no supported operations of media.
 
@@ -363,13 +386,13 @@ Media has one default instance in JUDO called Binary. The MIME type of Binary is
 XML (XMLType)
 +++++++++++++
 
-The XML data type is used to define types that store XML values, where all stored XML values must be well-formed and valid XML documents.
-
-XML values are not directly comparable to string values.
+The XML data type is used to define types of XML values. All stored XML values must be well-formed and valid XML documents.
 
 An XML value can be transformed into a serialized string value representing the XML document.
 
-A string value that represents an XML document can be transformed to an XML value.
+XML values are not directly comparable to string values (whitespaces and element prefixes can be different in serialized strings of the same XML value).
+
+A string value that represents an XML document can be transformed into an XML value.
 
 Validation of an XML document against an XML schema performed during attribute set.
 
@@ -393,7 +416,7 @@ XMLType has one default instance in JUDO called XML. The default XML type is use
 Custom
 ++++++
 
-Custom is a placeholder type. Custom type is used for types that are not supported by the architecture. Developers should implement the custom type in all layers of the architecture (Java, SQL, etc.).
+Custom is a placeholder of types not defined by this specification. Custom types are not supported by the JUDO platform out of the box. Developers should implement the custom type in all layers of the architecture (Java, SQL, etc.).
 
 There are no supported operations of custom type.
 
@@ -405,16 +428,16 @@ Custom type has no default instance in JUDO.
 Hash (HashType)
 +++++++++++++++
 
-A hash is a write-only type that stores a hash value of a string.
+A hash is a write-and-compare-only type that stores a hash value of a string.
 
-The set method of hash typed element calls a hash function and stores the resulted hash value for later use.
+The set method of hash typed element calls a hash function and stores the resulting hash value for later use.
 
 The stored hash value is not accessible anymore. The stored hash value can be used only in comparison.
 
 [options="header"]
 |======================================================================
 |Operation              |Meaning
-|=                      |Comparison. It compares a hash typed element to a string. It returns true if the hash value of the string equals to the original hash value, otherwise false.
+|=                      |Comparison. It compares a hash typed element to a string. It returns true if the hash value of the string is compatible to the original hash value, otherwise false. Compatible means that digest can be a different string, the selected algorithm may be using salting.
 |======================================================================
 
 [NOTE]
@@ -438,11 +461,11 @@ Data model
 Entity (EntityType)
 ^^^^^^^^^^^^^^^^^^^
 
-The persistent data of an application is stored in the form of entities. An entity is a named element describes a set of instances that share the same structural features (attributes, references), constraints, sequences, properties and semantics.
+The persistent data of an application is stored in the form of entities. An entity is a named element describing a set of instances that share the same structural features (attributes, references), constraints, sequences and properties.
 
 An entity must be owned by a namespace.
 
-The names of the entities in the model should be unique in case-insensitive manner.
+The names of the entities in the whole model should be unique in case-insensitive manner.
 
 An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
 
@@ -458,7 +481,7 @@ The names of the members in an entity should be unique in case-insensitive manne
 
 Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
 
-Derived entities inherits attributes, references, sequences and entity constraints from their parent entities.
+Derived entities inherits attributes, references, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
 
 Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a reference may have a value in any instance of the derived entity.
 
@@ -475,7 +498,7 @@ It is not allowed that an entity has two different inherited or non inherited me
 Attribute
 ^^^^^^^^^
 
-An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitve data type or with other words, the attribute is a typed element.
+An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitive data type or with other words, the attribute is a typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Reference can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relationship).
 
 An attribute must be owned by an entity.
 
@@ -483,7 +506,7 @@ Instances of an entity must contain values for each attribute that is a member o
 
 * if an attribute is required, the value of the attribute must exist at any time once the entity instance has been created,
 
-* if an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different. The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+* if an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
 
 // Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters. 
 
@@ -494,17 +517,17 @@ Sequence
 
 Sequence is a named element to produce unique, integer numeric values on demand.
 
-The sequence of numeric values is generated in an ascending order at defined increment and may restart when exceeds its maximum value.
+The sequence of numeric values is generated in an increasing order at defined increment and may restart when exceeds its maximum value.
 
 The initial value may specify the starting value for the sequence. If it is not defined, the starting value is 0.
 
 The increment is the value by which sequence will be incremented.
 
-The maximum value specifies the upper limit or the maximum value up to which the sequence will increment itself.
+The maximum value specifies the upper limit or the maximum value upto which sequence will increment itself.
 
 The cyclic behavior of the sequence is configurable. If the sequence exceeds the maximum value, the sequence may restart its cycle from the beginning or an error will be thrown.
 
-A sequence must be owned by an entity or by a namespace.
+A sequence must be owned by an entity (instance) or by a namespace.
 
 A sequence owned by an entity is reset when the entity is created.
 
@@ -517,15 +540,6 @@ A sequence owned by a namespace is reset when the application starts first time.
 |next                   |Advances the sequence and returns the new value
 |reset                  |Sets the sequence to initial value
 |======================================================================
-
-Entity constraint
-^^^^^^^^^^^^^^^^^
-
-An entity constraint is a named element which represents some condition, restriction or assertion related to an entity. Entity constraint is specified by a logical expression which must evaluate to a true or false.
-
-An entity constraint must be owned by an entity.
-
-Entity constraints are evaluated on transaction closing or on call of validation.
 
 Reference
 ^^^^^^^^^
@@ -540,22 +554,24 @@ Reference has a multiplicity that provides an inclusive interval to specify the 
 
 Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 
+A reference called optional if lower bound is 0, required otherwise. A reference called multiple (or collection) if upper bound is greater than 1 (or is *).
+
 Association
 ^^^^^^^^^^^
 
-Association is a relationship between entites which is used to show that instances of entities could be linked to each other in runtime.
+Association is a relationship between entities which is used to show that instances of entities could be linked to each other in runtime.
 
-Associations can be uni-directional or bi-directional associations.
+Associations can be unidirectional or bidirectional associations.
 
-An uni-directional association is realized by one reference, or with other words it has only one endpoint. An uni-directional association is navigable to only one direction: from the owner of the reference to the target of the reference. Navigation means that at runtime an instance of the owner of the reference knows about instance(s) of the target of the reference.
+An uni-directional association is realized by one reference, or with other words it has only one endpoint. An unidirectional association is navigable to only one direction: from the owner of the reference to the target of the reference. Navigation means that at runtime an instance of the owner of the reference knows about instance(s) of the target of the reference.
 
-A bi-directional association is realized by a pair of two different references, or with other words it has a pair of endpoints. A bi-directional association is navigable to both directions.
+A bi-directional association is realized by a pair of two different references, or with other words it has a pair of endpoints. A bidirectional association is navigable to both directions.
 
 A reference can only take part at most in one bi-directional association.
 
-In a bi-directional association the owner entity of one reference must be the same that the target entity of the other reference and the other way around.
+In a bi-directional association the owner entity of one reference must be the same as the target entity of the other reference and the other way around.
 
-At least one reference of a bi-directional association should have 0 value in its lower bound.
+At least one reference of a bidirectional association should have 0 value in its lower bound.
 
 ===== Cascade delete
 
@@ -568,9 +584,9 @@ Composition
 
 A specific type of the association is the composition.
 
-Composition is an uni-directional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
 
-A containement is not allowed to be removed from its container.
+A containment is not allowed to be removed from its container.
 
 Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
 
@@ -589,11 +605,11 @@ The getter accessor of a property calculates the value of the property using an 
 
 The setter accessor of a property designates an attribute or an association using a selector expression. Once a read-write property is set in runtime, the member selected by the expression will store the actual value. Note that the member selected by the expression can be a read-write property as well.
 
-Neither the expression in a setter accessor nor the expression in a getter expression are allowed to refer directly or indirectly to their properties. 
+Circular dependency in accessor expression is not allowed. 
 
 ===== Data property
 
-Data property is a property that has an associated primitve data type or with other words, the data property is a typed element.
+Data property is a property that has an associated primitive data type or with other words, the data property is a typed element.
 
 The getter accessor of a data property calculates the value of the property using a data expression. The result of the data expression must be the same data type that the property has.  
 
@@ -601,11 +617,48 @@ The setter accessor designates an other attribute using an attribute selector ex
 
 ===== Navigation property
 
-Navigation property is a property that works as an uni-directional association.
+Navigation property is a property that works as an unidirectional association.
 
 The getter accessor of a navigation property calculates the value of the property using a reference expression. The reference expression must return the same type of entity or entity list that the property refers to.  
 
 The setter accessor designates an association using a reference selector expression. The referred entity of the association selected by the reference selector expression must be the same entity that the property refers to.
+
+Entity constraint
+^^^^^^^^^^^^^^^^^
+
+An entity constraint is a named element representing a logical expression that must be evaluated to true on transaction closing or on call of validation of the given entity instance. It is used to define rules that are not restricted by model (syntax).
+
+An entity constraint must be owned by an entity.
+
+Entity trigger
+^^^^^^^^^^^^^^
+
+An entity trigger is a named element which represents a guard to call a parameterless bound operation of some mapped transfer object type of the given entity.
+
+An entity trigger must be owned by an entity.
+
+All triggers emerge just before transaction closing, thus before the transaction commit all the tied bound operations will be executed.
+
+If the execution of a tied bound operation provokes a new trigger, the new trigger will also emerge before the transaction closing.
+
+Execution order of the triggered operations is non-deterministic.
+
+[NOTE]
+====
+Triggered operations that trigger other operations may result in an infinite loop.
+====
+
+Entity triggers may be activated for the following entity events:
+
+[options="header"]
+|======================================================================
+|Entity event           |Meaning
+|On create              |Triggered when an entity instance is written for the first time.
+|On update              |Triggered when an entity instance already exists and has any attribute or property changed.
+|On delete              |Triggered when an entity instance is deleted.
+|======================================================================
+
+[{TBD}]#What about old values of attributes and properties? Some operations may need old values.#
 
 Static navigation
 ^^^^^^^^^^^^^^^^^
@@ -642,7 +695,7 @@ A Facade must refer to a PropertySet. A PropertySet is a collection of data prop
 
 The names of the facades in the model should be unique in case-insensitive manner.
 
-Properties can be used outside the system as if they are simple data members, but they are actually special methods called accessors. 
+Properties can be used outise the system as if they are simple data members, but they are actually special methods called accessors. 
 
 A data property can be readable and writeable. 
 
@@ -682,7 +735,7 @@ Diagram layout tanuló algoritmussal?
 Expressions
 ~~~~~~~~~~~
 
-Types of expression are the followings:
+Types of expression are the following:
 
 * Data expression
 * Attribute selector expression
