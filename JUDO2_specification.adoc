@@ -143,7 +143,7 @@ Data type (DataType)
 
 Data type is an attribute of data which defines how the designer intends to use the data. Data which has a data type attribute is called typed element.
 
-Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
+Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the data type may further constrain on the range of values represented by associated typed element.
 
 The names of the data types in the whole model should be unique in case-insensitive manner.
 
@@ -338,6 +338,8 @@ Timestamp (TimestampType)
 
 A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
 
+//TODO: Some example required 
+
 The supported operations of timestamp are the following:
 
 [options="header"]
@@ -400,6 +402,8 @@ The system provides mechanisms for constructing and selecting nodes or node-sets
 
 XML has two mandatory attributes. The targetNamespace attribute defines the namespace that this schema is intended to validate. The xmlElement attribute defines the element name which is the type of the topmost element of the stored XML value. 
 
+//TODO: DTD is used? If yes where is it loaded from? Where The XSD Schema specification is loaded from? Is there any way to set validation on or off on an XML type? When the validation have to be performed?
+
 [options="header"]
 |======================================================================
 |Operation              |Meaning
@@ -429,6 +433,8 @@ Hash (HashType)
 +++++++++++++++
 
 A hash is a write-and-compare-only type that stores a hash value of a string.
+
+// TODO: Not only string can have hash value, because all of the types can have String representation.
 
 The set method of hash typed element calls a hash function and stores the resulting hash value for later use.
 
@@ -541,6 +547,14 @@ A sequence owned by a namespace is reset when the application starts first time.
 |reset                  |Sets the sequence to initial value
 |======================================================================
 
+//TODO: What is the different between a sequence and an Integer attribute which have a default 0 valie? What is the purpose? What means when a sequence belongs to a namespace element?
+
+//TODO: Have to define that all paralell call for sequence value are serialized to be garanteed.
+
+//TODO: There is no guarantee that there will be no hole between sequence values because the sequence works outside any transaction context.
+
+//TODO: How to do horizontal scaling of nodes and how to address split brain probl
+
 Reference
 ^^^^^^^^^
 
@@ -579,6 +593,8 @@ Cascade delete behavior may be applied to an association which means that deleti
 
 Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
+//TODO: Have to check how to implement
+
 Composition
 ^^^^^^^^^^^
 
@@ -587,6 +603,8 @@ A specific type of the association is the composition.
 Composition is an unidirectional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
 
 A containment is not allowed to be removed from its container.
+
+//TODO: Remove means attach to other container? Because the instance can be deleted, only just the destroy of relation can be avoided.
 
 Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
 
@@ -598,6 +616,8 @@ A property is an entity member that provides a flexible mechanism to read and wr
 A property must be owned by an entity.
 
 Properties can be used as if they are ordinary attributes or uni-directional associations, but they have special expressions called accessors. A property may have two accessors; a getter and a setter accessor. The getter accessor is used to return the property value, and the setter accessor is used to change property value.
+
+//TODO: Its not clear that propery is a virtual thing, so it referencing to another attribute or association, so it is not stored directly
 
 Properties can be read-write (they have both a getter and a setter accessor) and read-only (they have a getter accessor but no setter accessor).
 
