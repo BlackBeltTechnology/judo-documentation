@@ -151,13 +151,50 @@ The JUDO development environment enables IT professionals to focus exclusively o
 JUDO meta-models
 ~~~~~~~~~~~~~~~~
 
-* ESM
-* PSM
-* ASM
-* LSMs
+JUDO has several meta-models listed below. All JUDO meta-models is based on EMF Ecore meta-metamodel.
 
-Modeling language
------------------
+* *Architecture Specific Model (ASM)*: normalized (Ecore) model used as input of application PSM transformations that can be viewed by standard tools, this model is equivalent to JUDO PSM
+* *JUDO PSM*: PSM providing JUDO application features
+* *JUDO PSM skeleton*: base JUDO PSM model containing common elements (ie. data types)
+* *Layer Specific Model (LSM)*: layer-specific model that is used by runtime (ie. SQL, OData, ...)
+* *Meta service*: part is JUDO platform providing application PSMs at runtime
+* *PIM*: model from various modeling tools, ie. MagicDraw
+* *Runtime model*: aggregated model that is used by runtime (ASM + LSM)
+* *Runtime types*: data types that can be used by application PSM models (not visible by JUDO PSM!)
+* *Model scripting*: _expressions_ and _scripts_ build on JUDO PSM and used by JUDO runtime too
+
+[ditaa]
+....
+PIM             |                   | JUDO runtime model
+                |                   |
++-----------+   |    +----------+   |
+| MagicDraw | ~~+~~> |          |   |    +---------+
++-----------+   |    | JUDO     | ~~+~~> | ASM     |
+                |    | PSM      |   |    +---------+
++-----------+   |    |          | ~~|~~> | LSMs    |
+| Modelio   | ~~+~~> |          |   |    +---------+
++-----------+   |    +----------+   |        |
+                |          |        |        v
+...             |          v        |    +---------+
+                |    +----------+   |    | Runtime |
+                |    | JUDO     |   |    | types   |
+                |    | PSM      |   |    +---------+
+                |    | skeleton |   |
+                |    +----------+   | +==============+
+                |                   | | Meta service |
+                |                   | +==============+
+                |
+                |          +----------------+
+                |          | JUDO scripting |
+                |          +----------------+
+                |
+
+~~> transformation
+--> dependeny
+....
+
+PSM modeling language
+---------------------
 
 This chapter describes the language model of JUDO. The langauge model of JUDO is expressed in EMF Ecore. It is called JUDO PSM.
 
