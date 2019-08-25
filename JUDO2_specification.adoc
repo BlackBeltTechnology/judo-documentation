@@ -111,9 +111,9 @@ rectangle "Language models (M2)" as mmodel
 rectangle "Application models  (M1)" as model
 rectangle "Instances in application  (M0)" as instance
 
-mmodel -[dashed]up-> "<<< instance of >>" mmmodel
-model -[dashed]up-> "<<< instance of >>" mmodel
-instance -[dashed]up-> "<<< instance of >>" model
+mmodel -[dashed]up-> "instance of" mmmodel
+model -[dashed]up-> "instance of" mmodel
+instance -[dashed]up-> "instance of" model
 
 @enduml
 ----
@@ -123,9 +123,42 @@ The four-level meta-model architecture used by JUDO fits the OMG's MOF (https://
 Model transformation
 ~~~~~~~~~~~~~~~~~~~~
 
-MDE is based on the models and their transformations. A model transformation is an automated way of modifying and creating models. Model transformations can be thought of as programs or with other words transformation engines that take model(s) as input and produces model(s) as output. The transformations between the different models are made by transformation engines compatible with the selected meta-metamodel of the MDE platform.
+MDE is based on the models and their transformations. A model transformation is an automated way of modifying and creating models. Model transformations can be thought of as programs or with other words transformation engines that take model(s) as input and produces model(s) as output. The transformations between the different models are made by transformation engines compatible with the selected language definition model (meta-metamodel) of the MDE platform.
 
 In principle a model transformation may have many inputs and outputs of various types; the only absolute limitation is that a model transformation will take at least one model as input. However, a model transformation that do not produce any model as output would more commonly be called a model validation or model analysis.
+
+.Model transformation process
+[uml]
+----
+@startuml
+skinparam linetype ortho 
+
+rectangle "Language definition model (M3)" as mmmodel
+rectangle "Input language\nmodel (M2)" as inputmmodel
+rectangle "Transformation\nengine" as engine #lightgreen
+rectangle "Output language\nmodel (M2)" as outputmmodel
+
+rectangle "Input model (M1)" as inputmodel
+rectangle "Transformation" as transformation #lightgreen
+
+rectangle "Output model (M1)" as outputmodel
+
+inputmmodel -[dashed]up-> "instance of" mmmodel
+engine -[dashed]up-> "compatible\nwith" mmmodel
+outputmmodel -[dashed]up-> "instance of" mmmodel
+
+inputmodel -[dashed]up-> "instance of" inputmmodel
+transformation -[dashed]up-> "process of" engine
+outputmodel -[dashed]up-> "instance of" outputmmodel
+
+inputmmodel -right-> engine
+engine -right-> outputmmodel
+
+inputmodel -right-> transformation 
+transformation -right-> outputmodel
+
+@enduml
+----
 
 A model transformation always specifies which models are acceptable as input, and what models it may produce as output, by specifying the metamodel to which the input and output models must conform.
 
