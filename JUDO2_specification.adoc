@@ -160,7 +160,7 @@ transformation -right-> outputmodel
 @enduml
 ----
 
-A model transformation always specifies which models are acceptable as input, and what models it may produce as output, by specifying the metamodel to which the input and output models must conform.
+A model transformation always specifies which models are acceptable as input, and what models it may produce as output, by specifying the metamodel(s) that the input and output models must be instances of.
 
 A model transformation is essentially a program which can be written in a general-purpose programming language, such as Java. However, special-purpose model transformation languages can offer advantages, such as syntax that makes it easy to refer to model elements. JUDO utilises Epsilon as transformation language. Epsilon is a family of languages and tools for code generation, model-to-model transformation, model validation, comparison, migration and refactoring that work out of the box with EMF Ecore meta-metamodel. See https://www.eclipse.org/epsilon/.
 
@@ -226,15 +226,15 @@ PIM             |                   | JUDO runtime model
 --> dependeny
 ....
 
-PSM modeling language
----------------------
+PSM language model
+------------------
 
-This chapter describes the language model of JUDO. The langauge model of JUDO is expressed in EMF Ecore. It is called JUDO PSM.
+This chapter describes the PSM language model of JUDO. The language models of JUDO are described with EMF Ecore notation, therefore the JUDO PSM is in M2 layer.
 
 Overview
 ~~~~~~~~
 
-This chapter describes the overview of the logical architecture.
+This chapter gives an overview of the logical architecture of PSM.
 
 - Data model
 - Service model
