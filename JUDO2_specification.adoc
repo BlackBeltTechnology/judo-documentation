@@ -103,7 +103,7 @@ The meta-metamodel of JUDO is EMF Ecore. (http://wiki.eclipse.org/Ecore)
 The layers of the meta-modeling concept can be depicted as below:
 
 .Four-level meta-model architecture
-[uml]
+[plantuml]
 ----
 @startuml
 rectangle "Language definition model (M3)" as mmmodel
@@ -128,7 +128,7 @@ MDE is based on the models and their transformations. A model transformation is 
 In principle a model transformation may have many inputs and outputs of various types; the only absolute limitation is that a model transformation will take at least one model as input. However, a model transformation that do not produce any model as output would more commonly be called a model validation or model analysis.
 
 .Model transformation process
-[uml]
+[plantuml]
 ----
 @startuml
 skinparam linetype ortho 
@@ -245,7 +245,7 @@ Model structure
 ~~~~~~~~~~~~~~~
 
 .Model structure
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -375,7 +375,7 @@ Class
 ~~~~~
 
 .Class
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -396,7 +396,7 @@ Data type (DataType)
 ~~~~~~~~~~~~~~~~~~~~
 
 .Data type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -436,6 +436,26 @@ Primitive type (Primitive)
 
 Primitive types are data types. A primitive type represents atomic data values. All primitive types have precise semantics and operations defined in JUDO.
 
+Data which has a primitve type attribute is called primitive typed element. If primitive typed element is required, the value of the must exist at any time once the primitive typed element instance has been created.
+
+.Primitive typed element
+[plantuml]
+----
+@startuml
+
+abstract class Element
+abstract class PrimitiveTypedElement {
+    required
+}
+abstract class Primitive
+
+Element <|-- PrimitiveTypedElement
+PrimitiveTypedElement -right-> Primitive
+
+@enduml
+----
+
+
 JUDO provides some default data type instances (string, integer, etc.) detailed in this chapter.
 
 ////
@@ -446,7 +466,7 @@ String (StringType)
 +++++++++++++++++++
 
 .String type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -507,7 +527,7 @@ Numeric (NumericType)
 +++++++++++++++++++++
 
 .Numeric type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -564,7 +584,7 @@ Boolean (BooleanType)
 +++++++++++++++++++++
 
 .Boolean type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -634,7 +654,7 @@ Enumeration (EnumerationType)
 +++++++++++++++++++++++++++++
 
 .Enumeration type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -684,7 +704,7 @@ Date (DateType)
 +++++++++++++++
 
 .Date type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -722,11 +742,13 @@ The supported operations of date are the following:
 DateType has one default instance in JUDO called Date.
 ====
 
+// IDEA:timer is a type, meaybe a timestamp?
+
 Timestamp (TimestampType)
 +++++++++++++++++++++++++
 
 .Timestamp type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -765,6 +787,8 @@ Primitive <|-- TimestampType
 
 A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
 
+Timestamp always has a IANA timezone information. 
+
 The supported operations of timestamp are the following:
 
 [options="header"]
@@ -800,7 +824,7 @@ Media (MediaType)
 +++++++++++++++++
 
 .Media type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -837,7 +861,7 @@ XML (XMLType)
 +++++++++++++
 
 .XML type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -892,7 +916,7 @@ Custom (CustomType)
 ++++++++++++++++++++
 
 .Custom type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -917,7 +941,7 @@ Hash (HashType)
 +++++++++++++++
 
 .Hash type
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -971,7 +995,7 @@ Entity (EntityType)
 ^^^^^^^^^^^^^^^^^^^
 
 .Entity
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -993,7 +1017,7 @@ EntityType *-right- "*" EntityMember
 @enduml
 ----
 
-The persistent data of an application is stored in the form of entities. An entity is a named element describing a set of instances that share the same structural features (attributes, references), constraints, sequences and properties.
+The persistent data of an application is stored in the form of entities. An entity is a named element describing a set of instances that share the same structural features (attributes, relations), constraints, sequences and properties.
 
 An entity must be owned by a namespace.
 
@@ -1003,7 +1027,7 @@ An entity can be defined as abstract. An abstract entity can not be instantiated
 
 ===== Members
 
-Attributes, references, constraints, properties and sequences are referred to as members of an entity.
+Attributes, relations, constraints, properties and sequences are referred to as members of an entity.
 
 The members are named elements.
 
@@ -1012,7 +1036,7 @@ The names of the members in an entity should be unique in case-insensitive manne
 ===== Inheritance
 
 .Entity inheritance
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -1024,9 +1048,9 @@ EntityType --> "*" EntityType : super entities
 
 Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
 
-Derived entities inherits attributes, references, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
+Derived entities inherits attributes, relations, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
 
-Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a reference may have a value in any instance of the derived entity.
+Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a relation may have a value in any instance of the derived entity.
 
 An entity may have any number of derived entities.
 
@@ -1042,32 +1066,31 @@ Attribute
 ^^^^^^^^^
 
 .Entity attribute
-[uml]
+[plantuml]
 ----
 @startuml
 
 abstract class EntityMember
-abstract class Primitive
-class Attribute {
+abstract class PrimitiveTypedElement {
     required
+}
+class Attribute {
     identifier
 }
 
 EntityMember <|-- Attribute
-Attribute -right-> Primitive
+PrimitiveTypedElement <|-- Attribute
 
 @enduml
 ----
 
-An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitive data type or with other words, the attribute is a typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Reference can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relationship).
+An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
 
 An attribute must be owned by an entity.
 
-Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier):
+If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
 
-* if an attribute is required, the value of the attribute must exist at any time once the entity instance has been created,
-
-* if an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
 // Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters. 
 
@@ -1077,7 +1100,7 @@ Sequence
 ^^^^^^^^
 
 .Sequence
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -1132,7 +1155,7 @@ Reference
 ^^^^^^^^^
 
 .Reference
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -1157,13 +1180,11 @@ Lower bound must be zero or a positive integer constant. Upper bound must be a p
 A reference called optional if lower bound is 0, required otherwise. A reference called multiple (or collection) if upper bound is greater than 1 (or is *).
 ====
 
-Relation end
-^^^^^^^^^^^^
+Relation
+^^^^^^^^
 
-// Endpoint could be RelationEnd
-
-.Relation end
-[uml]
+.Relation
+[plantuml]
 ----
 @startuml
 
@@ -1172,27 +1193,27 @@ abstract class Reference {
     upper bound
 }
 abstract class EntityMember
-abstract class RelationEnd
+abstract class Relation
 
-Reference <|-- RelationEnd
-EntityMember <|-- RelationEnd
+Reference <|-- Relation
+EntityMember <|-- Relation
 
 @enduml
 ----
 
-A relation end is a reference owned by an entity. The name of the relation end is commonly referred to as role name.
+A relation is a reference owned by an entity. The name of the relation is commonly referred to as role name.
 
 Association
 ^^^^^^^^^^^
 
 .Association end
-[uml]
+[plantuml]
 ----
 @startuml
 
-abstract class RelationEnd
+abstract class Relation
 
-RelationEnd <|-- AssociationEnd
+Relation <|-- AssociationEnd
 AssociationEnd --> "0..1" AssociationEnd : partner
 
 @enduml
@@ -1204,9 +1225,9 @@ Association is a relationship between entities which is used to show that instan
 
 Associations can be unidirectional or bidirectional associations.
 
-An unidirectional association is realized by one relation end called association end. An unidirectional association is navigable to only one direction: from the owner of the relation end (reference) to the target of the reference. Navigation means that at runtime an instance of the owner of the relation end knows about instance(s) of the target of the reference.
+An unidirectional association is realized by one relation called association end. An unidirectional association is navigable to only one direction: from the owner of the relation (reference) to the target of the reference. Navigation means that at runtime an instance of the owner of the relation knows about instance(s) of the target of the reference.
 
-A bidirectional association is realized by a pair of two different relation ends, or with other words it has a pair of associations ends. From the perspective of one association end involved in a bidirectional association, the other end of the association is called a partner. A bidirectional association is navigable to both directions.
+A bidirectional association is realized by a pair of two different relations, or with other words it has a pair of associations ends. From the perspective of one association end involved in a bidirectional association, the other end of the association is called a partner. A bidirectional association is navigable to both directions.
 
 An association end can only take part at most in one bidirectional association.
 
@@ -1224,12 +1245,12 @@ Composition
 ^^^^^^^^^^^
 
 .Composition
-[uml]
+[plantuml]
 ----
 @startuml
 
-abstract class RelationEnd
-RelationEnd <|-- Composition
+abstract class Relation
+Relation <|-- Composition
 
 @enduml
 ----
@@ -1242,11 +1263,13 @@ A containment is not allowed to be removed from its container.
 
 Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
 
+// TIP: a container-t type safe módon így lehet megkapni: self.getContainer().isTypeOf(X)
+
 Property
 ^^^^^^^^
 
 .Property
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -1367,7 +1390,7 @@ Transfer object (TransferObjectType)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .Transfer object
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -1394,7 +1417,19 @@ A transfer object must be owned by a namespace.
 
 The names of the transfer objects in the whole model should be unique in case-insensitive manner.
 
+// IDEA: a transfer object mapping-hez rendelhető egy boolean kifejezés. Csak azok az entity-k elérhetőek a transfer object-en keresztül, amikre igaz a boolean kifejezés. Pl not self.archive esetén csak a nem archív entity-khez lesz transfer object.
+
+// IDEA: konstruktor a transfer objektumhoz. A hívásakor a mapped entity és a transfer object már létezik
+
 // TODO: entityReferencePresence (REQUIRE, OPTIONAL, NOT_SUPPORTED)
+
+////
+A mixin megszűnik.
+
+A transfer object-ek között lehetséges öröklődés. Egy transfer object-nek csak egy őse lehet. Az örklődés során örklődik minden attributum és minden operáció, valamint a mapped transfer object örökli a mapped entity-t is. Itt megvizsgálandó, hogy felüldefiniálhatja egy leszármazott entity-re a mappinget.
+
+Minden transfer object interface-ként is működik. Egy transfer object tetszőleges számú másik transfer object által definiált attribútumot és operációt implementálhat. Az attribútumok és az operációk deklarációját nem lehet módosítani, legfeljebb szűkíteni.
+////
 
 ===== Members
 
@@ -1404,42 +1439,79 @@ The members of the transfer object are named elements.
 
 The names of the members in a transfer object should be unique in case-insensitive manner.
 
-
 Transfer attribute
 ^^^^^^^^^^^^^^^^^^
 
 .Transfer attribute
-[uml]
+[plantuml]
 ----
 @startuml
 
 abstract class TransferObjectMember
 abstract class Primitive
+abstract class PrimitiveTypedElement {
+    required
+}
 class TransferAttribute {
     required
 }
 
 TransferObjectMember <|-- TransferAttribute
 TransferAttribute -right-> Primitive
+TransferAttribute -left-> "0..1" PrimitiveTypedElement
 
 @enduml
 ----
 
-A transfer object may contain data field descriptions called transfer attributes. A transfer attribute is a named element and it has an associated primitive data type or with other words, the transfer attribute is a typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
+A transfer object may contain data field descriptions called transfer attributes. A transfer attribute is a named element and it has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
 
 A transfer attribute must be owned by a transfer object.
 
 If a transfer attribute is required, the value of the attribute must exist at any time once the transfer object instance has been created.
 
-A transfer attribute of a mapped transfer object can be bound to an entity attribute. Binding two attributes means that the values of the two attributes are the same at runtime.
+A transfer attribute of a mapped transfer object can be bound to an entity attribute or to any primitive typed element (e.g. static data). Binding means that the value of the transfer attribute and the value of the other primitive typed element are always the same at runtime.
 
-The entity attribute in the binding must be in the entity designated by the transfer object.
+If a transfer attribute is bound to an entity attribute, the entity attribute in the binding must be in the entity designated by the transfer object.
 
-The bound attributes must have the same type.
+The transfer attribute and the bound primitive typed element must have the same primitive type.
 
-The required flag of the bound attributes must have the same value.
+The required flag of the transfer attribute and the required flag of the bound primitive typed element must have the same value.
 
 // TODO: default value
+
+Transfer relation
+^^^^^^^^^^^^^^^^^
+
+.Transfer relation
+[plantuml]
+----
+@startuml
+
+abstract class TransferObjectMember
+abstract class Reference
+class TransferRelation {
+    lower bound
+    upper bound
+    embedded
+}
+
+TransferObjectMember <|-- TransferRelation
+TransferRelation -right-> TransferObject
+TransferRelation -left-> "0..1" Reference
+
+@enduml
+----
+
+Transfer relation is a property that works as an unidirectional association between two transfer objects.
+
+A transfer relation must be owned by a transfer object.
+
+A transfer relation of a mapped transfer object can be bound to an entity relation or to any reference (e.g. static reference). Binding means that the value of the transfer reference and the value of the other reference are always the same at runtime.
+
+If a transfer relation is bound to an entity relation, the entity relation in the binding must be in the entity designated by the transfer object.
+
+The transfer relation and the bound primitive typed element must have the same primitive type.
+
 
 Operation
 ^^^^^^^^^
@@ -1447,7 +1519,7 @@ Operation
 // IDEA:separate operation declaration from operation body
 
 .Operation
-[uml]
+[plantuml]
 ----
 @startuml
 
@@ -1471,8 +1543,7 @@ Operation <|-- BoundOperation
 @enduml
 ----
 
-
-
+An operation is a sequence of instructions that performs a specific task. Any given operation might be called at any point during the application's execution, including by other operations or itself.
 
 
 
@@ -1676,6 +1747,7 @@ Graphical user interface
 ////
 IDEA:egy képernyőt 2 részre lehet csak osztani: master - slave, ugyanaz a root mindkettőben
 IDEA:UI tervezés tanuló algoritmussal?
+IDEA:show UI displays with plantuml/salt in design time
 ////
 
 Java fejlesztés
