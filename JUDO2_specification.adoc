@@ -369,8 +369,9 @@ A project has a main model.
 
 ////
 
-////
-IDEA:
+[TIP]
+====
+
 Class
 ~~~~~
 
@@ -390,7 +391,7 @@ EntityType -right-> "*" Attribute
 
 @enduml
 ----
-////
+====
 
 Data type (DataType)
 ~~~~~~~~~~~~~~~~~~~~
@@ -742,7 +743,10 @@ The supported operations of date are the following:
 DateType has one default instance in JUDO called Date.
 ====
 
-// IDEA:timer is a type, meaybe a timestamp?
+[TIP]
+====
+timer is a type, meaybe a timestamp?
+====
 
 Timestamp (TimestampType)
 +++++++++++++++++++++++++
@@ -1259,6 +1263,11 @@ A specific type of the relationship between entrities is the composition.
 
 Composition is an unidirectional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
 
+[TIP]
+====
+Containments can be "stand alone".
+====
+
 A containment is not allowed to be removed from its container.
 
 Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
@@ -1417,14 +1426,20 @@ A transfer object must be owned by a namespace.
 
 The names of the transfer objects in the whole model should be unique in case-insensitive manner.
 
-// IDEA: a transfer object mapping-hez rendelhető egy boolean kifejezés. Csak azok az entity-k elérhetőek a transfer object-en keresztül, amikre igaz a boolean kifejezés. Pl not self.archive esetén csak a nem archív entity-khez lesz transfer object.
+[TIP]
+====
+a transfer object mapping-hez rendelhető egy boolean kifejezés. Csak azok az entity-k elérhetőek a transfer object-en keresztül, amikre igaz a boolean kifejezés. Pl not self.archive esetén csak a nem archív entity-khez lesz transfer object.
+====
 
-// IDEA: konstruktor a transfer objektumhoz. A hívásakor a mapped entity és a transfer object már létezik
+[TIP]
+====
+konstruktor a transfer objektumhoz. A hívásakor a mapped entity és a transfer object már létezik
+====
 
 // TODO: entityReferencePresence (REQUIRE, OPTIONAL, NOT_SUPPORTED)
 
 ////
-A mixin megszűnik.
+TODO: A mixin megszűnik.
 
 A transfer object-ek között lehetséges öröklődés. Egy transfer object-nek csak egy őse lehet. Az örklődés során örklődik minden attributum és minden operáció, valamint a mapped transfer object örökli a mapped entity-t is. Itt megvizsgálandó, hogy felüldefiniálhatja egy leszármazott entity-re a mappinget.
 
@@ -1516,8 +1531,6 @@ The transfer relation and the bound primitive typed element must have the same p
 Operation
 ^^^^^^^^^
 
-// IDEA:separate operation declaration from operation body
-
 .Operation
 [plantuml]
 ----
@@ -1545,16 +1558,16 @@ Operation <|-- BoundOperation
 
 An operation is a sequence of instructions that performs a specific task. Any given operation might be called at any point during the application's execution, including by other operations or itself.
 
+An operation may have one input type at most.
 
+An operation may have one output type at most.
 
+An operation may return different type of faults.
 
-
-
-
-
-
-
-
+[TIP]
+====
+separate operation declaration from operation body
+====
 
 ===== AccessPoint
 
@@ -1718,10 +1731,10 @@ Workflow
 Document modeling
 ~~~~~~~~~~~~~~~~~
 
-////
-IDEA: document generálás asiidoc alapon
-
-////
+[TIP]
+====
+document generálás asiidoc alapon
+====
 
 Language support
 ~~~~~~~~~~~~~~~~
@@ -1744,11 +1757,20 @@ Model testing
 Graphical user interface
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-////
-IDEA:egy képernyőt 2 részre lehet csak osztani: master - slave, ugyanaz a root mindkettőben
-IDEA:UI tervezés tanuló algoritmussal?
-IDEA:show UI displays with plantuml/salt in design time
-////
+[TIP]
+====
+egy képernyőt 2 részre lehet csak osztani: master - slave, ugyanaz a root mindkettőben
+====
+
+[TIP]
+====
+UI tervezés tanuló algoritmussal?
+====
+
+[TIP]
+====
+show UI displays with plantuml/salt in design time
+====
 
 Java fejlesztés
 ---------------
@@ -1781,6 +1803,12 @@ OData
 Editor model (ESM)
 ------------------
 
-// IDEA: minden entity egyben transfer object is
-// IDEA: a transfer object property-ben meg lehet adni expression-t
+[TIP]
+====
+minden entity egyben transfer object is
+====
 
+[TIP]
+====
+a transfer object property-ben meg lehet adni expression-t
+====
