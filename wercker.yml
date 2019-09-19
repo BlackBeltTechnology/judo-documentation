@@ -3,7 +3,10 @@ no-response-timeout: 15
 command-timeout: 60
 
 build:
-  steps:	
+  steps:
+    - install-packages:
+      packages: graphviz ruby-graphviz python-pydot python3-pydot python-pygraphviz python3-pygraphviz
+    
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS 
       ownertrust: $GPG_OWNERTRUST
@@ -28,15 +31,15 @@ build:
       goals: clean deploy
       profiles: ${BUILD_PROFILES}
       settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
+      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
       cache_repo: true
 
-    - wercker/maven:
-      goals: deploy
-      settings: .maven.xml
-      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
-      profiles: ${DEPLOY_PROFILES}
-      cache_repo: true
+#    - wercker/maven:
+#      goals: deploy
+#      settings: .maven.xml
+#      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
+#      profiles: ${DEPLOY_PROFILES}
+#      cache_repo: true
 
 #  after-steps:
 #    - mbrevda/github-status:
@@ -49,6 +52,9 @@ build:
 # Based on http://vincent.demeester.fr/posts/2012-07-23-maven-release-gitflow/
 release:
   steps:
+    - install-packages:
+      packages: graphviz ruby-graphviz python-pydot python3-pydot python-pygraphviz python3-pygraphviz
+
     - blackbelttechnology/import-gpg-keys@1.0.4:
       secretkeys: $GPG_SECRET_KEYS 
       ownertrust: $GPG_OWNERTRUST
@@ -129,15 +135,15 @@ release:
       goals: clean deploy
       profiles: ${RELEASE_PROFILES}
       settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true
+      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
       cache_repo: true
 
-    - wercker/maven:
-      goals: deploy
-      settings: .maven.xml
-      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
-      profiles: ${DEPLOY_PROFILES}
-      cache_repo: true
+#    - wercker/maven:
+#      goals: deploy
+#      settings: .maven.xml
+#      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
+#      profiles: ${DEPLOY_PROFILES}
+#      cache_repo: true
 
     - script:
       name: commit the release
