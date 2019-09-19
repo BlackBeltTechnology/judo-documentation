@@ -1,37 +1,15 @@
 :TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
 
 :sectnums:
 :sectnumlevels: 5
 
-JUDO2 Specification
-===================
+:toc:
+:toc-placement: left
+:toclevels: 3
 
-Vision
-------
-
-Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise software products.
-
-The JUDO framework is a low-code development platform optimized for creating and operating enterprise automation applications.
-
-Introduction
-------------
-
-A JUDO keretrendszer egy közép- és nagyvállalati környezetre optimalizált, egyedi ügyviteli alkalmazások létrehozását és működtetését lehetővé tevő, alacsony kódolási igényű fejlesztési és végrehajtási platform.
-
-A JUDO keretrendszer két, egymástól jól elkülönülő, de egységes rendszert alkotó részegységből áll:
-
-* a JUDO fejlesztési környezet modell-vezérelt alapokon támogatja az egyedi alkalmazást kialakító csapat munkáját,
-* a JUDO alkalmazásfuttató környezet pedig az OSGi szabványnak megfelelően biztosítja a futó alkalmazás moduljainak teljes életciklusát.
-
-A JUDO fejlesztési környezet lehetővé teszi, hogy az alkalmazás kialakításában résztvevő szakemberek a megvalósító projekt során kizárólag a legfontosabb feladataikra összpontosítsanak. A fejlesztési környezet jól látható módon szétválasztja az elemzői, tervezői, architekturális és programozói feladatokat:
-
-* [{TBD}]#az üzleti elemzők a követelményeket az integrált JIRA alkalmazásban vezetik#
-* az üzleti elemzők formális leírásokkal határozzák meg a készülő alkalmazás üzleti logikáját;
-* az architekturális döntések a modell transzformátorokban valósulnak meg és az üzleti logika módosítása nélkül változhatnak;
-* a szoftverfejlesztők csak az alkalmazás fontos, egyedi moduljait (pl. egyedi felületi komponensek, speciális adattárolási megoldások) alakítják ki hagyományos programozási munkával.
-
-A futtatókörnyezet az Apache termékcsalád OSGi megvalósításán alapul, lehetővé téve az elkészült alkalmazás leállítás nélküli menedzselését, módosítását, felügyeletét és skálázását.
-
+////
 Glossary
 --------
 
@@ -39,12 +17,265 @@ Glossary
 [horizontal]
 Abstract element;; Abstract elements are not allowed to be instantiated directly.
 --
+////
 
-Modeling
---------
+JUDO2 Specification
+===================
+
+Vision
+------
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+Background
+----------
+
+////
+Enterprise automation
+~~~~~~~~~~~~~~~~~~~~~
+
+https://www.process.st/enterprise-automation/
+////
+
+Growing challenges
+~~~~~~~~~~~~~~~~~~
+
+In today’s world, software development is a key factor in the life of enterprises. It doesn’t matter if we’re talking about the implementation of in-house workflows, the sales of SaaS (Software as a Service) or PaaS (Platforms as a Service) or any other online solution, software engineering occupies a primary role within the company.
+
+Our world is approaching the trend of "Software Defined Everything", meaning that the software-driven operation of certain hardware or other manual processes are becoming more and more essential and companies are being forced to face the demanding challenge of automation. Prepared and innovative competitors who quickly adopter high-tech solutions can seriously impact the customer base of other companies in the same niche. Those enterprises that don’t follow the trends of software engineering can easily lag behind the competition and lose a significant part from their market share.
+
+Unfortunately, traditional manual coding consumes too much time from developers’ working hours and the risk of unwanted human error remains quite high. This results in slow project development, lagging communication within the company and unmet deadlines. There is an increasing requirement for an innovative solution, one which is able to speed up the pace of the whole software engineering process without letting the outcome lose quality.
+
+To continue down this line even further, often business analysts or professionals, who have a say in the technological outcome of the development, lack the proper coding knowledge to transparently and holistically explain their expectations and requirements to the developers.
+
+As a result, even the best programmers sometimes face situations when they misunderstand requirements and the finished product does not fully align with the original design.
+
+These are the major problems in software development. However, this is the point where modeling, model-driven development, and JUDO come into the picture and save the day!
+
+
+// http://www.jot.fm/issues/issue_2006_11/article4/
+// MODELING AND GENERATING THE USER INTERFACE OF MOBILE DEVICES AND WEB DEVELOPMENT WITH DSL
+
+Model-driven engineering
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Model-driven engineering (MDE) is a development paradigm that uses models as the primary artifact of the development process. It focuses on creating and exploiting domain models, which are abstract representations of the knowledge and activities that govern a particular application domain. In MDE the implementation is (semi)automatically generated from the models.
+
+Low-code is the new buzzword, the new hype in the modeling world. Since the MDE terminology is not cool, tool vendors in the modeling realm are now positioning themselves as low-code platforms. Nothing new under the sun, just a different marketing strategy.
+
+[NOTE]
+====
+MDE should not be confused with Model-driven Architecture (MDA), which is the OMG’s particular vision of MDE and thus relies on the use of OMG standards. Therefore, MDA can be regarded as a subset of MDE.
+====
+
+Abstraction layers
+~~~~~~~~~~~~~~~~~~
+
+Application model
+^^^^^^^^^^^^^^^^^
+
+An application model is a representation of a system that will be developed. Its purpose is to assist software professionals and business domain experts to visualize the new system in a simplified way. In other words, a model is an external and explicit representation of reality, one that the people aim to redesign, transform or explore.
+
+The aim of constructing an application model is to put business domain experts and software professionals on the same page and to answer all questions that may occur during the meetings and negotiations of the application.
+
+The abstraction level of application models is called the M1 layer.
+
+Language model
+^^^^^^^^^^^^^^
+
+Even though software professionals (developers) are highly skilled in programming languages, they may not fully understand the objectives of the business domain during discussions. Consequently, they will need a common modeling language to facilitate fluent and smooth communication between the two parties for the successful implementation of the project and the viability of the deadline.
+
+The common modeling language used between business domain experts and developers can also be described in a model. The model describing the common modeling language is called a meta-model. The word “meta” means beyond or above, therefore a meta-model is a model of a model. However, it is important to note that a meta-model is not a simplified or aggregated view of the application model. It is a model, that uses a different level of abstraction to examine and make statements about the modeling of applications.
+
+The abstraction level of language models is called the M2 layer.
+
+Language definition model
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The language that is necessary for the definition of the modeling language can also be described in a model called meta-metamodel. The meta-metamodel can be interpreted as a language of modeling languages. It is significant to mention that the distinction of meta-model and meta-metamodel is a man-made concept, one which was invented to better understand the language and its specifications.
+
+The abstraction level of the language definition model is called the M3 layer.
+
+The meta-metamodel of JUDO is EMF Ecore. (http://wiki.eclipse.org/Ecore)
+
+The layers of the meta-modeling concept can be depicted as below:
+
+.Four-level meta-model architecture
+[plantuml]
+----
+@startuml
+rectangle "Language definition model (M3)" as mmmodel
+rectangle "Language models (M2)" as mmodel
+rectangle "Application models  (M1)" as model
+rectangle "Instances in application  (M0)" as instance
+
+mmodel -[dashed]up-> "instance of" mmmodel
+model -[dashed]up-> "instance of" mmodel
+instance -[dashed]up-> "instance of" model
+
+@enduml
+----
+
+The four-level meta-model architecture used by JUDO fits the OMG's MOF (https://en.wikipedia.org/wiki/Meta-Object_Facility).
+
+Model transformation
+~~~~~~~~~~~~~~~~~~~~
+
+MDE is based on the models and their transformations. A model transformation is an automated way of modifying and creating models. Model transformations can be thought of as programs or with other words transformation engines that take model(s) as input and produces model(s) as output. The transformations between the different models are made by transformation engines compatible with the selected language definition model (meta-metamodel) of the MDE platform.
+
+In principle a model transformation may have many inputs and outputs of various types; the only absolute limitation is that a model transformation will take at least one model as input. However, a model transformation that do not produce any model as output would more commonly be called a model validation or model analysis.
+
+.Model transformation process
+[plantuml]
+----
+@startuml
+skinparam linetype ortho 
+
+rectangle "Language definition model (M3)" as mmmodel
+rectangle "Input language\nmodel (M2)" as inputmmodel
+rectangle "Transformation\nengine" as engine #lightgreen
+rectangle "Output language\nmodel (M2)" as outputmmodel
+
+rectangle "Input model (M1)" as inputmodel
+rectangle "Transformation" as transformation #lightgreen
+
+rectangle "Output model (M1)" as outputmodel
+
+inputmmodel -[dashed]up-> "instance of" mmmodel
+engine -[dashed]up-> "compatible\nwith" mmmodel
+outputmmodel -[dashed]up-> "instance of" mmmodel
+
+inputmodel -[dashed]up-> "instance of" inputmmodel
+transformation -[dashed]up-> "process of" engine
+outputmodel -[dashed]up-> "instance of" outputmmodel
+
+inputmmodel -right-> engine
+engine -right-> outputmmodel
+
+inputmodel -right-> transformation 
+transformation -right-> outputmodel
+
+@enduml
+----
+
+A model transformation always specifies which models are acceptable as input, and what models it may produce as output, by specifying the metamodel(s) that the input and output models must be instances of.
+
+A model transformation is essentially a program which can be written in a general-purpose programming language, such as Java. However, special-purpose model transformation languages can offer advantages, such as syntax that makes it easy to refer to model elements. JUDO utilises Epsilon as transformation language. Epsilon is a family of languages and tools for code generation, model-to-model transformation, model validation, comparison, migration and refactoring that work out of the box with EMF Ecore meta-metamodel. See https://www.eclipse.org/epsilon/.
+
+JUDO framework
+--------------
+
+The JUDO framework is a low-code development platform (MDE tool) optimized for creating and operating enterprise automation applications.
+
+The JUDO framework consists of two components, which are well separated but form a coherent system:
+
+* the JUDO development environment supports the work of a custom application team on a model-driven basis,
+
+* the JUDO application runtime environment provides the full life-cycle of the running application modules in accordance with the OSGi standard.
+
+The JUDO development environment enables IT professionals to focus exclusively on their most important tasks during the implementation project. The development environment clearly separates analysis, design, architectural and programming tasks.
+
+* business analysts use formal descriptions to describe the business logic of the application being developed;
+* architectural decisions are implemented in model transformations and can change without changing business logic;
+* software developers implement only important, unique modules of the application (eg unique interface components, special data storage solutions) with traditional programming work.
+
+JUDO meta-models
+~~~~~~~~~~~~~~~~
+
+JUDO has several meta-models listed below. All JUDO meta-models is based on EMF Ecore meta-metamodel.
+
+* *Architecture Specific Model (ASM)*: normalized (Ecore) model used as input of application PSM transformations that can be viewed by standard tools, this model is equivalent to JUDO PSM
+* *JUDO PSM*: PSM providing JUDO application features
+* *JUDO PSM skeleton*: base JUDO PSM model containing common elements (ie. data types)
+* *Layer Specific Model (LSM)*: layer-specific model that is used by runtime (ie. SQL, OData, ...)
+* *Meta service*: part is JUDO platform providing application PSMs at runtime
+* *PIM*: model from various modeling tools, ie. MagicDraw
+* *Runtime model*: aggregated model that is used by runtime (ASM + LSM)
+* *Runtime types*: data types that can be used by application PSM models (not visible by JUDO PSM!)
+* *Model scripting*: _expressions_ and _scripts_ build on JUDO PSM and used by JUDO runtime too
+
+[ditaa]
+....
+PIM             |                   | JUDO runtime model
+                |                   |
++-----------+   |    +----------+   |
+| MagicDraw | ~~+~~> |          |   |    +---------+
++-----------+   |    | JUDO     | ~~+~~> | ASM     |
+                |    | PSM      |   |    +---------+
++-----------+   |    |          | ~~|~~> | LSMs    |
+| Modelio   | ~~+~~> |          |   |    +---------+
++-----------+   |    +----------+   |        |
+                |          |        |        v
+...             |          v        |    +---------+
+                |    +----------+   |    | Runtime |
+                |    | JUDO     |   |    | types   |
+                |    | PSM      |   |    +---------+
+                |    | skeleton |   |
+                |    +----------+   | +==============+
+                |                   | | Meta service |
+                |                   | +==============+
+                |
+                |          +----------------+
+                |          | JUDO scripting |
+                |          +----------------+
+                |
+
+~~> transformation
+--> dependeny
+....
+
+PSM language model
+------------------
+
+This chapter describes the PSM language model of JUDO. The language models of JUDO are described with EMF Ecore notation, therefore the JUDO PSM is in M2 layer.
+
+Overview
+~~~~~~~~
+
+This chapter gives an overview of the logical architecture of PSM.
+
+- Data model
+- Service model
+- UI model
+- etc
 
 Model structure
 ~~~~~~~~~~~~~~~
+
+.Model structure
+[plantuml]
+----
+@startuml
+
+abstract class Element
+
+abstract class NamedElement {
+    name
+}
+
+abstract class Namespace
+abstract class NamespaceElement
+class Package
+class Model
+
+Element <|-- NamedElement
+
+NamedElement <|-- Namespace
+
+NamedElement <|-- NamespaceElement
+
+Namespace <|-- Package
+
+NamespaceElement <|-- Package
+
+Namespace <|-- Model
+
+Namespace *-right- "*" NamespaceElement
+
+@enduml
+----
 
 Element
 ^^^^^^^
@@ -138,12 +369,52 @@ A project has a main model.
 
 ////
 
+[TIP]
+====
+
+Class
+~~~~~
+
+.Class
+[plantuml]
+----
+@startuml
+
+abstract class Class
+
+Class <|-- EntityType
+Class <|-- TransferObjectType
+
+TransferObjectType -right-> "0..1" EntityType
+Class -right-> "*" Property
+EntityType -right-> "*" Attribute
+
+@enduml
+----
+====
+
 Data type (DataType)
 ~~~~~~~~~~~~~~~~~~~~
 
+.Data type
+[plantuml]
+----
+@startuml
+
+abstract class NamedElement
+abstract class DataType
+abstract class Primitive
+
+NamedElement <|-- DataType
+
+DataType <|-- Primitive
+
+@enduml
+----
+
 Data type is an attribute of data which defines how the designer intends to use the data. Data which has a data type attribute is called typed element.
 
-Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the data type may further constrain on the range of values represented by associated typed element.
+Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
 
 The names of the data types in the whole model should be unique in case-insensitive manner.
 
@@ -166,6 +437,26 @@ Primitive type (Primitive)
 
 Primitive types are data types. A primitive type represents atomic data values. All primitive types have precise semantics and operations defined in JUDO.
 
+Data which has a primitve type attribute is called primitive typed element. If primitive typed element is required, the value of the must exist at any time once the primitive typed element instance has been created.
+
+.Primitive typed element
+[plantuml]
+----
+@startuml
+
+abstract class Element
+abstract class PrimitiveTypedElement {
+    required
+}
+abstract class Primitive
+
+Element <|-- PrimitiveTypedElement
+PrimitiveTypedElement -right-> Primitive
+
+@enduml
+----
+
+
 JUDO provides some default data type instances (string, integer, etc.) detailed in this chapter.
 
 ////
@@ -175,9 +466,36 @@ Instances of primitive types do not have identity. If two instances have the sam
 String (StringType)
 +++++++++++++++++++
 
+.String type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object "String : StringType" as String {
+        name = "String"
+        maximum length = 255
+    }
+
+    class StringType {
+        maximum length
+    }
+}
+
+Primitive <|-- StringType
+
+@enduml
+----
+
 String represents a sequence of UTF-8 characters.
 
 Strings are constrained to a maximum length. The maximum length must be greater then 0.
+
+// regexp is missing from spec
+
+// The maximum length must be equal or less then 4000. This is an implementaion constraint. Should we have implementation constraints in the specification?
 
 The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
 
@@ -209,6 +527,37 @@ String has one default instance in JUDO. Default instance of StringType constrai
 Numeric (NumericType)
 +++++++++++++++++++++
 
+.Numeric type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": NumericType" as Double {
+        name = "Double"
+        precision = 15
+        scale = 4
+    }
+
+    object ": NumericType" as Integer {
+        name = "Integer"
+        precision = 9
+        scale = 0
+    }
+
+    class NumericType {
+        precision
+        scale
+    }
+}
+
+Primitive <|-- NumericType
+
+@enduml
+----
+
 NumericType represents fixed precision and scale numbers.
 
 Instances of NumericType are constrained to a precision and a scale.
@@ -235,6 +584,26 @@ Numeric has two default instances in JUDO. One is Integer with the sclae of 0 an
 Boolean (BooleanType)
 +++++++++++++++++++++
 
+.Boolean type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": BooleanType" as Boolean {
+        name = "Boolean"
+    }
+    
+    class BooleanType
+}
+
+Primitive <|-- BooleanType
+
+@enduml
+----
+
 BooleanType is a data type that has one of two possible values (`true`, `false`), intended to represent the values of logic.
 
 The supported operations of BooleanType are the following:
@@ -258,11 +627,11 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 [options="header"]
 |============================================================================
 |_p_        |_q_        |_p_ or _q_ |_p_ and _q_|_p_ xor _q_|_p_ implies _q_
-|true	    |true	    |true	    |true	    |true       |true
-|true	    |false	    |true	    |false	    |false      |false
+|true	    |true	    |true	    |true	    |false      |true
+|true	    |false	    |true	    |false	    |true       |false
 |true	    |undefined	|true	    |undefined	|undefined  |undefined
-|false	    |true	    |true	    |false	    |false      |true
-|false	    |false	    |false	    |false	    |true       |true
+|false	    |true	    |true	    |false	    |true       |true
+|false	    |false	    |false	    |false	    |false      |true
 |false	    |undefined	|undefined	|false	    |undefined  |true
 |undefined	|true	    |true	    |undefined	|undefined  |true
 |undefined	|false	    |undefined	|false	    |undefined  |undefined
@@ -285,7 +654,27 @@ BooleanType has one default instance in JUDO called Boolean.
 Enumeration (EnumerationType)
 +++++++++++++++++++++++++++++
 
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal and an integer.
+.Enumeration type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+abstract class NamedElement
+class EnumerationType
+class EnumerationMember {
+    ordinal
+}
+
+NamedElement <|-- EnumerationMember
+Primitive <|-- EnumerationType
+
+EnumerationType *-right- "*" EnumerationMember
+
+@enduml
+----
+
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal).
 
 Enumeration members must have exactly one container enumeration.
 
@@ -315,6 +704,27 @@ Enumeration has no default instance in JUDO.
 Date (DateType)
 +++++++++++++++
 
+.Date type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": DateType" as Date {
+        name = "Date"
+
+    }
+    
+    class DateType
+}
+
+Primitive <|-- DateType
+
+@enduml
+----
+
 DateType represents calendar dates with no time nor timezone information.
 
 The supported operations of date are the following:
@@ -324,7 +734,7 @@ The supported operations of date are the following:
 |Operation              |Meaning
 |<, >, =, <>, <=, >=    |Comparison.
 |+                      |Adds n days to the original date where n must be a day architecture unit.
-|-                      |Subtracts n days from the original date  where n must be a day architecture unit.
+|-                      |Subtracts n days from the original date where n must be a day architecture unit.
 |Difference             |Returns the difference between a date and another date expressed in day architecture unit.
 |======================================================================
 
@@ -333,12 +743,55 @@ The supported operations of date are the following:
 DateType has one default instance in JUDO called Date.
 ====
 
+[TIP]
+====
+timer is a type, meaybe a timestamp?
+====
+
 Timestamp (TimestampType)
 +++++++++++++++++++++++++
 
+.Timestamp type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": TimestampType" as Date {
+        name = "Timestamp"
+        base unit = SECOND
+    }
+    
+    class TimestampType {
+        base unit : BaseUnit
+    }
+}
+
+enum BaseUnit {
+    YEAR
+    MONTH
+    DAY
+    HOUR
+    MINUTE
+    SECOND
+    MILLISECOND
+    NANOSECOND
+}
+
+Primitive <|-- TimestampType
+
+@enduml
+----
+
+
+// A timestamp with day base unit is the same as Date type above?
+// Is timestamp an interval expressed in base unit? e.g. date is an interval between now and year 0.
+
 A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
 
-//TODO: Some example required 
+Timestamp always has a IANA timezone information. 
 
 The supported operations of timestamp are the following:
 
@@ -346,8 +799,8 @@ The supported operations of timestamp are the following:
 |======================================================================
 |Operation              |Meaning
 |<, >, =, <>, <=, >=    |Comparison.
-|+                      |Adds duration to the original timestamp where duration must be a number expressed in architecture duration unit.
-|-                      |Subtracts duration from the original timestamp where duration must be a number expressed in architecture duration unit.
+|+                      |Adds duration to the original timestamp where duration must be a number expressed in base unit.
+|-                      |Subtracts duration from the original timestamp where duration must be a number expressed in base unit.
 |Difference             |Returns the difference between a timestamp and an other timestamp expressed in the defined base unit.
 |======================================================================
 
@@ -355,9 +808,9 @@ The possible base units are the following:
 
 [options="header"]
 |================
+|Base unit
 |year
 |month
-|week
 |day
 |hour
 |minute
@@ -374,6 +827,29 @@ TimestampType has one default instance in JUDO called Timestamp (based on second
 Media (MediaType)
 +++++++++++++++++
 
+.Media type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": MediaType" as Binary {
+        name = "Binary"
+        MIME type = "application/octet-stream"
+    }
+    
+    class MediaType {
+        MIME type
+    }
+}
+
+Primitive <|-- MediaType
+
+@enduml
+----
+
 Media represents binary information that is stored internally by the JUDO architecture or stored by an external binary storage.
 
 Media are constrained to a MIIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
@@ -387,6 +863,31 @@ Media has one default instance in JUDO called Binary. The MIME type of Binary is
 
 XML (XMLType)
 +++++++++++++
+
+.XML type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": XMLType" as XML {
+        name = "XML"
+        namespace = TBD
+        element = TBD
+    }
+    
+    class XMLType {
+        namespace
+        element
+    }
+}
+
+Primitive <|-- XMLType
+
+@enduml
+----
 
 The XML data type is used to define types of XML values. All stored XML values must be well-formed and valid XML documents.
 
@@ -402,8 +903,6 @@ The system provides mechanisms for constructing and selecting nodes or node-sets
 
 XML has two mandatory attributes. The targetNamespace attribute defines the namespace that this schema is intended to validate. The xmlElement attribute defines the element name which is the type of the topmost element of the stored XML value. 
 
-//TODO: DTD is used? If yes where is it loaded from? Where The XSD Schema specification is loaded from? Is there any way to set validation on or off on an XML type? When the validation have to be performed?
-
 [options="header"]
 |======================================================================
 |Operation              |Meaning
@@ -417,8 +916,21 @@ XMLType has one default instance in JUDO called XML. The default XML type is use
 
 // List of operations:
 
-Custom
-++++++
+Custom (CustomType)
+++++++++++++++++++++
+
+.Custom type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+class CustomType
+
+Primitive <|-- CustomType
+
+@enduml
+----
 
 Custom is a placeholder of types not defined by this specification. Custom types are not supported by the JUDO platform out of the box. Developers should implement the custom type in all layers of the architecture (Java, SQL, etc.).
 
@@ -432,9 +944,28 @@ Custom type has no default instance in JUDO.
 Hash (HashType)
 +++++++++++++++
 
-A hash is a write-and-compare-only type that stores a hash value of a string.
+.Hash type
+[plantuml]
+----
+@startuml
 
-// TODO: Not only string can have hash value, because all of the types can have String representation.
+abstract class Primitive
+
+together {
+    object ": HashType" as Hash {
+        name = "Hash"
+
+    }
+    
+    class HashType
+}
+
+Primitive <|-- HashType
+
+@enduml
+----
+
+A hash is a write-and-compare-only type that stores a hash value of a string.
 
 The set method of hash typed element calls a hash function and stores the resulting hash value for later use.
 
@@ -467,7 +998,30 @@ Data model
 Entity (EntityType)
 ^^^^^^^^^^^^^^^^^^^
 
-The persistent data of an application is stored in the form of entities. An entity is a named element describing a set of instances that share the same structural features (attributes, references), constraints, sequences and properties.
+.Entity
+[plantuml]
+----
+@startuml
+
+abstract class NamedElement
+abstract class NamespaceElement
+
+class EntityType {
+    abstract
+}
+
+abstract class EntityMember {
+}
+
+NamedElement <|-- EntityMember
+NamespaceElement <|-- EntityType
+
+EntityType *-right- "*" EntityMember
+
+@enduml
+----
+
+The persistent data of an application is stored in the form of entities. An entity is a named element describing a set of instances that share the same structural features (attributes, relations), constraints, sequences and properties.
 
 An entity must be owned by a namespace.
 
@@ -477,7 +1031,7 @@ An entity can be defined as abstract. An abstract entity can not be instantiated
 
 ===== Members
 
-Attributes, references, constraints, properties and sequences are referred to as members of an entity.
+Attributes, relations, constraints, properties and sequences are referred to as members of an entity.
 
 The members are named elements.
 
@@ -485,11 +1039,22 @@ The names of the members in an entity should be unique in case-insensitive manne
 
 ===== Inheritance
 
+.Entity inheritance
+[plantuml]
+----
+@startuml
+
+class EntityType
+EntityType --> "*" EntityType : super entities
+
+@enduml
+----
+
 Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
 
-Derived entities inherits attributes, references, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
+Derived entities inherits attributes, relations, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
 
-Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a reference may have a value in any instance of the derived entity.
+Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a relation may have a value in any instance of the derived entity.
 
 An entity may have any number of derived entities.
 
@@ -504,15 +1069,32 @@ It is not allowed that an entity has two different inherited or non inherited me
 Attribute
 ^^^^^^^^^
 
-An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitive data type or with other words, the attribute is a typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Reference can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relationship).
+.Entity attribute
+[plantuml]
+----
+@startuml
+
+abstract class EntityMember
+abstract class PrimitiveTypedElement {
+    required
+}
+class Attribute {
+    identifier
+}
+
+EntityMember <|-- Attribute
+PrimitiveTypedElement <|-- Attribute
+
+@enduml
+----
+
+An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
 
 An attribute must be owned by an entity.
 
-Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier):
+If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
 
-* if an attribute is required, the value of the attribute must exist at any time once the entity instance has been created,
-
-* if an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
 // Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters. 
 
@@ -521,7 +1103,33 @@ Instances of an entity must contain values for each attribute that is a member o
 Sequence
 ^^^^^^^^
 
-Sequence is a named element to produce unique, integer numeric values on demand.
+.Sequence
+[plantuml]
+----
+@startuml
+
+abstract class EntityMember
+abstract class NamespaceElement
+abstract class Sequence {
+    initial value
+    increment
+    maximum value
+    cyclic
+}
+
+class EntitySequence
+class NamespaceSequence
+
+NamespaceElement <|-- NamespaceSequence
+EntityMember <|-- EntitySequence
+
+Sequence <|-- NamespaceSequence
+Sequence <|-- EntitySequence
+
+@enduml
+----
+
+Sequence is an abstract element to produce unique, integer numeric values on demand.
 
 The sequence of numeric values is generated in an increasing order at defined increment and may restart when exceeds its maximum value.
 
@@ -547,45 +1155,89 @@ A sequence owned by a namespace is reset when the application starts first time.
 |reset                  |Sets the sequence to initial value
 |======================================================================
 
-//TODO: What is the different between a sequence and an Integer attribute which have a default 0 valie? What is the purpose? What means when a sequence belongs to a namespace element?
-
-//TODO: Have to define that all paralell call for sequence value are serialized to be garanteed.
-
-//TODO: There is no guarantee that there will be no hole between sequence values because the sequence works outside any transaction context.
-
-//TODO: How to do horizontal scaling of nodes and how to address split brain probl
-
 Reference
 ^^^^^^^^^
 
-Reference is a relation between entities in which instances of an entity designates to a (unique and unordered) set of instances of another entity. The first entity, the one whose instances refer to the set of instances of the second entity, is called the owner (of the reference). The second entity is called the target (of the reference).
+.Reference
+[plantuml]
+----
+@startuml
 
-Reference is an abstract named element. The name of the reference is commonly referred to as role name.
+abstract class Reference {
+    lower bound
+    upperbound
+}
 
-A reference must be owned by an entity.
+Reference -right-> EntityType
+
+@enduml
+----
+
+A reference is an abstract element that designates a (unique and unordered) set of instances of an entity called target entity.
 
 Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target entity instances. Multiplicity interval has a lower bound and an upper bound.
 
 Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 
+[NOTE]
+====
 A reference called optional if lower bound is 0, required otherwise. A reference called multiple (or collection) if upper bound is greater than 1 (or is *).
+====
+
+Relation
+^^^^^^^^
+
+.Relation
+[plantuml]
+----
+@startuml
+
+abstract class Reference {
+    lower bound
+    upper bound
+}
+abstract class EntityMember
+abstract class Relation
+
+Reference <|-- Relation
+EntityMember <|-- Relation
+
+@enduml
+----
+
+A relation is a reference owned by an entity. The name of the relation is commonly referred to as role name.
 
 Association
 ^^^^^^^^^^^
+
+.Association end
+[plantuml]
+----
+@startuml
+
+abstract class Relation
+
+Relation <|-- AssociationEnd
+AssociationEnd --> "0..1" AssociationEnd : partner
+
+@enduml
+----
+
+Association is a concept not directly represented by the metamodel.
 
 Association is a relationship between entities which is used to show that instances of entities could be linked to each other in runtime.
 
 Associations can be unidirectional or bidirectional associations.
 
-An uni-directional association is realized by one reference, or with other words it has only one endpoint. An unidirectional association is navigable to only one direction: from the owner of the reference to the target of the reference. Navigation means that at runtime an instance of the owner of the reference knows about instance(s) of the target of the reference.
+An unidirectional association is realized by one relation called association end. An unidirectional association is navigable to only one direction: from the owner of the relation (reference) to the target of the reference. Navigation means that at runtime an instance of the owner of the relation knows about instance(s) of the target of the reference.
 
-A bi-directional association is realized by a pair of two different references, or with other words it has a pair of endpoints. A bidirectional association is navigable to both directions.
+A bidirectional association is realized by a pair of two different relations, or with other words it has a pair of associations ends. From the perspective of one association end involved in a bidirectional association, the other end of the association is called a partner. A bidirectional association is navigable to both directions.
 
-A reference can only take part at most in one bi-directional association.
+An association end can only take part at most in one bidirectional association.
 
-In a bi-directional association the owner entity of one reference must be the same as the target entity of the other reference and the other way around.
+In a bidirectional association the owner entity of one association end must be the same as the target entity of the partner association end and the other way around.
 
-At least one reference of a bidirectional association should have 0 value in its lower bound.
+At least one end of a bidirectional association should have 0 value in its lower bound.
 
 ===== Cascade delete
 
@@ -593,31 +1245,69 @@ Cascade delete behavior may be applied to an association which means that deleti
 
 Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
-//TODO: Have to check how to implement
-
 Composition
 ^^^^^^^^^^^
 
-A specific type of the association is the composition.
+.Composition
+[plantuml]
+----
+@startuml
+
+abstract class Relation
+Relation <|-- Composition
+
+@enduml
+----
+
+A specific type of the relationship between entrities is the composition.
 
 Composition is an unidirectional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
 
-A containment is not allowed to be removed from its container.
+[TIP]
+====
+Containments can be "stand alone".
+====
 
-//TODO: Remove means attach to other container? Because the instance can be deleted, only just the destroy of relation can be avoided.
+A containment is not allowed to be removed from its container.
 
 Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
 
+// TIP: a container-t type safe módon így lehet megkapni: self.getContainer().isTypeOf(X)
+
 Property
 ^^^^^^^^
+
+.Property
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+abstract class Reference
+abstract class EntityMember
+abstract class Property {
+    getter
+    setter
+}
+
+class DataProperty
+class NavigationProperty
+
+EntityMember <|-- Property
+Property <|-- DataProperty
+Property <|-- NavigationProperty
+
+DataProperty -left-> Primitive
+NavigationProperty -right-> Reference
+
+@enduml
+----
 
 A property is an entity member that provides a flexible mechanism to read and write its value.
 
 A property must be owned by an entity.
 
 Properties can be used as if they are ordinary attributes or uni-directional associations, but they have special expressions called accessors. A property may have two accessors; a getter and a setter accessor. The getter accessor is used to return the property value, and the setter accessor is used to change property value.
-
-//TODO: Its not clear that propery is a virtual thing, so it referencing to another attribute or association, so it is not stored directly
 
 Properties can be read-write (they have both a getter and a setter accessor) and read-only (they have a getter accessor but no setter accessor).
 
@@ -699,33 +1389,189 @@ Validation
 Service model
 ~~~~~~~~~~~~~
 
-The data model is not accessible outside the system. The services model acts as a front-facing interface masking the underlying data model.
+The data model is not accessible outside the system. The service model acts as a front-facing interface masking the underlying data model. It can hide the complexity and the implementation details of the data model and provides a simpler interface to upper logical layers. In addition to hiding the model complexity, the service model reduces the dependencies between the data model and the outside world.
 
-The main building blocks of the facade model are
+The service model allows different interfaces to be provided to different clients.
 
-* EntitySelector
-* EntityFacde
-* PropertySet
+The main building blocks of the service model are the service access points and the transfer objects.
 
-===== EntityFacade
+Transfer object (TransferObjectType)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Facade is an abstract named element. A Facade implements an interface that maps some parts of the underlying entity model.
+.Transfer object
+[plantuml]
+----
+@startuml
 
-A Facade must refer to a PropertySet. A PropertySet is a collection of data properties and navigation properties. A properties provide a flexible mechanism to read, write, or compute the value of an entity attribute in the entity model. 
+abstract class NamedElement
+abstract class NamespaceElement
+class EntityType
+class TransferObjectType
+abstract class TransferObjectMember
 
-The names of the facades in the model should be unique in case-insensitive manner.
+NamedElement <|-- TransferObjectMember
+NamespaceElement <|-- TransferObjectType
 
-Properties can be used outise the system as if they are simple data members, but they are actually special methods called accessors. 
+TransferObjectType *-right- "*" TransferObjectMember
+TransferObjectType -down-> "0..1" EntityType
 
-A data property can be readable and writeable. 
+@enduml
+----
+
+A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
+
+The data model and the service model require to map between their different object models (e.g. entities and transfer objects). Mapping between entities and transfer objects is a tedious and error-prone task. Mapped transfer objects aim at automating this work. The mapping is a configuration approach that copies values to and from an instance of one entity to an instance of a transfer object in a predefined way. A transfer object may designate an entity to be the target of the mapping. The transfer object that has a target entity assigned to the mapping is called mapped transfer object.
+
+A transfer object must be owned by a namespace.
+
+The names of the transfer objects in the whole model should be unique in case-insensitive manner.
+
+[TIP]
+====
+a transfer object mapping-hez rendelhető egy boolean kifejezés. Csak azok az entity-k elérhetőek a transfer object-en keresztül, amikre igaz a boolean kifejezés. Pl not self.archive esetén csak a nem archív entity-khez lesz transfer object.
+====
+
+[TIP]
+====
+konstruktor a transfer objektumhoz. A hívásakor a mapped entity és a transfer object már létezik
+====
+
+// TODO: entityReferencePresence (REQUIRE, OPTIONAL, NOT_SUPPORTED)
+
+////
+TODO: A mixin megszűnik.
+
+A transfer object-ek között lehetséges öröklődés. Egy transfer object-nek csak egy őse lehet. Az örklődés során örklődik minden attributum és minden operáció, valamint a mapped transfer object örökli a mapped entity-t is. Itt megvizsgálandó, hogy felüldefiniálhatja egy leszármazott entity-re a mappinget.
+
+Minden transfer object interface-ként is működik. Egy transfer object tetszőleges számú másik transfer object által definiált attribútumot és operációt implementálhat. Az attribútumok és az operációk deklarációját nem lehet módosítani, legfeljebb szűkíteni.
+////
+
+===== Members
+
+Attributes and relations in a transfer object are referred to as members of the transfer object.
+
+The members of the transfer object are named elements.
+
+The names of the members in a transfer object should be unique in case-insensitive manner.
+
+Transfer attribute
+^^^^^^^^^^^^^^^^^^
+
+.Transfer attribute
+[plantuml]
+----
+@startuml
+
+abstract class TransferObjectMember
+abstract class Primitive
+abstract class PrimitiveTypedElement {
+    required
+}
+class TransferAttribute {
+    required
+}
+
+TransferObjectMember <|-- TransferAttribute
+TransferAttribute -right-> Primitive
+TransferAttribute -left-> "0..1" PrimitiveTypedElement
+
+@enduml
+----
+
+A transfer object may contain data field descriptions called transfer attributes. A transfer attribute is a named element and it has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
+
+A transfer attribute must be owned by a transfer object.
+
+If a transfer attribute is required, the value of the attribute must exist at any time once the transfer object instance has been created.
+
+A transfer attribute of a mapped transfer object can be bound to an entity attribute or to any primitive typed element (e.g. static data). Binding means that the value of the transfer attribute and the value of the other primitive typed element are always the same at runtime.
+
+If a transfer attribute is bound to an entity attribute, the entity attribute in the binding must be in the entity designated by the transfer object.
+
+The transfer attribute and the bound primitive typed element must have the same primitive type.
+
+The required flag of the transfer attribute and the required flag of the bound primitive typed element must have the same value.
+
+// TODO: default value
+
+Transfer relation
+^^^^^^^^^^^^^^^^^
+
+.Transfer relation
+[plantuml]
+----
+@startuml
+
+abstract class TransferObjectMember
+abstract class Reference
+class TransferRelation {
+    lower bound
+    upper bound
+    embedded
+}
+
+TransferObjectMember <|-- TransferRelation
+TransferRelation -right-> TransferObject
+TransferRelation -left-> "0..1" Reference
+
+@enduml
+----
+
+Transfer relation is a property that works as an unidirectional association between two transfer objects.
+
+A transfer relation must be owned by a transfer object.
+
+A transfer relation of a mapped transfer object can be bound to an entity relation or to any reference (e.g. static reference). Binding means that the value of the transfer reference and the value of the other reference are always the same at runtime.
+
+If a transfer relation is bound to an entity relation, the entity relation in the binding must be in the entity designated by the transfer object.
+
+The transfer relation and the bound primitive typed element must have the same primitive type.
 
 
+Operation
+^^^^^^^^^
 
-===== PropertySet
+.Operation
+[plantuml]
+----
+@startuml
 
-A PropertySet egy a külvilág számára elérhető adatleíró halmaz. A halmazon belül az adatleírók mindegyike típussal rendelkezik. Megkülönböztetünk egyszerű és navigációs adatleírókat.
+abstract class TransferObjectType
+class MappedTransferObjectType
+abstract class Operation
+class UnboundOperation
+class BoundOperation
+class Parameter
 
-Az egyszerű adatleírók típusa primitív és összetett adattípus lehet.
+Operation *-right- Parameter : input
+Operation *-right- Parameter : output
+Operation *-right- Parameter : faults
+
+Parameter -down-> TransferObjectType
+MappedTransferObjectType *-up- BoundOperation
+
+Operation <|-- UnboundOperation
+Operation <|-- BoundOperation
+
+@enduml
+----
+
+An operation is a sequence of instructions that performs a specific task. Any given operation might be called at any point during the application's execution, including by other operations or itself.
+
+An operation may have one input type at most.
+
+An operation may have one output type at most.
+
+An operation may return different type of faults.
+
+[TIP]
+====
+separate operation declaration from operation body
+====
+
+===== AccessPoint
+
+AccessPoint is an abstract named element. An AccessPoint exposes services to the outside world.
 
 ===== Standalone facade
 
@@ -885,10 +1731,10 @@ Workflow
 Document modeling
 ~~~~~~~~~~~~~~~~~
 
-////
-document generálás asiidoc alapon?
-
-////
+[TIP]
+====
+document generálás asiidoc alapon
+====
 
 Language support
 ~~~~~~~~~~~~~~~~
@@ -911,9 +1757,20 @@ Model testing
 Graphical user interface
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-////
+[TIP]
+====
+egy képernyőt 2 részre lehet csak osztani: master - slave, ugyanaz a root mindkettőben
+====
+
+[TIP]
+====
 UI tervezés tanuló algoritmussal?
-////
+====
+
+[TIP]
+====
+show UI displays with plantuml/salt in design time
+====
 
 Java fejlesztés
 ---------------
@@ -942,3 +1799,16 @@ Encryption
 
 OData
 ~~~~~
+
+Editor model (ESM)
+------------------
+
+[TIP]
+====
+minden entity egyben transfer object is
+====
+
+[TIP]
+====
+a transfer object property-ben meg lehet adni expression-t
+====
