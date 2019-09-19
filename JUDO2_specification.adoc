@@ -1564,6 +1564,8 @@ An operation may have one output type at most.
 
 An operation may return different type of faults.
 
+// TODO: operation override is ok, but operation input and output may change according to inheritance hierarchy
+
 [TIP]
 ====
 separate operation declaration from operation body
