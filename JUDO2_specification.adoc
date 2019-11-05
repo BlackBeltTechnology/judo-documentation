@@ -1418,13 +1418,21 @@ TransferObjectType -down-> "0..1" EntityType
 @enduml
 ----
 
-A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
+A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
+
+There are two types of transfer object: mapped and unmapped transfer objects.
 
 The data model and the service model require to map between their different object models (e.g. entities and transfer objects). Mapping between entities and transfer objects is a tedious and error-prone task. Mapped transfer objects aim at automating this work. The mapping is a configuration approach that copies values to and from an instance of one entity to an instance of a transfer object in a predefined way. A transfer object may designate an entity to be the target of the mapping. The transfer object that has a target entity assigned to the mapping is called mapped transfer object.
+
+Unmapped transfer objects do not have target entity. The data values carried by an unmapped transfer object can be get and set by operations.
 
 A transfer object must be owned by a namespace.
 
 The names of the transfer objects in the whole model should be unique in case-insensitive manner.
+
+==== Filter expression
+
+Filter expression is a logic value expression. The expression is valid only for mapped transfer objects. When selecting 
 
 [TIP]
 ====
@@ -1469,6 +1477,7 @@ abstract class PrimitiveTypedElement {
 }
 class TransferAttribute {
     required
+    default value
 }
 
 TransferObjectMember <|-- TransferAttribute
@@ -1484,13 +1493,15 @@ A transfer attribute must be owned by a transfer object.
 
 If a transfer attribute is required, the value of the attribute must exist at any time once the transfer object instance has been created.
 
-A transfer attribute of a mapped transfer object can be bound to an entity attribute or to any primitive typed element (e.g. static data). Binding means that the value of the transfer attribute and the value of the other primitive typed element are always the same at runtime.
+A transfer attribute of a mapped transfer object can be bound to an entity attribute or to any primitive typed element (e.g. attribute of an entity or static data). Binding means that the value of the transfer attribute and the value of the other primitive typed element are always the same at runtime.
 
 If a transfer attribute is bound to an entity attribute, the entity attribute in the binding must be in the entity designated by the transfer object.
 
 The transfer attribute and the bound primitive typed element must have the same primitive type.
 
 The required flag of the transfer attribute and the required flag of the bound primitive typed element must have the same value.
+
+A transfer attribute may have a default value. The default value is a getter accessor. The getter accessor returns a preexisting value that is assigned to the transfer attribute when the transfer object is created. The return value of the data accessor must be the same data type that the transfer attribute has.
 
 // TODO: default value
 
@@ -1686,8 +1697,297 @@ Actions
 
 JUDO provides an implementation independent action language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system.
 
-Local Variable Assignment
-^^^^^^^^^^^^^^^^^^^^^^^^^
+Statements
+^^^^^^^^^^
+
+An action consists of a number of statements. Each statement can be either a simple statement (such as an access to the attributes of an object) or a control logic statement.
+
+Statements are optionally terminated by a semi-colon.
+
+Blocks
+^^^^^^
+
+The block statement allows to have statement sequences.
+
+Blocks are allowed to have blocks inside.
+
+A block is surrounded by curly braces and optionally has a label.
+
+*Syntax:*
+
+----
+{
+    <list of statements>
+}
+----
+
+or
+
+----
+{   <label> |
+    <list of statements>
+}
+----
+
+*Examples:*
+
+----
+{ My first block |
+    var integer max = 10
+    var model::types::integer min = 10 * max
+    
+    { My second block | }
+}
+----
+
+
+Comments
+^^^^^^^^
+
+Comments may be inserted by the use of the // characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+
+Variable Declaration
+^^^^^^^^^^^^^^^^^^^^
+
+The variable needs to be declared with the keyword var, which stands for ‘variable’ if it should be allowed to reassign its value.
+
+The value of the variable declaration is the value of the variable. 
+
+The type of the variable must be explicitly declared. The type can be the following:
+
+- primitive data type
+- transfer object reference
+- transfer object reference set
+
+*Syntax:*
+
+----
+var <type> <local variable>
+----
+
+or
+
+----
+var <type> <local variable> = <expression>
+----
+
+*Examples:*
+
+----
+var integer max
+var model::types::integer min = 10 * max
+var model::entites::Product product
+var Set<model::entites::Product> products = find model::entites::Product
+----
+
+Control structures
+^^^^^^^^^^^^^^^^^^
+
+===== If statement
+
+An if-statement is used to choose between two different values based on a predicate.
+
+*Syntax:*
+
+----
+if (<booolean expression>) <statement>
+----
+
+or
+
+----
+if (<booolean expression>) <statement> else <statement>
+----
+
+*Examples:*
+
+----
+if (a < 2) a = a + 1
+
+if (a < 2) {
+    a = a + 1
+    b = b - 1
+} else b = b + 1
+----
+
+===== For statement
+
+The for loop is used to execute a certain statement for each element of a set of references. The local variable is final, hence cannot be updated.
+
+*Syntax:*
+
+----
+for (<variable> in <references>) <statement>
+----
+
+*Examples:*
+
+----
+for (ref in references) ref.attr = 'value'
+----
+
+===== While statement
+
+The while loop is used to execute a certain statement unless the predicate boolean expression is evaluated to false.
+
+*Syntax:*
+
+----
+while (<boolean expression>) <statement>
+----
+
+*Examples:*
+
+----
+while (i < 10) {
+  doSideEffect("foo")
+  i = i + 1
+}
+----
+
+===== Return statement
+
+The return statement causes to leave the current operation.
+
+The return statement optionally returns with the result of an expression.
+
+The expression must result a reference or a set of references.
+
+*Syntax:*
+
+----
+return
+----
+
+or
+
+----
+return <expression>
+----
+
+*Examples:*
+
+----
+var Set<model::entites::Product> products = find model::entites::Product
+return products
+----
+
+Transfer object manipulations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+===== Create instance statement
+
+*Syntax:*
+
+----
+create <type>
+----
+
+or
+
+----
+create <type> with <attribute1> = <expression1>, <attribute2> = <expression2> ...
+----
+
+*Examples:*
+
+----
+create model::entites::Person with name = "John Doe", age = 20
+----
+
+===== Delete instance statement
+
+*Syntax:*
+
+----
+delete <reference expression>
+----
+
+*Examples:*
+
+----
+delete person
+delete persons
+----
+
+===== Find instances statement
+
+*Syntax:*
+
+----
+find <type> where <expression>
+----
+
+*Examples:*
+
+----
+find model::entites::Person where self.name = "John Doe" and self.age = 20
+----
+
+===== Writing object member statement
+
+*Syntax:*
+
+----
+<reference>.<member> = <expression>
+----
+
+*Examples:*
+
+----
+person.name = "John Doe"
+person.children = children
+----
+
+===== Reading object member statement
+
+*Syntax:*
+
+----
+<reference>.<member>
+----
+
+*Examples:*
+
+----
+person.name
+person.children
+----
+
+Reference set manipulations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+===== Add statement
+
+*Syntax:*
+
+----
+<reference list> add <reference>
+----
+
+*Examples:*
+
+----
+person.children add child
+person.children add children
+----
+
+===== Remove statement
+
+*Syntax:*
+
+----
+<reference list> remove <reference>
+----
+
+*Examples:*
+
+----
+person.children remove child
+person.children remove children
+----
+
+^^^^
 
 Trigger
 ^^^^^^^
