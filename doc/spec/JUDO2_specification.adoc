@@ -1259,14 +1259,9 @@ Relation <|-- Composition
 @enduml
 ----
 
-A specific type of the relationship between entrities is the composition.
+A specific type of the relationship between entities is the composition.
 
-Composition is an unidirectional association representing a whole/part relationship, where a containment (part) must be included in at most one container (whole) at a time. Containments are not allowed to be "stand alone", they must be owned by exactly one specific container.
-
-[TIP]
-====
-Containments can be "stand alone".
-====
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time.
 
 A containment is not allowed to be removed from its container.
 
@@ -1418,18 +1413,23 @@ TransferObjectType -down-> "0..1" EntityType
 @enduml
 ----
 
-A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
+A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
+
+There are two types of transfer object: mapped and unmapped transfer objects.
 
 The data model and the service model require to map between their different object models (e.g. entities and transfer objects). Mapping between entities and transfer objects is a tedious and error-prone task. Mapped transfer objects aim at automating this work. The mapping is a configuration approach that copies values to and from an instance of one entity to an instance of a transfer object in a predefined way. A transfer object may designate an entity to be the target of the mapping. The transfer object that has a target entity assigned to the mapping is called mapped transfer object.
+
+Unmapped transfer objects do not have target entity. The data values carried by an unmapped transfer object can be get and set by operations.
 
 A transfer object must be owned by a namespace.
 
 The names of the transfer objects in the whole model should be unique in case-insensitive manner.
 
-[TIP]
-====
-a transfer object mapping-hez rendelhető egy boolean kifejezés. Csak azok az entity-k elérhetőek a transfer object-en keresztül, amikre igaz a boolean kifejezés. Pl not self.archive esetén csak a nem archív entity-khez lesz transfer object.
-====
+==== Filter expression
+
+Filter is a boolean expression. The filter expression is taken into account only for mapped transfer objects.
+
+Mapped transfer objects can be constructed only for entities for which the filter expression is evaluated to true. 
 
 [TIP]
 ====
@@ -1469,6 +1469,7 @@ abstract class PrimitiveTypedElement {
 }
 class TransferAttribute {
     required
+    default value
 }
 
 TransferObjectMember <|-- TransferAttribute
@@ -1484,13 +1485,15 @@ A transfer attribute must be owned by a transfer object.
 
 If a transfer attribute is required, the value of the attribute must exist at any time once the transfer object instance has been created.
 
-A transfer attribute of a mapped transfer object can be bound to an entity attribute or to any primitive typed element (e.g. static data). Binding means that the value of the transfer attribute and the value of the other primitive typed element are always the same at runtime.
+A transfer attribute of a mapped transfer object can be bound to an entity attribute or to any primitive typed element (e.g. attribute of an entity or static data). Binding means that the value of the transfer attribute and the value of the other primitive typed element are always the same at runtime.
 
 If a transfer attribute is bound to an entity attribute, the entity attribute in the binding must be in the entity designated by the transfer object.
 
 The transfer attribute and the bound primitive typed element must have the same primitive type.
 
 The required flag of the transfer attribute and the required flag of the bound primitive typed element must have the same value.
+
+A transfer attribute may have a default value. The default value is a getter accessor. The getter accessor returns a preexisting value that is assigned to the transfer attribute when the transfer object is created. The return value of the data accessor must be the same data type that the transfer attribute has.
 
 // TODO: default value
 
@@ -1686,8 +1689,302 @@ Actions
 
 JUDO provides an implementation independent action language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system.
 
-Local Variable Assignment
-^^^^^^^^^^^^^^^^^^^^^^^^^
+Statements
+^^^^^^^^^^
+
+An action consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an object) or a control logic statement.
+
+Statements are optionally terminated by a semi-colon.
+
+Blocks
+^^^^^^
+
+The block statement allows to have statement sequences.
+
+Blocks are allowed to have blocks inside.
+
+A block is surrounded by curly braces and optionally has a label.
+
+// syntax statements should use optional []
+
+*Syntax:*
+
+----
+{   [ <label> | ]
+    <list of statements>
+}
+----
+
+*Examples:*
+
+----
+{ My first block |
+    var integer max = 10
+    var model::types::integer min = 10 * max
+    
+    { My second block | }
+    
+    { max = 20
+      min = max
+    }
+}
+----
+
+
+Comments
+^^^^^^^^
+
+Comments may be inserted by the use of the // characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+
+Variable Declaration
+^^^^^^^^^^^^^^^^^^^^
+
+The variable needs to be declared with the keyword var, which stands for ‘variable’.
+
+The type of the variable must be explicitly declared. The type can be the following:
+
+- primitive data type
+- transfer object reference
+- transfer object reference set
+
+Transfer object sets are expressed by using the name of the transfer object type appended by an opening and a closing brackets.
+
+Variable declarations are only allowed within blocks. They are visible from any subsequent statements in the block.
+
+Shadowing variables from outer scopes is not allowed.
+
+Variables declared outside of an expression using the var keyword are accessible from within the expressions.
+
+*Syntax:*
+
+----
+var <type> <local variable> [ = <expression> ]
+----
+
+*Examples:*
+
+----
+var integer max
+var model::types::integer min := 10 * max
+var model::entites::Product product
+var model::entites::Product[] products := model::entites::Product
+----
+
+Assignments
+^^^^^^^^^^^
+
+Local variables can be assigned using the `:=` operator.
+
+In case of transfer object reference the assignment puts the right hand side reference into the left hand side variable. Note that assignment does not copy the object itself.
+
+In case of transfer object reference set the assignment copies the right hand side reference set into the left hand side variable. Note that assignment does not copy the objects but it copies their references.
+
+*Examples:*
+
+----
+min := 10 * max
+products := model::entites::Product
+----
+
+Control structures
+^^^^^^^^^^^^^^^^^^
+
+===== If statement
+
+An if-statement is used to choose between two different values based on a predicate.
+
+If the predicate expression is evaluated to true, statements inside the body of `if` are executed and statements inside the body of `else` are skipped from execution.
+
+If the predicate expression is evaluated to false, statements inside the body of `if` are not executed and statements inside the body of `else` are executed.
+
+The `else` statement always belongs to the closest `if` statement.
+
+*Syntax:*
+
+----
+if (<booolean expression>) <statement> [ else <statement> ]
+----
+
+*Examples:*
+
+----
+if (a < 2) a := a + 1
+
+if (a < 2) {
+    a := a + 1
+    b := b - 1
+} else b := b + 1
+----
+
+===== For statement
+
+The for loop is used to execute a certain statement for each element of a set of references. The local variable is final, hence cannot be updated.
+
+*Syntax:*
+
+----
+for (<variable> in <references>) <statement>
+----
+
+*Examples:*
+
+----
+for (ref in references) ref.attr := 'value'
+----
+
+===== While statement
+
+The while loop is used to execute a certain statement unless the predicate boolean expression is evaluated to false.
+
+*Syntax:*
+
+----
+while (<boolean expression>) <statement>
+----
+
+*Examples:*
+
+----
+while (i < 10) {
+  doSideEffect()
+  i := i + 1
+}
+----
+
+===== Return statement
+
+The return statement causes to leave the current operation.
+
+The return statement optionally returns with the result of an expression.
+
+The expression must result a reference or a set of references.
+
+*Syntax:*
+
+----
+return
+----
+
+or
+
+----
+return <expression>
+----
+
+*Examples:*
+
+----
+var model::entites::Product[] products := model::entites::Product
+return products
+----
+
+Transfer object manipulations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+===== Create instance statement
+
+*Syntax:*
+
+----
+new <type> [<list of member values>]
+----
+
+*Examples:*
+
+----
+var person := new Person [name := "John Doe", age := 20]
+
+onObject.testOperation (new Person [name := "John Doe", age := 20])
+----
+
+If the new transfer object has only one member the name of the member can be omitted:
+
+----
+var integerWrapper := new IntegerWrapper [20]
+
+onObject.otherTestOperation (new IntegerWrapper [20])
+----
+
+===== Delete instance statement
+
+*Syntax:*
+
+----
+delete <reference expression>
+----
+
+*Examples:*
+
+----
+delete person
+delete persons
+delele model::entites::Product
+----
+
+===== Writing object member statement
+
+*Syntax:*
+
+----
+<reference>.<member> := <expression>
+----
+
+*Examples:*
+
+----
+person.name := "John Doe"
+person.children := children
+----
+
+===== Reading object member statement
+
+*Syntax:*
+
+----
+<reference>.<member>
+----
+
+*Examples:*
+
+----
+person.name
+person.children
+----
+
+Reference set manipulations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+// elamagyarázni, hogy a listákra nincs referencia, azok mindig másolódnak.
+
+===== Add statement
+
+*Syntax:*
+
+----
+<reference list> += <reference>
+----
+
+*Examples:*
+
+----
+person.children += child
+person.children += children
+----
+
+===== Remove statement
+
+*Syntax:*
+
+----
+<reference list> -= <reference>
+----
+
+*Examples:*
+
+----
+person.children -= child
+person.children -= children
+----
 
 Trigger
 ^^^^^^^
