@@ -1684,6 +1684,102 @@ Rendezéskor a NULL +végtelen???
 a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
 ////
 
+Persistence
+~~~~~~~~~~~
+
+Data persistence is based on entity types and data access is based in mapped transfer object types in JUDO. The following default implementations are provided by the framework:
+
+* get all instances of a given mapped transfer object type
+** example: get all archived orders
+*** described as expression _based on mapped entity type_: `northwind::transferobjects::OrderInfo`
+
+* get all instances of a given mapped transfer object type matching a filter expression
+** example: get all archived orders of 2019/Q1
+
+.Exposed graph
+[plantuml]
+----
+@startuml
+
+object Order <<EntityType>> {
+}
+
+object ArchivedOrder <<MappedTransferObjectType>> {
+  filter: self.archived
+}
+
+ArchivedOrder --> Order
+
+object OrdersOf2019Q1 <<StaticNavigation>> {
+  getterExpression: northwind::entities::Order\n!filter(o | o.orderDate >= 2019-01-01\nand o.orderDate <= 2019-03-31)
+}
+
+OrdersOf2019Q1 --> Order
+
+object ExposedArchivedOrdersOf2019Q1 <<ExposedGraph>> {
+  cardinality: 0..*
+}
+
+ExposedArchivedOrdersOf2019Q1 --> OrdersOf2019Q1 : selector
+ExposedArchivedOrdersOf2019Q1 --> ArchivedOrder : mappedTransferObjectType
+
+@enduml
+----
+
+** example: get all passengers of a given car (that is already accessed)
+
+.Graph navigation via transfer object relation
+[plantuml]
+----
+@startuml
+
+object Person <<MappedTransferObjectType>> {
+}
+
+object Car <<MappedTransferObjectType>> {
+}
+
+Car --> Person : passangers [self.passengers]
+
+@enduml
+----
+
+* get template (as an unmapped transfer object filled with default values) of a given transfer object type
+** example: default value of discount is 0
+*** static data of a transfer attribute (mapped transfer object type: OrderItem, name of transfer attribute: discount) is a the following expression (constant): `0`
+
+** example: default category of a product is Food.
+*** static navigation of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is thw following expression: `northwind::entities::Category!filter(c | c.name = 'Food')`
+
+* get range of a given transfer object relation
+** example: possible list of a product category is non-archived
+*** range of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is the following expression: `northwind::entities::Category!filter(c | not c.archived)`
+
+** example: possible list of the front left wheel is part of the wheels
+*** range of transfer object relation (mapped transfer object type: Car, name of transfer object relation: wheel) is the following expression: `self.wheels`
+
+
+* create instance
+** create embedded instance
+* update instance
+** check static navigation (pre)
+** create embedded instance
+** update embedded instance
+** delete embedded instance
+* delete instance
+** reverse cascade delete and containment (in data model)
+* create a referenced instance
+** create embedded instance
+* update a referenced instance
+** check instance at entry point (referred by the given reference of the bound instance), no check before commit
+** create embedded instance
+** update embedded instance
+** delete embedded instance
+* delete a referenced instance
+** check instance at entry point (referred by the given reference of the bound instance), no check before commit
+** reverse cascade delete and containment (in data model)
+* getRange (of a given reference) of a referenced instance
+
 Actions
 ~~~~~~~
 
