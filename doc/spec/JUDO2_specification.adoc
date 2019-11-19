@@ -1701,7 +1701,7 @@ Data persistence is based on entity types and data access is based in mapped tra
 *** is referenced by "get" from an exposed graph
 *** has no input parameter
 *** has output parameter named _output_
-**** cardinality: same to cardinality of exposed graph
+**** cardinality: same as cardinality of exposed graph
 **** type: kind of exposed graph's mapped transfer object type
 ** *example*: get all archived orders of 2019/Q1
 
@@ -1741,7 +1741,7 @@ ExposedArchivedOrdersOf2019Q1 --> ArchivedOrder : mappedTransferObjectType
 *** is bound to owner of the transfer object relation or one of its supertype
 *** has no input parameter
 *** has output parameter named _output_
-**** cardinality: same to cardinality of transfer object relation
+**** cardinality: same as cardinality of transfer object relation
 **** type: kind of referenced mapped transfer object type
 ** *example*: get all passengers of a given car (that is already accessed)
 
@@ -1756,17 +1756,17 @@ object Person <<MappedTransferObjectType>> {
 object Car <<MappedTransferObjectType>> {
 }
 
-Car --> Person : passangers [self.passengers]
+Car --> Person : passengers [self.passengers]
 
 @enduml
 ----
 
 * Get template (as an unmapped transfer object filled with default values) of a given transfer object type.
 ** example: default value of discount is 0
-*** static data of a transfer attribute (mapped transfer object type: OrderItem, name of transfer attribute: discount) is a the following expression (constant): `0`
+*** static data of a transfer attribute (mapped transfer object type: OrderItem, name of transfer attribute: discount) is the following expression (constant): `0`
 
 ** example: default category of a product is Food.
-*** static navigation of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is thw following expression: `northwind::entities::Category!filter(c | c.name = 'Food')`
+*** static navigation of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is the following expression: `northwind::entities::Category!filter(c | c.name = 'Food')`
 
 * Get range of a given transfer object relation.
 ** example: possible list of a product category is non-archived
@@ -1860,7 +1860,7 @@ Car --> Person : passangers [self.passengers]
 ** framework validates if the instance to update has valid type (pre condition)
 ** transfer object relation must be changeable
 
-* Unet reference of a referenced instance from a given mapped transfer object
+* Unset reference of a referenced instance from a given mapped transfer object
 ** *representation in model*: a bound operation with relation which
 *** is referenced by "unset" from a _single_ relation of a mapped transfer object type
 *** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
