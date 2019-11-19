@@ -1768,7 +1768,7 @@ Car --> Person : passengers [self.passengers]
 ** example: default category of a product is Food.
 *** static navigation of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is the following expression: `northwind::entities::Category!filter(c | c.name = 'Food')`
 
-* Get range of a given transfer object relation.
+* Get range of reference of a referenced instance from a given mapped transfer object
 ** example: possible list of a product category is non-archived
 *** range of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is the following expression: `northwind::entities::Category!filter(c | not c.archived)`
 
