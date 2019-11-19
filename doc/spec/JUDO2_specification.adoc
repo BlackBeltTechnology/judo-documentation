@@ -1848,19 +1848,20 @@ Car --> Person : passangers [self.passengers]
 ** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
 ** transfer object relation must be changeable
 
-* Set reference(s) of a given mapped transfer object
-** *representation in model*: a bound operation which
+* Set reference(s) of a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
 *** is referenced by "set" from a relation of a mapped transfer object type
 *** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has relation owned by target of the transfer object relation
 *** has input parameter named _input_
-**** cardinality: lower >= lower of transfer object relation, upper <= upper of transfer object relation
+**** cardinality: 1..1
 **** type: kind of referenced mapped transfer object type
 *** has no output parameter
 ** framework validates if the instance to update has valid type (pre condition)
 ** transfer object relation must be changeable
 
-* Unset reference of a given mapped transfer object
-** *representation in model*: a bound operation which
+* Unet reference of a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
 *** is referenced by "unset" from a _single_ relation of a mapped transfer object type
 *** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
 *** has no input parameter
@@ -1868,21 +1869,25 @@ Car --> Person : passangers [self.passengers]
 ** framework validates if the instance to update has valid type (pre condition)
 ** transfer object relation must be changeable
 
-* Add all reference(s) to a given relation of a mapped transfer object
-** *representation in model*: a bound operation which
+* Add all references to a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
 *** is referenced by "addAll" from a _many_ relation of a mapped transfer object type
 *** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has relation owned by target of the transfer object relation
 *** has input parameter named _input_
+**** cardinality: 1..1
 **** type: kind of referenced mapped transfer object type
 *** has no output parameter
 ** framework validates if the instance to update has valid type (pre condition)
 ** transfer object relation must be changeable
 
-* Remove all reference(s) from a given relation of a mapped transfer object
-** *representation in model*: a bound operation which
+* Remove all references from a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
 *** is referenced by "removeAll" from a _many_ relation of a mapped transfer object type
 *** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has relation owned by target of the transfer object relation
 *** has input parameter named _input_
+**** cardinality: 1..1
 **** type: kind of referenced mapped transfer object type
 *** has no output parameter
 ** framework validates if the instance to update has valid type (pre condition)
