@@ -1801,9 +1801,8 @@ Car --> Person : passengers [self.passengers]
 ** transfer object relation must be changeable
 
 * Update an instance (of mapped transfer object type)
-** *representation in model*: a bound operation which
+** *representation in model*: an unbound operation which
 *** is referenced by "update" from an exposed graph
-*** is bound to exposed graph's mapped transfer object type or its supertype
 *** has input parameter named _input_
 **** cardinality: 1..1
 **** type: kind of exposed graph's mapped transfer object type
@@ -1829,10 +1828,11 @@ Car --> Person : passengers [self.passengers]
 ** transfer object relation must be changeable
 
 * Delete an instance (of mapped transfer object type)
-** *representation in model*: a bound operation which
+** *representation in model*: an unbound operation which
 *** is referenced by "delete" from an exposed graph
-*** is bound to exposed graph's mapped transfer object type or its supertype
-*** has no input parameter
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of exposed graph's mapped transfer object type
 *** has no output parameter
 ** framework validates if the instance to update is matching the exposed graph's static navigation (pre condition)
 ** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
@@ -1842,7 +1842,9 @@ Car --> Person : passengers [self.passengers]
 ** *representation in model*: a bound operation which
 *** is referenced by "delete" from a relation of a mapped transfer object type (target of relation must be a mapped transfer object type)
 *** is bound to owner of the transfer object relation or one of its supertype
-*** has no input parameter
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
 *** has no output parameter
 ** framework validates if the instance to update is matching the given reference (pre condition)
 ** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
