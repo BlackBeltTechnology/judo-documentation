@@ -1684,6 +1684,226 @@ Rendezéskor a NULL +végtelen???
 a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
 ////
 
+Persistence
+~~~~~~~~~~~
+
+// TODO: define kind of: type or subtype
+// TODO: define if a primitive/referenced type element is changeable (attribute, relation or has setter expression)
+
+Data persistence is based on entity types and data access is based in mapped transfer object types in JUDO. The following default implementations are provided by the framework:
+
+* Get all instances of a given mapped transfer object type.
+** *representation in model*: an expression (based on mapped transfer object type)
+** *example*: get all orders (`northwind::Order`)
+
+* Get all instances of a given mapped transfer object type matching a filter expression.
+** *representation in model*: unbound operation which
+*** is referenced by "get" from an exposed graph
+*** has no input parameter
+*** has output parameter named _output_
+**** cardinality: same as cardinality of exposed graph
+**** type: kind of exposed graph's mapped transfer object type
+** *example*: get all archived orders of 2019/Q1
+
+.Exposed graph
+[plantuml]
+----
+@startuml
+
+object Order <<EntityType>> {
+}
+
+object ArchivedOrder <<MappedTransferObjectType>> {
+  filter: self.archived
+}
+
+ArchivedOrder --> Order
+
+object OrdersOf2019Q1 <<StaticNavigation>> {
+  getterExpression: northwind::entities::Order\n!filter(o | o.orderDate >= 2019-01-01\nand o.orderDate <= 2019-03-31)
+}
+
+OrdersOf2019Q1 --> Order
+
+object ExposedArchivedOrdersOf2019Q1 <<ExposedGraph>> {
+  cardinality: 0..*
+}
+
+ExposedArchivedOrdersOf2019Q1 --> OrdersOf2019Q1 : selector
+ExposedArchivedOrdersOf2019Q1 --> ArchivedOrder : mappedTransferObjectType
+
+@enduml
+----
+
+* Get referenced element(s) of a given instance's transfer object relation.
+** *representation in model*: a bound operation which
+*** is referenced by "get" from a relation of a mapped transfer object type (target of relation must be a mapped transfer object type)
+*** is bound to owner of the transfer object relation or one of its supertype
+*** has no input parameter
+*** has output parameter named _output_
+**** cardinality: same as cardinality of transfer object relation
+**** type: kind of referenced mapped transfer object type
+** *example*: get all passengers of a given car (that is already accessed)
+
+.Graph navigation via transfer object relation
+[plantuml]
+----
+@startuml
+
+object Person <<MappedTransferObjectType>> {
+}
+
+object Car <<MappedTransferObjectType>> {
+}
+
+Car --> Person : passengers [self.passengers]
+
+@enduml
+----
+
+* Get template (as an unmapped transfer object filled with default values) of a given transfer object type.
+** example: default value of discount is 0
+*** static data of a transfer attribute (mapped transfer object type: OrderItem, name of transfer attribute: discount) is the following expression (constant): `0`
+
+** example: default category of a product is Food.
+*** static navigation of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is the following expression: `northwind::entities::Category!filter(c | c.name = 'Food')`
+
+* Get range of reference of a referenced instance from a given mapped transfer object
+** example: possible list of a product category is non-archived
+*** range of transfer object relation (mapped transfer object type: Product, name of transfer object relation: category) is the following expression: `northwind::entities::Category!filter(c | not c.archived)`
+
+** example: possible list of the front left wheel is part of the wheels
+*** range of transfer object relation (mapped transfer object type: Car, name of transfer object relation: wheel) is the following expression: `self.wheels`
+
+* Create an instance (of mapped transfer object type)
+** *representation in model*: an unbound operation which
+*** is referenced by "create" from an exposed graph
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of exposed graph's mapped transfer object type
+*** has output parameter named _output_
+**** cardinality: 1..1
+**** type: exposed graph's mapped transfer object type or its supertype
+** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
+** static navigation of exposed graph must be changeable
+
+* Create a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation which
+*** is referenced by "create" from a relation of a mapped transfer object type (target of relation must be a mapped transfer object type)
+*** is bound to owner of the transfer object relation or one of its supertype
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
+*** has output parameter named _output_
+**** cardinality: 1..1
+**** type: referenced mapped transfer object type or one of its supertype
+** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
+** transfer object relation must be changeable
+
+* Update an instance (of mapped transfer object type)
+** *representation in model*: an unbound operation which
+*** is referenced by "update" from an exposed graph
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of exposed graph's mapped transfer object type
+*** has output parameter named _output_
+**** cardinality: 1..1
+**** type: exposed graph's mapped transfer object type or its supertype
+** framework validates if the instance to update is matching the exposed graph's static navigation (pre condition)
+** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
+** static navigation of exposed graph must be changeable
+
+* Update a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation which
+*** is referenced by "update" from a relation of a mapped transfer object type
+*** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
+*** has output parameter named _output_
+**** cardinality: 1..1
+**** type: referenced mapped transfer object type or one of its supertype
+** framework validates if the instance to update is matching the given reference (pre condition)
+** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
+** transfer object relation must be changeable
+
+* Delete an instance (of mapped transfer object type)
+** *representation in model*: an unbound operation which
+*** is referenced by "delete" from an exposed graph
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of exposed graph's mapped transfer object type
+*** has no output parameter
+** framework validates if the instance to update is matching the exposed graph's static navigation (pre condition)
+** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
+** static navigation of exposed graph must be changeable
+
+* Delete a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation which
+*** is referenced by "delete" from a relation of a mapped transfer object type (target of relation must be a mapped transfer object type)
+*** is bound to owner of the transfer object relation or one of its supertype
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
+*** has no output parameter
+** framework validates if the instance to update is matching the given reference (pre condition)
+** framework validates if updated instances are matching filter expressions of mapped transfer object types (post condition)
+** transfer object relation must be changeable
+
+* Set reference(s) of a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
+*** is referenced by "set" from a relation of a mapped transfer object type
+*** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has relation owned by target of the transfer object relation
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
+*** has no output parameter
+** framework validates if the instance to update has valid type (pre condition)
+** transfer object relation must be changeable
+
+* Unset reference of a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
+*** is referenced by "unset" from a _single_ relation of a mapped transfer object type
+*** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has no input parameter
+*** has no output parameter
+** framework validates if the instance to update has valid type (pre condition)
+** transfer object relation must be changeable
+
+* Add all references to a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
+*** is referenced by "addAll" from a _many_ relation of a mapped transfer object type
+*** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has relation owned by target of the transfer object relation
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
+*** has no output parameter
+** framework validates if the instance to update has valid type (pre condition)
+** transfer object relation must be changeable
+
+* Remove all references from a referenced instance from a given mapped transfer object
+** *representation in model*: a bound operation with relation which
+*** is referenced by "removeAll" from a _many_ relation of a mapped transfer object type
+*** is bound to owner of the transfer object relation or one of its supertype (target of relation must be a mapped transfer object type)
+*** has relation owned by target of the transfer object relation
+*** has input parameter named _input_
+**** cardinality: 1..1
+**** type: kind of referenced mapped transfer object type
+*** has no output parameter
+** framework validates if the instance to update has valid type (pre condition)
+** transfer object relation must be changeable
+
+Cascade create/update
+^^^^^^^^^^^^^^^^^^^^^
+
+The following flags in transfer object relations are controlling cascade behaviour. They can be used only in embedded relations.
+
+* *createableElement*: create embedded instance if it is not existing yet
+* *updateableElement*: update embedded instances
+* *deleteableElement*: delete embedded instances
+
 Actions
 ~~~~~~~
 
