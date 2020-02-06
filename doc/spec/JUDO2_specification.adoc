@@ -131,7 +131,7 @@ In principle a model transformation may have many inputs and outputs of various 
 [plantuml]
 ----
 @startuml
-skinparam linetype ortho 
+skinparam linetype ortho
 
 rectangle "Language definition model (M3)" as mmmodel
 rectangle "Input language\nmodel (M2)" as inputmmodel
@@ -154,7 +154,7 @@ outputmodel -[dashed]up-> "instance of" outputmmodel
 inputmmodel -right-> engine
 engine -right-> outputmmodel
 
-inputmodel -right-> transformation 
+inputmodel -right-> transformation
 transformation -right-> outputmodel
 
 @enduml
@@ -595,7 +595,7 @@ together {
     object ": BooleanType" as Boolean {
         name = "Boolean"
     }
-    
+
     class BooleanType
 }
 
@@ -716,7 +716,7 @@ together {
         name = "Date"
 
     }
-    
+
     class DateType
 }
 
@@ -763,7 +763,7 @@ together {
         name = "Timestamp"
         base unit = SECOND
     }
-    
+
     class TimestampType {
         base unit : BaseUnit
     }
@@ -791,7 +791,7 @@ Primitive <|-- TimestampType
 
 A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
 
-Timestamp always has a IANA timezone information. 
+Timestamp always has a IANA timezone information.
 
 The supported operations of timestamp are the following:
 
@@ -839,7 +839,7 @@ together {
         name = "Binary"
         MIME type = "application/octet-stream"
     }
-    
+
     class MediaType {
         MIME type
     }
@@ -877,7 +877,7 @@ together {
         namespace = TBD
         element = TBD
     }
-    
+
     class XMLType {
         namespace
         element
@@ -901,7 +901,7 @@ Validation of an XML document against an XML schema performed during attribute s
 
 The system provides mechanisms for constructing and selecting nodes or node-sets in an XML document.
 
-XML has two mandatory attributes. The targetNamespace attribute defines the namespace that this schema is intended to validate. The xmlElement attribute defines the element name which is the type of the topmost element of the stored XML value. 
+XML has two mandatory attributes. The targetNamespace attribute defines the namespace that this schema is intended to validate. The xmlElement attribute defines the element name which is the type of the topmost element of the stored XML value.
 
 [options="header"]
 |======================================================================
@@ -956,7 +956,7 @@ together {
         name = "Hash"
 
     }
-    
+
     class HashType
 }
 
@@ -1096,7 +1096,7 @@ If an attribute is an identifier, it is ensured that all values in that attribut
 
 Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
-// Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters. 
+// Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters.
 
 // Visibility?
 
@@ -1310,13 +1310,13 @@ The getter accessor of a property calculates the value of the property using an 
 
 The setter accessor of a property designates an attribute or an association using a selector expression. Once a read-write property is set in runtime, the member selected by the expression will store the actual value. Note that the member selected by the expression can be a read-write property as well.
 
-Circular dependency in accessor expression is not allowed. 
+Circular dependency in accessor expression is not allowed.
 
 ===== Data property
 
 Data property is a property that has an associated primitive data type or with other words, the data property is a typed element.
 
-The getter accessor of a data property calculates the value of the property using a data expression. The result of the data expression must be the same data type that the property has.  
+The getter accessor of a data property calculates the value of the property using a data expression. The result of the data expression must be the same data type that the property has.
 
 The setter accessor designates an other attribute using an attribute selector expression. The type of the attribute selected by the attribute selector expression must be the same type that the property has.
 
@@ -1324,7 +1324,7 @@ The setter accessor designates an other attribute using an attribute selector ex
 
 Navigation property is a property that works as an unidirectional association.
 
-The getter accessor of a navigation property calculates the value of the property using a reference expression. The reference expression must return the same type of entity or entity list that the property refers to.  
+The getter accessor of a navigation property calculates the value of the property using a reference expression. The reference expression must return the same type of entity or entity list that the property refers to.
 
 The setter accessor designates an association using a reference selector expression. The referred entity of the association selected by the reference selector expression must be the same entity that the property refers to.
 
@@ -1429,7 +1429,7 @@ The names of the transfer objects in the whole model should be unique in case-in
 
 Filter is a boolean expression. The filter expression is taken into account only for mapped transfer objects.
 
-Mapped transfer objects can be constructed only for entities for which the filter expression is evaluated to true. 
+Mapped transfer objects can be constructed only for entities for which the filter expression is evaluated to true.
 
 [TIP]
 ====
@@ -1625,13 +1625,13 @@ Numerikus kifejezésekben
 
      NULL ( + | - | * | / ) 2 => NULL
 
-Változók esetében a változó deklarációban lehet jelölni, hogy a változó 
+Változók esetében a változó deklarációban lehet jelölni, hogy a változó
 vehet-e fel NULL értéket
 
      var a integer not NULL
 
-Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik 
-ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű 
+Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik
+ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű
 hiba történik.
 
 String összehasonlítás:
@@ -1674,14 +1674,14 @@ Referencia set:
 
 List:
 
-     ha a list-ben van NULL érték, akkor a statisztikai függvények (sum, 
+     ha a list-ben van NULL érték, akkor a statisztikai függvények (sum,
 avg,min, max) a NULL értékeket kihagyják.
 
 A NULL-t a nyelvben UNDEFINED-nak nevezzük.
 
 Rendezéskor a NULL +végtelen???
 
-a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
+a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE)
 ////
 
 Persistence
@@ -1930,7 +1930,7 @@ A block is surrounded by curly braces and optionally has a label.
 *Syntax:*
 
 ----
-{   [ <label> | ]
+{   [ "<label>" | ]
     <list of statements>
 }
 ----
@@ -1938,14 +1938,14 @@ A block is surrounded by curly braces and optionally has a label.
 *Examples:*
 
 ----
-{ My first block |
-    var integer max = 10
-    var model::types::integer min = 10 * max
-    
-    { My second block | }
-    
-    { max = 20
-      min = max
+{ "My first block" |
+    var model::types::Integer max := 10
+    var model::types::Integer min := 10 * max
+
+    { "My second block" | }
+
+    { max := 20
+      min := max
     }
 }
 ----
@@ -1954,12 +1954,14 @@ A block is surrounded by curly braces and optionally has a label.
 Comments
 ^^^^^^^^
 
-Comments may be inserted by the use of the // characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+Comments may be inserted by the use of the `//` characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+
+Multiple lines can be commented using the `/*` and `*/` characters. All code is ignored between these characters.
 
 Variable Declaration
 ^^^^^^^^^^^^^^^^^^^^
 
-The variable needs to be declared with the keyword var, which stands for ‘variable’.
+The variable needs to be declared with the keyword `var`, which stands for ‘variable’.
 
 The type of the variable must be explicitly declared. The type can be the following:
 
@@ -1978,7 +1980,7 @@ Variables declared outside of an expression using the var keyword are accessible
 *Syntax:*
 
 ----
-var <type> <local variable> [ = <expression> ]
+var <type> <local variable> [ := <expression> ]
 ----
 
 *Examples:*
@@ -1986,8 +1988,8 @@ var <type> <local variable> [ = <expression> ]
 ----
 var integer max
 var model::types::integer min := 10 * max
-var model::entites::Product product
-var model::entites::Product[] products := model::entites::Product
+var model::entities::Product product
+var model::entities::Product[] products := model::entites::Product
 ----
 
 Assignments
@@ -2003,7 +2005,7 @@ In case of transfer object reference set the assignment copies the right hand si
 
 ----
 min := 10 * max
-products := model::entites::Product
+products := model::entities::Product
 ----
 
 Control structures
@@ -2022,7 +2024,7 @@ The `else` statement always belongs to the closest `if` statement.
 *Syntax:*
 
 ----
-if (<booolean expression>) <statement> [ else <statement> ]
+if (<boolean expression>) <statement> [ else <statement> ]
 ----
 
 *Examples:*
@@ -2066,10 +2068,19 @@ while (<boolean expression>) <statement>
 
 ----
 while (i < 10) {
-  doSideEffect()
   i := i + 1
 }
 ----
+
+////
+ NOT YET SUPPORTED:
+ ----
+ while (i < 10) {
+   doSideEffect()
+   i := i + 1
+ }
+ ----
+////
 
 ===== Return statement
 
@@ -2094,7 +2105,7 @@ return <expression>
 *Examples:*
 
 ----
-var model::entites::Product[] products := model::entites::Product
+var model::entities::Product[] products := model::entities::Product
 return products
 ----
 
@@ -2112,18 +2123,16 @@ new <type> [<list of member values>]
 *Examples:*
 
 ----
-var person := new Person [name := "John Doe", age := 20]
-
-onObject.testOperation (new Person [name := "John Doe", age := 20])
+var model::entities::Person := new model::entities::Person(name := "John Doe", age := 20)
 ----
+// NOT YET SUPPORTED: onObject.testOperation (new Person [name := "John Doe", age := 20])
 
 If the new transfer object has only one member the name of the member can be omitted:
 
 ----
-var integerWrapper := new IntegerWrapper [20]
-
-onObject.otherTestOperation (new IntegerWrapper [20])
+var IntegerWrapper integerWrapper := new IntegerWrapper(20)
 ----
+// NOT YET SUPPORTED: onObject.otherTestOperation (new IntegerWrapper [20])
 
 ===== Delete instance statement
 
@@ -2138,7 +2147,7 @@ delete <reference expression>
 ----
 delete person
 delete persons
-delele model::entites::Product
+delete model::entities::Product
 ----
 
 ===== Writing object member statement
