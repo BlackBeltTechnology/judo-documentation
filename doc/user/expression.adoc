@@ -1,0 +1,353 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:experimental:
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+JUDO2 User Guide
+================
+
+Data type
+~~~~~~~~~
+
+Data type defines how the designer intends to use the data. Data types are atomic and are called primitives.
+
+List of primitives:
+
+* String
+* Numeric
+* Measured numeric
+* Boolean
+* Enumeration
+* Date
+* Timestamp
+
+Operations on primitives are provided by JUDO (e.g. addition of numeric values, concatenating two texts).
+
+An attribute of a class always has data type. For example a pencil has a color attribute with String data type.
+
+Constants are notation for representing a fixed value. Where it is desired to override the precedence conventions, or even simply to emphasize them, parentheses `( )` can indicate an alternate order or reinforce the default order to avoid confusion.
+
+String
+++++++
+
+String represents a text. String constants are delimited by single or double quotes. For example `"apple"` or `'pear'`.
+
+The supported operations of string are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation |Result  |Meaning |Example
+|`=`       |Boolean |Case-sensitive comparison. |
+* `"apple" = "apple"` is `true`
+* `"Apple" = "apple"` is `false`
+|`<`, `>`  |Boolean |Case-insensitive ordering. |
+* `"apple" < "pear"` is `true`
+* `"Apple" > "plum"` is `false`
+|concat    |String  |Concatenates two strings into a single string result. |
+* `"apple" + "tree"` is `"appletree"`
+|length    |Numeric |Returns the length of the string in characters. |
+`'apple'!length()` is `5`
+|first     |String  |Returns the first n characters of the original string, or the original string if its size is less than n. |
+`'apple'!first(2)` is `'ap'`
+|last      |String  |Returns the last n characters of the original string, or the original string if its size is less than n. |
+`'apple'!last(1)'` is `'e'`
+|position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
+`'apple'!position('p')` is `1`
+|lower     |String  |Returns the original string with all alphabetic characters in lowercase. |
+`'ApPlE'!lower()` is `'apple'`
+|upper     |String  |Returns the original string with all alphabetic characters in uppercase. |
+`'ApPlE'!upper()` is `'APPLE'`
+|match     |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
+`'apple'!matches('%pl%')` is `true`
+|replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
+`'apple'!replace('le', 'endix')` is `'appendix'`
+|trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
+`'   apple '!trim()` is `'apple'`
+|======================================================================
+
+Numeric
++++++++
+
+Numeric represents a numeric value. Numeric constants are represented by digits and at most a dot (`.`) symbol that cannot be the first nor the last character. For example `10` or `3.14`.
+
+Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
+Scale is the number of decimal digits that will be stored to the right of the decimal point (fraction). This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
+
+[NOTE]
+====
+Two numeric types are provided by default in JUDO. One is Integer with the scale of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
+====
+
+The supported operations of numeric are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation              |Result  |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
+* `-1 < 10` is `true`
+* `-1 > 0` is `false`
+* `1.00 = 1` is `true`
+* `0.9999 <> 1` is `true`
+* `10 >= 10` is `true`
+* `9 <= 8` is `false`
+|`+`, `-`, `*`, `/`     |Numeric |Arithmetic operations. |
+* `1 + 2` is `3`
+* `2 - 3` is `-1`
+* `2 * 2 * 3.14` is `12.56`
+* `9 / 2` is `4.5`
+|`mod`, `div`           |Numeric |Integer arithmetic operations, scale of both arguments must be 0. |
+* `9 mod 2` is `1`
+* `9 div 2` is `4`
+|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
+* `1.23!round()` is `1`
+* `7.89!round()` is `8`
+* `2.50!round()` is `3`
+* `-2.5!round()` is `-3`
+* `-1.23!round()` is `-1`
+* `-7.89!round()` is `-8`
+* `5!round()` is not valid
+|`-`                   |Numeric |Opposite of a given value.|
+`5 + -5` is `0`
+|======================================================================
+
+Measured numeric
+++++++++++++++++
+
+Measured numeric is a numeric value expressed in a given measure unit. Measured numeric constants has a unit symbol postfix. For example `5 kg`, `2.54 cm` or `0.002 l`.
+
+The supported operations of measured numeric are the same as numeric. For example:
+
+* `5 [km] = 5000 [m]` is `true`
+* `10 [kg] + 30 [dkg] < 10300 [g]` is `false`
+* `10 [dm³] = 10 [l]` is `true`
+
+Measure unit conversions are handled automatically by JUDO. Result value is converted on assignment to the unit of the target (e.g. attribute). For example:
+
+* `1 [kg] + 50 [dkg]` is `1.5 [kg]` if unit of assignment target is `kg`
+* `180 [km] / 2 [h]` is `25 [m/s]` if unit of assignment target is `m/s`
+
+Boolean
++++++++
+
+Boolean represents a logical value: `true` or `false`.
+
+The supported operations of Boolean are the following:
+
+[options="header"]
+|========================================
+|Keyword   |Meaning
+|`not`     |logical negation
+|`and`     |logical and
+|`or`      |inclusive logical or
+|`xor`     |exclusive logical or
+|`implies` |logical material implication
+|========================================
+
+// ? operator should be in expression
+
+// IN operator should be in expression
+
+JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
+
+[options="header"]
+|=============================================================================================
+|`p`            |`q`            |`p or_q`       |`p and q`      |`p xor q`      |`p implies q`
+|`true`	        |`true`	        |`true` 	    |`true`	        |`false`        |true
+|`true`	        |`false`	    |`true`         |`false`	    |`true`         |false
+|`true`	        |`undefined`	|`true`	        |`undefined`	|`undefined`    |undefined
+|`false`	    |`true`	        |`true`	        |`false`	    |`true`         |true
+|`false`	    |`false`	    |`false`	    |`false`	    |`false`        |true
+|`false`	    |`undefined`	|`undefined`	|`false`	    |`undefined`    |true
+|`undefined`	|`true`	        |`true`	        |`undefined`	|`undefined`    |true
+|`undefined`	|`false`	    |`undefined`	|`false`	    |`undefined`    |undefined
+|`undefined`	|`undefined`	|`undefined`	|`undefined`	|`undefined`    |undefined
+|=============================================================================================
+
+[options="header"]
+|=====================
+|`p`          |`not p`
+|`true`       |`false`
+|`false`      |`true`
+|`undefined`  |`undefined`
+|=====================
+
+Enumeration (EnumerationType)
++++++++++++++++++++++++++++++
+
+.Enumeration type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+abstract class NamedElement
+class EnumerationType
+class EnumerationMember {
+    ordinal
+}
+
+NamedElement <|-- EnumerationMember
+Primitive <|-- EnumerationType
+
+EnumerationType *-right- "*" EnumerationMember
+
+@enduml
+----
+
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal).
+
+Enumeration members must have exactly one container enumeration.
+
+Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
+
+The numeric parts of the enumeration members within an enumeration must be unique.
+
+The names of the enumeration members within an enumeration must be unique in case-insensitive manner.
+
+An enumeration must have at least one enumeration member.
+
+An enumeration should have at least two enumeration members.
+
+The supported operations of enumeration are the following:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|=, <>                  |Comparison. Two different enumerations are not comparable. Enumeration members are unordered.
+|======================================================================
+
+[NOTE]
+====
+Enumeration has no default instance in JUDO.
+====
+
+Date (DateType)
++++++++++++++++
+
+.Date type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": DateType" as Date {
+        name = "Date"
+
+    }
+    
+    class DateType
+}
+
+Primitive <|-- DateType
+
+@enduml
+----
+
+DateType represents calendar dates with no time nor timezone information.
+
+The supported operations of date are the following:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|<, >, =, <>, <=, >=    |Comparison.
+|+                      |Adds n days to the original date where n must be a day architecture unit.
+|-                      |Subtracts n days from the original date where n must be a day architecture unit.
+|Difference             |Returns the difference between a date and another date expressed in day architecture unit.
+|======================================================================
+
+[NOTE]
+====
+DateType has one default instance in JUDO called Date.
+====
+
+[TIP]
+====
+timer is a type, meaybe a timestamp?
+====
+
+Timestamp (TimestampType)
++++++++++++++++++++++++++
+
+.Timestamp type
+[plantuml]
+----
+@startuml
+
+abstract class Primitive
+
+together {
+    object ": TimestampType" as Date {
+        name = "Timestamp"
+        base unit = SECOND
+    }
+    
+    class TimestampType {
+        base unit : BaseUnit
+    }
+}
+
+enum BaseUnit {
+    YEAR
+    MONTH
+    DAY
+    HOUR
+    MINUTE
+    SECOND
+    MILLISECOND
+    NANOSECOND
+}
+
+Primitive <|-- TimestampType
+
+@enduml
+----
+
+
+// A timestamp with day base unit is the same as Date type above?
+// Is timestamp an interval expressed in base unit? e.g. date is an interval between now and year 0.
+
+A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
+
+Timestamp always has a IANA timezone information. 
+
+The supported operations of timestamp are the following:
+
+[options="header"]
+|======================================================================
+|Operation              |Meaning
+|<, >, =, <>, <=, >=    |Comparison.
+|+                      |Adds duration to the original timestamp where duration must be a number expressed in base unit.
+|-                      |Subtracts duration from the original timestamp where duration must be a number expressed in base unit.
+|Difference             |Returns the difference between a timestamp and an other timestamp expressed in the defined base unit.
+|======================================================================
+
+The possible base units are the following:
+
+[options="header"]
+|================
+|Base unit
+|year
+|month
+|day
+|hour
+|minute
+|second
+|millisecond
+|nanosecond
+|================
+
+[NOTE]
+====
+TimestampType has one default instance in JUDO called Timestamp (based on second).
+====
