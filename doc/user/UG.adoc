@@ -253,13 +253,6 @@ Installation
 Modeling
 --------
 
-Model vs View
-~~~~~~~~~~~~~
-
-It is important to distinguish between the model of a system and the set of diagrams of a system. A diagram is not a model. A diagram is a partial graphic representation of a system's model. A model can be represented in one or more diagrams with different aspects. For example, a diagram can focus on class hierarchical structure while another diagram can focus on interaction between objects. Diagrams consists of view elements, which are visual representations of a model element. The set of diagrams need not completely cover the model and deleting a diagram does not change the model. 
-
-A model element may have multiple corresponding view elements. A model element has its own data such as name, type, etc. A view element just renders the corresponding model element in a diagram. Model elements may be represented multiple times in a diagram in the form of different view elements. If the name of a model element changed, all corresponding view elements reflect the changes in their diagrams.
-
 Workspace
 ~~~~~~~~~
 
@@ -293,6 +286,18 @@ Once you start JUDO Designer, the main window appears. The main window contains
 
 * The Console view for run-time error messages and logs.
 
+* The Work Area which is the editing area.
+
+Model Explorer
+^^^^^^^^^^^^^^
+
+The Model Explorer is usually located on the top left hand side of the main window and shows the all the diagrams, classes, data types and other elements that build up your model. The Model Explorer allows you to have a quick overview of the elements composing your model. The Model Explorer also gives you a quick way to switch between the different diagrams in your model and inserting elements from your model into the current diagram.
+
+Work Area
+^^^^^^^^^
+
+The Work Area is the editing area in JUDO Designer and is where the real action takes place. You use the Work Area to edit and view the diagrams in your model. The Work Area shows the currently active diagram. 
+
 Managing Project
 ~~~~~~~~~~~~~~~~
 
@@ -315,15 +320,6 @@ To create a new modeling project,
 +
 . Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling. 
 
-
-Open Project
-^^^^^^^^^^^^
-
-If you have model files (.mdj), you can open it in StarUML. To open a model file, press Ctrl+O or select File | Open... and then select a file in Open Dialog.
-
-Open StarUML V1 File
-If you have StarUML V1 model files (.uml), you can import by selecting File | Import | StarUML 1 File (.uml)....
-
 Save Project
 ^^^^^^^^^^^^
 
@@ -334,47 +330,146 @@ If you want to save all open projects, press kbd:[Shift+Ctrl+S] or select menu:F
 Close Project
 ^^^^^^^^^^^^^
 
-To close working project, select File | Close. If you didn't saved the project, you will be asked to save or not.
+When a project is closed, it cannot be changed in the JUDO Designer and its views do not appear, but they do still reside in the workspace.
+
+To close a project:
+
+. Select the project in the Model Explorer.
++
+. Click "Close Project" on the pop-up menu.
+
+Open Project
+^^^^^^^^^^^^
+
+. Select the project in the Model Explorer.
++
+. Click "Open Project" on the pop-up menu.
+
+Other actions on a project
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+As for any other kind of project in Eclipse, the following actions exist on a JUDO Designer project:
+
+* Delete
+* Rename
+* Export
+* Import
+
+Managing applications
+~~~~~~~~~~~~~~~~~~~~~
+
+Start application
+^^^^^^^^^^^^^^^^^
+
+Stop application
+^^^^^^^^^^^^^^^^
+
+Restart application
+^^^^^^^^^^^^^^^^^^^
+
+Clean application
+^^^^^^^^^^^^^^^^^
+
+Editing diagram
+~~~~~~~~~~~~~~~
+
+The EntityType diagram is used to describe the structure of the system by showing the entities, the transfer objects, the access points, their attributes, their operations and their relationships.
+
+It is important to distinguish between the model of a system and the set of diagrams of a system. A diagram is not a model. A diagram is a partial graphic representation of a system's model. A model can be represented in one or more diagrams with different aspects. For example, a diagram can focus on class hierarchical structure while another diagram can focus on interaction between objects. Diagrams consists of view elements, which are visual representations of a model element. The set of diagrams need not completely cover the model and deleting a diagram does not change the model. 
+
+A model element may have multiple corresponding view elements. A model element has its own data such as name, type, etc. A view element just renders the corresponding model element in a diagram. Model elements may be represented multiple times in a diagram in the form of different view elements. If the name of a model element changed, all corresponding view elements reflect the changes in their diagrams.
+
+Create diagram
+^^^^^^^^^^^^^^
+
+To create a new diagram:
+
+. Left click on a package or the model in the Model Explorer where a new diagram to be contained as a child.
++
+. Select the menu:New Representation[new EntityType Diagram]. This will open the "New EntityType Diagram" dilaog window.
++
+. Enter the name of the new diagram, and press btn:[OK]. A new empty diagram shall be opened.
+
+
+Select Model | Add Diagram | [DiagramType] in Menu Bar or select Add Diagram | [DiagramType] in Context Menu.
+Delete Diagram
+To delete a Diagram:
+Select a Diagram to delete in Explorer.
+Press Ctrl+Delete or select Edit | Delete from Model in Menu Bar or Delete from Model in Context Menu.
+Open Diagram
+To open a diagram, double-click a diagram in Explorer.
+Close Diagram
+To close a diagram, click the close icon (x mark) of a diagram in Working Diagrams or press F4 or select View | Close Diagram in Menu Bar.
+To close other diagram except a active diagram, press Ctrl+F4 or select View | Close Other Diagrams in Menu Bar.
+To close all diagrams, press Shift+F4 or select View | Close All Diagrams in Menu Bar.
+Change Active Diagram
+To change active diagram, select a diagram in Working Diagram.
+To activate the next diagram, press Ctrl+Shift+] or select View | Next Diagram.
+To activate the previous diagram, press Ctrl+Shift+[ or select View | Previous Diagram.
+
+Managing elements
+~~~~~~~~~~~~~~~~~
+
+In the JUDO model everything (packages, entities, transfer objects, attributes, relationships etc.) is called an element. Elements must have a name. The name is used for identification of the element within its container. Elements (except model) must have exactly one container.
+
+The rules for the name of a named element are the following:
+
+* Names are case-sensitive.
+
+* A name can be an unlimited-length sequence of uppercase and lowercase english letters (A-Z, a-z), digits (0-9) and underscore characters (_).
+
+* A name shall have at least one character.
+
+* The first character of a name shall be a letter or the underscore character.
+
+* The last character of a name can not be the underscore character.
+
+* Two subsequent underscore characters are not allowed in name.
+
+* Name of named elements must be unique within their container in a case-insensitive manner.
+
+The EntityType diagram is an unsynchronized diagram which means that the user has to add existing elements manually on the diagram to see them.
+
+
+Create element
+^^^^^^^^^^^^^^
+
+It is possible to create an element by selecting the type creation tool from the palette and then clicking on the diagram or an element.
+
+A diagram is associated to a package and when the user clicks on the diagram background the element is created under the corresponding package in the model. If the user selects a container, the element will be created under the corresponding element in the model.
+
+Delete element
+^^^^^^^^^^^^^^
+
+To delete an element from the model:
+
+. Select the element by clicking on it in the diagram
++
+. Press the kbd:[Del] or kbd:[Ctrl + D] and the element disappears from the diagram and is deleted from the model.
+
+An alternaitve solution to delete an element
+
+. Select the element by clicking on it in the diagram
++
+. Right click to show the pop-up context menu
++
+. Select menu:Edit[Delete from Model]
+
+Remove element from diagram
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To remove an element only from the diagram:
+
+
+
+The user can also delete an element (see Diagram editor/Editor tab-bar/Delete element/from model).
+Hitting DEL on the keyboard will delete the selected model element and reset all the cross references to it. If you want to remove an element from 
+a given diagram without actually deleting the element, you can either use the Remove tool which is available in the palette or the Delete from Diagram 
+contextual action available with a right click.
 
 
 
 
-
-The Workbench's main menu bar usually contains the File, Edit, Navigate, Project, Window, Help top-level menus. Other top-level menus that are in between the Edit and Project menu are typically context specific, based on the current active perspective, front most editor (whether active or not), and active view..
-
-In the File menu you will find a New submenu, which contains menu items for Project, Folder, and File creation. The File menu also contains menu items for Import and Export, which are used to import files into the Workbench, and export them out again. In the Edit menu, you will find familiar commands like Cut, Copy, Paste, and Delete. These commands are known as global commands, and target the active part. In other words, if the Delete command is invoked with the Navigator active, the actual implementation is performed by the Navigator. In the Project menu, you will find project related commands such as Open project, Close project and Rebuild project are available. In the Run menu, you will find commands related to running and debugging application code, and launching external tools such Ant scripts. In the Window menu, you will find the Open Perspective submenu to open different perspectives to suit to needs of your development tasks. You will find perspective layout management menu items. You will also find the Show View submenu to add views to the current Workbench window. In addition, you will find the Preferences menu item, which is used to modify the functional preferences of the Workbench.
-
-As a plug-in developer, you can contribute new views, editors, wizards, menu, and tool items to the platform. These contributions are defined using XML, and once registered, integrate seamlessly with the components which already exist in the platform.
-
-
-The Modeling perspective provides the following views by default: 
-
-
-All actions in Umbrello UML Modeller are accessible via the menu and the toolbars, but Umbrello UML Modeller also makes extensive use of right mouse button context menus. You can right mouse button click on almost any element in Umbrello UML Modeller's work area or tree view to get a menu with the most useful functions that can be applied to the particular element you are working on. Some users find this a little confusing at the beginning because they are more used to working with the menu or tool bars, but once you get used to right clicking it will greatly speed up your work.
-
-Umbrello UML Modeller's main window is divided in three areas that will help you keep an overview of your entire system and access the different diagrams quickly while working on your model.
-
-These areas are called:
-
-Tree View
-
-Work Area
-
-Documentation and Command history Window
-
-Umbrello UML Modeller's User Interface
-Umbrello UML Modeller's User Interface
-
-Tree View
-The Tree View is usually located on the top left hand side of the window and shows the all the diagrams, classes, actors and use cases that build up your model. The Tree View allows you to have a quick overview of the elements composing your model. The Tree View also gives you a quick way to switch between the different diagrams in your model and inserting elements from your model into the current diagram.
-
-If you are working on a model with more than just a few classes and diagrams, the Tree View may help you stay on top of things by organizing your model elements in folders. You can create folders by selecting the appropriate option from the context menu (right mouse button click on one of the folders in the tree view) and you can organize your elements by moving them to the appropriate folder (drag and drop)
-
-Documentation and Command History Window
-The Documentation and Command history Window is the small window located on the left bottom of Umbrello UML Modeller, and it gives you a quick preview of the documentation for the currently selected item and the command history of your work session. The Documentation Window is rather small because it is intended to allow you just a quick pick into the element's documentation and the overview of the command history while taking as little screen space as possible. If you need to view the documentation in more detail you can always open the item's properties.
-
-Work Area
-The Work Area is the main window in Umbrello UML Modeller and is where the real action takes place. You use the Work Area to edit and view the diagrams in your model. The Work Area shows the currently active diagram. Currently only one diagram can be shown on the Work Area at any time.
 
 
 
