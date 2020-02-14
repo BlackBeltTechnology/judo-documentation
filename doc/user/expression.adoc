@@ -61,11 +61,11 @@ The supported operations of string are the following:
 `'apple'!last(1)'` is `'e'`
 |position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
 `'apple'!position('p')` is `1`
-|lower     |String  |Returns the original string with all alphabetic characters in lowercase. |
-`'ApPlE'!lower()` is `'apple'`
-|upper     |String  |Returns the original string with all alphabetic characters in uppercase. |
-`'ApPlE'!upper()` is `'APPLE'`
-|match     |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
+|lowerCase |String  |Returns the original string with all alphabetic characters in lowercase. |
+`'ApPlE'!lowerCase()` is `'apple'`
+|upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
+`'ApPlE'!upperCase()` is `'APPLE'`
+|matches   |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
 `'apple'!matches('%pl%')` is `true`
 |replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
 `'apple'!replace('le', 'endix')` is `'appendix'`
@@ -159,7 +159,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 
 [options="header"]
 |=============================================================================================
-|`p`            |`q`            |`p or_q`       |`p and q`      |`p xor q`      |`p implies q`
+|`p`            |`q`            |`p or q`       |`p and q`      |`p xor q`      |`p implies q`
 |`true`	        |`true`	        |`true` 	    |`true`	        |`false`        |true
 |`true`	        |`false`	    |`true`         |`false`	    |`true`         |false
 |`true`	        |`undefined`	|`true`	        |`undefined`	|`undefined`    |undefined
