@@ -51,7 +51,7 @@ The supported operations of string are the following:
 |`<`, `>`  |Boolean |Case-insensitive ordering. |
 * `"apple" < "pear"` is `true`
 * `"Apple" > "plum"` is `false`
-|concat    |String  |Concatenates two strings into a single string result. |
+|`+`       |String  |Concatenates two strings into a single string result. |
 * `"apple" + "tree"` is `"appletree"`
 |length    |Numeric |Returns the length of the string in characters. |
 `'apple'!length()` is `5`
@@ -102,7 +102,7 @@ The supported operations of numeric are the following:
 * `1 + 2` is `3`
 * `2 - 3` is `-1`
 * `2 * 2 * 3.14` is `12.56`
-* `9 / 2` is `4.5`
+* `9.0 / 2` is `4.5`
 |`mod`, `div`           |Numeric |Integer arithmetic operations, scale of both arguments must be 0. |
 * `9 mod 2` is `1`
 * `9 div 2` is `4`
@@ -179,175 +179,69 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 |`undefined`  |`undefined`
 |=====================
 
-Enumeration (EnumerationType)
-+++++++++++++++++++++++++++++
+Enumeration
++++++++++++
 
-.Enumeration type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-abstract class NamedElement
-class EnumerationType
-class EnumerationMember {
-    ordinal
-}
-
-NamedElement <|-- EnumerationMember
-Primitive <|-- EnumerationType
-
-EnumerationType *-right- "*" EnumerationMember
-
-@enduml
-----
-
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal).
-
-Enumeration members must have exactly one container enumeration.
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with fully qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
 
 Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
 
-The numeric parts of the enumeration members within an enumeration must be unique.
+The numeric parts of the enumeration members within an enumeration must be unique. The names of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
 
-The names of the enumeration members within an enumeration must be unique in case-insensitive manner.
-
-An enumeration must have at least one enumeration member.
-
-An enumeration should have at least two enumeration members.
+An enumeration must have at least one enumeration member. An enumeration should have at least two enumeration members.
 
 The supported operations of enumeration are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|=, <>                  |Comparison. Two different enumerations are not comparable. Enumeration members are unordered.
+|Operation              |Result  |Meaning |Example
+|`=`, `<>`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
+
+* `example::Title#MRS = example::Title#MS` is `false`
+* `example::Title#MR <> `example::Title#MRS` is `true`
+* `example::Title#MR = example::Color#RED` is not valid
 |======================================================================
 
 [NOTE]
 ====
-Enumeration has no default instance in JUDO.
+Persistent enumeration members are stored as numbers (ordinal), literals are resolved based on current model by JUDO runtime.
 ====
 
-Date (DateType)
-+++++++++++++++
+[WARNING]
+====
+Enumeration literals are not resolved yet by exposed services, they are represented with their ordinal values on REST interfaces.
+====
 
-.Date type
-[plantuml]
-----
-@startuml
+Date
+++++
 
-abstract class Primitive
-
-together {
-    object ": DateType" as Date {
-        name = "Date"
-
-    }
-    
-    class DateType
-}
-
-Primitive <|-- DateType
-
-@enduml
-----
-
-DateType represents calendar dates with no time nor timezone information.
+DateType is a calendar date with no time nor timezone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
 
 The supported operations of date are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
-|+                      |Adds n days to the original date where n must be a day architecture unit.
-|-                      |Subtracts n days from the original date where n must be a day architecture unit.
-|Difference             |Returns the difference between a date and another date expressed in day architecture unit.
+|Operation                          |Result  |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
+|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
+|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
+|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
 |======================================================================
 
-[NOTE]
-====
-DateType has one default instance in JUDO called Date.
-====
+Timestamp
++++++++++
 
-[TIP]
-====
-timer is a type, meaybe a timestamp?
-====
+Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick (```) and formatted using ISO-8601 standard, for example `+`2020-02-18T10:11:12Z+``.
 
-Timestamp (TimestampType)
-+++++++++++++++++++++++++
-
-.Timestamp type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-
-together {
-    object ": TimestampType" as Date {
-        name = "Timestamp"
-        base unit = SECOND
-    }
-    
-    class TimestampType {
-        base unit : BaseUnit
-    }
-}
-
-enum BaseUnit {
-    YEAR
-    MONTH
-    DAY
-    HOUR
-    MINUTE
-    SECOND
-    MILLISECOND
-    NANOSECOND
-}
-
-Primitive <|-- TimestampType
-
-@enduml
-----
-
-
-// A timestamp with day base unit is the same as Date type above?
-// Is timestamp an interval expressed in base unit? e.g. date is an interval between now and year 0.
-
-A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
-
-Timestamp always has a IANA timezone information. 
+Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
 
 The supported operations of timestamp are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
-|+                      |Adds duration to the original timestamp where duration must be a number expressed in base unit.
-|-                      |Subtracts duration from the original timestamp where duration must be a number expressed in base unit.
-|Difference             |Returns the difference between a timestamp and an other timestamp expressed in the defined base unit.
+|Operation                          |Result    |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean   |Comparison. |
+|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
+|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
+|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
-
-The possible base units are the following:
-
-[options="header"]
-|================
-|Base unit
-|year
-|month
-|day
-|hour
-|minute
-|second
-|millisecond
-|nanosecond
-|================
-
-[NOTE]
-====
-TimestampType has one default instance in JUDO called Timestamp (based on second).
-====
