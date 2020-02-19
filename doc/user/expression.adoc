@@ -223,9 +223,9 @@ The supported operations of date are the following:
 |======================================================================
 |Operation                          |Result  |Meaning |Example
 |`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
-|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
-|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
-|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
+//|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
+//|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
+//|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
 |======================================================================
 
 Timestamp
@@ -241,7 +241,7 @@ The supported operations of timestamp are the following:
 |======================================================================
 |Operation                          |Result    |Meaning |Example
 |`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean   |Comparison. |
-|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
-|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
-|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
+//|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
+//|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
+//|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
