@@ -21,8 +21,8 @@ Abstract element;; Abstract elements are not allowed to be instantiated directly
 --
 ////
 
-JUDO2 User Guide
-================
+JUDO User Guide
+===============
 
 Preface
 -------
@@ -121,7 +121,7 @@ The JUDO development environment enables IT professionals to focus exclusively o
 * software architects can modify the software architecture or replace 3rd party components without changing business logic.
 
 
-Conceptual model
+Conceptual Model
 ----------------
 
 Before beginning with the JUDO framework, one must understand the basics of the object-oriented paradigm. Following object-oriented concepts are required to begin with JUDO.
@@ -254,7 +254,7 @@ Fruit <|-- Orange
 Installation
 ------------
 
-Model editing
+Model Editing
 -------------
 
 Workspace
@@ -371,21 +371,6 @@ As for any other kind of project in Eclipse, the following actions exist on a JU
 * Export
 * Import
 
-Managing applications
-~~~~~~~~~~~~~~~~~~~~~
-
-Start application
-^^^^^^^^^^^^^^^^^
-
-Stop application
-^^^^^^^^^^^^^^^^
-
-Restart application
-^^^^^^^^^^^^^^^^^^^
-
-Clean application
-^^^^^^^^^^^^^^^^^
-
 Editing diagram
 ~~~~~~~~~~~~~~~
 
@@ -434,8 +419,8 @@ To delete a diagram:
 . Select Delete in Context Menu.
 ****
 
-Managing elements
-~~~~~~~~~~~~~~~~~
+Editing elements
+~~~~~~~~~~~~~~~~
 
 The EntityType diagram is an unsynchronized diagram which means that the user has to add existing elements manually on the diagram to see them.
 
@@ -489,12 +474,29 @@ An alternaitve solution to delete an element only from the diagram:
 . Select menu:Edit[Delete from Diagram]
 ****
 
-JUDO Modeling Concepts
-----------------------
+
+Managing Applications
+---------------------
+
+Start application
+~~~~~~~~~~~~~~~~~
+
+Stop application
+~~~~~~~~~~~~~~~~
+
+Restart application
+~~~~~~~~~~~~~~~~~~~
+
+Clean application
+~~~~~~~~~~~~~~~~~
+
+
+Application Modeling
+--------------------
 
 This chapter gives an overview of the applications modeled in JUDO.
 
-An application modeled in JUDO has a two-layer logical structure by which modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
+An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
 
 Domain logic layer is the part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
 
@@ -510,7 +512,7 @@ Model element
 
 In an application model everything (packages, entities, transfer objects, attributes, relationships etc.) is called a model element or shortly element.
 
-Elements must have a name. The name is used for identification of the element within its container. Elements should have unique names within the enclosing package. Different types of elements are also not allowed to have the same name.
+Elements must have a name. The name is used for identification of the element within its container. Elements should have unique names within the enclosing container. Different types of elements in the same container are also not allowed to have the same name.
 
 The rules for the name of an element are the following:
 
@@ -533,9 +535,9 @@ Package
 
 Package is an element used to group together other elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model. If a package is removed from a model, so are all the elements owned by the package.
 
-Packages can be organized into a hierarchy. With other words, a package by itself could also be a member of other package.
+Packages can be organized into a hierarchy. With other words, a package by itself could also be a member of another package.
 
-An element also has a qualified name that allows it to be unambiguously identified within a hierarchy of nested packages. Qualified name is constructed from the names of the containing packages starting at the root of the hierarchy and ending with the name of the element itself.
+Each element has a qualified name that allows it to be unambiguously identified within the hierarchy of nested packages. Qualified name is constructed from the names of the containing packages starting at the root of the hierarchy and ending with the name of the element itself.
 
 The names in a qualified name are separated by “::”.
 
@@ -1019,10 +1021,28 @@ Update is allowed:: If update is allowed external clients are allowed to add alr
 
 Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association.
 
+
+[TIP]
+====
+To create a composition association directly:
+
+****
+. Click on the Composition association icon in the Palette
++
+. Click on the entity in the diagram which will be the container part.
++
+. Click on the entity in the diagram which will be contained part.
+****
+
+You can also directly create aggregation, derived association and derived aggregation using the Palette icons respectively.
+
+====
+
 ===== Bidirectional association main properties
 
-Main properties can be found on Main tab of the properties window. The Main tab of the bidirectional association falls into two identical panes. 
+Main properties can be found on Main tab of the properties window. The Main tab of the bidirectional association falls into an upper and a lower pane. The upper pane shows the properties of one end of the bidirectional association, the bottom pane shows the properties of the other end of the association.
 
+Because the lower and the upper parts are identical the properties are described only once.
 
 Name:: The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name.
 
@@ -1050,7 +1070,84 @@ Default expression:: currently not in use.
 
 Range expression:: currently not in use.
 
+Operation
+^^^^^^^^^
 
+An entity can also define behaviors called operations. The operation has a body, which is the piece of code (script) that is executed when the operation is invoked.
+
+When an operation is invoked, the caller may pass a value as a parameter. This value is referred to as input parameter. The input parameter can be a list or a single value. Input parameter is optional, an operation may contain no input parameters. An operation may have one input type at most. The type of the input parameter must be a class (entity or transfer object), no primitive datatype is allowed.
+
+The operation may return a computed value to its caller (its return value). This value is referred to as output. An operation may have one output type at most. The type of the output parameter must be a class (entity or transfer object), no primitive datatype is allowed.
+
+An operation may return different type of faults. The definition of faults is not implemented yet.
+
+An operation that has an output value is called a function.
+
+An operation that has no output value is called an action. 
+
+Operation overriding refers to a subclass redefining the implementation of a method of its superclass.
+
+// TODO: operation override is ok, but operation input and output may change according to inheritance hierarchy
+
+Operation overloading (defining different input types for operations having the same name) is not allowed.
+
+To create an action:
+
+****
+. Click on the Action icon in the Palette
++
+. Click on the entity in the diagram which will have the new action
++
+. Enter the name of the new action in the dialog
++
+. Click btn:[Ok]
+****
+
+To create a function:
+
+****
+. Click on the Function icon in the Palette
++
+. Click on the entity in the diagram which will have the new function
++
+. Click on the entity or transfer object which will be the type of the output
++
+. Enter the name of the new function in the dialog
++
+. Click btn:[Ok]
+****
+
+===== Operation main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the operation within the entity.
+
+Modifier:: An operation modifier can be none, abstract or static.
++
+Operations with modifier none are instance based operations. Instance based operations require an instance of its entity to be created before they can be invoked. With other words, to invoke an instance based operation, we have to create an instance of that entity within the operation is defined. Besides its input parameter an instance based operation has a further hidden parameter called `this`. The `this` parameter refers to the owner entity instance. The `this` parameter can be used anywhere in the body script.
++
+Abstract operations have no body. Abstract operations are used for defining interface. Abstract operations are only allowed within an abstract entity.
++
+Static operations are meant to be relevant to all the instances of an entity rather than to any specific instance. Static method has no owning instance and it receives all information from its input parameter. A static operation can be invoked even if no instances of the entity exist yet. Static operations do not have `this` parameter.
+
+Initializer:: If the initializer flag for the operation is set to yes, the operation is called immediately after the application starts. Initializer flag can be set to yes only for static operations, thus initializer operations do not have `this` parameter.
++
+If the application has more than one initialization operation, the execution order is not specified.
+
+===== Operation input/output properties
+
+Input/output properties can be found on Input/Output tab of the properties window.
+
+===== Operation body properties
+
+Body properties can be found on Body tab of the properties window.
+
+Stateful:: Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application.
+
+Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation body is impkemented as JUDO script.
+
+Body:: The body of the operation shall contain a JUDO script called JCL.
 
 Service model
 ~~~~~~~~~~~~~
@@ -1235,16 +1332,6 @@ AccessPoint is an abstract named element. An AccessPoint exposes services to the
 
 .Módosítás
 -
-
-Diagrams
-^^^^^^^^
-
-[{TBD}]#Diagrams allow to show different views of a system. Entity diagram shows some abstraction or specific view of a system, to describe some logical aspects of the system.#
-
-////
-Diagram layout tanuló algoritmussal?
-////
-
 
 Expressions
 ~~~~~~~~~~~
@@ -1848,129 +1935,3 @@ person.children += children
 person.children -= child
 person.children -= children
 ----
-
-Trigger
-^^^^^^^
-
-////
-for delete object create object
-
-event bus (tranzakción belül és tranzakción kívül)
-Tranzakción belül szinkron?
-Tranzakción kívül aszinkron?
-////
-
-Timers
-~~~~~~
-
-Integration
-~~~~~~~~~~~
-
-////
-Always WSDL.
-Synchronous vs Asynchronous.
-////
-
-Required interface
-^^^^^^^^^^^^^^^^^^
-
-===== System interface
-
-===== External interface
-
-Provided interface
-^^^^^^^^^^^^^^^^^^
-
-Notifications
-^^^^^^^^^^^^^
-
-Logging
-~~~~~~~
-
-Workflow
-~~~~~~~~
-
-Document modeling
-~~~~~~~~~~~~~~~~~
-
-[TIP]
-====
-document generálás asiidoc alapon
-====
-
-Language support
-~~~~~~~~~~~~~~~~
-
-Access control
-~~~~~~~~~~~~~~
-
-Model import
-~~~~~~~~~~~~
-
-Instance definition
-~~~~~~~~~~~~~~~~~~~
-
-Configuration
-^^^^^^^^^^^^^
-
-Model testing
-~~~~~~~~~~~~~
-
-Graphical user interface
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-[TIP]
-====
-egy képernyőt 2 részre lehet csak osztani: master - slave, ugyanaz a root mindkettőben
-====
-
-[TIP]
-====
-UI tervezés tanuló algoritmussal?
-====
-
-[TIP]
-====
-show UI displays with plantuml/salt in design time
-====
-
-Java fejlesztés
----------------
-
-OSGi and basic concepts
-
-Deployment
-----------
-
-Runtime environment
--------------------
-
-Filestore
-~~~~~~~~~
-
-Solr
-~~~~
-
-Healthcheck
-~~~~~~~~~~~
-
-Encryption
-~~~~~~~~~~
-
-// Jasypt
-
-OData
-~~~~~
-
-Editor model (ESM)
-------------------
-
-[TIP]
-====
-minden entity egyben transfer object is
-====
-
-[TIP]
-====
-a transfer object property-ben meg lehet adni expression-t
-====*
