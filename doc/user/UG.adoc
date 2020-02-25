@@ -24,8 +24,8 @@ Abstract element;; Abstract elements are not allowed to be instantiated directly
 JUDO2 User Guide
 ================
 
-Introduction
-------------
+Preface
+-------
 
 Vision
 ~~~~~~
@@ -110,36 +110,39 @@ The JUDO framework consists of two components, which are well separated but form
 
 * the JUDO development environment supports the work of a custom application development team on a model-driven basis,
 
-* the JUDO application runtime environment provides the full life-cycle of the running application modules in accordance with the OSGi standard.
+* the JUDO application run-time environment provides the full life-cycle of the running application modules.
 
 The JUDO development environment enables IT professionals to focus exclusively on their most important tasks during the implementation project. The development environment clearly separates design, architectural and programming tasks:
 
 * business analysts use formal descriptions to describe the business logic of the application being developed;
-* architectural decisions are implemented in model transformations and can change without changing business logic;
-* software developers implement only important, unique modules of the application (eg. unique interface components, special data storage solutions) with traditional programming work.
+
+* software developers implement only custom code blocks of the application (eg. unique interface components, special data storage solutions) with traditional programming work;
+
+* software architects can modify the software architecture or replace 3rd party components without changing business logic.
+
 
 Conceptual model
-~~~~~~~~~~~~~~~~
+----------------
 
 Before beginning with the JUDO framework, one must understand the basics of the object-oriented paradigm. Following object-oriented concepts are required to begin with JUDO.
 
 Object
-^^^^^^
+~~~~~~
 
 In the "real" world, objects are the things of which the world is comprised. The real world consists of many objects interacting in many ways. The car parked in front of the house is an object, the mug from which you drink your tea is an object, and the person next to you is an object as well. It is the reality that we wish to capture in our software systems.
 
 Class
-^^^^^
+~~~~~
 
-Many real world objects differ from each other only in their attributes. For example, both a red pencil and a blue pencil are pencils. They differ only in the value of the color attribute, one has a red color and the other a blue color. Our object-oriented system needs a way to capture a pencil, independent of the value of its color.
+Many real world objects differ from each other only in their attributes or relations. For example, both a red pencil and a blue pencil are pencils. They differ only in the value of the color attribute, one has a red color and the other a blue color. On the other hand, two pencils may have the same color (e.g. both are blue) but are located on different desks. Thus, the two blue pencils have relations to different desks. Our object-oriented system needs a way to capture a pencil, independent of the value of its color or location.
 
-That is, we want to express that a set of objects (pencils) are almost the same, differing only in the values of their attributes. To be more precise, we are trying to express abstract equivalence. Object-oriented systems use classes to express the abstract equivalence: **a class is a description of a set of objects**.
+That is, we want to express that a set of objects (pencils) are almost the same, differing only in the values of their attributes or relations. To be more precise, we are trying to express abstract equivalence. Object-oriented systems use classes to express the abstract equivalence: **a class is a description of a set of objects**.
 
 Turning the description around, we can say that a class is a template or recipe for the creation of a particular object. That is, one can use a class to create ("instantiate") objects that are described by the class. Be careful not to make the very beginner's common mistake of equating classes and objects. A class is a specification of a set of objects, it is not the actual object.
 
 A class encapsulates two distinct features: attributes and behaviors. A class specifies the names and types of the attributes that can exist in an object (e.g. color is the name of the atribute in the pencil class and this attribute has a text type). An attribute can be interpreted as a container in a specific object where data values can be stored (e.g. "red" or "blue" or any other color).
 
-In addition to attributes, a class also defines the behaviors specific to its objects. The behavior is the described by the possible messages the object is able to understand along with operations that are appropriate for each message.
+In addition to attributes, a class also defines the behaviors specific to its objects. The behavior is described by the possible messages the object is able to understand along with operations that are appropriate for each message.
 
 An operation is a sequence of instructions that performs a specific task. Any given operation might be called at any point during the application’s execution, including by other operations or itself.
 
@@ -156,36 +159,8 @@ class Pencil {
 @enduml
 ----
 
-Inheritance
-^^^^^^^^^^^
-
-Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-orineted descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
-
-Inheritance or "is-a" (sometimes also called generalization) relationships capture a hierarchical relationship between classes of objects. For instance, a "fruit" is a generalization of "apple", "orange", "mango" and many others. Conversely, we can say that since apples are fruit (i.e. an apple "is-a" fruit), that they inherit all the properties common to all fruit, such as being a container for the seed of a plant.
-
-Inheritance is looking at the class hierarchy from the bottom up. A subclass inherits behaviors and attributes from its superclass. A subclass automatically possesses certain behaviors and attributes simply because it is classified as being a subclass of an entity that possesses those behaviors and attributes. That is, a cherry can be said to automatically contain a seed because it is a subclass of Fruit and all fruit contain seeds.
-
-Inheritance represented by a solid line and a hollow triangular arrow. Read as "apple is a fruit".
-
-.Example inheritance relationship
-[plantuml]
-----
-@startuml
-hide circle
-skinparam minClassWidth 170
-
-class Fruit
-class Apple
-class Orange
-
-Fruit <|-- Apple
-Fruit <|-- Orange
-
-@enduml
-----
-
 Association
-^^^^^^^^^^^
+~~~~~~~~~~~
 
 An object-oriented system can be characterized as a system of cooperating objects. Some objects interact only with certain other objects or perhaps only with a certain set of objects. A link represents a connection through which an object collaborates with other objects. Through a link, one object may navigate to another object. With other words, a link represents a relationship between two objects.
 
@@ -193,7 +168,7 @@ Association is a group of links and depicts the relationship between two classes
 
 There are several types associations between classes.
 
-Simple association, represented by a solid line with an open arrowhead that represents a "has a" relationship. The arrow points from the containing to the contained class. Read as "..has a.." association between classes.
+Simple association, represented by a solid line with an open arrowhead that represents a "has a" relationship. The arrow points from the referring class to the referred class. Read as "..has a.." association between classes.
 
 An example of an association is that the teacher has a student to teach.
 
@@ -231,7 +206,7 @@ Aggregation, represented by a solid line with a hollow diamond
 at the tail end. An aggregation models the notion that one object owns
 another object without being responsible for the creation and destruction of the linked object. If the containing instance is destroyed then the linked object is not destroyed. We can say, that aggregation is not as strong as a composition. Read as "..owns a ..".
 
-An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can change the car's wheels.
+An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can keep the car's wheel even if car is destoyed.
 
 .Example aggregation
 [plantuml]
@@ -247,11 +222,40 @@ Car o-right-> Wheel
 
 Note that the relationship examples are always depend the business domain. In one domain, a relationship may be composition, while in another, it may be aggregation.
 
+Inheritance
+~~~~~~~~~~~
+
+Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-orineted descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
+
+Inheritance or "is-a" (sometimes also called generalization) relationships capture a hierarchical relationship between classes of objects. For instance, a "fruit" is a generalization of "apple", "orange", "mango" and many others. Conversely, we can say that since apples are fruit (i.e. an apple "is-a" fruit), that they inherit all the properties common to all fruit, such as being a container for the seed of a plant.
+
+Inheritance is looking at the class hierarchy from the bottom up. A subclass inherits behaviors and attributes from its superclass. A subclass automatically possesses certain behaviors and attributes simply because it is classified as being a subclass of an entity that possesses those behaviors and attributes. That is, a cherry can be said to automatically contain a seed because it is a subclass of Fruit and all fruit contain seeds.
+
+Inheritance represented by a solid line and a hollow triangular arrow. Read as "apple is a fruit".
+
+.Example inheritance relationship
+[plantuml]
+----
+@startuml
+hide circle
+skinparam minClassWidth 170
+
+class Fruit
+class Apple
+class Orange
+
+Fruit <|-- Apple
+Fruit <|-- Orange
+
+@enduml
+----
+
+
 Installation
 ------------
 
-Modeling
---------
+Model editing
+-------------
 
 Workspace
 ~~~~~~~~~
@@ -288,6 +292,8 @@ Once you start JUDO Designer, the main window appears. The main window contains
 
 * The Work Area which is the editing area.
 
+* The Palette in the Work Area which shows the elements you can create in the model.
+
 Model Explorer
 ^^^^^^^^^^^^^^
 
@@ -304,8 +310,9 @@ Managing Project
 New Project
 ^^^^^^^^^^^
 
-To create a new modeling project,
+To create a new modeling project:
 
+****
 . Press kbd:[Ctrl+N] or select menu:File[New > Project...] from the Menu Bar. This will open the "New Project" window.
 +
 . In the "New Project" window expand the "Other" folder and select "New Judo Project".
@@ -319,13 +326,16 @@ To create a new modeling project,
 . The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namesapce.
 +
 . Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling. 
+****
 
 Save Project
 ^^^^^^^^^^^^
 
+****
 You can save the working project into a file by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
 
 If you want to save all open projects, press kbd:[Shift+Ctrl+S] or select menu:File[Save All].
+****
 
 Close Project
 ^^^^^^^^^^^^^
@@ -334,16 +344,22 @@ When a project is closed, it cannot be changed in the JUDO Designer and its view
 
 To close a project:
 
+****
 . Select the project in the Model Explorer.
 +
 . Click "Close Project" on the pop-up menu.
+****
 
 Open Project
 ^^^^^^^^^^^^
 
+To open a project:
+
+****
 . Select the project in the Model Explorer.
 +
 . Click "Open Project" on the pop-up menu.
+****
 
 Other actions on a project
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -384,49 +400,42 @@ Create diagram
 
 To create a new diagram:
 
+****
 . Left click on a package or the model in the Model Explorer where a new diagram to be contained as a child.
 +
 . Select the menu:New Representation[new EntityType Diagram]. This will open the "New EntityType Diagram" dilaog window.
 +
 . Enter the name of the new diagram, and press btn:[OK]. A new empty diagram shall be opened.
+****
 
+Close diagram
+^^^^^^^^^^^^^
 
-Select Model | Add Diagram | [DiagramType] in Menu Bar or select Add Diagram | [DiagramType] in Context Menu.
-Delete Diagram
-To delete a Diagram:
-Select a Diagram to delete in Explorer.
-Press Ctrl+Delete or select Edit | Delete from Model in Menu Bar or Delete from Model in Context Menu.
-Open Diagram
-To open a diagram, double-click a diagram in Explorer.
-Close Diagram
-To close a diagram, click the close icon (x mark) of a diagram in Working Diagrams or press F4 or select View | Close Diagram in Menu Bar.
-To close other diagram except a active diagram, press Ctrl+F4 or select View | Close Other Diagrams in Menu Bar.
-To close all diagrams, press Shift+F4 or select View | Close All Diagrams in Menu Bar.
-Change Active Diagram
-To change active diagram, select a diagram in Working Diagram.
-To activate the next diagram, press Ctrl+Shift+] or select View | Next Diagram.
-To activate the previous diagram, press Ctrl+Shift+[ or select View | Previous Diagram.
+To close a diagram, choose one of the following options:
+
+****
+. Click the close button btn:[X] in the tab of the work area or select menu:File[Close] from the menu bar.
++
+. Note the prompt to save the file before the diagram is closed.
++
+. Click btn:[OK] to save any changes and close the diagram.
+****
+
+If the diagram was closed using menu:File[Close], notice that the option menu:File[Close All] was also displayed. This is a quick way to close all of the open diagrams. If menu:File[Close All] is chosen, a prompt will appear to choose which diagrams with unsaved changes should be saved.
+
+Delete diagram
+^^^^^^^^^^^^^^
+
+To delete a diagram:
+
+****
+. Right click a diagram in the Model Explorer.
++
+. Select Delete in Context Menu.
+****
 
 Managing elements
 ~~~~~~~~~~~~~~~~~
-
-In the JUDO model everything (packages, entities, transfer objects, attributes, relationships etc.) is called an element. Elements must have a name. The name is used for identification of the element within its container. Elements (except model) must have exactly one container.
-
-The rules for the name of a named element are the following:
-
-* Names are case-sensitive.
-
-* A name can be an unlimited-length sequence of uppercase and lowercase english letters (A-Z, a-z), digits (0-9) and underscore characters (_).
-
-* A name shall have at least one character.
-
-* The first character of a name shall be a letter or the underscore character.
-
-* The last character of a name can not be the underscore character.
-
-* Two subsequent underscore characters are not allowed in name.
-
-* Name of named elements must be unique within their container in a case-insensitive manner.
 
 The EntityType diagram is an unsynchronized diagram which means that the user has to add existing elements manually on the diagram to see them.
 
@@ -443,129 +452,67 @@ Delete element
 
 To delete an element from the model:
 
+****
 . Select the element by clicking on it in the diagram
 +
 . Press the kbd:[Del] or kbd:[Ctrl + D] and the element disappears from the diagram and is deleted from the model.
+****
 
-An alternaitve solution to delete an element
+An alternaitve solution to delete an element:
 
+****
 . Select the element by clicking on it in the diagram
 +
 . Right click to show the pop-up context menu
 +
 . Select menu:Edit[Delete from Model]
+****
 
 Remove element from diagram
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 To remove an element only from the diagram:
 
+****
+. Select the element by clicking on it in the diagram
++
+. Press the kkbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
+****
 
+An alternaitve solution to delete an element only from the diagram:
 
-The user can also delete an element (see Diagram editor/Editor tab-bar/Delete element/from model).
-Hitting DEL on the keyboard will delete the selected model element and reset all the cross references to it. If you want to remove an element from 
-a given diagram without actually deleting the element, you can either use the Remove tool which is available in the palette or the Delete from Diagram 
-contextual action available with a right click.
+****
+. Select the element by clicking on it in the diagram
++
+. Right click to show the pop-up context menu
++
+. Select menu:Edit[Delete from Diagram]
+****
 
+JUDO Modeling Concepts
+----------------------
 
+This chapter gives an overview of the applications modeled in JUDO.
 
+An application modeled in JUDO has a two-layer logical structure by which modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
 
+Domain logic layer is the part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
 
+The service layer acts as a front-facing interface masking the underlying domain model. It can hide the complexity and the details of the domain model and provides a simpler interface to the clients of the application. In addition to hiding the complexity, the service model reduces the dependencies between the domain model and the outside world.
 
+The service model also allows different interfaces to be provided to different type of clients.
 
-Managing Project
-New Project
-To create a modeling project, press Ctrl+N or select File | New.
+Basic concepts
+~~~~~~~~~~~~~~
 
-New Project from Template
-You can start a modeling project by selecting a template. To start a project with a template, select File | New From Template | [TemplateName]. StarUML supports 4 default templates:
+Model element
+^^^^^^^^^^^^^
 
-UMLMinimal - A single model with UML Standard Profile.
+In an application model everything (packages, entities, transfer objects, attributes, relationships etc.) is called a model element or shortly element.
 
-UMLConventional - Use Case Model, Analysis Model, Design Model, Implementation Model, and Deployment Model with UML Standard Profile.
+Elements must have a name. The name is used for identification of the element within its container. Elements should have unique names within the enclosing package. Different types of elements are also not allowed to have the same name.
 
-4+1 View Model - Pilippe Kruchten's 4+1 Architectural View Model.
-
-Rational : Approach of Rational Rose Tool.
-
-Data Model : A simple data modeling project.
-
-If you don't want to use pre-defined templates, you need to make your own project structure.
-
-Open Project
-If you have model files (.mdj), you can open it in StarUML. To open a model file, press Ctrl+O or select File | Open... and then select a file in Open Dialog.
-
-Open StarUML V1 File
-If you have StarUML V1 model files (.uml), you can import by selecting File | Import | StarUML 1 File (.uml)....
-
-Save Project
-You can save the working project into a file by pressing Ctrl+S or selecting File | Save. If you want to save as another file, press Ctrl+Shift+S or select File | Save As....
-
-Close Project
-To close working project, select File | Close. If you didn't saved the project, you will be asked to save or not.
-
-
-
-
-Overview
-~~~~~~~~
-
-This chapter gives an overview of the logical architecture of PSM.
-
-- Data model
-- Service model
-- UI model
-- etc
-
-Model structure
-~~~~~~~~~~~~~~~
-
-.Model structure
-[plantuml]
-----
-@startuml
-
-abstract class Element
-
-abstract class NamedElement {
-    name
-}
-
-abstract class Namespace
-abstract class NamespaceElement
-class Package
-class Model
-
-Element <|-- NamedElement
-
-NamedElement <|-- Namespace
-
-NamedElement <|-- NamespaceElement
-
-Namespace <|-- Package
-
-NamespaceElement <|-- Package
-
-Namespace <|-- Model
-
-Namespace *-right- "*" NamespaceElement
-
-@enduml
-----
-
-Element
-^^^^^^^
-
-Element is an abstract root, it is the superclass of all metaclasses in JUDO. All other metaclasses directly or indirectly inherited from element. Element has no properties.
-
-Elements can be part of other metaclasses called container. Elements can have one container at most.
-
-Named element (NamedElement)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Named element is an abstract element that must have a name. The name is used for identification of the named element within its container. Named elements (except model) must have exactly one container.
-
-The rules for the name of a named element are the following:
+The rules for the name of an element are the following:
 
 * Names are case-sensitive.
 
@@ -579,310 +526,152 @@ The rules for the name of a named element are the following:
 
 * Two subsequent underscore characters are not allowed in name.
 
-* Name of named elements must be unique within their container in a case-insensitive manner.
-
-Namespace
-^^^^^^^^^
-
-Namespace is an abstract named element that contains a set of named elements called namespace elements. A named element can be identified by its  name within a namespace. In other words, namespace is a container for certain named elements (called namespace elements).
-
-The namespaces can be organized into a hierarchy.
-
-Namespace elements must have exactly one container namespace.
-
-The names of the contained named elements in a namespace must be unique in case-insensitive manner.
-
-A named element also has a qualified name that allows it to be unambiguously identified within a hierarchy of nested namespaces. Qualified name is constructed from the names of the containing namespaces starting at the root of the hierarchy and ending with the name of the named element itself.
-
-The names in a qualified name are separated by “::”.
-
-Namespaces are:
-
-* Model
-* Package
+* Name of elements must be unique within their container in a case-insensitive manner.
 
 Package
 ^^^^^^^
 
-Package is a namespace used to group together named elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model.
+Package is an element used to group together other elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model. If a package is removed from a model, so are all the elements owned by the package.
 
-A package must have exactly one container namespace.
+Packages can be organized into a hierarchy. With other words, a package by itself could also be a member of other package.
 
-////
-If a package is removed from a model, so are all the elements owned by the package.
+An element also has a qualified name that allows it to be unambiguously identified within a hierarchy of nested packages. Qualified name is constructed from the names of the containing packages starting at the root of the hierarchy and ending with the name of the element itself.
 
-Owned members of a package should all be of the following elements:
-
-* DataTypes
-* EntityTypes
-* Facades
-* EntitySelectors
-* PropertySets
-* Packages
-
-Package by itself could also be a member of other package.
-
-Elements should have unique names within the enclosing package. Different types of elements are also not allowed to have the same name.
-////
-
-[{TBD}]#Owned elements may have a visibility that determines whether they are available outside the package. If an element that is owned by a package has visibility, it could be only public or private visibility. The public elements of a package are always accessible outside the package through the use of qualified names. (create/delete operations on entities only)#
+The names in a qualified name are separated by “::”.
 
 Model
 ^^^^^
 
-Model is a namespace. The name of the model element used to identify the system.
-
-A model must not have a container namespace, the root element of a namespace hierarchy is always the model. With other words, the model is the topmost namespace.
+The root element of the package hierarchy is always the model. With other words, the model is the topmost package. The name of the model element used to identify the system.
 
 A system always has exactly one model element.
 
-////
-Project
-^^^^^^^
+Data type
+~~~~~~~~~
 
-The project is a collection of models. A project may refer to several other models with version number.
-A project has a main model.
+Data type defines how the designer intends to use the data. Data types are atomic and are called primitives.
 
-////
+List of primitives:
 
-[TIP]
-====
+* String
+* Numeric
+* Measured numeric
+* Boolean
+* Enumeration
+* Date
+* Timestamp
 
-Class
-~~~~~
+Operations on primitives are provided by JUDO (e.g. addition of numeric values, concatenating two texts).
 
-.Class
-[plantuml]
-----
-@startuml
+An attribute of a class always has data type. For example a pencil has a color attribute with String data type.
 
-abstract class Class
+Constants are notation for representing a fixed value. Where it is desired to override the precedence conventions, or even simply to emphasize them, parentheses `( )` can indicate an alternate order or reinforce the default order to avoid confusion.
 
-Class <|-- EntityType
-Class <|-- TransferObjectType
+String
+++++++
 
-TransferObjectType -right-> "0..1" EntityType
-Class -right-> "*" Property
-EntityType -right-> "*" Attribute
+String represents a text. String constants are delimited by single or double quotes. For example `"apple"` or `'pear'`.
 
-@enduml
-----
-====
-
-Data type (DataType)
-~~~~~~~~~~~~~~~~~~~~
-
-.Data type
-[plantuml]
-----
-@startuml
-
-abstract class NamedElement
-abstract class DataType
-abstract class Primitive
-
-NamedElement <|-- DataType
-
-DataType <|-- Primitive
-
-@enduml
-----
-
-Data type is an attribute of data which defines how the designer intends to use the data. Data which has a data type attribute is called typed element.
-
-Data type is an abstract named element. Each subclass of the data type is a set of values and is used as a constraint on the range of values represented by its instances. Instances of the subclasses of the dat type may further constrain on the range of values represented by associated typed element.
-
-The names of the data types in the whole model should be unique in case-insensitive manner.
-
-[NOTE]
-====
-Instances of data types are used for representing value types from a business domain.
-====
-
-Subclasses of data types can not be referred directly by model elements (e.g. attributes) but data type subclasses instances only. (i.e. StringType(255))
-
-Undefined value
-^^^^^^^^^^^^^^^
-
-`undefined` is a special marker used in JUDO to indicate that data is not set.
-
-Where it is indicated (defined by the model), JUDO allows elements (e.g. attributes, references and variables) to be set to the special value `undefined` instead of the usual possible values of the data type. The `undefined` value cannot be used directly but by operations (set/unset data to undefined, check if a data is undefined).
-
-Primitive type (Primitive)
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Primitive types are data types. A primitive type represents atomic data values. All primitive types have precise semantics and operations defined in JUDO.
-
-Data which has a primitve type attribute is called primitive typed element. If primitive typed element is required, the value of the must exist at any time once the primitive typed element instance has been created.
-
-.Primitive typed element
-[plantuml]
-----
-@startuml
-
-abstract class Element
-abstract class PrimitiveTypedElement {
-    required
-}
-abstract class Primitive
-
-Element <|-- PrimitiveTypedElement
-PrimitiveTypedElement -right-> Primitive
-
-@enduml
-----
-
-
-JUDO provides some default data type instances (string, integer, etc.) detailed in this chapter.
-
-////
-Instances of primitive types do not have identity. If two instances have the same representation, then they are indistinguishable.
-////
-
-String (StringType)
-+++++++++++++++++++
-
-.String type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-
-together {
-    object "String : StringType" as String {
-        name = "String"
-        maximum length = 255
-    }
-
-    class StringType {
-        maximum length
-    }
-}
-
-Primitive <|-- StringType
-
-@enduml
-----
-
-String represents a sequence of UTF-8 characters.
-
-Strings are constrained to a maximum length. The maximum length must be greater then 0.
-
-// regexp is missing from spec
-
-// The maximum length must be equal or less then 4000. This is an implementaion constraint. Should we have implementation constraints in the specification?
-
-The zero length string value is considered to be an empty string value. The empty string value is not equal to `undefined` value.
-
-//A string operation is any operation that evaluates to a string value.
 The supported operations of string are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|=                      |Case-sensitive comparison.
-|<, >                   |Case-insensitive ordering.
-|concat                 |Concatenates two strings into a single string result.
-|length                 |Returns the length of the string in characters.
-|first                  |Returns the first n characters of the original string, or the original string if its size is less than n.
-|last                   |Returns the last n characters of the original string, or the original string if its size is less than n.
-|position               |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1.
-|lower                  |Returns the original string with all alphabetic characters in lowercase.
-|upper                  |Returns the original string with all alphabetic characters in uppercase.
-|match                  |Returns true if the string matches a given regular expression pattern, false otherwise.
-|replace                |Returns a string where all substrings of the original string that match a regular expression pattern are replaced with a string.
-|trim                   |Returns the original string with all leading and trailing whitespace characters removed.
+|Operation |Result  |Meaning |Example
+|`=`       |Boolean |Case-sensitive comparison. |
+* `"apple" = "apple"` is `true`
+* `"Apple" = "apple"` is `false`
+|`<`, `>`  |Boolean |Case-insensitive ordering. |
+* `"apple" < "pear"` is `true`
+* `"Apple" > "plum"` is `false`
+|`+`       |String  |Concatenates two strings into a single string result. |
+* `"apple" + "tree"` is `"appletree"`
+|length    |Numeric |Returns the length of the string in characters. |
+`'apple'!length()` is `5`
+|first     |String  |Returns the first n characters of the original string, or the original string if its size is less than n. |
+`'apple'!first(2)` is `'ap'`
+|last      |String  |Returns the last n characters of the original string, or the original string if its size is less than n. |
+`'apple'!last(1)'` is `'e'`
+|position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
+`'apple'!position('p')` is `1`
+|lowerCase |String  |Returns the original string with all alphabetic characters in lowercase. |
+`'ApPlE'!lowerCase()` is `'apple'`
+|upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
+`'ApPlE'!upperCase()` is `'APPLE'`
+|matches   |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
+`'apple'!matches('%pl%')` is `true`
+|replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
+`'apple'!replace('le', 'endix')` is `'appendix'`
+|trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
+`'   apple '!trim()` is `'apple'`
 |======================================================================
+
+Numeric
++++++++
+
+Numeric represents a numeric value. Numeric constants are represented by digits and at most a dot (`.`) symbol that cannot be the first nor the last character. For example `10` or `3.14`.
+
+Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
+Scale is the number of decimal digits that will be stored to the right of the decimal point (fraction). This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
 
 [NOTE]
 ====
-String has one default instance in JUDO. Default instance of StringType constrained to the maximum length of 255 characters.
+Two numeric types are provided by default in JUDO. One is Integer with the scale of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
 ====
-
-Numeric (NumericType)
-+++++++++++++++++++++
-
-.Numeric type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-
-together {
-    object ": NumericType" as Double {
-        name = "Double"
-        precision = 15
-        scale = 4
-    }
-
-    object ": NumericType" as Integer {
-        name = "Integer"
-        precision = 9
-        scale = 0
-    }
-
-    class NumericType {
-        precision
-        scale
-    }
-}
-
-Primitive <|-- NumericType
-
-@enduml
-----
-
-NumericType represents fixed precision and scale numbers.
-
-Instances of NumericType are constrained to a precision and a scale.
-
-Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
-
-Scale is the number of decimal digits that will be stored to the right of the decimal point. This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
 
 The supported operations of numeric are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
-|+, -, *, /             |Arithmetic operations.
-|mod, div               |Integer arithmetic operations, scale of both arguments must be 0.
+|Operation              |Result  |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
+* `-1 < 10` is `true`
+* `-1 > 0` is `false`
+* `1.00 = 1` is `true`
+* `0.9999 <> 1` is `true`
+* `10 >= 10` is `true`
+* `9 <= 8` is `false`
+|`+`, `-`, `*`, `/`     |Numeric |Arithmetic operations. |
+* `1 + 2` is `3`
+* `2 - 3` is `-1`
+* `2 * 2 * 3.14` is `12.56`
+* `9.0 / 2` is `4.5`
+|`mod`, `div`           |Numeric |Integer arithmetic operations, scale of both arguments must be 0. |
+* `9 mod 2` is `1`
+* `9 div 2` is `4`
+|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
+* `1.23!round()` is `1`
+* `7.89!round()` is `8`
+* `2.50!round()` is `3`
+* `-2.5!round()` is `-3`
+* `-1.23!round()` is `-1`
+* `-7.89!round()` is `-8`
+* `5!round()` is not valid
+|`-`                   |Numeric |Opposite of a given value.|
+`5 + -5` is `0`
 |======================================================================
 
-[NOTE]
-====
-Numeric has two default instances in JUDO. One is Integer with the sclae of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
-====
+Measured numeric
+++++++++++++++++
 
-Boolean (BooleanType)
-+++++++++++++++++++++
+Measured numeric is a numeric value expressed in a given measure unit. Measured numeric constants has a unit symbol postfix. For example `5 kg`, `2.54 cm` or `0.002 l`.
 
-.Boolean type
-[plantuml]
-----
-@startuml
+The supported operations of measured numeric are the same as numeric. For example:
 
-abstract class Primitive
+* `5 [km] = 5000 [m]` is `true`
+* `10 [kg] + 30 [dkg] < 10300 [g]` is `false`
+* `10 [dm³] = 10 [l]` is `true`
 
-together {
-    object ": BooleanType" as Boolean {
-        name = "Boolean"
-    }
-    
-    class BooleanType
-}
+Measure unit conversions are handled automatically by JUDO. Result value is converted on assignment to the unit of the target (e.g. attribute). For example:
 
-Primitive <|-- BooleanType
+* `1 [kg] + 50 [dkg]` is `1.5 [kg]` if unit of assignment target is `kg`
+* `180 [km] / 2 [h]` is `25 [m/s]` if unit of assignment target is `m/s`
 
-@enduml
-----
+Boolean
++++++++
 
-BooleanType is a data type that has one of two possible values (`true`, `false`), intended to represent the values of logic.
+Boolean represents a logical value: `true` or `false`.
 
-The supported operations of BooleanType are the following:
+The supported operations of Boolean are the following:
 
 [options="header"]
 |========================================
@@ -901,435 +690,138 @@ The supported operations of BooleanType are the following:
 JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
 
 [options="header"]
-|============================================================================
-|_p_        |_q_        |_p_ or _q_ |_p_ and _q_|_p_ xor _q_|_p_ implies _q_
-|true	    |true	    |true	    |true	    |false      |true
-|true	    |false	    |true	    |false	    |true       |false
-|true	    |undefined	|true	    |undefined	|undefined  |undefined
-|false	    |true	    |true	    |false	    |true       |true
-|false	    |false	    |false	    |false	    |false      |true
-|false	    |undefined	|undefined	|false	    |undefined  |true
-|undefined	|true	    |true	    |undefined	|undefined  |true
-|undefined	|false	    |undefined	|false	    |undefined  |undefined
-|undefined	|undefined	|undefined	|undefined	|undefined  |undefined
-|============================================================================
+|=============================================================================================
+|`p`            |`q`            |`p or q`       |`p and q`      |`p xor q`      |`p implies q`
+|`true`	        |`true`	        |`true` 	    |`true`	        |`false`        |true
+|`true`	        |`false`	    |`true`         |`false`	    |`true`         |false
+|`true`	        |`undefined`	|`true`	        |`undefined`	|`undefined`    |undefined
+|`false`	    |`true`	        |`true`	        |`false`	    |`true`         |true
+|`false`	    |`false`	    |`false`	    |`false`	    |`false`        |true
+|`false`	    |`undefined`	|`undefined`	|`false`	    |`undefined`    |true
+|`undefined`	|`true`	        |`true`	        |`undefined`	|`undefined`    |true
+|`undefined`	|`false`	    |`undefined`	|`false`	    |`undefined`    |undefined
+|`undefined`	|`undefined`	|`undefined`	|`undefined`	|`undefined`    |undefined
+|=============================================================================================
 
 [options="header"]
 |=====================
-|_p_        |not _p_
-|true       |false
-|false      |true
-|undefined  |undefined
+|`p`          |`not p`
+|`true`       |`false`
+|`false`      |`true`
+|`undefined`  |`undefined`
 |=====================
 
-[NOTE]
-====
-BooleanType has one default instance in JUDO called Boolean.
-====
+Enumeration
++++++++++++
 
-Enumeration (EnumerationType)
-+++++++++++++++++++++++++++++
-
-.Enumeration type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-abstract class NamedElement
-class EnumerationType
-class EnumerationMember {
-    ordinal
-}
-
-NamedElement <|-- EnumerationMember
-Primitive <|-- EnumerationType
-
-EnumerationType *-right- "*" EnumerationMember
-
-@enduml
-----
-
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal).
-
-Enumeration members must have exactly one container enumeration.
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with fully qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
 
 Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
 
-The numeric parts of the enumeration members within an enumeration must be unique.
+The numeric parts of the enumeration members within an enumeration must be unique. The names of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
 
-The names of the enumeration members within an enumeration must be unique in case-insensitive manner.
-
-An enumeration must have at least one enumeration member.
-
-An enumeration should have at least two enumeration members.
+An enumeration must have at least one enumeration member. An enumeration should have at least two enumeration members.
 
 The supported operations of enumeration are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|=, <>                  |Comparison. Two different enumerations are not comparable. Enumeration members are unordered.
+|Operation              |Result  |Meaning |Example
+|`=`, `<>`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
+
+* `example::Title#MRS = example::Title#MS` is `false`
+* `example::Title#MR <> `example::Title#MRS` is `true`
+* `example::Title#MR = example::Color#RED` is not valid
 |======================================================================
 
 [NOTE]
 ====
-Enumeration has no default instance in JUDO.
+Persistent enumeration members are stored as numbers (ordinal), literals are resolved based on current model by JUDO runtime.
 ====
 
-Date (DateType)
-+++++++++++++++
+[WARNING]
+====
+Enumeration literals are not resolved yet by exposed services, they are represented with their ordinal values on REST interfaces.
+====
 
-.Date type
-[plantuml]
-----
-@startuml
+Date
+++++
 
-abstract class Primitive
-
-together {
-    object ": DateType" as Date {
-        name = "Date"
-
-    }
-    
-    class DateType
-}
-
-Primitive <|-- DateType
-
-@enduml
-----
-
-DateType represents calendar dates with no time nor timezone information.
+DateType is a calendar date with no time nor timezone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
 
 The supported operations of date are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
-|+                      |Adds n days to the original date where n must be a day architecture unit.
-|-                      |Subtracts n days from the original date where n must be a day architecture unit.
-|Difference             |Returns the difference between a date and another date expressed in day architecture unit.
+|Operation                          |Result  |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. | `+`2020-02-18+` > +`2020-01-01+`` is `true`
+//|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
+//|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
+//|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
 |======================================================================
+
+Timestamp
++++++++++
+
+Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick (```) and formatted using ISO-8601 standard, for example `+`2020-02-18T10:11:12Z+`` or `+`2019-07-18T11:11:12+02:00+``.
 
 [NOTE]
 ====
-DateType has one default instance in JUDO called Date.
+Timestamp without time zone is invalid.
 ====
 
-[TIP]
-====
-timer is a type, meaybe a timestamp?
-====
-
-Timestamp (TimestampType)
-+++++++++++++++++++++++++
-
-.Timestamp type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-
-together {
-    object ": TimestampType" as Date {
-        name = "Timestamp"
-        base unit = SECOND
-    }
-    
-    class TimestampType {
-        base unit : BaseUnit
-    }
-}
-
-enum BaseUnit {
-    YEAR
-    MONTH
-    DAY
-    HOUR
-    MINUTE
-    SECOND
-    MILLISECOND
-    NANOSECOND
-}
-
-Primitive <|-- TimestampType
-
-@enduml
-----
-
-
-// A timestamp with day base unit is the same as Date type above?
-// Is timestamp an interval expressed in base unit? e.g. date is an interval between now and year 0.
-
-A timestamp represents information identifying when a certain event occurred or when a certain event will occure. Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons.
-
-Timestamp always has a IANA timezone information. 
+Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
 
 The supported operations of timestamp are the following:
 
-[options="header"]
+[options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Meaning
-|<, >, =, <>, <=, >=    |Comparison.
-|+                      |Adds duration to the original timestamp where duration must be a number expressed in base unit.
-|-                      |Subtracts duration from the original timestamp where duration must be a number expressed in base unit.
-|Difference             |Returns the difference between a timestamp and an other timestamp expressed in the defined base unit.
-|======================================================================
-
-The possible base units are the following:
-
-[options="header"]
-|================
-|Base unit
-|year
-|month
-|day
-|hour
-|minute
-|second
-|millisecond
-|nanosecond
-|================
-
-[NOTE]
-====
-TimestampType has one default instance in JUDO called Timestamp (based on second).
-====
-
-Media (MediaType)
-+++++++++++++++++
-
-.Media type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-
-together {
-    object ": MediaType" as Binary {
-        name = "Binary"
-        MIME type = "application/octet-stream"
-    }
-    
-    class MediaType {
-        MIME type
-    }
-}
-
-Primitive <|-- MediaType
-
-@enduml
-----
-
-Media represents binary information that is stored internally by the JUDO architecture or stored by an external binary storage.
-
-Media are constrained to a MIIME type. The MIME type constraint is stored as string. MIME type is used for the validation of the stream during uploading.
-
-There are no supported operations of media.
-
-[NOTE]
-====
-Media has one default instance in JUDO called Binary. The MIME type of Binary is `application/octet-stream`.
-====
-
-XML (XMLType)
-+++++++++++++
-
-.XML type
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-
-together {
-    object ": XMLType" as XML {
-        name = "XML"
-        namespace = TBD
-        element = TBD
-    }
-    
-    class XMLType {
-        namespace
-        element
-    }
-}
-
-Primitive <|-- XMLType
-
-@enduml
-----
-
-The XML data type is used to define types of XML values. All stored XML values must be well-formed and valid XML documents.
-
-An XML value can be transformed into a serialized string value representing the XML document.
-
-XML values are not directly comparable to string values (whitespaces and element prefixes can be different in serialized strings of the same XML value).
-
-A string value that represents an XML document can be transformed into an XML value.
-
-Validation of an XML document against an XML schema performed during attribute set.
-
-The system provides mechanisms for constructing and selecting nodes or node-sets in an XML document.
-
-XML has two mandatory attributes. The targetNamespace attribute defines the namespace that this schema is intended to validate. The xmlElement attribute defines the element name which is the type of the topmost element of the stored XML value. 
-
-[options="header"]
-|======================================================================
-|Operation              |Meaning
-|TBD                    |TBD
+|Operation                          |Result    |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean   |Comparison. |
+* `+`2020-02-18T10:11:12Z+` <> +`2020-02-18T00:00:00Z+`` is `true`
+* `+`2020-02-18T09:11:12Z+` = +`2020-02-18T10:11:12+01:00+`` is `true`
+//|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
+//|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
+//|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
 
-[NOTE]
-====
-XMLType has one default instance in JUDO called XML. The default XML type is used to store well-formed XML data.
-====
 
-// List of operations:
+Domain model
+~~~~~~~~~~~~
 
-Custom (CustomType)
-++++++++++++++++++++
+Domain model is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
 
-.Custom type
-[plantuml]
-----
-@startuml
+Entity
+^^^^^^
 
-abstract class Primitive
-class CustomType
+The persistent data of an application is stored in the form of entities. An entity type (or shortly an entity) is a class: it may have attributes, relations and properties that are referred to as members of an entity.
 
-Primitive <|-- CustomType
+The entities in the domain model enables designers to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, designers can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
 
-@enduml
-----
+Entity compartments!!!!!!!
 
-Custom is a placeholder of types not defined by this specification. Custom types are not supported by the JUDO platform out of the box. Developers should implement the custom type in all layers of the architecture (Java, SQL, etc.).
+To create an entity:
 
-There are no supported operations of custom type.
+****
+. Drop the Entity from the Palette to an open diagram
++
+. Enter the name of the new entity in the dialog
++
+. Click btn:[Ok]
+****
 
-[NOTE]
-====
-Custom type has no default instance in JUDO.
-====
+===== Entity properties
 
-Hash (HashType)
-+++++++++++++++
+Name:: The name is used for identification of the element within its container package.
 
-.Hash type
-[plantuml]
-----
-@startuml
+Package:: The qualified name of the package where the entity can be found.
 
-abstract class Primitive
+Abstract:: An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
 
-together {
-    object ": HashType" as Hash {
-        name = "Hash"
+Supertypes:: The list of parent entities from which the entity inherits attributes and relations.
 
-    }
-    
-    class HashType
-}
-
-Primitive <|-- HashType
-
-@enduml
-----
-
-A hash is a write-and-compare-only type that stores a hash value of a string.
-
-The set method of hash typed element calls a hash function and stores the resulting hash value for later use.
-
-The stored hash value is not accessible anymore. The stored hash value can be used only in comparison.
-
-[options="header"]
-|======================================================================
-|Operation              |Meaning
-|=                      |Comparison. It compares a hash typed element to a string. It returns true if the hash value of the string is compatible to the original hash value, otherwise false. Compatible means that digest can be a different string, the selected algorithm may be using salting.
-|======================================================================
-
-[NOTE]
-====
-HashType has one default instance in JUDO called Hash.
-====
-
-////
-Complex type
-^^^^^^^^^^^^
-////
-
-// equal operator
-
-
-// partial equal operator, maybe match(?) operator
-
-Measure model
-~~~~~~~~~~~~~
-
-
-
-Data model
-~~~~~~~~~~
-
-Entity (EntityType)
-^^^^^^^^^^^^^^^^^^^
-
-.Entity
-[plantuml]
-----
-@startuml
-
-abstract class NamedElement
-abstract class NamespaceElement
-
-class EntityType {
-    abstract
-}
-
-abstract class EntityMember {
-}
-
-NamedElement <|-- EntityMember
-NamespaceElement <|-- EntityType
-
-EntityType *-right- "*" EntityMember
-
-@enduml
-----
-
-The persistent data of an application is stored in the form of entities. An entity is a named element describing a set of instances that share the same structural features (attributes, relations), constraints, sequences and properties.
-
-An entity must be owned by a namespace.
-
-The names of the entities in the whole model should be unique in case-insensitive manner.
-
-An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
-
-===== Members
-
-Attributes, relations, constraints, properties and sequences are referred to as members of an entity.
-
-The members are named elements.
-
-The names of the members in an entity should be unique in case-insensitive manner.
-
-===== Inheritance
-
-.Entity inheritance
-[plantuml]
-----
-@startuml
-
-class EntityType
-EntityType --> "*" EntityType : super entities
-
-@enduml
-----
+Inheritance
+^^^^^^^^^^^
 
 Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
 
@@ -1337,329 +829,227 @@ Derived entities inherits attributes, relations, sequences and entity constraint
 
 Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a relation may have a value in any instance of the derived entity.
 
-An entity may have any number of derived entities.
-
-An entity may have any number of parent entities.
-
-An entity is not allowed to be directly or indirectly inherited from itself.
+An entity may have any number of derived entities and may have any number of parent entities. An entity is not allowed to be directly or indirectly inherited from itself.
 
 It is not allowed that an entity has two different inherited or non inherited members with the same name. Thus, member overriding is not allowed. Two members are considered to be different if they are defined in two separate entities or if they have different names.
 
-// visibility? private?
+To create an inheritance relationship between two entities:
+
+****
+. Click on the Inheritance icon in the Palette
++
+. Click on the entity in the diagram that shall be the dervied entity
++
+. Click on the entity in the diagram that shall be the supertype.
+****
 
 Attribute
 ^^^^^^^^^
 
-.Entity attribute
-[plantuml]
-----
-@startuml
-
-abstract class EntityMember
-abstract class PrimitiveTypedElement {
-    required
-}
-class Attribute {
-    identifier
-}
-
-EntityMember <|-- Attribute
-PrimitiveTypedElement <|-- Attribute
-
-@enduml
-----
-
-An entity may contain data field descriptions called attributes. An attribute is a named element and it has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
-
-An attribute must be owned by an entity.
-
-If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
 
 Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
-// Enrypted flag could be used on any attribute regardless of its data typa. Encrypted attributes are stored in an encrypted way in the database. Encrypted attributes can not be used in filters. 
+To create an attribute:
 
-// Visibility?
+****
+. Click on the Attribute icon in the Palette
++
+. Click on the entity in the diagram where the new attribute shall be placed
++
+. Enter the name of the new attribute in the dialog
++
+. Select the type of the new attribute in the dialog
++
+. Click btn:[Ok]
+****
 
-Sequence
-^^^^^^^^
+During modeling it may happen that attributes shall be re-designed. To change the container entity of an attribute:
 
-.Sequence
-[plantuml]
-----
-@startuml
-
-abstract class EntityMember
-abstract class NamespaceElement
-abstract class Sequence {
-    initial value
-    increment
-    maximum value
-    cyclic
-}
-
-class EntitySequence
-class NamespaceSequence
-
-NamespaceElement <|-- NamespaceSequence
-EntityMember <|-- EntitySequence
-
-Sequence <|-- NamespaceSequence
-Sequence <|-- EntitySequence
-
-@enduml
-----
-
-Sequence is an abstract element to produce unique, integer numeric values on demand.
-
-The sequence of numeric values is generated in an increasing order at defined increment and may restart when exceeds its maximum value.
-
-The initial value may specify the starting value for the sequence. If it is not defined, the starting value is 0.
-
-The increment is the value by which sequence will be incremented.
-
-The maximum value specifies the upper limit or the maximum value upto which sequence will increment itself.
-
-The cyclic behavior of the sequence is configurable. If the sequence exceeds the maximum value, the sequence may restart its cycle from the beginning or an error will be thrown.
-
-A sequence must be owned by an entity (instance) or by a namespace.
-
-A sequence owned by an entity is reset when the entity is created.
-
-A sequence owned by a namespace is reset when the application starts first time.
-
-[options="header"]
-|======================================================================
-|Operation              |Meaning
-|current                |Returns most recently obtained value with 'next'
-|next                   |Advances the sequence and returns the new value
-|reset                  |Sets the sequence to initial value
-|======================================================================
-
-Reference
-^^^^^^^^^
-
-.Reference
-[plantuml]
-----
-@startuml
-
-abstract class Reference {
-    lower bound
-    upperbound
-}
-
-Reference -right-> EntityType
-
-@enduml
-----
-
-A reference is an abstract element that designates a (unique and unordered) set of instances of an entity called target entity.
-
-Reference has a multiplicity that provides an inclusive interval to specify the allowable number of instances of target entity instances. Multiplicity interval has a lower bound and an upper bound.
-
-Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+****
+. Click on the attribute in the diagram. The attribute will be selected.
++
+. Drag the attribute and drop it on another entity in the diagram.
+****
 
 [NOTE]
 ====
-A reference called optional if lower bound is 0, required otherwise. A reference called multiple (or collection) if upper bound is greater than 1 (or is *).
+You can not drag & drop inherited attributes. 
 ====
 
-Relation
-^^^^^^^^
+===== Attribute properties
 
-.Relation
-[plantuml]
-----
-@startuml
+Name:: The name is used for identification of the attribute within the entity.
 
-abstract class Reference {
-    lower bound
-    upper bound
-}
-abstract class EntityMember
-abstract class Relation
+Datatype:: The qualified name of the type of the attribute.
 
-Reference <|-- Relation
-EntityMember <|-- Relation
+Read-only:: The flag that shows if the attribute is read-only or writeable. This field cannot be set directly. 
 
-@enduml
-----
+Required:: If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set. 
 
-A relation is a reference owned by an entity. The name of the relation is commonly referred to as role name.
+Abstract:: An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
+
+Kind:: An attribute can be a simple attribute called attribute or it can be a property. A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression. 
+
+Getter expression:: This field is available only if the attribute is a property. The getter expression is used to return the property value.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
+
+Identifier:: A simple attribute can be an identifier. If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+
+Default expression:: currently not in use.
+
+[TIP]
+====
+To create a property attribute directly:
+
+****
+. Click on the Property icon in the Palette
++
+. Click on the entity in the diagram where the new property shall be placed
++
+. Enter the name of the new property in the dialog
++
+. Select the type of the new property in the dialog
++
+. Click btn:[Ok]
+****
+
+====
 
 Association
 ^^^^^^^^^^^
 
-.Association end
-[plantuml]
-----
-@startuml
-
-abstract class Relation
-
-Relation <|-- AssociationEnd
-AssociationEnd --> "0..1" AssociationEnd : partner
-
-@enduml
-----
-
-Association is a concept not directly represented by the metamodel.
-
-Association is a relationship between entities which is used to show that instances of entities could be linked to each other in runtime.
+Association is a relationship between entities which is used to show that instances of entities could be linked to each other in run-time. In run-time, an association designates a unique and unordered set of instances of an entity called target entity.
 
 Associations can be unidirectional or bidirectional associations.
 
-An unidirectional association is realized by one relation called association end. An unidirectional association is navigable to only one direction: from the owner of the relation (reference) to the target of the reference. Navigation means that at runtime an instance of the owner of the relation knows about instance(s) of the target of the reference.
+An unidirectional association is navigable to only one direction: from the referring side to the target of the association. Navigation means that at run-time an instance of the owner of the relation knows about instance(s) of the target of the link.
 
-A bidirectional association is realized by a pair of two different relations, or with other words it has a pair of associations ends. From the perspective of one association end involved in a bidirectional association, the other end of the association is called a partner. A bidirectional association is navigable to both directions.
+A bidirectional association is navigable to both directions. At least one end of a bidirectional association should have 0 value in its lower bound.
 
-An association end can only take part at most in one bidirectional association.
+To create an unidirectional association:
 
-In a bidirectional association the owner entity of one association end must be the same as the target entity of the partner association end and the other way around.
-
-At least one end of a bidirectional association should have 0 value in its lower bound.
-
-===== Cascade delete
-
-Cascade delete behavior may be applied to an association which means that deletion of the one end of the association is considered to cascade to the instances on the other end of the association.
-
-Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
-
-Composition
-^^^^^^^^^^^
-
-.Composition
-[plantuml]
-----
-@startuml
-
-abstract class Relation
-Relation <|-- Composition
-
-@enduml
-----
-
-A specific type of the relationship between entities is the composition.
-
-Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time.
-
-A containment is not allowed to be removed from its container.
-
-Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments.
-
-// TIP: a container-t type safe módon így lehet megkapni: self.getContainer().isTypeOf(X)
-
-Property
-^^^^^^^^
-
-.Property
-[plantuml]
-----
-@startuml
-
-abstract class Primitive
-abstract class Reference
-abstract class EntityMember
-abstract class Property {
-    getter
-    setter
-}
-
-class DataProperty
-class NavigationProperty
-
-EntityMember <|-- Property
-Property <|-- DataProperty
-Property <|-- NavigationProperty
-
-DataProperty -left-> Primitive
-NavigationProperty -right-> Reference
-
-@enduml
-----
-
-A property is an entity member that provides a flexible mechanism to read and write its value.
-
-A property must be owned by an entity.
-
-Properties can be used as if they are ordinary attributes or uni-directional associations, but they have special expressions called accessors. A property may have two accessors; a getter and a setter accessor. The getter accessor is used to return the property value, and the setter accessor is used to change property value.
-
-Properties can be read-write (they have both a getter and a setter accessor) and read-only (they have a getter accessor but no setter accessor).
-
-The getter accessor of a property calculates the value of the property using an expression.
-
-The setter accessor of a property designates an attribute or an association using a selector expression. Once a read-write property is set in runtime, the member selected by the expression will store the actual value. Note that the member selected by the expression can be a read-write property as well.
-
-Circular dependency in accessor expression is not allowed. 
-
-===== Data property
-
-Data property is a property that has an associated primitive data type or with other words, the data property is a typed element.
-
-The getter accessor of a data property calculates the value of the property using a data expression. The result of the data expression must be the same data type that the property has.  
-
-The setter accessor designates an other attribute using an attribute selector expression. The type of the attribute selected by the attribute selector expression must be the same type that the property has.
-
-===== Navigation property
-
-Navigation property is a property that works as an unidirectional association.
-
-The getter accessor of a navigation property calculates the value of the property using a reference expression. The reference expression must return the same type of entity or entity list that the property refers to.  
-
-The setter accessor designates an association using a reference selector expression. The referred entity of the association selected by the reference selector expression must be the same entity that the property refers to.
-
-Entity constraint
-^^^^^^^^^^^^^^^^^
-
-An entity constraint is a named element representing a logical expression that must be evaluated to true on transaction closing or on call of validation of the given entity instance. It is used to define rules that are not restricted by model (syntax).
-
-An entity constraint must be owned by an entity.
-
-Entity trigger
-^^^^^^^^^^^^^^
-
-An entity trigger is a named element which represents a guard to call a parameterless bound operation of some mapped transfer object type of the given entity.
-
-An entity trigger must be owned by an entity.
-
-All triggers emerge just before transaction closing, thus before the transaction commit all the tied bound operations will be executed.
-
-If the execution of a tied bound operation provokes a new trigger, the new trigger will also emerge before the transaction closing.
-
-Execution order of the triggered operations is non-deterministic.
+****
+. Click on the Unidirectional association icon in the Palette
++
+. Click on the entity in the diagram which instances will refer to the target entity instances.
++
+. Click on the entity in the diagram which will be the target.
+****
 
 [NOTE]
 ====
-Triggered operations that trigger other operations may result in an infinite loop.
+The referring and the target entities could be the same entity.
 ====
 
-Entity triggers may be activated for the following entity events:
+To create an bidirectional association:
 
-[options="header"]
-|======================================================================
-|Entity event           |Meaning
-|On create              |Triggered when an entity instance is written for the first time.
-|On update              |Triggered when an entity instance already exists and has any attribute or property changed.
-|On delete              |Triggered when an entity instance is deleted.
-|======================================================================
+****
+. Click on the Bidirectional association icon in the Palette.
++
+. Click on the entity in the diagram which will be one end of the bidirectional association.
 
-[{TBD}]#What about old values of attributes and properties? Some operations may need old values.#
+. Click on the entity in the diagram which will be the other end of the bidirectional association.
+****
 
-Static navigation
-^^^^^^^^^^^^^^^^^
+[NOTE]
+====
+The two ends can be the same entity of a bidirectional association.
+====
 
-Static data
-^^^^^^^^^^^
+During modeling it may happen that associations shall be re-designed. To change the target of an association:
 
-////
-Validation
-^^^^^^^^^^
+****
+. Click on the association in the diagram. The association will be selected.
++
+. Drag target end of the association and drop it on another entity in the diagram.
+****
 
-- automatically on end of transaction
-- validate the full entity model
-- validate an entity instance
-////
+[NOTE]
+====
+The referring end of an association can also be changed by drag & drop.
+====
+
+===== Unidirectional association main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name.
+
+Target:: The qualified name of the target entity.
+
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
++
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
+Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
+
+Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
+
+Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
+
+Kind::
+An unidirectional association can simple, aggregation or composition.
++
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on dervied associations.
++
+Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
+
+Reverse cascade delete:: Reverese cascade delete means that if the target end of an association is deleted, the refering end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+
+Default expression:: currently not in use.
+
+Range expression:: currently not in use.
+
+===== Unidirectional association CRUD properties
+
+CRUD properties can be found on CRUD tab of the properties window.
+
+Create is allowed:: If create is allowed external clients are allowed to create target entities into the association.
+
+Update is allowed:: If update is allowed external clients are allowed to add already existing instances to the association or remove an instance from the association. Removing an entity instance from an association does not delete the entity instance.
+
+Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association.
+
+===== Bidirectional association main properties
+
+Main properties can be found on Main tab of the properties window. The Main tab of the bidirectional association falls into two identical panes. 
+
+
+Name:: The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name.
+
+Target:: The qualified name of the target entity.
+
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
++
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
+Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
+
+Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
+
+Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
+
+Kind::
+An unidirectional association can simple, aggregation or composition.
++
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on dervied associations.
++
+Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
+
+Reverse cascade delete:: Reverese cascade delete means that if the target end of an association is deleted, the refering end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+
+Default expression:: currently not in use.
+
+Range expression:: currently not in use.
+
 
 
 Service model
@@ -1674,26 +1064,6 @@ The main building blocks of the service model are the service access points and 
 Transfer object (TransferObjectType)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.Transfer object
-[plantuml]
-----
-@startuml
-
-abstract class NamedElement
-abstract class NamespaceElement
-class EntityType
-class TransferObjectType
-abstract class TransferObjectMember
-
-NamedElement <|-- TransferObjectMember
-NamespaceElement <|-- TransferObjectType
-
-TransferObjectType *-right- "*" TransferObjectMember
-TransferObjectType -down-> "0..1" EntityType
-
-@enduml
-----
-
 A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
 
 There are two types of transfer object: mapped and unmapped transfer objects.
@@ -1706,16 +1076,8 @@ A transfer object must be owned by a namespace.
 
 The names of the transfer objects in the whole model should be unique in case-insensitive manner.
 
-==== Filter expression
-
-Filter is a boolean expression. The filter expression is taken into account only for mapped transfer objects.
-
-Mapped transfer objects can be constructed only for entities for which the filter expression is evaluated to true. 
-
-[TIP]
-====
-konstruktor a transfer objektumhoz. A hívásakor a mapped entity és a transfer object már létezik
-====
+Mixin
+^^^^^
 
 // TODO: entityReferencePresence (REQUIRE, OPTIONAL, NOT_SUPPORTED)
 
