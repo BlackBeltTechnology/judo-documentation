@@ -290,7 +290,7 @@ Once you start JUDO Designer, the main window appears. The main window contains
 
 * The Console view for run-time error messages and logs.
 
-* The Work Area which is the editing area.
+* The Work Area which is the editing area. Usually the Work Area shows the Diagram Editor where you can edit your model.
 
 * The Palette in the Work Area which shows the elements you can create in the model.
 
@@ -388,7 +388,7 @@ To create a new diagram:
 ****
 . Left click on a package or the model in the Model Explorer where a new diagram to be contained as a child.
 +
-. Select the menu:New Representation[new EntityType Diagram]. This will open the "New EntityType Diagram" dilaog window.
+. Select the menu:New Representation[new EntityType Diagram]. This will open the "New EntityType Diagram" dialog window.
 +
 . Enter the name of the new diagram, and press btn:[OK]. A new empty diagram shall be opened.
 ****
@@ -431,6 +431,31 @@ Create element
 It is possible to create an element by selecting the type creation tool from the palette and then clicking on the diagram or an element.
 
 A diagram is associated to a package and when the user clicks on the diagram background the element is created under the corresponding package in the model. If the user selects a container, the element will be created under the corresponding element in the model.
+
+Modify element
+^^^^^^^^^^^^^^
+
+Model elements that already exist in the model can be changed in the Properties view. The Properties view can be found under the Work Area. To bring to front the Properties view click on the Properties tab under the Work Area.
+
+[TIP]
+====
+If you cannot find the Properties view
+
+****
+. In the Main Bar select the menu:Window[Show View, Properties]
+****
+====
+
+The Properties view always shows the properties of the actually selected model element. You can select a model element by clicking on it in the Model Explorer or in the Work Area.
+
+The Properties view is a tabbed view. It may have several tabs on its left side. Each element type (e.g. entity, package, attribute) has a specific Properties view appearance; the tabs are changing accordingly to the selected model element. However, every model element has a Main tab.
+
+Tabs contain one or more foldable sections with a list of property fields in the sections. The property fields are usually editable. You can change an element by entering/setting/selecting a new value in a property field.  
+
+[TIP]
+====
+Once you have finished the modification of your model do not forget to save the model by pressing kbd:[Ctrl + S].
+====
 
 Delete element
 ^^^^^^^^^^^^^^
@@ -541,12 +566,36 @@ Each element has a qualified name that allows it to be unambiguously identified 
 
 The names in a qualified name are separated by “::”.
 
+To create an package:
+
+****
+. Drop the Package icon from the Palette to an open diagram
++
+. Enter the name of the new package in the dialog
++
+. Click btn:[Ok]
+****
+
+===== Package properties
+
+Name:: The name is used for identification of the element within its container package.
+
+Package:: The qualified name of the package where the entity can be found. To move the package into an other container package select the new container package in the combo box.
+
+Demo accesspoint:: If this field is set to yes, the package will have a non-editable accesspoint which exposes all entities of the package. This flag is not interpreted recursively, that is, entities of the sub-packages will not be exposed.
+
 Model
 ^^^^^
 
 The root element of the package hierarchy is always the model. With other words, the model is the topmost package. The name of the model element used to identify the system.
 
 A system always has exactly one model element.
+
+===== Model properties
+
+Name:: The name is used for identification of the model. This is the name of the modelled system.
+
+Demo accesspoint:: If this field is set to yes, the model will have a non-editable accesspoint which exposes all entities of the root package (located directly in the model). This flag is not interpreted recursively, that is, entities of the sub-packages will not be exposed.
 
 Data type
 ~~~~~~~~~
@@ -1117,6 +1166,11 @@ To create a function:
 . Click btn:[Ok]
 ****
 
+[TIP]
+====
+To remove the input or the output of an operation click on the appropriate  btn:[Remove] button in the Input/Output tab.
+====
+
 ===== Operation main properties
 
 Main properties can be found on Main tab of the properties window.
@@ -1139,39 +1193,152 @@ If the application has more than one initialization operation, the execution ord
 
 Input/output properties can be found on Input/Output tab of the properties window.
 
+To create an input parameter for the operation:
+
+****
+. Click on the btn:[New input] button in the Input/Output tab of the operation property window.
++
+. Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
++
+Note, that only entities and transfer objects can be selected.
++
+. Select the cardinality of the input from the Cardinality combo box.
++
+It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
++
+. Click btn:[Ok]
+****
+
+To create an output for the operation:
+
+****
+. Click on the btn:[New output] button in the Input/Output tab of the operation property window.
++
+. Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
++
+Note, that only entities and transfer objects can be selected.
++
+. Select the cardinality of the output from the Cardinality combo box.
++
+It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
++
+. Click btn:[Ok]
+****
+
+To change the input parameter or the output of an operation use the following properties in the Input/Output tab.
+
+In the Input parameter section:
+
+Target:: It is the type of the input parameter. Only entities and transfer objects can be selected by the clicking on the btn:[...] button. The input parameter is accessible in the operation body as `input`.
+
+Cardinality:: It is the cardinality of the input parameter.
+
+
+In the Output parameter section:
+
+Target:: It is the type of the output parameter. Only entities and transfer objects can be selected by the clicking on the btn:[...] button.
+
+Cardinality:: It is the cardinality of the output parameter.
+
 ===== Operation body properties
 
 Body properties can be found on Body tab of the properties window.
 
 Stateful:: Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application.
 
-Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation body is impkemented as JUDO script.
+Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is impkemented as JCL in the Body property of the operation.
 
-Body:: The body of the operation shall contain a JUDO script called JCL.
+Body:: The body of the operation which shall contain a JUDO script called JCL.
 
 Service model
 ~~~~~~~~~~~~~
 
-The data model is not accessible outside the system. The service model acts as a front-facing interface masking the underlying data model. It can hide the complexity and the implementation details of the data model and provides a simpler interface to upper logical layers. In addition to hiding the model complexity, the service model reduces the dependencies between the data model and the outside world.
-
-The service model allows different interfaces to be provided to different clients.
+The service layer acts as a front-facing interface masking the underlying domain model. It can hide the complexity and the details of the domain model and provides a simpler interface to the clients of the application. In addition to hiding the complexity, the service model reduces the dependencies between the domain model and the outside world.
 
 The main building blocks of the service model are the service access points and the transfer objects.
 
-Transfer object (TransferObjectType)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[IMPORTANT]
+====
+Service design is an advanced way of application modeling. To have access to the service modeling elements you should unhide the service modeling layer in the diagram editor. 
+====
+
+To unhide service modeling elements in a diagram:
+
+****
+. Click on a blank space in the diagram
++
+. Click on the Layers icon in the button bar of the diagram and check the Service Layer.
+****
+
+Transfer object
+^^^^^^^^^^^^^^^
 
 A transfer object is a container for a set of aggregated data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
 
 There are two types of transfer object: mapped and unmapped transfer objects.
 
-The data model and the service model require to map between their different object models (e.g. entities and transfer objects). Mapping between entities and transfer objects is a tedious and error-prone task. Mapped transfer objects aim at automating this work. The mapping is a configuration approach that copies values to and from an instance of one entity to an instance of a transfer object in a predefined way. A transfer object may designate an entity to be the target of the mapping. The transfer object that has a target entity assigned to the mapping is called mapped transfer object.
+[NOTE]
+====
+The term "transfer object" is a short version of "transfer object type". The correct term would be "transfer object type". However, to distinguish between the type and the instance the object is called "instance of a transfer object".
+====
+
+The domain logic layer and the service layer require to map between their different object models (e.g. entities and transfer objects). Mapping between entities and transfer objects is a tedious and error-prone task. Mapped transfer objects aim at automating this work. The mapping is a configuration approach that copies values to and from an instance of one entity to an instance of a transfer object in a predefined way. A transfer object may designate an entity to be the target of the mapping. The transfer object that has a target entity assigned to the mapping is called mapped transfer object.
 
 Unmapped transfer objects do not have target entity. The data values carried by an unmapped transfer object can be get and set by operations.
 
-A transfer object must be owned by a namespace.
+To create an unmapped transfer object:
 
-The names of the transfer objects in the whole model should be unique in case-insensitive manner.
+****
+. Drop the Unmapped TransferObject from the Palette to an open diagram
++
+. Enter the name of the new transfer object in the dialog
++
+. Click btn:[Ok]
+****
+
+To convert an unmapped transfer object to a mapped transfer object:
+
+****
+. Click on the Mapping icon in the Palette
++
+. Click on the unmapped transfer object in the diagram that shall be mapped
++
+. Click on the entity in the diagram that shall be the target of the mapping
+****
+
+===== Entity properties
+
+Name:: The name is used for identification of the element within its container package.
+
+Package:: The qualified name of the package where the entity can be found.
+
+Abstract:: An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
+
+Supertypes:: The list of parent entities from which the entity inherits attributes and relations.
+
+Inheritance
+^^^^^^^^^^^
+
+Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
+
+Derived entities inherits attributes, relations, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
+
+Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a relation may have a value in any instance of the derived entity.
+
+An entity may have any number of derived entities and may have any number of parent entities. An entity is not allowed to be directly or indirectly inherited from itself.
+
+It is not allowed that an entity has two different inherited or non inherited members with the same name. Thus, member overriding is not allowed. Two members are considered to be different if they are defined in two separate entities or if they have different names.
+
+To create an inheritance relationship between two entities:
+
+****
+. Click on the Inheritance icon in the Palette
++
+. Click on the entity in the diagram that shall be the dervied entity
++
+. Click on the entity in the diagram that shall be the supertype.
+****
+
 
 Mixin
 ^^^^^
@@ -1634,10 +1801,10 @@ The following flags in transfer object relations are controlling cascade behavio
 * *updateableElement*: update embedded instances
 * *deleteableElement*: delete embedded instances
 
-Actions
-~~~~~~~
+JCL
+~~~
 
-JUDO provides an implementation independent action language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system.
+JUDO provides an implementation independent language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system. The name of the langauge is JUDO Control Language (JCL).
 
 Statements
 ^^^^^^^^^^
