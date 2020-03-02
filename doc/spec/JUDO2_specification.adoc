@@ -992,6 +992,11 @@ Complex type
 
 // partial equal operator, maybe match(?) operator
 
+Measure model
+~~~~~~~~~~~~~
+
+
+
 Data model
 ~~~~~~~~~~
 
@@ -2339,4 +2344,4 @@ minden entity egyben transfer object is
 [TIP]
 ====
 a transfer object property-ben meg lehet adni expression-t
-====
+====*

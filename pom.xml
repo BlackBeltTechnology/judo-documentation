@@ -118,7 +118,7 @@
 					        <includes>
 					            <include>**/*.jpg</include>
 					            <include>**/*.gif</include>
-					        </includes>1.6.0
+					        </includes>
 					    </resource>
 					</resources>
 
@@ -169,8 +169,13 @@
 								</artifact>
 								<artifact>
 									<file>${project.basedir}/doc/spec/JUDO2_specification.adoc</file>
-									<type>adoc1.6.0</type>
+									<type>adoc</type>
 									<classifier>JUDO2_specification</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/doc/user/user_guide.adoc</file>
+									<type>adoc</type>
+									<classifier>user_guide</classifier>
 								</artifact>
 								<artifact>
 									<file>${project.basedir}/target/glossary.pdf</file>
@@ -181,6 +186,11 @@
 									<file>${project.basedir}/target/JUDO2_specification.pdf</file>
 									<type>pdf</type>
 									<classifier>JUDO2_specifications</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/target/user_guide.pdf</file>
+									<type>pdf</type>
+									<classifier>user_guide</classifier>
 								</artifact>
 							</artifacts>
 						</configuration>
