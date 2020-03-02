@@ -278,7 +278,7 @@ Once you start JUDO Designer, the main window appears. The main window contains
 
 * The Menu Bar which contains the top-level menus, for example File, Edit, Help etc.
 
-* The Toolbar 
+* The Toolbar
 
 * The Model Explorer which is the main view to see the hierarchical structure of the model.
 
@@ -302,7 +302,7 @@ The Model Explorer is usually located on the top left hand side of the main wind
 Work Area
 ^^^^^^^^^
 
-The Work Area is the editing area in JUDO Designer and is where the real action takes place. You use the Work Area to edit and view the diagrams in your model. The Work Area shows the currently active diagram. 
+The Work Area is the editing area in JUDO Designer and is where the real action takes place. You use the Work Area to edit and view the diagrams in your model. The Work Area shows the currently active diagram.
 
 Managing Project
 ~~~~~~~~~~~~~~~~
@@ -325,7 +325,7 @@ To create a new modeling project:
 +
 . The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namesapce.
 +
-. Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling. 
+. Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling.
 ****
 
 Save Project
@@ -376,7 +376,7 @@ Editing diagram
 
 The EntityType diagram is used to describe the structure of the system by showing the entities, the transfer objects, the access points, their attributes, their operations and their relationships.
 
-It is important to distinguish between the model of a system and the set of diagrams of a system. A diagram is not a model. A diagram is a partial graphic representation of a system's model. A model can be represented in one or more diagrams with different aspects. For example, a diagram can focus on class hierarchical structure while another diagram can focus on interaction between objects. Diagrams consists of view elements, which are visual representations of a model element. The set of diagrams need not completely cover the model and deleting a diagram does not change the model. 
+It is important to distinguish between the model of a system and the set of diagrams of a system. A diagram is not a model. A diagram is a partial graphic representation of a system's model. A model can be represented in one or more diagrams with different aspects. For example, a diagram can focus on class hierarchical structure while another diagram can focus on interaction between objects. Diagrams consists of view elements, which are visual representations of a model element. The set of diagrams need not completely cover the model and deleting a diagram does not change the model.
 
 A model element may have multiple corresponding view elements. A model element has its own data such as name, type, etc. A view element just renders the corresponding model element in a diagram. Model elements may be represented multiple times in a diagram in the form of different view elements. If the name of a model element changed, all corresponding view elements reflect the changes in their diagrams.
 
@@ -450,7 +450,7 @@ The Properties view always shows the properties of the actually selected model e
 
 The Properties view is a tabbed view. It may have several tabs on its left side. Each element type (e.g. entity, package, attribute) has a specific Properties view appearance; the tabs are changing accordingly to the selected model element. However, every model element has a Main tab.
 
-Tabs contain one or more foldable sections with a list of property fields in the sections. The property fields are usually editable. You can change an element by entering/setting/selecting a new value in a property field.  
+Tabs contain one or more foldable sections with a list of property fields in the sections. The property fields are usually editable. You can change an element by entering/setting/selecting a new value in a property field.
 
 [TIP]
 ====
@@ -523,7 +523,7 @@ This chapter gives an overview of the applications modeled in JUDO.
 
 An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
 
-Domain logic layer is the part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
+Domain logic layer is the part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed.
 
 The service layer acts as a front-facing interface masking the underlying domain model. It can hide the complexity and the details of the domain model and provides a simpler interface to the clients of the application. In addition to hiding the complexity, the service model reduces the dependencies between the domain model and the outside world.
 
@@ -840,7 +840,7 @@ The supported operations of timestamp are the following:
 Domain model
 ~~~~~~~~~~~~
 
-Domain model is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
+Domain model is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed.
 
 Entity
 ^^^^^^
@@ -925,7 +925,7 @@ During modeling it may happen that attributes shall be re-designed. To change th
 
 [NOTE]
 ====
-You can not drag & drop inherited attributes. 
+You can not drag & drop inherited attributes.
 ====
 
 ===== Attribute properties
@@ -934,13 +934,13 @@ Name:: The name is used for identification of the attribute within the entity.
 
 Datatype:: The qualified name of the type of the attribute.
 
-Read-only:: The flag that shows if the attribute is read-only or writeable. This field cannot be set directly. 
+Read-only:: The flag that shows if the attribute is read-only or writeable. This field cannot be set directly.
 
-Required:: If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set. 
+Required:: If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set.
 
 Abstract:: An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
 
-Kind:: An attribute can be a simple attribute called attribute or it can be a property. A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression. 
+Kind:: An attribute can be a simple attribute called attribute or it can be a property. A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression.
 
 Getter expression:: This field is available only if the attribute is a property. The getter expression is used to return the property value.
 +
@@ -1038,7 +1038,7 @@ Cardinality:: Association has a cardinality that provides an inclusive interval 
 An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
-Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
+Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression.
 
 Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
 +
@@ -1102,7 +1102,7 @@ Cardinality:: Association has a cardinality that provides an inclusive interval 
 An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
-Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
+Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression.
 
 Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
 
@@ -1132,7 +1132,7 @@ An operation may return different type of faults. The definition of faults is no
 
 An operation that has an output value is called a function.
 
-An operation that has no output value is called an action. 
+An operation that has no output value is called an action.
 
 Operation overriding refers to a subclass redefining the implementation of a method of its superclass.
 
@@ -1259,7 +1259,7 @@ The main building blocks of the service model are the service access points and 
 
 [IMPORTANT]
 ====
-Service design is an advanced way of application modeling. To have access to the service modeling elements you should unhide the service modeling layer in the diagram editor. 
+Service design is an advanced way of application modeling. To have access to the service modeling elements you should unhide the service modeling layer in the diagram editor.
 ====
 
 To unhide service modeling elements in a diagram:
@@ -1522,13 +1522,13 @@ Numerikus kifejezésekben
 
      NULL ( + | - | * | / ) 2 => NULL
 
-Változók esetében a változó deklarációban lehet jelölni, hogy a változó 
+Változók esetében a változó deklarációban lehet jelölni, hogy a változó
 vehet-e fel NULL értéket
 
      var a integer not NULL
 
-Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik 
-ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű 
+Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik
+ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű
 hiba történik.
 
 String összehasonlítás:
@@ -1571,14 +1571,14 @@ Referencia set:
 
 List:
 
-     ha a list-ben van NULL érték, akkor a statisztikai függvények (sum, 
+     ha a list-ben van NULL érték, akkor a statisztikai függvények (sum,
 avg,min, max) a NULL értékeket kihagyják.
 
 A NULL-t a nyelvben UNDEFINED-nak nevezzük.
 
 Rendezéskor a NULL +végtelen???
 
-a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
+a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE)
 ////
 
 Persistence
@@ -1827,7 +1827,7 @@ A block is surrounded by curly braces and optionally has a label.
 *Syntax:*
 
 ----
-{   [ <label> | ]
+{   [ "<label>" | ]
     <list of statements>
 }
 ----
@@ -1835,14 +1835,14 @@ A block is surrounded by curly braces and optionally has a label.
 *Examples:*
 
 ----
-{ My first block |
-    var integer max = 10
-    var model::types::integer min = 10 * max
-    
-    { My second block | }
-    
-    { max = 20
-      min = max
+{ "My first block" |
+    var model::types::Integer max := 10
+    var model::types::Integer min := 10 * max
+
+    { "My second block" | }
+
+    { max := 20
+      min := max
     }
 }
 ----
@@ -1851,12 +1851,14 @@ A block is surrounded by curly braces and optionally has a label.
 Comments
 ^^^^^^^^
 
-Comments may be inserted by the use of the // characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+Comments may be inserted by the use of the `//` characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+
+Multiple lines can be commented using the `/*` and `*/` characters. All code is ignored between these characters.
 
 Variable Declaration
 ^^^^^^^^^^^^^^^^^^^^
 
-The variable needs to be declared with the keyword var, which stands for ‘variable’.
+The variable needs to be declared with the keyword `var`, which stands for ‘variable’.
 
 The type of the variable must be explicitly declared. The type can be the following:
 
@@ -1875,7 +1877,7 @@ Variables declared outside of an expression using the var keyword are accessible
 *Syntax:*
 
 ----
-var <type> <local variable> [ = <expression> ]
+var <type> <local variable> [ := <expression> ]
 ----
 
 *Examples:*
@@ -1883,8 +1885,8 @@ var <type> <local variable> [ = <expression> ]
 ----
 var integer max
 var model::types::integer min := 10 * max
-var model::entites::Product product
-var model::entites::Product[] products := model::entites::Product
+var model::entities::Product product
+var model::entities::Product[] products := model::entites::Product
 ----
 
 Assignments
@@ -1900,7 +1902,7 @@ In case of transfer object reference set the assignment copies the right hand si
 
 ----
 min := 10 * max
-products := model::entites::Product
+products := model::entities::Product
 ----
 
 Control structures
@@ -1919,7 +1921,7 @@ The `else` statement always belongs to the closest `if` statement.
 *Syntax:*
 
 ----
-if (<booolean expression>) <statement> [ else <statement> ]
+if (<boolean expression>) <statement> [ else <statement> ]
 ----
 
 *Examples:*
@@ -1963,10 +1965,19 @@ while (<boolean expression>) <statement>
 
 ----
 while (i < 10) {
-  doSideEffect()
   i := i + 1
 }
 ----
+
+////
+ NOT YET SUPPORTED:
+ ----
+ while (i < 10) {
+   doSideEffect()
+   i := i + 1
+ }
+ ----
+////
 
 ===== Return statement
 
@@ -1991,7 +2002,7 @@ return <expression>
 *Examples:*
 
 ----
-var model::entites::Product[] products := model::entites::Product
+var model::entities::Product[] products := model::entities::Product
 return products
 ----
 
@@ -2009,18 +2020,16 @@ new <type> [<list of member values>]
 *Examples:*
 
 ----
-var person := new Person [name := "John Doe", age := 20]
-
-onObject.testOperation (new Person [name := "John Doe", age := 20])
+var model::entities::Person := new model::entities::Person(name := "John Doe", age := 20)
 ----
+// NOT YET SUPPORTED: onObject.testOperation (new Person [name := "John Doe", age := 20])
 
 If the new transfer object has only one member the name of the member can be omitted:
 
 ----
-var integerWrapper := new IntegerWrapper [20]
-
-onObject.otherTestOperation (new IntegerWrapper [20])
+var IntegerWrapper integerWrapper := new IntegerWrapper(20)
 ----
+// NOT YET SUPPORTED: onObject.otherTestOperation (new IntegerWrapper [20])
 
 ===== Delete instance statement
 
@@ -2035,7 +2044,7 @@ delete <reference expression>
 ----
 delete person
 delete persons
-delele model::entites::Product
+delete model::entities::Product
 ----
 
 ===== Writing object member statement
