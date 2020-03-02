@@ -1371,7 +1371,7 @@ To delete an mixin relationship between two transfer objects:
 Transfer attribute
 ^^^^^^^^^^^^^^^^^^
 
-A transferr object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
+A transfer object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
 
 Instances of a transfer object must contain values for each attribute that is a member of that transfer object, in accordance with the characteristics of the transfer attribute (data type, required).
 
@@ -1413,11 +1413,12 @@ Read-only:: The flag that shows if the transfer attribute is read-only or writea
 Required:: If a transfer attribute is required its value is not allowed to be UNDEFINED. The run-time architecture checks if the received transfer objects' attributes are conform with the required flag.
 
 Kind:: A transfer attribute can be a simple attribute, a property, or a bound attribute.
-A simple attribute stores data value according to its type. Simple attribute values are not related to the attributes of the mapped entity. You can access the simple attribute in a script.
++
+A simple attribute stores data value according to its type. Simple attributes are not related to the attributes of the mapped entity. You can access the simple attribute in a script.
 +
 A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression.
 +
-A bound attribute has a direct binding to one of the attributes of the mapped entity. Binding means that the value of the transfer attribute and the value of the entity's attribute are always the same at run-time.
+A bound attribute has a direct binding to one of the attributes of the mapped entity. Binding means that the value of the transfer attribute and the value of the entity's attribute are always the same at run-time. Once the transfer attribute set, the attribute of the entity will also change to which it is bound.
 
 Getter expression:: This field is available only if the transfer attribute is a property. The getter expression is used to return the property value. The expression has a predefined variable called `self`. The `self` variable holds a reference to the mapped transfer object's target entity.
 +
@@ -1430,111 +1431,258 @@ Member:: The attribute of the entity to which the transfer attribute is bound.
 
 Default expression:: currently not in use.
 
+To create bound transfer attribute(s) in a mapped transfer object:
+
+****
+. Select the mapped transfer object in the diagram in which you would create a mapped transfer object
++
+. Select menu:Add attributes[Add attribute from mapped entity] in the popup menu
++
+. Select one or more attributes in the dialog
++
+. Click btn:[Finish]
+****
 
 
+Transfer association
+^^^^^^^^^^^^^^^^^^^^
 
+Transfer association is a relationship between two transfer objects or between a transfer object and an entity. It is used to show that instances could be linked to each other in run-time.
 
+Transfer associations may only be unidirectional associations or aggregations.
 
+Transfer associations are navigable to only one direction: from the referring side to the target of the association. Navigation means that at run-time an instance of the owner of the relation knows about instance(s) of the target of the link.
 
+To create a unidirectional transfer association:
 
+****
+. Click on the Unidirectional association icon in the Palette
++
+. Click on the mapped transfer object in the diagram which instances will refer to the target instances.
++
+. Click on the transfer object or the entity in the diagram which will be the target.
+****
 
-// TODO: default value
+[WARNING]
+====
+The referring side of a unidirectional transfer relation must be a mapped transfer object.
+====
 
-Transfer relation
-^^^^^^^^^^^^^^^^^
+To create an aggregation transfer association:
 
-.Transfer relation
-[plantuml]
-----
-@startuml
+****
+. Click on the Aggregation icon in the Palette
++
+. Click on the transfer object in the diagram which instances will refer to the target instances.
++
+. Click on the transfer object or the entity in the diagram which will be the target.
+****
 
-abstract class TransferObjectMember
-abstract class Reference
-class TransferRelation {
-    lower bound
-    upper bound
-    embedded
-}
+[NOTE]
+====
+The referring side of anaggregation transfer relation may be either an umapped or a mapeed transfer object.
+====
 
-TransferObjectMember <|-- TransferRelation
-TransferRelation -right-> TransferObject
-TransferRelation -left-> "0..1" Reference
+===== Transfer association main properties
 
-@enduml
-----
+Main properties can be found on Main tab of the properties window.
 
-Transfer relation is a property that works as an unidirectional association between two transfer objects.
+Name:: The name is used for identification of the transfer association within the transfer object. The name of the transfer association is commonly referred to as role name.
 
-A transfer relation must be owned by a transfer object.
+Target:: The qualified name of the target.
 
-A transfer relation of a mapped transfer object can be bound to an entity relation or to any reference (e.g. static reference). Binding means that the value of the transfer reference and the value of the other reference are always the same at runtime.
+Cardinality:: Transfer association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
++
+Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
-If a transfer relation is bound to an entity relation, the entity relation in the binding must be in the entity designated by the transfer object.
+Relation type:: A transfer association can be a simple association, a derived association or a bound association.
++
+Simple associations are not related to the associations of the mapped entity.
++
+A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression.
++
+A bound association has a direct binding to one of the associations of the mapped entity. Binding means that the instances in the transfer associations and the instances in the entity's association are always the same at run-time. Once a new instance is added to the transfer association, the same instance is added to the association of the entity to which the transfer association is bound.
 
-The transfer relation and the bound primitive typed element must have the same primitive type.
+Getter expression:: This field is available only if the association is derived. The getter expression is used to return the instances in the transfer association. The getter expression calculates the target instances of the transfer association using an expression. The expression must return the instance(s) of same type of class as the transfer association's target is.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
 
+Kind::
+An unidirectional association can simple, aggregation.
++
+Aggregation is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
+
+Default expression:: currently not in use.
+
+Range expression:: currently not in use.
+
+===== Transfer association CRUD properties
+
+CRUD properties can be found on CRUD tab of the properties window.
+
+Create is allowed:: If create is allowed external clients are allowed to create target transfer objects into the association.
+
+Update is allowed:: If update is allowed external clients are allowed to add already existing instances to the association or remove an instance from the association. Removing a transfer object instance from an association does not delete the mapped entity instance.
+
+Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association. Deleting a mapped transfer object also deletes the mapped entity.
 
 Operation
 ^^^^^^^^^
 
-.Operation
-[plantuml]
-----
-@startuml
+Like entities, transfer objects can define behaviors called operations. The definition of operations is the same as for entities; operations may have an input parameter, an output and a body. In addition, operations are classified in the same way as we have seen for entities; operations can be actions or functions.
 
-abstract class TransferObjectType
-class MappedTransferObjectType
-abstract class Operation
-class UnboundOperation
-class BoundOperation
-class Parameter
+To create an action in a transfer object:
 
-Operation *-right- Parameter : input
-Operation *-right- Parameter : output
-Operation *-right- Parameter : faults
+****
+. Click on the Action icon in the Palette
++
+. Click on the transfer object in the diagram which will have the new action
++
+. Enter the name of the new action in the dialog
++
+. Click btn:[Ok]
+****
 
-Parameter -down-> TransferObjectType
-MappedTransferObjectType *-up- BoundOperation
+To create a function in a transfer object:
 
-Operation <|-- UnboundOperation
-Operation <|-- BoundOperation
+****
+. Click on the Function icon in the Palette
++
+. Click on the transfer object in the diagram which will have the new function
++
+. Click on the entity or transfer object which will be the type of the output
++
+. Enter the name of the new function in the dialog
++
+. Click btn:[Ok]
+****
 
-@enduml
-----
 
-An operation is a sequence of instructions that performs a specific task. Any given operation might be called at any point during the application's execution, including by other operations or itself.
+===== Operation main properties
 
-An operation may have one input type at most.
+Main properties can be found on Main tab of the properties window.
 
-An operation may have one output type at most.
+Name:: The name is used for identification of the operation within the entity.
 
-An operation may return different type of faults.
+Modifier:: An operation modifier can be none, abstract or static.
++
+Operations with modifier none are instance based operations. Instance based operations require an instance of its entity to be created before they can be invoked. With other words, to invoke an instance based operation, we have to create an instance of that entity within the operation is defined. Besides its input parameter an instance based operation has a further hidden parameter called `this`. The `this` parameter refers to the owner entity instance. The `this` parameter can be used anywhere in the body script.
++
+Abstract operations have no body. Abstract operations are used for defining interface. Abstract operations are only allowed within an abstract entity.
++
+Static operations are meant to be relevant to all the instances of an entity rather than to any specific instance. Static method has no owning instance and it receives all information from its input parameter. A static operation can be invoked even if no instances of the entity exist yet. Static operations do not have `this` parameter.
 
-// TODO: operation override is ok, but operation input and output may change according to inheritance hierarchy
+Initializer:: If the initializer flag for the operation is set to yes, the operation is called immediately after the application starts. Initializer flag can be set to yes only for static operations, thus initializer operations do not have `this` parameter.
++
+If the application has more than one initialization operation, the execution order is not specified.
 
-[TIP]
-====
-separate operation declaration from operation body
-====
+===== Operation input/output properties
 
-===== AccessPoint
+Input/output properties can be found on Input/Output tab of the properties window.
 
-AccessPoint is an abstract named element. An AccessPoint exposes services to the outside world.
+To create an input parameter for the operation:
 
-===== Standalone facade
+****
+. Click on the btn:[New input] button in the Input/Output tab of the operation property window.
++
+. Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
++
+Note, that only entities and transfer objects can be selected.
++
+. Select the cardinality of the input from the Cardinality combo box.
++
+It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
++
+. Click btn:[Ok]
+****
 
-===== Navigációk
+To create an output for the operation:
 
-===== Operations
+****
+. Click on the btn:[New output] button in the Input/Output tab of the operation property window.
++
+. Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
++
+Note, that only entities and transfer objects can be selected.
++
+. Select the cardinality of the output from the Cardinality combo box.
++
+It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
++
+. Click btn:[Ok]
+****
 
-.Létrehozás
--
+To change the input parameter or the output of an operation use the following properties in the Input/Output tab.
 
-.Törlés
--
+In the Input parameter section:
 
-.Módosítás
--
+Target:: It is the type of the input parameter. Only entities and transfer objects can be selected by the clicking on the btn:[...] button. The input parameter is accessible in the operation body as `input`.
+
+Cardinality:: It is the cardinality of the input parameter.
+
+
+In the Output parameter section:
+
+Target:: It is the type of the output parameter. Only entities and transfer objects can be selected by the clicking on the btn:[...] button.
+
+Cardinality:: It is the cardinality of the output parameter.
+
+===== Operation body properties
+
+Body properties can be found on Body tab of the properties window.
+
+Stateful:: Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application.
+
+Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is impkemented as JCL in the Body property of the operation.
+
+Body:: The body of the operation which shall contain a JUDO script called JCL.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Accesspoint
+^^^^^^^^^^^
+
+Accesspoints are the gates for the clients to access the services provided by your application. With other words, an Accesspoint exposes services to the outside world.
+
+
+Exposed graph
+^^^^^^^^^^^^^
+
+
+
+
+
+
+
+
+
 
 Expressions
 ~~~~~~~~~~~
