@@ -1064,7 +1064,7 @@ CRUD properties can be found on CRUD tab of the properties window.
 
 Create is allowed:: If create is allowed external clients are allowed to create target entities into the association.
 
-Update is allowed:: If update is allowed external clients are allowed to add already existing instances to the association or remove an instance from the association. Removing an entity instance from an association does not delete the entity instance.
+Update is allowed:: If update is allowed external clients are allowed to modify the attributes and associations of instances in the association.
 
 Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association.
 
@@ -1525,7 +1525,7 @@ CRUD properties can be found on CRUD tab of the properties window.
 
 Create is allowed:: If create is allowed external clients are allowed to create target transfer objects into the association.
 
-Update is allowed:: If update is allowed external clients are allowed to add already existing instances to the association or remove an instance from the association. Removing a transfer object instance from an association does not delete the mapped entity instance.
+Update is allowed:: If update is allowed external clients are allowed to modify the attributes and associations of instances in the association.
 
 Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association. Deleting a mapped transfer object also deletes the mapped entity.
 
@@ -1589,7 +1589,7 @@ Same as the entity operation.
 Accesspoint
 ^^^^^^^^^^^
 
-Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. The accesspoint can be considered as the embodiment of an external client within the application.
+Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. We can consider the accesspoints as the embodiments of external clients within the application.
 
 To create an accesspoint:
 
@@ -1601,8 +1601,68 @@ To create an accesspoint:
 . Click btn:[Ok]
 ****
 
+===== Accesspoint main properties
+
+Name:: The name is used for identification of the accesspoint within its container package.
+
+Package:: The qualified name of the package where the accespoint can be found.
+
+Demo accesspoint:: It is a read-only flag. If this field is set to yes, the accesspoint is generated automatically into the package. Demo accesspoints are not allowed to delete or change. See package and model demo accesspoint description.
+
 Exposed graph
 ^^^^^^^^^^^^^
+
+Exposed graphs indicate the accessible services of a given accesspoint. An accesspoint can have multiple exposed graphs. The expose graph exposes the instances of its target class. It may allow the external clients to query, create, delete or update the exposed instances. 
+The exposed graph exposes not only the instances of the classes that it targets, but will expose all its relations and the targets of relations recursively.
+
+Besides the instances and relations, the exposed graph also exposes the static and instance based operations of the exposed classes to the external client.
+
+To create an exposed graph:
+
+****
+. Click on the ExposedGraph icon in the Palette
++
+. Click on the accesspoint in the diagram which will expose to the target entity or mapped transfer object instances.
++
+. Click on the entity or mapped transfer object in the diagram which will be exposed.
+****
+
+During modeling it may happen that exposed graphs shall be re-designed. To change the target of an exposed graph:
+
+****
+. Click on the exposed graph in the diagram. The exposed graph will be selected.
++
+. Drag target end of the exposed graph and drop it on another entity or mapped transfer object in the diagram.
+****
+
+[NOTE]
+====
+The accesspoint end of an exposed graph can also be changed by drag & drop.
+====
+
+===== Exposed graph main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the exposed within the accesspoint.
+
+Target:: The qualified name of the target entity or mapped transfer object.
+
+Cardinality:: Exposed graph has a cardinality that provides an inclusive interval to specify the allowable number of instances of target class instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+
+Getter expression:: The getter expression is used to return the instances of the target class on client request. The getter expression specifies the instance or set of instances using an expression. The expression must return instances of the same type of class as the exposed graph's target.
+
+===== Exposed graph CRUD properties
+
+CRUD properties can be found on CRUD tab of the properties window.
+
+Create is allowed:: If create is allowed external clients are allowed to create target entities into the exposed graph.
+
+Update is allowed:: If update is allowed external clients are allowed to modify the attributes and associations of instances in the exposed graph.
+
+Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association.
+
+
 
 
 
@@ -1721,7 +1781,7 @@ A block is surrounded by curly braces and optionally has a label.
 *Syntax:*
 
 ----
-{   [ <label> | ]
+{   [ "<label>" | ]
     <list of statements>
 }
 ----
@@ -1729,14 +1789,14 @@ A block is surrounded by curly braces and optionally has a label.
 *Examples:*
 
 ----
-{ My first block |
-    var integer max = 10
-    var model::types::integer min = 10 * max
-    
-    { My second block | }
-    
-    { max = 20
-      min = max
+{ "My first block" |
+    var model::types::Integer max := 10
+    var model::types::Integer min := 10 * max
+
+    { "My second block" | }
+
+    { max := 20
+      min := max
     }
 }
 ----
@@ -1745,12 +1805,14 @@ A block is surrounded by curly braces and optionally has a label.
 Comments
 ^^^^^^^^
 
-Comments may be inserted by the use of the // characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+Comments may be inserted by the use of the `//` characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+
+Multiple lines can be commented using the `/*` and `*/` characters. All code is ignored between these characters.
 
 Variable Declaration
 ^^^^^^^^^^^^^^^^^^^^
 
-The variable needs to be declared with the keyword var, which stands for ‘variable’.
+The variable needs to be declared with the keyword `var`, which stands for ‘variable’.
 
 The type of the variable must be explicitly declared. The type can be the following:
 
@@ -1769,7 +1831,7 @@ Variables declared outside of an expression using the var keyword are accessible
 *Syntax:*
 
 ----
-var <type> <local variable> [ = <expression> ]
+var <type> <local variable> [ := <expression> ]
 ----
 
 *Examples:*
@@ -1777,8 +1839,8 @@ var <type> <local variable> [ = <expression> ]
 ----
 var integer max
 var model::types::integer min := 10 * max
-var model::entites::Product product
-var model::entites::Product[] products := model::entites::Product
+var model::entities::Product product
+var model::entities::Product[] products := model::entites::Product
 ----
 
 Assignments
@@ -1794,7 +1856,7 @@ In case of transfer object reference set the assignment copies the right hand si
 
 ----
 min := 10 * max
-products := model::entites::Product
+products := model::entities::Product
 ----
 
 Control structures
@@ -1813,7 +1875,7 @@ The `else` statement always belongs to the closest `if` statement.
 *Syntax:*
 
 ----
-if (<booolean expression>) <statement> [ else <statement> ]
+if (<boolean expression>) <statement> [ else <statement> ]
 ----
 
 *Examples:*
@@ -1857,10 +1919,19 @@ while (<boolean expression>) <statement>
 
 ----
 while (i < 10) {
-  doSideEffect()
   i := i + 1
 }
 ----
+
+////
+ NOT YET SUPPORTED:
+ ----
+ while (i < 10) {
+   doSideEffect()
+   i := i + 1
+ }
+ ----
+////
 
 ===== Return statement
 
@@ -1885,7 +1956,7 @@ return <expression>
 *Examples:*
 
 ----
-var model::entites::Product[] products := model::entites::Product
+var model::entities::Product[] products := model::entities::Product
 return products
 ----
 
@@ -1903,18 +1974,16 @@ new <type> [<list of member values>]
 *Examples:*
 
 ----
-var person := new Person [name := "John Doe", age := 20]
-
-onObject.testOperation (new Person [name := "John Doe", age := 20])
+var model::entities::Person := new model::entities::Person(name := "John Doe", age := 20)
 ----
+// NOT YET SUPPORTED: onObject.testOperation (new Person [name := "John Doe", age := 20])
 
 If the new transfer object has only one member the name of the member can be omitted:
 
 ----
-var integerWrapper := new IntegerWrapper [20]
-
-onObject.otherTestOperation (new IntegerWrapper [20])
+var IntegerWrapper integerWrapper := new IntegerWrapper(20)
 ----
+// NOT YET SUPPORTED: onObject.otherTestOperation (new IntegerWrapper [20])
 
 ===== Delete instance statement
 
@@ -1929,7 +1998,7 @@ delete <reference expression>
 ----
 delete person
 delete persons
-delele model::entites::Product
+delete model::entities::Product
 ----
 
 ===== Writing object member statement
