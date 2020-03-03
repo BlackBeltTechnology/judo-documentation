@@ -260,6 +260,38 @@ Fruit <|-- Orange
 Installation
 ------------
 
+JUDO Designer is available in various distributions. Visit our downloads page at https://judo.codes/downloads/ for information about the latest version of JUDO Designer and for downloading instructions.
+
+We recommend to prefer the self-extracting distribution if available for your operating system. Self-extracting distributions lead you through the installation process. For those who prefer not to use the installer, zip files are still available on our download page.
+
+Once you have downloaded your distribution follow the appropriate installation instructions below.
+
+Windows
+~~~~~~~
+
+****
+*To install JUDO Designer on Windows:*
+
+. Run the downloaded executable.
+
+. Windows Defender may warn you that an unrecognized app will start. Our distribution package does not put your PC at risk. To continue the installation select the Run anyway option.
+
+. The installer asks for the destination folder. Use `judo-designer` within your home directory, if it is not set. Click on the btn:[Install] button.
+
+. The installation takes a couple of seconds. Once the installation completed click btn:[Close] button and the installation dialog disappears.
+
+. Find and run JUDO Designer in Windows Start menu.
+
+. JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+****
+
+Linux Debian/Ubuntux
+~~~~~~~~~~~~~~~~~~~~
+
+Zipped version
+~~~~~~~~~~~~~~
+
+
 Model Editing
 -------------
 
@@ -273,44 +305,33 @@ Note, that you can launch several JUDO Designer applications in parallel, but on
 You can switch at anytime to another workspace from Menu Bar menu:File[Switch Workspace...].
 
 
-Eclipse User Interface Overview
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+User Interface Overview
+~~~~~~~~~~~~~~~~~~~~~~~
 
-This chapter introduces JUDO Designer's user interface. JUDO Designer is integrated into Eclipse and provides the default views of Eclipse.
-
-For detailed introduction of Eclipse please check http://help.eclipse.org .
+JUDO Designer is integrated into Eclipse and provides the default views of Eclipse. For detailed introduction of Eclipse please check http://help.eclipse.org .
 
 Once you start JUDO Designer, the main window appears. The main window contains
 
-* The Menu Bar which contains the top-level menus, for example File, Edit, Help etc.
+. The Menu Bar which contains the top-level menus, for example File, Edit, Help etc.
 
-* The Toolbar 
+. The Toolbar which contains buttons with icons to shortcut the most important actions.
 
-* The Model Explorer which is the main view to see the hierarchical structure of the model.
+. The Model Explorer which is the main view to see the hierarchical structure of the model(s). It shows the all the diagrams, classes, data types and other elements that build up your model. The Model Explorer allows you to have a quick overview of the elements composing your model. The Model Explorer also gives you a quick way to switch between the different diagrams in your model and inserting elements from your model into the current diagram.
 
-* The Outline which shows a miniature overview of the diagram currently opened.
+. The Outline which shows a miniature overview of the diagram currently opened.
 
-* The Properties view which gives detailed information about the currently selected element.
+. The Properties view which gives detailed information about the currently selected element.
 
-* The Problems view where the user will find validation errors on the models.
+. The Problems view where the user will find validation errors on the models.
 
-* The Console view for run-time error messages and logs.
+. The Console view for run-time error messages and logs.
 
-* The Work Area which is the editing area. Usually the Work Area shows the Diagram Editor where you can edit your model.
+. The Work Area which is the editing area and this is where the real action takes place. You use the Work Area to edit and view the diagrams of your model. The Work Area may have several tabs where you can switch between the open diagrams. 
 
-* The Palette in the Work Area which shows the elements you can create in the model.
+. The Palette which shows the elements you can create in the model.
 
 image::images/designer_main_window.png[JUDO Designer, title="JUDO Designer"]
 
-Model Explorer
-^^^^^^^^^^^^^^
-
-The Model Explorer is usually located on the top left hand side of the main window and shows the all the diagrams, classes, data types and other elements that build up your model. The Model Explorer allows you to have a quick overview of the elements composing your model. The Model Explorer also gives you a quick way to switch between the different diagrams in your model and inserting elements from your model into the current diagram.
-
-Work Area
-^^^^^^^^^
-
-The Work Area is the editing area in JUDO Designer and is where the real action takes place. You use the Work Area to edit and view the diagrams in your model. The Work Area shows the currently active diagram. 
 
 Managing Project
 ~~~~~~~~~~~~~~~~
