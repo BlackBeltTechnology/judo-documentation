@@ -63,10 +63,6 @@ As a result, even the best programmers sometimes face situations when they misun
 
 These are the major problems in software development. However, this is the point where modeling, model-driven development, and JUDO come into the picture and save the day!
 
-
-// http://www.jot.fm/issues/issue_2006_11/article4/
-// MODELING AND GENERATING THE USER INTERFACE OF MOBILE DEVICES AND WEB DEVELOPMENT WITH DSL
-
 Model-driven engineering
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -86,16 +82,26 @@ An application model is a representation of a system that will be developed. Its
 
 The aim of constructing an application model is to put business domain experts and software professionals on the same page and to answer all questions that may occur during the meetings and negotiations of the application.
 
-Enterpise application
-~~~~~~~~~~~~~~~~~~~~~
+Enterprise application
+~~~~~~~~~~~~~~~~~~~~~~
 
-////
-Enterprise automation
-~~~~~~~~~~~~~~~~~~~~~
+JUDO aims to model enterprise applications. There are numerous definitions of what an enterprise application is. We define enterprise application as follows:
 
-https://www.process.st/enterprise-automation/
-////
+On the one hand an enterprise application is a software that runs on a remote server in a private, public or hybrid cloud. In most cases, web browsers and mobile devices are used to access the remote server over a network.
 
+On the other hand enterprise applications are used to satisfy the needs of an organization rather than individual users. Such organizations include businesses, schools, interest-based user groups, charities, or governments. The goal of enterprise applications is to improve the organization's productivity and efficiency by providing business logic support functionality.
+
+Besides the business logic, an enterprise application must satisfy a list of non-functional requirements, such as:
+
+* Database transaction and cancellations
+* Administrative functions
+* Authentication and authorization
+* Audit Tracking
+* External Interfaces
+* Reporting Requirements
+* etc.
+
+In general, the satisfaction of these complex requirements need specialized knowledge or choose JUDO!
 
 Overview
 --------
@@ -294,6 +300,8 @@ Once you start JUDO Designer, the main window appears. The main window contains
 
 * The Palette in the Work Area which shows the elements you can create in the model.
 
+image::images/designer_main_window.png[JUDO Designer, title="JUDO Designer"]
+
 Model Explorer
 ^^^^^^^^^^^^^^
 
@@ -310,9 +318,9 @@ Managing Project
 New Project
 ^^^^^^^^^^^
 
-To create a new modeling project:
-
 ****
+*To create a new modeling project:*
+
 . Press kbd:[Ctrl+N] or select menu:File[New > Project...] from the Menu Bar. This will open the "New Project" window.
 +
 . In the "New Project" window expand the "Other" folder and select "New Judo Project".
@@ -342,9 +350,9 @@ Close Project
 
 When a project is closed, it cannot be changed in the JUDO Designer and its views do not appear, but they do still reside in the workspace.
 
-To close a project:
-
 ****
+*To close a project:*
+
 . Select the project in the Model Explorer.
 +
 . Click "Close Project" on the pop-up menu.
@@ -353,9 +361,9 @@ To close a project:
 Open Project
 ^^^^^^^^^^^^
 
-To open a project:
-
 ****
+*To open a project:*
+
 . Select the project in the Model Explorer.
 +
 . Click "Open Project" on the pop-up menu.
@@ -383,9 +391,9 @@ A model element may have multiple corresponding view elements. A model element h
 Create diagram
 ^^^^^^^^^^^^^^
 
-To create a new diagram:
-
 ****
+*To create a new diagram:*
+
 . Left click on a package or the model in the Model Explorer where a new diagram to be contained as a child.
 +
 . Select the menu:New Representation[new EntityType Diagram]. This will open the "New EntityType Diagram" dialog window.
@@ -396,9 +404,9 @@ To create a new diagram:
 Close diagram
 ^^^^^^^^^^^^^
 
-To close a diagram, choose one of the following options:
-
 ****
+*To close a diagram:*
+
 . Click the close button btn:[X] in the tab of the work area or select menu:File[Close] from the menu bar.
 +
 . Note the prompt to save the file before the diagram is closed.
@@ -411,9 +419,9 @@ If the diagram was closed using menu:File[Close], notice that the option menu:Fi
 Delete diagram
 ^^^^^^^^^^^^^^
 
-To delete a diagram:
-
 ****
+*To delete a diagram:*
+
 . Right click a diagram in the Model Explorer.
 +
 . Select Delete in Context Menu.
@@ -442,6 +450,8 @@ Model elements that already exist in the model can be changed in the Properties 
 If you cannot find the Properties view
 
 ****
+*To show the Properties view:*
+
 . In the Main Bar select the menu:Window[Show View, Properties]
 ****
 ====
@@ -460,17 +470,17 @@ Once you have finished the modification of your model do not forget to save the 
 Delete element
 ^^^^^^^^^^^^^^
 
-To delete an element from the model:
-
 ****
+*To delete an element from the model:*
+
 . Select the element by clicking on it in the diagram
 +
 . Press the kbd:[Del] or kbd:[Ctrl + D] and the element disappears from the diagram and is deleted from the model.
 ****
 
-An alternaitve solution to delete an element:
-
 ****
+*An alternaitve way to delete an element:*
+
 . Select the element by clicking on it in the diagram
 +
 . Right click to show the pop-up context menu
@@ -481,17 +491,17 @@ An alternaitve solution to delete an element:
 Remove element from diagram
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-To remove an element only from the diagram:
-
 ****
+*To remove an element only from the diagram:*
+
 . Select the element by clicking on it in the diagram
 +
 . Press the kkbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
 ****
 
-An alternaitve solution to delete an element only from the diagram:
-
 ****
+*An alternaitve solution to delete an element only from the diagram:*
+
 . Select the element by clicking on it in the diagram
 +
 . Right click to show the pop-up context menu
@@ -503,17 +513,68 @@ An alternaitve solution to delete an element only from the diagram:
 Managing Applications
 ---------------------
 
+JUDO Designer also bundles a run-time environment. Once you have a ready to test model you can deploy your model with one click.
+
 Start application
 ~~~~~~~~~~~~~~~~~
+
+****
+*To start your application:*
+
+. Select the model that you want to start in the Model Explorer
++
+. Select menu:Run[Run application] in the Menu Bar or click on the start icon in the Toolbar.
+****
+
+Before starting your application the model validation is executed. If there is a model validation error the application won't start and a dialog appears to check the validation errors.
+
+If the model validation completed with no errors, the application starts. After successful starting of application the following message should be seen in the Console View.
+
+====
+16:33:57.324 INFO  Application 'YOUR APPLICATION' started successfully.
+
+16:33:57.325 INFO  --> Visit http://localhost:8181/api-spec/YOUR_APPLICATION to list and try exposed services <--  
+====
+
+Test application
+~~~~~~~~~~~~~~~~
+
+After successful starting of your application you can test how your application works.
+
+[NOTE]
+====
+Current version of JUDO does not provide a graphical user interface. Instead, it provides a Swagger UI. The Swagger UI description can be found here: https://swagger.io/tools/swagger-ui/
+====
+
+****
+*To test your application:*
+
+. Select the model that you want to start in the Model Explorer
++
+. Select menu:Run[Open application in browser] in the Menu Bar or click on the browser icon in the Toolbar.
+****
+
+Re-deploy application
+~~~~~~~~~~~~~~~~~~~~~
+
+After improving your application model, there is no need to stop the server but you can re-deploy your improved model to the running server. This method is faster than stopping and re-starting your application.
+
+****
+*To re-deploy your application:*
+
+. Select the model that you want to start in the Model Explorer
++
+. Select menu:Run[Run application] in the Menu Bar or click on the start icon in the Toolbar.
+****
 
 Stop application
 ~~~~~~~~~~~~~~~~
 
-Restart application
-~~~~~~~~~~~~~~~~~~~
+****
+*To stop your application:*
 
-Clean application
-~~~~~~~~~~~~~~~~~
+. Select menu:Run[Stop application] in the Menu Bar or click on the stop icon in the Toolbar.
+****
 
 
 Application Modeling
@@ -566,9 +627,9 @@ Each element has a qualified name that allows it to be unambiguously identified 
 
 The names in a qualified name are separated by “::”.
 
-To create an package:
-
 ****
+*To create a package:*
+
 . Drop the Package icon from the Palette to an open diagram
 +
 . Enter the name of the new package in the dialog
@@ -618,224 +679,6 @@ An attribute of a class always has data type. For example a pencil has a color a
 
 Constants are notation for representing a fixed value. Where it is desired to override the precedence conventions, or even simply to emphasize them, parentheses `( )` can indicate an alternate order or reinforce the default order to avoid confusion.
 
-String
-++++++
-
-String represents a text. String constants are delimited by single or double quotes. For example `"apple"` or `'pear'`.
-
-The supported operations of string are the following:
-
-[options="header",cols="1,1,6,5a"]
-|======================================================================
-|Operation |Result  |Meaning |Example
-|`=`       |Boolean |Case-sensitive comparison. |
-* `"apple" = "apple"` is `true`
-* `"Apple" = "apple"` is `false`
-|`<`, `>`  |Boolean |Case-insensitive ordering. |
-* `"apple" < "pear"` is `true`
-* `"Apple" > "plum"` is `false`
-|`+`       |String  |Concatenates two strings into a single string result. |
-* `"apple" + "tree"` is `"appletree"`
-|length    |Numeric |Returns the length of the string in characters. |
-`'apple'!length()` is `5`
-|first     |String  |Returns the first n characters of the original string, or the original string if its size is less than n. |
-`'apple'!first(2)` is `'ap'`
-|last      |String  |Returns the last n characters of the original string, or the original string if its size is less than n. |
-`'apple'!last(1)'` is `'e'`
-|position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
-`'apple'!position('p')` is `1`
-|lowerCase |String  |Returns the original string with all alphabetic characters in lowercase. |
-`'ApPlE'!lowerCase()` is `'apple'`
-|upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
-`'ApPlE'!upperCase()` is `'APPLE'`
-|matches   |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
-`'apple'!matches('%pl%')` is `true`
-|replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
-`'apple'!replace('le', 'endix')` is `'appendix'`
-|trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
-`'   apple '!trim()` is `'apple'`
-|======================================================================
-
-Numeric
-+++++++
-
-Numeric represents a numeric value. Numeric constants are represented by digits and at most a dot (`.`) symbol that cannot be the first nor the last character. For example `10` or `3.14`.
-
-Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
-Scale is the number of decimal digits that will be stored to the right of the decimal point (fraction). This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
-
-[NOTE]
-====
-Two numeric types are provided by default in JUDO. One is Integer with the scale of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
-====
-
-The supported operations of numeric are the following:
-
-[options="header",cols="1,1,6,5a"]
-|======================================================================
-|Operation              |Result  |Meaning |Example
-|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
-* `-1 < 10` is `true`
-* `-1 > 0` is `false`
-* `1.00 = 1` is `true`
-* `0.9999 <> 1` is `true`
-* `10 >= 10` is `true`
-* `9 <= 8` is `false`
-|`+`, `-`, `*`, `/`     |Numeric |Arithmetic operations. |
-* `1 + 2` is `3`
-* `2 - 3` is `-1`
-* `2 * 2 * 3.14` is `12.56`
-* `9.0 / 2` is `4.5`
-|`mod`, `div`           |Numeric |Integer arithmetic operations, scale of both arguments must be 0. |
-* `9 mod 2` is `1`
-* `9 div 2` is `4`
-|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
-* `1.23!round()` is `1`
-* `7.89!round()` is `8`
-* `2.50!round()` is `3`
-* `-2.5!round()` is `-3`
-* `-1.23!round()` is `-1`
-* `-7.89!round()` is `-8`
-* `5!round()` is not valid
-|`-`                   |Numeric |Opposite of a given value.|
-`5 + -5` is `0`
-|======================================================================
-
-Measured numeric
-++++++++++++++++
-
-Measured numeric is a numeric value expressed in a given measure unit. Measured numeric constants has a unit symbol postfix. For example `5 kg`, `2.54 cm` or `0.002 l`.
-
-The supported operations of measured numeric are the same as numeric. For example:
-
-* `5 [km] = 5000 [m]` is `true`
-* `10 [kg] + 30 [dkg] < 10300 [g]` is `false`
-* `10 [dm³] = 10 [l]` is `true`
-
-Measure unit conversions are handled automatically by JUDO. Result value is converted on assignment to the unit of the target (e.g. attribute). For example:
-
-* `1 [kg] + 50 [dkg]` is `1.5 [kg]` if unit of assignment target is `kg`
-* `180 [km] / 2 [h]` is `25 [m/s]` if unit of assignment target is `m/s`
-
-Boolean
-+++++++
-
-Boolean represents a logical value: `true` or `false`.
-
-The supported operations of Boolean are the following:
-
-[options="header"]
-|========================================
-|Keyword   |Meaning
-|`not`     |logical negation
-|`and`     |logical and
-|`or`      |inclusive logical or
-|`xor`     |exclusive logical or
-|`implies` |logical material implication
-|========================================
-
-// ? operator should be in expression
-
-// IN operator should be in expression
-
-JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
-
-[options="header"]
-|=============================================================================================
-|`p`            |`q`            |`p or q`       |`p and q`      |`p xor q`      |`p implies q`
-|`true`	        |`true`	        |`true` 	    |`true`	        |`false`        |true
-|`true`	        |`false`	    |`true`         |`false`	    |`true`         |false
-|`true`	        |`undefined`	|`true`	        |`undefined`	|`undefined`    |undefined
-|`false`	    |`true`	        |`true`	        |`false`	    |`true`         |true
-|`false`	    |`false`	    |`false`	    |`false`	    |`false`        |true
-|`false`	    |`undefined`	|`undefined`	|`false`	    |`undefined`    |true
-|`undefined`	|`true`	        |`true`	        |`undefined`	|`undefined`    |true
-|`undefined`	|`false`	    |`undefined`	|`false`	    |`undefined`    |undefined
-|`undefined`	|`undefined`	|`undefined`	|`undefined`	|`undefined`    |undefined
-|=============================================================================================
-
-[options="header"]
-|=====================
-|`p`          |`not p`
-|`true`       |`false`
-|`false`      |`true`
-|`undefined`  |`undefined`
-|=====================
-
-Enumeration
-+++++++++++
-
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with fully qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
-
-Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
-
-The numeric parts of the enumeration members within an enumeration must be unique. The names of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
-
-An enumeration must have at least one enumeration member. An enumeration should have at least two enumeration members.
-
-The supported operations of enumeration are the following:
-
-[options="header",cols="1,1,6,5a"]
-|======================================================================
-|Operation              |Result  |Meaning |Example
-|`=`, `<>`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
-
-* `example::Title#MRS = example::Title#MS` is `false`
-* `example::Title#MR <> `example::Title#MRS` is `true`
-* `example::Title#MR = example::Color#RED` is not valid
-|======================================================================
-
-[NOTE]
-====
-Persistent enumeration members are stored as numbers (ordinal), literals are resolved based on current model by JUDO runtime.
-====
-
-[WARNING]
-====
-Enumeration literals are not resolved yet by exposed services, they are represented with their ordinal values on REST interfaces.
-====
-
-Date
-++++
-
-DateType is a calendar date with no time nor timezone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
-
-The supported operations of date are the following:
-
-[options="header",cols="1,1,6,5a"]
-|======================================================================
-|Operation                          |Result  |Meaning |Example
-|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. | `+`2020-02-18+` > +`2020-01-01+`` is `true`
-//|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
-//|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
-//|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
-|======================================================================
-
-Timestamp
-+++++++++
-
-Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick (```) and formatted using ISO-8601 standard, for example `+`2020-02-18T10:11:12Z+`` or `+`2019-07-18T11:11:12+02:00+``.
-
-[NOTE]
-====
-Timestamp without time zone is invalid.
-====
-
-Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
-
-The supported operations of timestamp are the following:
-
-[options="header",cols="1,1,6,5a"]
-|======================================================================
-|Operation                          |Result    |Meaning |Example
-|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean   |Comparison. |
-* `+`2020-02-18T10:11:12Z+` <> +`2020-02-18T00:00:00Z+`` is `true`
-* `+`2020-02-18T09:11:12Z+` = +`2020-02-18T10:11:12+01:00+`` is `true`
-//|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
-//|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
-//|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
-|======================================================================
-
 
 Domain model
 ~~~~~~~~~~~~
@@ -851,9 +694,9 @@ The entities in the domain model enables designers to work with data in the form
 
 Entity compartments!!!!!!!
 
-To create an entity:
-
 ****
+*To create an entity:*
+
 . Drop the Entity from the Palette to an open diagram
 +
 . Enter the name of the new entity in the dialog
@@ -884,9 +727,9 @@ An entity may have any number of derived entities and may have any number of par
 
 It is not allowed that an entity has two different inherited or non inherited members with the same name. Thus, member overriding is not allowed. Two members are considered to be different if they are defined in two separate entities or if they have different names.
 
-To create an inheritance relationship between two entities:
-
 ****
+*To create an inheritance relationship between two entities:*
+
 . Click on the Inheritance icon in the Palette
 +
 . Click on the entity in the diagram that shall be the dervied entity
@@ -901,9 +744,9 @@ An entity may contain data field descriptions called attributes. An attribute ha
 
 Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
-To create an attribute:
-
 ****
+*To create an attribute:*
+
 . Click on the Attribute icon in the Palette
 +
 . Click on the entity in the diagram where the new attribute shall be placed
@@ -915,9 +758,11 @@ To create an attribute:
 . Click btn:[Ok]
 ****
 
-During modeling it may happen that attributes shall be re-designed. To change the container entity of an attribute:
+During modeling it may happen that attributes shall be re-designed.
 
 ****
+*To change the container entity of an attribute:*
+
 . Click on the attribute in the diagram. The attribute will be selected.
 +
 . Drag the attribute and drop it on another entity in the diagram.
@@ -953,9 +798,9 @@ Default expression:: currently not in use.
 
 [TIP]
 ====
-To create a property attribute directly:
-
 ****
+*To create a property attribute directly:*
+
 . Click on the Property icon in the Palette
 +
 . Click on the entity in the diagram where the new property shall be placed
@@ -980,9 +825,9 @@ An unidirectional association is navigable to only one direction: from the refer
 
 A bidirectional association is navigable to both directions. At least one end of a bidirectional association should have 0 value in its lower bound.
 
-To create an unidirectional association:
-
 ****
+*To create an unidirectional association:*
+
 . Click on the Unidirectional association icon in the Palette
 +
 . Click on the entity in the diagram which instances will refer to the target entity instances.
@@ -995,9 +840,9 @@ To create an unidirectional association:
 The referring and the target entities could be the same entity.
 ====
 
-To create an bidirectional association:
-
 ****
+*To create an bidirectional association:*
+
 . Click on the Bidirectional association icon in the Palette.
 +
 . Click on the entity in the diagram which will be one end of the bidirectional association.
@@ -1010,9 +855,11 @@ To create an bidirectional association:
 The two ends can be the same entity of a bidirectional association.
 ====
 
-During modeling it may happen that associations shall be re-designed. To change the target of an association:
+During modeling it may happen that associations shall be re-designed.
 
 ****
+*To change the target of an association:*
+
 . Click on the association in the diagram. The association will be selected.
 +
 . Drag target end of the association and drop it on another entity in the diagram.
@@ -1071,9 +918,9 @@ Delete is allowed:: If delete is allowed external clients are allowed to delete 
 
 [TIP]
 ====
-To create a composition association directly:
-
 ****
+*To create a composition association directly:*
+
 . Click on the Composition association icon in the Palette
 +
 . Click on the entity in the diagram which will be the container part.
@@ -1138,9 +985,9 @@ Operation overriding refers to a subclass redefining the implementation of a met
 
 Operation overloading (defining different input types for operations having the same name) is not allowed.
 
-To create an action:
-
 ****
+*To create an action:*
+
 . Click on the Action icon in the Palette
 +
 . Click on the entity in the diagram which will have the new action
@@ -1150,9 +997,9 @@ To create an action:
 . Click btn:[Ok]
 ****
 
-To create a function:
-
 ****
+*To create a function:*
+
 . Click on the Function icon in the Palette
 +
 . Click on the entity in the diagram which will have the new function
@@ -1191,9 +1038,9 @@ If the application has more than one initialization operation, the execution ord
 
 Input/output properties can be found on Input/Output tab of the properties window.
 
-To create an input parameter for the operation:
-
 ****
+*To create an input parameter for the operation:*
+
 . Click on the btn:[New input] button in the Input/Output tab of the operation property window.
 +
 . Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
@@ -1207,9 +1054,9 @@ It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
 . Click btn:[Ok]
 ****
 
-To create an output for the operation:
-
 ****
+*To create an output for the operation:*
+
 . Click on the btn:[New output] button in the Input/Output tab of the operation property window.
 +
 . Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
@@ -1260,9 +1107,9 @@ The main building blocks of the service model are the service access points and 
 Service design is an advanced way of application modeling. To have access to the service modeling elements you should unhide the service modeling layer in the diagram editor. 
 ====
 
-To unhide service modeling elements in a diagram:
-
 ****
+*To unhide service modeling elements in a diagram:*
+
 . Click on a blank space in the diagram
 +
 . Click on the Layers icon in the button bar of the diagram and check the Service Layer.
@@ -1284,9 +1131,9 @@ The domain logic layer and the service layer require to map between their differ
 
 Unmapped transfer objects do not have target entity. The data values carried by an unmapped transfer object can be get and set by operations.
 
-To create an unmapped transfer object:
-
 ****
+*To create an unmapped transfer object:*
+
 . Drop the Unmapped TransferObject from the Palette to an open diagram
 +
 . Enter the name of the new transfer object in the dialog
@@ -1294,9 +1141,9 @@ To create an unmapped transfer object:
 . Click btn:[Ok]
 ****
 
-To convert an unmapped transfer object to a mapped transfer object:
-
 ****
+*To convert an unmapped transfer object to a mapped transfer object:*
+
 . Click on the Mapping icon in the Palette
 +
 . Click on the unmapped transfer object in the diagram that shall be mapped
@@ -1304,17 +1151,17 @@ To convert an unmapped transfer object to a mapped transfer object:
 . Click on the entity in the diagram that shall be the target of the mapping
 ****
 
-To convert an mapped transfer object to an unmapped transfer object:
-
 ****
+*To convert an mapped transfer object to an unmapped transfer object:*
+
 . Select the dashed mapping line on the diagram between the mapped transfer object and the entity
 +
 . Press the kbd:[Del]
 ****
 
-To create a mapped transfer object directly:
-
 ****
+*To create a mapped transfer object directly:*
+
 . Drop the Mapped TransferObject from the Palette to an open diagram
 +
 . Select the entity in the dialog that shall be the target of the mapping
@@ -1322,9 +1169,9 @@ To create a mapped transfer object directly:
 . Click btn:[Ok]
 ****
 
-To create a mapped transfer object with all members of an existing entity:
-
 ****
+*To create a mapped transfer object with all members of an existing entity:*
+
 . Select the entity in the diagram for which you would create a transfer object
 +
 . Select the "Add transfer object" from the popup menu of the entity (right click on the entity) 
@@ -1350,9 +1197,9 @@ Mixin is a concept that allows a designers to inject attributes, association or 
 
 A mixin transfer object acts as the parent, containing the desired members. A subclass can then inherit or simply reuse these members, but not as a means of inheritance. The mixin will export the members to a child transfer object, without creating a rigid "is a" relationship. Here lies the important difference between the concepts of mixins and inheritance, in that the child transfer object can still inherit all the members of the parent transfer object, but, the semantics about the child "being a kind of" the parent is not applied.  With other words, mixin is not an "IS-A" relation.  Mixins can be described as being "included" rather than "inherited".
 
-To create an mixin relationship between two transfer objects:
-
 ****
+*To create an mixin relationship between two transfer objects:*
+
 . Click on the Mixin icon in the Palette
 +
 . Click on the transfer object in the diagram that will include the members from the parent transfer object
@@ -1360,9 +1207,9 @@ To create an mixin relationship between two transfer objects:
 . Click on the parent transfer object in the diagram that will export its members
 ****
 
-To delete an mixin relationship between two transfer objects:
-
 ****
+*To delete an mixin relationship between two transfer objects:*
+
 . Select the dotted mixin line on the diagram between the two transfer objects
 +
 . Press the kbd:[Del]
@@ -1375,9 +1222,9 @@ A transfer object may contain data field descriptions called transfer attributes
 
 Instances of a transfer object must contain values for each attribute that is a member of that transfer object, in accordance with the characteristics of the transfer attribute (data type, required).
 
-To create a transfer attribute:
-
 ****
+*To create a transfer attribute:*
+
 . Click on the Attribute icon in the Palette. Note, that there is no Transfer Attribute on the Palette, you should use the same Attribute on the Palette that was used for creating an attribute within an entity.
 +
 . Click on the transfer object in the diagram where the new transfer attribute shall be placed
@@ -1389,9 +1236,11 @@ To create a transfer attribute:
 . Click btn:[Ok]
 ****
 
-During modeling it may happen that transfer attributes shall be re-designed. To change the container transfer object of a transfer attribute:
+During modeling it may happen that transfer attributes shall be re-designed.
 
 ****
+*To change the container transfer object of a transfer attribute:*
+
 . Click on the transfer attribute in the diagram. The transfer attribute will be selected.
 +
 . Drag the transfer attribute and drop it on another transfer object in the diagram.
@@ -1431,9 +1280,9 @@ Member:: The attribute of the entity to which the transfer attribute is bound.
 
 Default expression:: currently not in use.
 
-To create bound transfer attribute(s) in a mapped transfer object:
-
 ****
+*To create bound transfer attribute(s) in a mapped transfer object:*
+
 . Select the mapped transfer object in the diagram in which you would create a mapped transfer object
 +
 . Select menu:Add attributes[Add attribute from mapped entity] in the popup menu
@@ -1453,9 +1302,9 @@ Transfer associations may only be unidirectional associations or aggregations.
 
 Transfer associations are navigable to only one direction: from the referring side to the target of the association. Navigation means that at run-time an instance of the owner of the relation knows about instance(s) of the target of the link.
 
-To create a unidirectional transfer association:
-
 ****
+*To create a unidirectional transfer association:*
+
 . Click on the Unidirectional association icon in the Palette
 +
 . Click on the mapped transfer object in the diagram which instances will refer to the target instances.
@@ -1468,9 +1317,9 @@ To create a unidirectional transfer association:
 The referring side of a unidirectional transfer relation must be a mapped transfer object.
 ====
 
-To create an aggregation transfer association:
-
 ****
+*To create an aggregation transfer association:*
+
 . Click on the Aggregation icon in the Palette
 +
 . Click on the transfer object in the diagram which instances will refer to the target instances.
@@ -1534,9 +1383,9 @@ Operation
 
 Like entities, transfer objects can define behaviors called operations. The definition of operations is the same as for entities; operations may have an input parameter, an output and a body. In addition, operations are classified in the same way as we have seen for entities, operations can be actions or functions.
 
-To create an action in a transfer object:
-
 ****
+*To create an action in a transfer object:*
+
 . Click on the Action icon in the Palette
 +
 . Click on the transfer object in the diagram which will have the new action
@@ -1546,9 +1395,9 @@ To create an action in a transfer object:
 . Click btn:[Ok]
 ****
 
-To create a function in a transfer object:
-
 ****
+*To create a function in a transfer object:*
+
 . Click on the Function icon in the Palette
 +
 . Click on the transfer object in the diagram which will have the new function
@@ -1591,9 +1440,9 @@ Accesspoint
 
 Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. We can consider the accesspoints as the embodiments of external clients within the application.
 
-To create an accesspoint:
-
 ****
+*To create an accesspoint:*
+
 . Drop the Accesspoint from the Palette to an open diagram
 +
 . Enter the name of the new accesspoint in the dialog
@@ -1617,9 +1466,9 @@ The exposed graph exposes not only the instances of the classes that it targets,
 
 Besides the instances and relations, the exposed graph also exposes the static and instance based operations of the exposed classes to the external client.
 
-To create an exposed graph:
-
 ****
+*To create an exposed graph:*
+
 . Click on the ExposedGraph icon in the Palette
 +
 . Click on the accesspoint in the diagram which will expose to the target entity or mapped transfer object instances.
@@ -1627,9 +1476,11 @@ To create an exposed graph:
 . Click on the entity or mapped transfer object in the diagram which will be exposed.
 ****
 
-During modeling it may happen that exposed graphs shall be re-designed. To change the target of an exposed graph:
+During modeling it may happen that exposed graphs shall be re-designed.
 
 ****
+*To change the target of an exposed graph:*
+
 . Click on the exposed graph in the diagram. The exposed graph will be selected.
 +
 . Drag target end of the exposed graph and drop it on another entity or mapped transfer object in the diagram.
@@ -2065,3 +1916,225 @@ person.children += children
 person.children -= child
 person.children -= children
 ----
+
+List of Data Types
+------------------
+
+String
+~~~~~~
+
+String represents a text. String constants are delimited by single or double quotes. For example `"apple"` or `'pear'`.
+
+The supported operations of string are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation |Result  |Meaning |Example
+|`=`       |Boolean |Case-sensitive comparison. |
+* `"apple" = "apple"` is `true`
+* `"Apple" = "apple"` is `false`
+|`<`, `>`  |Boolean |Case-insensitive ordering. |
+* `"apple" < "pear"` is `true`
+* `"Apple" > "plum"` is `false`
+|`+`       |String  |Concatenates two strings into a single string result. |
+* `"apple" + "tree"` is `"appletree"`
+|length    |Numeric |Returns the length of the string in characters. |
+`'apple'!length()` is `5`
+|first     |String  |Returns the first n characters of the original string, or the original string if its size is less than n. |
+`'apple'!first(2)` is `'ap'`
+|last      |String  |Returns the last n characters of the original string, or the original string if its size is less than n. |
+`'apple'!last(1)'` is `'e'`
+|position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
+`'apple'!position('p')` is `1`
+|lowerCase |String  |Returns the original string with all alphabetic characters in lowercase. |
+`'ApPlE'!lowerCase()` is `'apple'`
+|upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
+`'ApPlE'!upperCase()` is `'APPLE'`
+|matches   |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
+`'apple'!matches('%pl%')` is `true`
+|replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
+`'apple'!replace('le', 'endix')` is `'appendix'`
+|trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
+`'   apple '!trim()` is `'apple'`
+|======================================================================
+
+Numeric
+~~~~~~~
+
+Numeric represents a numeric value. Numeric constants are represented by digits and at most a dot (`.`) symbol that cannot be the first nor the last character. For example `10` or `3.14`.
+
+Precision is the maximum total number of decimal digits that will be stored, both to the left and to the right of the decimal point. The precision must be greater than 0.
+Scale is the number of decimal digits that will be stored to the right of the decimal point (fraction). This number is subtracted from precision to determine the maximum number of digits to the left of the decimal point. Scale must be a value from 0 through precision.
+
+[NOTE]
+====
+Two numeric types are provided by default in JUDO. One is Integer with the scale of 0 and precision of 9. The other is Double with the scale 4 and precision of 15.
+====
+
+The supported operations of numeric are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation              |Result  |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
+* `-1 < 10` is `true`
+* `-1 > 0` is `false`
+* `1.00 = 1` is `true`
+* `0.9999 <> 1` is `true`
+* `10 >= 10` is `true`
+* `9 <= 8` is `false`
+|`+`, `-`, `*`, `/`     |Numeric |Arithmetic operations. |
+* `1 + 2` is `3`
+* `2 - 3` is `-1`
+* `2 * 2 * 3.14` is `12.56`
+* `9.0 / 2` is `4.5`
+|`mod`, `div`           |Numeric |Integer arithmetic operations, scale of both arguments must be 0. |
+* `9 mod 2` is `1`
+* `9 div 2` is `4`
+|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
+* `1.23!round()` is `1`
+* `7.89!round()` is `8`
+* `2.50!round()` is `3`
+* `-2.5!round()` is `-3`
+* `-1.23!round()` is `-1`
+* `-7.89!round()` is `-8`
+* `5!round()` is not valid
+|`-`                   |Numeric |Opposite of a given value.|
+`5 + -5` is `0`
+|======================================================================
+
+Measured numeric
+~~~~~~~~~~~~~~~~
+
+Measured numeric is a numeric value expressed in a given measure unit. Measured numeric constants has a unit symbol postfix. For example `5 kg`, `2.54 cm` or `0.002 l`.
+
+The supported operations of measured numeric are the same as numeric. For example:
+
+* `5 [km] = 5000 [m]` is `true`
+* `10 [kg] + 30 [dkg] < 10300 [g]` is `false`
+* `10 [dm³] = 10 [l]` is `true`
+
+Measure unit conversions are handled automatically by JUDO. Result value is converted on assignment to the unit of the target (e.g. attribute). For example:
+
+* `1 [kg] + 50 [dkg]` is `1.5 [kg]` if unit of assignment target is `kg`
+* `180 [km] / 2 [h]` is `25 [m/s]` if unit of assignment target is `m/s`
+
+Boolean
+~~~~~~~
+
+Boolean represents a logical value: `true` or `false`.
+
+The supported operations of Boolean are the following:
+
+[options="header"]
+|========================================
+|Keyword   |Meaning
+|`not`     |logical negation
+|`and`     |logical and
+|`or`      |inclusive logical or
+|`xor`     |exclusive logical or
+|`implies` |logical material implication
+|========================================
+
+// ? operator should be in expression
+
+// IN operator should be in expression
+
+JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
+
+[options="header"]
+|=============================================================================================
+|`p`            |`q`            |`p or q`       |`p and q`      |`p xor q`      |`p implies q`
+|`true`	        |`true`	        |`true` 	    |`true`	        |`false`        |true
+|`true`	        |`false`	    |`true`         |`false`	    |`true`         |false
+|`true`	        |`undefined`	|`true`	        |`undefined`	|`undefined`    |undefined
+|`false`	    |`true`	        |`true`	        |`false`	    |`true`         |true
+|`false`	    |`false`	    |`false`	    |`false`	    |`false`        |true
+|`false`	    |`undefined`	|`undefined`	|`false`	    |`undefined`    |true
+|`undefined`	|`true`	        |`true`	        |`undefined`	|`undefined`    |true
+|`undefined`	|`false`	    |`undefined`	|`false`	    |`undefined`    |undefined
+|`undefined`	|`undefined`	|`undefined`	|`undefined`	|`undefined`    |undefined
+|=============================================================================================
+
+[options="header"]
+|=====================
+|`p`          |`not p`
+|`true`       |`false`
+|`false`      |`true`
+|`undefined`  |`undefined`
+|=====================
+
+Enumeration
+~~~~~~~~~~~
+
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with fully qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
+
+Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
+
+The numeric parts of the enumeration members within an enumeration must be unique. The names of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
+
+An enumeration must have at least one enumeration member. An enumeration should have at least two enumeration members.
+
+The supported operations of enumeration are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation              |Result  |Meaning |Example
+|`=`, `<>`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
+
+* `example::Title#MRS = example::Title#MS` is `false`
+* `example::Title#MR <> `example::Title#MRS` is `true`
+* `example::Title#MR = example::Color#RED` is not valid
+|======================================================================
+
+[NOTE]
+====
+Persistent enumeration members are stored as numbers (ordinal), literals are resolved based on current model by JUDO runtime.
+====
+
+[WARNING]
+====
+Enumeration literals are not resolved yet by exposed services, they are represented with their ordinal values on REST interfaces.
+====
+
+Date
+~~~~
+
+DateType is a calendar date with no time nor timezone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
+
+The supported operations of date are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation                          |Result  |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. | `+`2020-02-18+` > +`2020-01-01+`` is `true`
+//|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
+//|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
+//|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
+|======================================================================
+
+Timestamp
+~~~~~~~~~
+
+Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick (```) and formatted using ISO-8601 standard, for example `+`2020-02-18T10:11:12Z+`` or `+`2019-07-18T11:11:12+02:00+``.
+
+[NOTE]
+====
+Timestamp without time zone is invalid.
+====
+
+Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
+
+The supported operations of timestamp are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation                          |Result    |Meaning |Example
+|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean   |Comparison. |
+* `+`2020-02-18T10:11:12Z+` <> +`2020-02-18T00:00:00Z+`` is `true`
+* `+`2020-02-18T09:11:12Z+` = +`2020-02-18T10:11:12+01:00+`` is `true`
+//|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
+//|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
+//|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
+|======================================================================
+
