@@ -1581,13 +1581,51 @@ Delete is allowed:: If delete is allowed external clients are allowed to delete 
 Expressions
 ~~~~~~~~~~~
 
+Expressions use a special syntax called JQL (Judo Query Language).
+
+An expression is evaluated to a single value (which of course can be a collection etc.) Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
+
+JQL keywords are case insensitive, so you can write the boolean `true` value as `TRUE` or `True` as well.
+
+==== Comments
+Comments can be used to expression documentation. Two kinds of comments exist:
+
+* Single line comments, starting with `//`
+* Multiline comments, between `/\*` and `*/` characters.
+
+==== Datatypes
+There are several built-in datatypes in the Expression language, see their detailed explanation in the <<_list_of_data_types>> section.
+
+==== Expression types
+
 Types of expression are the following:
 
-* Data expression
-* Attribute selector expression
-* Reference expression
-* Reference selector expression
-* Logical expression
+* *Data expression* represents a value, such as a string or an integer. A data expression can be
+** a literal (e.g. `'Hello world'`, `3.14`),
+** an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
+** an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
+* *Reference expression* represents an object or collection of objects. Reference expressions are created via
+** immutable collection reference using the syntax `model::entities::MyEntity`, which means all instances of the class `model::entities::MyEntity`, or
+** navigation. The different navigation possibilities are detailed in the following section.
+
+==== Navigation
+Navigation is the function whereby the associations specified on the Class Diagram are read in order to determine the set of objects that are linked to
+an object or set of objects of interest. The supported navigation types are the following:
+
+* Object from object navigation: `[object reference]->[single-valued relation]`, e.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` class to represent the associated `Teacher` instance
+* Collection from object navigation: similar to the object from object navigation, but for those associations that are multi-valued: `[object reference]=>[multi-valued relation]`. If a `Teacher` might have zero or more courses, continuing the previous example, `self->teacher=>courses`
+could mean all courses taught by the teacher of the course represented by `self`. This kind of navigation will evaluate to a collection reference.
+* Object from collection navigation: `[collection reference]->[single-valued relation]`, will return a collection of objects that are related to the objects in the given collection reference via the specified relation. Note that a collection reference is returned containing no duplicates.
+For example if the `Course` class have a single association called `classRoom`, starting from a `Teacher` instance `self=>courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. If many courses are assigned to the same class room, the class room will appear only once in the resulting collection.
+* Collection from collection navigation: `[collection reference]=>[multi-valued relation]`, similarly to Object from collection navigation, starting from a collection reference will return a collection of objects that are related to the objects in the given collection reference via the specified relation, without duplicates. For example `self=>courses=>students` in the context of class `Teacher` will return all students associated to any of the courses of the given `Teacher`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+
+[TIP]
+====
+One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readibility.
+
+* For one-to-many relations, the selector operator is either `\=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
+* For one-to-one relations, the selector operator is either `->` or dot (`.`), eg. `items->product`, or `items.product`
+====
 
 [{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.
 Values of an instance of a data type are "identified only by their value.
@@ -1695,13 +1733,13 @@ A block is surrounded by curly braces and optionally has a label.
 
 ----
 { "My first block" |
-    var model::types::Integer max := 10
-    var model::types::Integer min := 10 * max
+    var model::types::Integer max = 10
+    var model::types::Integer min = 10 * max
 
     { "My second block" | }
 
-    { max := 20
-      min := max
+    { max = 20
+      min : max
     }
 }
 ----
@@ -1736,22 +1774,22 @@ Variables declared outside of an expression using the var keyword are accessible
 *Syntax:*
 
 ----
-var <type> <local variable> [ := <expression> ]
+var <type> <local variable> [ = <expression> ]
 ----
 
 *Examples:*
 
 ----
 var integer max
-var model::types::integer min := 10 * max
+var model::types::integer min = 10 * max
 var model::entities::Product product
-var model::entities::Product[] products := model::entites::Product
+var model::entities::Product[] products = model::entites::Product
 ----
 
 Assignments
 ^^^^^^^^^^^
 
-Local variables can be assigned using the `:=` operator.
+Local variables can be assigned using the `=` operator.
 
 In case of transfer object reference the assignment puts the right hand side reference into the left hand side variable. Note that assignment does not copy the object itself.
 
@@ -1760,8 +1798,8 @@ In case of transfer object reference set the assignment copies the right hand si
 *Examples:*
 
 ----
-min := 10 * max
-products := model::entities::Product
+min = 10 * max
+products = model::entities::Product
 ----
 
 Control structures
@@ -1786,12 +1824,12 @@ if (<boolean expression>) <statement> [ else <statement> ]
 *Examples:*
 
 ----
-if (a < 2) a := a + 1
+if (a < 2) a = a + 1
 
 if (a < 2) {
-    a := a + 1
-    b := b - 1
-} else b := b + 1
+    a = a + 1
+    b = b - 1
+} else b = b + 1
 ----
 
 ===== For statement
@@ -1807,7 +1845,7 @@ for (<variable> in <references>) <statement>
 *Examples:*
 
 ----
-for (ref in references) ref.attr := 'value'
+for (ref in references) ref.attr = 'value'
 ----
 
 ===== While statement
@@ -1824,19 +1862,17 @@ while (<boolean expression>) <statement>
 
 ----
 while (i < 10) {
-  i := i + 1
+  i = i + 1
 }
 ----
 
-////
- NOT YET SUPPORTED:
- ----
+----
  while (i < 10) {
-   doSideEffect()
-   i := i + 1
+   this.doSideEffect()
+   i = i + 1
  }
- ----
-////
+----
+
 
 ===== Return statement
 
@@ -1861,7 +1897,7 @@ return <expression>
 *Examples:*
 
 ----
-var model::entities::Product[] products := model::entities::Product
+var model::entities::Product[] products = model::entities::Product
 return products
 ----
 
@@ -1879,16 +1915,22 @@ new <type> [<list of member values>]
 *Examples:*
 
 ----
-var model::entities::Person := new model::entities::Person(name := "John Doe", age := 20)
+var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
 ----
-// NOT YET SUPPORTED: onObject.testOperation (new Person [name := "John Doe", age := 20])
+
+----
+anObject.testOperation(new Person(name = "John Doe", age = 20))
+----
 
 If the new transfer object has only one member the name of the member can be omitted:
 
 ----
-var IntegerWrapper integerWrapper := new IntegerWrapper(20)
+var model::IntegerWrapper integerWrapper = new model::IntegerWrapper(20)
 ----
-// NOT YET SUPPORTED: onObject.otherTestOperation (new IntegerWrapper [20])
+
+----
+anObject.otherTestOperation(new model::IntegerWrapper(20))
+----
 
 ===== Delete instance statement
 
@@ -1911,14 +1953,14 @@ delete model::entities::Product
 *Syntax:*
 
 ----
-<reference>.<member> := <expression>
+<reference>.<member> = <expression>
 ----
 
 *Examples:*
 
 ----
-person.name := "John Doe"
-person.children := children
+person.name = "John Doe"
+person.children = children
 ----
 
 ===== Reading object member statement
