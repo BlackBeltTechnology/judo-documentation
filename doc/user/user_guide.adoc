@@ -746,7 +746,14 @@ The persistent data of an application is stored in the form of entities. An enti
 
 The entities in the domain model enables designers to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, designers can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
 
-Entity compartments!!!!!!!
+An entity is represented in a diagram by a rectangular box divided into compartments. A compartment is an area in the box to write information. Entities have the following compartments:
+
+. The topmost compartment displays the name
+. The second holds the attributes
+. The third shows the associations
+. The last shows the oprations
+
+image::images/entity.png[Entity example, title="Entity example"]
 
 ****
 *To create an entity:*
@@ -757,6 +764,20 @@ Entity compartments!!!!!!!
 +
 . Click btn:[Ok]
 ****
+
+[TIP]
+====
+The associations compartment is not visible by default.
+
+****
+*To unhide associations compartment of entities:*
+
+. Click on a blank space in the diagram
++
+. Click on the Filters icon in the button bar of the diagram and uncheck the "Hide relation compartment".
+****
+====
+
 
 ===== Entity properties
 
