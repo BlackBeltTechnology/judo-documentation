@@ -1593,20 +1593,22 @@ Comments can be used to expression documentation. Two kinds of comments exist:
 * Single line comments, starting with `//`
 * Multiline comments, between `/\*` and `*/` characters.
 
-==== Datatypes
-There are several built-in datatypes in the Expression language, see their detailed explanation in the <<_list_of_data_types>> section.
-
 ==== Expression types
 
-Types of expression are the following:
+Expressions can be either _Data expressions_ or _Reference expressions_.
 
-* *Data expression* represents a value, such as a string or an integer. A data expression can be
-** a literal (e.g. `'Hello world'`, `3.14`),
-** an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
-** an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
-* *Reference expression* represents an object or collection of objects. Reference expressions are created via
-** immutable collection reference using the syntax `model::entities::MyEntity`, which means all instances of the class `model::entities::MyEntity`, or
-** navigation. The different navigation possibilities are detailed in the following section.
+*Data expressions* represent a value, such as a string or an integer. A data expression can be
+
+* a literal (e.g. `'Hello world'`, `3.14`),
+* an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
+* an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
+
+There are several built-in datatypes for data expressions, see their detailed explanation in the <<_list_of_data_types>> section.
+
+*Reference expressions* represent an object or collection of objects. Reference expressions are created via
+
+* immutable collection reference using the syntax `model::entities::MyEntity`, which means all instances of the class `model::entities::MyEntity`, or
+* navigation. The different navigation possibilities are detailed in the following section.
 
 ==== Navigation
 Navigation is the function whereby the associations specified on the Class Diagram are read in order to determine the set of objects that are linked to
@@ -1623,22 +1625,37 @@ For example if the `Course` class have a single association called `classRoom`, 
 ====
 One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readibility.
 
-* For one-to-many relations, the selector operator is either `\=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
+* For one-to-many relations, the selector operator is either `=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
 * For one-to-one relations, the selector operator is either `->` or dot (`.`), eg. `items->product`, or `items.product`
 ====
+
+==== Functions
+
+There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
+and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<_list_of_data_types>>.
+
+Those functions that handle the individual elements of a collection use an iterator variable, for example aggregation functions:
+`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute.
+Note that you can chain functions as well, for example `self=>orders!filter(order | order.price > 100)!max(order | order.discount)` will filter the orders based on their price, then return the maximum discount from these orders.
+For detailed description of the built-in reference functions, see <<_object_and_collection_reference_functions>>.
 
 [{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.
 Values of an instance of a data type are "identified only by their value.
 (Should be in expression chapter.)#
 
-Since `undefined` is not a possible value of any data type, it is not considered a "value", but rather a marker (or placeholder) indicating the absence of value. Because of this, comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`.
+==== Undefined
+Attribute selectors and object references can evaluate to `undefined`.
+Since `undefined` is not a possible value of any data type, it is not considered a "value", but rather a marker (or placeholder) indicating the absence of value.
+
+All expressions containing `undefined` values will also evaluate as `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+Thus comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<_boolean>>.
+
+Navigations from `undefined` references will result in `undefined`, so if any part of a navigation chain is `undefined`, the result of the navigation is `undefined`.
+Functions applied on `undefined` references will result in undefined, e.g. `self=>myObjects!count()`
+will evaluate to `undefined` instead of 0, when `self=>myObjects` is `undefined`.
 
 ////
-Numerikus kifejezésekben
-
-     NULL ( + | - | * | / ) 2 => NULL
-
-Változók esetében a változó deklarációban lehet jelölni, hogy a változó 
+NOT SUPPORTED: Változók esetében a változó deklarációban lehet jelölni, hogy a változó
 vehet-e fel NULL értéket
 
      var a integer not NULL
@@ -1646,30 +1663,6 @@ vehet-e fel NULL értéket
 Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik 
 ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű 
 hiba történik.
-
-String összehasonlítás:
-
-     NULL == "" => false
-
-Összehasonlító kifejezésekben, minde számra a 0-át beleértve:
-
-     NULL (== | >= | <= | etc.) 0 => false
-
-Logikai összehasonlításban
-
-     NULL == false => false
-
-     NULL == true => FALSE
-
-NULL-al törénő összehasonlításbam:
-
-     NULL == NULL => true
-
-Logikai kifejezésekben (and, or) a Kleene algebra-t követjük.
-
-Referenciában:
-
-     NULL-ból törénő navigálás NULL-t ad vissza.
 
 Referencia set:
 
@@ -2072,11 +2065,11 @@ The supported operations of numeric are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation              |Result  |Meaning |Example
-|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. |
+|`<`, `>`, `==`, `!=`, `<=`, `>=`    |Boolean |Comparison. |
 * `-1 < 10` is `true`
 * `-1 > 0` is `false`
-* `1.00 = 1` is `true`
-* `0.9999 <> 1` is `true`
+* `1.00 == 1` is `true`
+* `0.9999 != 1` is `true`
 * `10 >= 10` is `true`
 * `9 <= 8` is `false`
 |`+`, `-`, `*`, `/`     |Numeric |Arithmetic operations. |
@@ -2176,11 +2169,11 @@ The supported operations of enumeration are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation              |Result  |Meaning |Example
-|`=`, `<>`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
+|`==`, `!=`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
 
-* `example::Title#MRS = example::Title#MS` is `false`
-* `example::Title#MR <> `example::Title#MRS` is `true`
-* `example::Title#MR = example::Color#RED` is not valid
+* `example::Title#MRS == example::Title#MS` is `false`
+* `example::Title#MR != `example::Title#MRS` is `true`
+* `example::Title#MR == example::Color#RED` is not valid
 |======================================================================
 
 [NOTE]
@@ -2203,7 +2196,7 @@ The supported operations of date are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation                          |Result  |Meaning |Example
-|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean |Comparison. | `+`2020-02-18+` > +`2020-01-01+`` is `true`
+|`<`, `>`, `==`, `!=`, `<=`, `>=`    |Boolean |Comparison. | `pass:[`2020-02-18` > `2020-01-01`] is `true`
 //|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
 //|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
 //|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
@@ -2226,11 +2219,33 @@ The supported operations of timestamp are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation                          |Result    |Meaning |Example
-|`<`, `>`, `=`, `<>`, `<=`, `>=`    |Boolean   |Comparison. |
-* `+`2020-02-18T10:11:12Z+` <> +`2020-02-18T00:00:00Z+`` is `true`
-* `+`2020-02-18T09:11:12Z+` = +`2020-02-18T10:11:12+01:00+`` is `true`
+|`<`, `>`, `==`, `!=`, `<=`, `>=`    |Boolean   |Comparison |
+* `pass:[`2020-02-18T10:11:12Z` != `2020-02-18T00:00:00Z`]` is `true`
+* `pass:[`2020-02-18T09:11:12Z` == `2020-02-18T10:11:12+01:00`] is `true`
 //|`+`                                |Timestamp |Adds duration to the original timestamp where duration must be a measured (time). |
 //|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
 //|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
 
+== Object and collection reference functions
+
+=== Object functions
+* `container(type)` evaluates to the container of the object when it is part of a container, which type is `type`, otherwise `undefined`
+* `kindof(type)`, evaluates to `true` if the given object is or a descendant of type eg. `self.field!kindof(Lib::MyType)`
+* `typeof(type)` evaluates to `true` if the given object is of type
+* `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
+
+=== Collection functions
+* `head(n)`
+* `tail(n)`
+* `limit(count, offset)`
+* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
+`self=>products!join(p | p.productName, ', ')`
+* `count()`
+* `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
+* `asCollection(type)`
+* `filter(<variable name> | <logical expression>)` eg. `self.orderDetails!filter(od | od.price < 10)`
+* `min(<variable name> | <selector>)`
+* `max(<variable name> | <selector>)`
+* `avg(<variable name> | <selector>)`
+* `sum(<variable name> | <selector>)`
