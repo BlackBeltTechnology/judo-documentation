@@ -65,8 +65,17 @@
 
 	</properties>
 
+
+    
 	<build>
-		<plugins>
+        <resources>
+          <resource>
+            <directory>template</directory>
+            <filtering>true</filtering>
+          </resource>
+        </resources>
+        
+        <plugins>
 			<plugin>
 				<groupId>org.asciidoctor</groupId>
 				<artifactId>asciidoctor-maven-plugin</artifactId>
@@ -101,9 +110,6 @@
 					<requires>
 					   <require>asciidoctor-diagram</require>
 					</requires>
-					<attributes>
-						<sourcedir>${project.basedir}/doc</sourcedir>
-					</attributes>
 
 					<resources>
 					    <resource>
@@ -129,16 +135,19 @@
 					<doctype>book</doctype>
 					<imagesDir>./user</imagesDir>
 					<attributes>
-						<pdf-stylesdir>${project.basedir}/template</pdf-stylesdir>
+                        <sourcedir>${project.basedir}/doc</sourcedir>
+                        <allow-uri-read>true</allow-uri-read>
+                        <pdf-stylesdir>${project.basedir}/target/classes</pdf-stylesdir>
 						<pdf-style>judo</pdf-style>
 						<pdf-fontsdir>${project.basedir}/fonts</pdf-fontsdir>
-					</attributes>
+                        <pdf-themesdir>${project.basedir}/target/classes</pdf-themesdir>
+                    </attributes>
 
 				</configuration>
 				<executions>
 					<execution>
 						<id>generate-pdf-doc-default-theme</id>
-						<phase>generate-resources</phase>
+						<phase>compile</phase>
 						<goals>
 							<goal>process-asciidoc</goal>
 						</goals>

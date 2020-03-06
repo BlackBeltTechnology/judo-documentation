@@ -7,7 +7,7 @@ font:
       bold_italic: Roboto-BoldItalic.ttf
 page:
   layout: portrait
-  margin: [0.75in, 1in, 0.75in, 1in]
+  margin: [1in, 1in, 0.75in, 1in]
   size: A4
 base:
   font_family: Roboto
@@ -28,17 +28,33 @@ outline_list:
 header:
   height: 0.75in
   line_height: 1
-  recto_content:
-    center: '{document-title}'
-  verso_content:
-    center: '{document-title}'
+  font-size: 18
+  font_color: #FF8000
+  recto:
+    right:
+        content: 'image:judo-logo.png[position=left,width=120,fit=none]'
+    left:
+        content: |
+           *{document-title}* +
+           [small]#version: ${judo-epp-designer-version}#
+
+  verso:
+    left:
+        content: 'image:judo-logo.png[position=left,width=120,fit=none]'
+    right:
+        content: |
+           *{document-title}* +
+           [small]#version: ${judo-epp-designer-version}#
+
 footer:
   height: 0.75in
   line_height: 1
-  recto_content:
-    right: '{chapter-title} | *{page-number}*'
-  verso_content:
-    left: '*{page-number}* | {chapter-title}'
+  recto:
+    right: 
+        content: '{chapter-title} | *{page-number}*'
+  verso:
+    left: 
+        content: '*{page-number}* | {chapter-title}'
 image:
   align: center
 caption:
