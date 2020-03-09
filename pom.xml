@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='UTF-8'?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>hu.blackbelt.judo.documentation</groupId>
@@ -57,7 +56,7 @@
 
         <project-shortname>judo-documentation</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-documentation</project-repositoryId>
-        <judo-epp-designer-version>1.0.0.20200306_160603_1c266be_develop</judo-epp-designer-version>
+        <judo-epp-designer-version>1.0.0.20200309_164502_0c503d3_develop</judo-epp-designer-version>
 
 	</properties>
 
