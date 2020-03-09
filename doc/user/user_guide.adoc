@@ -11,6 +11,8 @@
 :toc-placement: left
 :toclevels: 3
 
+:icons: font
+
 ////
 Glossary
 --------
