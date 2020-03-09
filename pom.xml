@@ -485,17 +485,12 @@
                             <deleteRelease>true</deleteRelease>
                             <commitish>${env.WERCKER_GIT_COMMIT}</commitish>
                             <fileSets>
-                                <fileSet>
-                                    <directory>${basedir}/doc/spec</directory>
-                                    <includes>
-                                        <include>*.adoc</include>
-                                    </includes>
-                                </fileSet>
 								<fileSet>
 									<directory>${basedir}/target</directory>
 									<includes>
-										<include>*.pdf</include>
-									</includes>
+										<include>**/*.pdf</include>
+                                        <include>**/*.html</include>
+                                    </includes>
 								</fileSet>
                             </fileSets>
                         </configuration>
