@@ -63,15 +63,31 @@
 
     
 	<build>
-        <resources>
-          <resource>
-            <directory>template</directory>
-            <filtering>true</filtering>
-          </resource>
-        </resources>
-        
         <plugins>
-			<plugin>
+            <plugin>
+              <artifactId>maven-resources-plugin</artifactId>
+              <version>3.1.0</version>
+              <executions>
+                <execution>
+                  <id>copy-template-resources</id>
+                  <phase>validate</phase>
+                  <goals>
+                    <goal>copy-resources</goal>
+                  </goals>
+                  <configuration>
+                    <outputDirectory>${basedir}/target/template</outputDirectory>
+                    <resources>
+                      <resource>
+                        <directory>template</directory>
+                        <filtering>true</filtering>
+                      </resource>
+                    </resources>
+                  </configuration>
+                </execution>
+              </executions>
+            </plugin>
+            
+            <plugin>
 				<groupId>org.asciidoctor</groupId>
 				<artifactId>asciidoctor-maven-plugin</artifactId>
 				<version>2.0.0-RC.1</version>
@@ -101,17 +117,27 @@
 
 					<outputDirectory>${project.basedir}/target</outputDirectory>
 					<sourceDirectory>${project.basedir}/doc</sourceDirectory>
-
+                    <preserveDirectories>true</preserveDirectories>
+                    <relativeBaseDir>true</relativeBaseDir>
 					<requires>
 					   <require>asciidoctor-diagram</require>
 					</requires>
+                    <attributes>
+                        <experimental>true</experimental>
+                        <sectnums>true</sectnums>
+                        <sectnumlevels>5</sectnumlevels>
+                        <toc>true</toc>
+                        <toc-placement>left</toc-placement>
+                        <toclevels>3</toclevels>
+                        <icons>font</icons>
+                    </attributes>
 
 					<resources>
 					    <resource>
 					        <!-- (Mandatory) Directory to copy from. Paths are relative to maven's ${baseDir} -->
-					        <directory>.</directory>
+					        <directory>doc</directory>
 					        <!-- (Optional) Directory to copy to. By default uses the option `outputDirectory` -->
-					        <targetPath>target</targetPath>
+					        <!--<targetPath>rendered</targetPath> -->
 					        <!-- (Optional) NOTE: SVN, GIT and other version control files are excluded by default, there's no need to add them -->
 					        <excludes>
 					            <exclude>**/.txt</exclude>
@@ -125,36 +151,66 @@
 					    </resource>
 					</resources>
 
-					<backend>pdf</backend>
-					<sourceHighlighter>coderay</sourceHighlighter>
-					<doctype>book</doctype>
-					<imagesDir>./user</imagesDir>
-					<attributes>
-                        <sourcedir>${project.basedir}/doc</sourcedir>
-                        <allow-uri-read>true</allow-uri-read>
-                        <pdf-stylesdir>${project.basedir}/target/classes</pdf-stylesdir>
-						<pdf-style>judo</pdf-style>
-						<pdf-fontsdir>${project.basedir}/fonts</pdf-fontsdir>
-                        <pdf-themesdir>${project.basedir}/target/classes</pdf-themesdir>
-                    </attributes>
+					<imagesDir>./</imagesDir>
 
 				</configuration>
 				<executions>
 					<execution>
-						<id>generate-pdf-doc-default-theme</id>
+						<id>generate-pdf-doc-judo-theme</id>
 						<phase>compile</phase>
 						<goals>
 							<goal>process-asciidoc</goal>
 						</goals>
 						<configuration>
-<!-- 							<sourceDocumentName>JUDO2_specification.adoc</sourceDocumentName> -->
-
-<!-- 							<outputDirectory>${project.basedir}/target/test-classes</outputDirectory>
-							<sourceDirectory>${project.basedir}</sourceDirectory> -->
-							<!-- highlights source code -->
+                            <backend>pdf</backend>
+                            <doctype>book</doctype>
+                            <attributes>
+<!--                                <sourcedir>${project.basedir}/doc</sourcedir> -->
+                                <allow-uri-read>true</allow-uri-read>
+                                <pdf-stylesdir>${project.basedir}/target/template</pdf-stylesdir>
+                                <pdf-style>judo</pdf-style>
+                                <pdf-fontsdir>${project.basedir}/fonts</pdf-fontsdir>
+                                <pdf-themesdir>${project.basedir}/target/template</pdf-themesdir>
+                            </attributes>
 						</configuration>
 					</execution>
-				</executions>
+                    <execution>
+                        <id>generate-html-doc-judo-theme</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>process-asciidoc</goal>
+                        </goals>
+                        <configuration>
+                            <backend>html5</backend>
+                            <doctype>book</doctype>
+                            <sourceHighlighter>coderay</sourceHighlighter>
+                            <attributes>
+                                <allow-uri-read>true</allow-uri-read>
+                                <data-uri>true</data-uri>
+                                <sourcedir>${project.basedir}/doc</sourcedir>
+                            </attributes>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>generate-docbook-doc-judo-theme</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>process-asciidoc</goal>
+                        </goals>
+                        <configuration>
+                            <backend>docbook</backend>
+                            <doctype>book</doctype>
+                            <sourceHighlighter>coderay</sourceHighlighter>
+                            <attributes>
+                                <allow-uri-read>true</allow-uri-read>
+                                <data-uri>true</data-uri>
+                                <sourcedir>${project.basedir}/doc</sourcedir>
+                            </attributes>
+                        </configuration>
+                    </execution>
+
+                </executions>
 			</plugin>
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -199,36 +255,70 @@
 									<type>adoc</type>
 									<classifier>tutorial</classifier>
 								</artifact>
-								<artifact>
-									<file>${project.basedir}/target/glossary.pdf</file>
-									<type>pdf</type>
-									<classifier>glossary</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/target/JUDO2_specification.pdf</file>
-									<type>pdf</type>
-									<classifier>JUDO2_specifications</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/target/user_guide.pdf</file>
-									<type>pdf</type>
-									<classifier>user_guide</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/target/installation_guide.pdf</file>
-									<type>pdf</type>
-									<classifier>installation_guide</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/target/introduction.pdf</file>
-									<type>pdf</type>
-									<classifier>introduction</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/target/tutorial.pdf</file>
-									<type>pdf</type>
-									<classifier>tutorial</classifier>
-								</artifact>
+
+                                <artifact>
+                                    <file>${project.basedir}/target/spec/glossary.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>glossary</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/spec/JUDO2_specification.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>JUDO2_specification</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/user/user_guide.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>user_guide</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/install/installation_guide.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>installation_guide</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/intro/introduction.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>introduction</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/tutorial/tutorial.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>tutorial</classifier>
+                                </artifact>
+
+                                <artifact>
+                                    <file>${project.basedir}/target/spec/glossary.html</file>
+                                    <type>html</type>
+                                    <classifier>glossary</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/spec/JUDO2_specification.html</file>
+                                    <type>html</type>
+                                    <classifier>JUDO2_specification</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/user/user_guide.html</file>
+                                    <type>html</type>
+                                    <classifier>user_guide</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/install/installation_guide.html</file>
+                                    <type>html</type>
+                                    <classifier>installation_guide</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/intro/introduction.html</file>
+                                    <type>html</type>
+                                    <classifier>introduction</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/tutorial/tutorial.html</file>
+                                    <type>html</type>
+                                    <classifier>tutorial</classifier>
+                                </artifact>
+
+
 							</artifacts>
 						</configuration>
 					</execution>
