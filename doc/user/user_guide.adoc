@@ -706,7 +706,7 @@ Read-only:: The flag that shows if the attribute is read-only or writeable. This
 
 Required:: If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set. 
 
-Kind:: An attribute can be a simple attribute called attribute or it can be a property. A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression. 
+Attribute type:: An attribute can be a simple attribute called attribute or it can be a property. A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression. 
 
 Getter expression:: This field is available only if the attribute is a property. The getter expression is used to return the property value.
 +

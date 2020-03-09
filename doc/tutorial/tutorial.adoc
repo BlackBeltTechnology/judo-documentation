@@ -32,7 +32,7 @@ This tutorial has been prepared for beginners to learn the basic concepts and fe
 Prerequisites
 ~~~~~~~~~~~~~
 
-Before you begin the steps of this tutorial, read the JUDO Introduction. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
+Before you begin the steps of this tutorial, read the JUDO Introduction and install JUDO Designer on your computer. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
 
 Installation
 ------------
@@ -50,6 +50,148 @@ During the steps of the tutorial we will create a application. The project requi
 Tutorial 1
 ----------
 
-In this tutorial we will create a very simple domain model.
+An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model.
+
+Create the `Gradebook` project in JUDO Designer.
+
+****
+. Click on the btn:[New project] icon in the Button bar. This will open the "Creating new Judo project" dialog.
++
+image::images/new_project_icon.png[new project icon]
++
+. In the "New Judo Project" window give the project a name. Enter `Gradebook` to field "Project name".
++
+. Leave the fields "Project template" and "Include access point" as they are.
++
+image::images/new_project_dialog.png[new project dialog]
++
+. Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty entity diagram opened. You can start modeling. 
+****
+
+Domain model is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. The persistent data of an application is stored in the form of entity types. Entity types are briefly referred to as entities.
+
+The entities in the domain model enables designers to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, designers can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
+
+Add the new `Student` entity.
+
+****
+. Drop the Entity from the Palette to the diagram
++
+image::images/entity_palette.png[entity palette]
++
+. Enter `Student` in the dialog
++
+image::images/enter_entity_name.png[enter entity name]
++
+. Click btn:[Ok] and you will have the following entity in the diagram.
++
+image::images/student_entity_no_attr.png[student entity no attr]
+****
+
+An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element.
+
+Add a new attribute `studentID` to the `Student` entity.
+
+****
+. Click on the Attribute icon in the Palette
++
+image::images/attribute_palette.png[attribute palette]
++
+. Click on the `Student` entity in the diagram where the new attribute shall be placed. The Attribute Dialog appears.
++
+. Enter `studentID` in the "Name" field of the dialog
++
+. Select the `Gradebook::types::String` datatype in the dialog
++
+image::images/attribute_dialog.png[attribute dialog]
++
+. Click btn:[Ok] and you will have the following entity in the diagram.
++
+image::images/student_entity_basic.png[student entity basic]
+****
+
+Model elements that already exist in the model can be changed in the Properties view. The Properties view always shows the properties of the actually selected model element. You can select a model element by clicking on it in the diagram or in the Model Explorer.
+
+The Properties view can be found under the diagram. If you cannot see the Properties view, click on the Properties tab under the diagram to bring it to the front.
+
+An attribute of an entity has several properties. If an attribute is required its value must always be defined. We will set the `studentID` attribute's required and identifier properties to 'Yes'.
+
+****
+. Select the 'studentID' attribute by clicking on it in the diagram. You see the following properties:
++
+image::images/properties_view_studentid.png[properties view studentid]
++
+. Click on the `Yes` next to the "Required" label in the Properties view. The attribute name will be displayed in bold in the diagram.
++
+image::images/student_entity_bold_studentid.png[student entity basic]
+****
+
+If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique).
+
+****
+. Select the 'studentID' attribute by clicking on it in the diagram.
++
+. Click on the `Yes` next to the "Identifier" label in the Properties view. The attribute name will be underscored in the diagram.
++
+image::images/student_entity_bold_underscore_studentid.png[student entity bold underscore studentid]
+****
+
+Create two additional attributes.
+
+****
+. Add `firstName` attribute with `String` datatype to the `Student` entity. Set its "Required" flag to `Yes`.
++
+. Add `lastName` attribute with `String` datatype to the `Student` entity. Set its "Required" flag to `Yes`. Your entity should look like this:
++
+image::images/student_entity_full.png[student entity full]
+****
+
+Save your Gradebook project!
+
+****
+You can save the project by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
+
+If you want to save all open projects, press kbd:[Shift+Ctrl+S] or select menu:File[Save All].
+****
+
+Now, we are ready to test the first version of our Gradebook model.
+
+Before starting our application the model validation is executed. If there is a model validation error the application won't start and a dialog appears to check the validation errors. If the model validation completed with no errors, the application starts. If you have followed the instructions carefully, you should not see any errors.
+
+To start the application:
+
+****
+. Select the `Gradebook` model in the Model Explorer.
++
+image::images/gradebook_in_model_explorer.png[gradebook in model explorer]
++
+. Click on the "Run application" icon in the Toolbar.
++
+image::images/start_application_button.png[start application button]
+. After successful starting of the application the following message should be seen in the Console View.
++
+image::images/application_started.png[application started]
+****
+
+After successful starting of the Gradebook application you can test how your application works.
+
+[NOTE]
+====
+Current version of JUDO does not provide a graphical user interface. Instead, it provides a Swagger UI. The Swagger UI description can be found here: https://swagger.io/tools/swagger-ui/
+====
+
+To test your application:
+
+****
+. Select the `Gradebook` model in the Model Explorer.
++
+. Click on the "Open application in browser" icon in the Toolbar.
++
+image::images/browse_application_button.png[browse application button]
++
+. Your 
+****
 
 
+****
+****
