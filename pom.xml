@@ -186,6 +186,21 @@
 									<classifier>user_guide</classifier>
 								</artifact>
 								<artifact>
+									<file>${project.basedir}/doc/install/installation_guide.adoc</file>
+									<type>adoc</type>
+									<classifier>installation_guide</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/doc/intro/introduction.adoc</file>
+									<type>adoc</type>
+									<classifier>introduction</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/doc/tutorial/tutorial.adoc</file>
+									<type>adoc</type>
+									<classifier>tutorial</classifier>
+								</artifact>
+								<artifact>
 									<file>${project.basedir}/target/glossary.pdf</file>
 									<type>pdf</type>
 									<classifier>glossary</classifier>
@@ -199,6 +214,21 @@
 									<file>${project.basedir}/target/user_guide.pdf</file>
 									<type>pdf</type>
 									<classifier>user_guide</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/target/installation_guide.pdf</file>
+									<type>pdf</type>
+									<classifier>installation_guide</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/target/introduction.pdf</file>
+									<type>pdf</type>
+									<classifier>introduction</classifier>
+								</artifact>
+								<artifact>
+									<file>${project.basedir}/target/tutorial.pdf</file>
+									<type>pdf</type>
+									<classifier>tutorial</classifier>
 								</artifact>
 							</artifacts>
 						</configuration>

@@ -1,0 +1,90 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:experimental:
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+JUDO Installation Guide
+=======================
+
+Vision
+------
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+Installation
+------------
+
+JUDO Designer is available in various distributions. Visit our downloads page at https://judo.codes/downloads/ for information about the latest version of JUDO Designer and for downloading instructions.
+
+We recommend to prefer the self-extracting distribution if available for your operating system. Self-extracting distributions guide you through the installation process. For those who prefer not to use the installer, zip files are still available on our download page.
+
+Once you have downloaded your distribution follow the appropriate installation instructions below.
+
+Windows
+~~~~~~~
+
+****
+*To install JUDO Designer on Windows:*
+
+. Run the downloaded executable.
+
+. Windows Defender may warn you that an unrecognized app will start. Our distribution package does not put your PC at risk. To continue the installation select the Run anyway option.
+
+. The installer asks for the destination folder. Use `judo-designer` within your home directory, if it is not set. Click on the btn:[Install] button.
+
+. The installation takes a couple of seconds. Once the installation completed click btn:[Close] button and the installation dialog disappears.
+
+. Find and run JUDO Designer in Windows Start menu.
+
+. JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+****
+
+Linux Debian/Ubuntu
+~~~~~~~~~~~~~~~~~~~
+
+****
+*To install JUDO Designer on Debian/Ubuntu:*
+
+. Open a terminal and type
++
+====
+sudo apt install <JUDO-DESIGNER-DEB>
+====
++
+where the <JUDO-DESIGNER-DEB> is the full path name of the downloaded .deb distribution.
+
+. To start JUDO Designer type the following command:
++
+====
+/usr/lib/judo-designer/judo-designer
+====
++
+You can also find the JUDO Designer launch icon in the Start menu.  
+
+. JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+****
+
+ZIP distribution
+~~~~~~~~~~~~~~~~
+
+****
+*To install JUDO Designer ZIP distribution:*
+
+The ZIP distributions are recommended if you have limited permission on your operating system (Windows or Linux).
+
+. Unpack the distribution into an empty directory
++
+. Run the judo-designer executable
++
+. JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+****

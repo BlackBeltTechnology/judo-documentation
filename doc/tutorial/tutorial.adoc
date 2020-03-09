@@ -1,0 +1,55 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:experimental:
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+JUDO Tutorial
+=============
+
+Vision
+------
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+Preface
+-------
+
+Audience
+~~~~~~~~
+
+This tutorial has been prepared for beginners to learn the basic concepts and features of JUDO Designer. Once you have completed this tutorial and the JUDO User Guide, you will have the experience to start modeling your own application domains.
+
+Prerequisites
+~~~~~~~~~~~~~
+
+Before you begin the steps of this tutorial, read the JUDO Introduction. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
+
+Installation
+------------
+
+For JUDO Designer installation read the JUDO Installation Guide.
+
+Project Overview
+----------------
+
+During the steps of the tutorial we will create a application. The project requirements are the following:
+
+. XXX
+. YYY
+
+Tutorial 1
+----------
+
+In this tutorial we will create a very simple domain model.
+
+

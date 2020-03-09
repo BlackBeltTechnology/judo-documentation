@@ -1,0 +1,100 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:experimental:
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+JUDO Introduction
+=================
+
+Vision
+------
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+Growing Challenges
+------------------
+
+In today’s world, software development is a key factor in the life of enterprises. It doesn’t matter if we’re talking about the implementation of in-house workflows, the sales of SaaS (Software as a Service) or PaaS (Platforms as a Service) or any other online solution, software engineering occupies a primary role within the company.
+
+Our world is approaching the trend of "Software Defined Everything", meaning that the software-driven operation of certain hardware or other manual processes are becoming more and more essential and companies are being forced to face the demanding challenge of automation. Prepared and innovative competitors who quickly adopter high-tech solutions can seriously impact the customer base of other companies in the same niche. Those enterprises that don’t follow the trends of software engineering can easily lag behind the competition and lose a significant part from their market share.
+
+Unfortunately, traditional manual coding consumes too much time from developers’ working hours and the risk of unwanted human error remains quite high. This results in slow project development, lagging communication within the company and unmet deadlines. There is an increasing requirement for an innovative solution, one which is able to speed up the pace of the whole software engineering process without letting the outcome lose quality.
+
+To continue down this line even further, often business analysts or professionals, who have a say in the technological outcome of the development, lack the proper coding knowledge to transparently and holistically explain their expectations and requirements to the developers.
+
+As a result, even the best programmers sometimes face situations when they misunderstand requirements and the finished product does not fully align with the original design.
+
+These are the major problems in software development. However, this is the point where modeling, model-driven development, and JUDO come into the picture and save the day!
+
+Model-driven Engineering
+------------------------
+
+Model-driven engineering (MDE) is a development paradigm that uses models as the primary artifact of the development process. It focuses on creating and exploiting domain models, which are abstract representations of the knowledge and activities that govern a particular application domain. In MDE the implementation is (semi)automatically generated from the models.
+
+Low-code is the new buzzword, the new hype in the modeling world. Since the MDE terminology is not cool, tool vendors in the modeling realm are now positioning themselves as low-code platforms. Nothing new under the sun, just a different marketing strategy.
+
+[NOTE]
+====
+MDE should not be confused with Model-driven Architecture (MDA), which is the OMG’s particular vision of MDE and thus relies on the use of OMG standards. Therefore, MDA can be regarded as a subset of MDE.
+====
+
+Application Model
+-----------------
+
+An application model is a representation of a system that will be developed. Its purpose is to assist software professionals and business domain experts to visualize the new system in a simplified way. In other words, a model is an external and explicit representation of reality, one that the people aim to redesign, transform or explore.
+
+The aim of constructing an application model is to put business domain experts and software professionals on the same page and to answer all questions that may occur during the meetings and negotiations of the application.
+
+Enterprise Application
+----------------------
+
+JUDO aims to model enterprise applications. There are numerous definitions of what an enterprise application is. We define enterprise application as follows:
+
+On the one hand an enterprise application is a software that runs on a remote server in a private, public or hybrid cloud. In most cases, web browsers and mobile devices are used to access the remote server over a network.
+
+On the other hand enterprise applications are used to satisfy the needs of an organization rather than individual users. Such organizations include businesses, schools, interest-based user groups, charities, or governments. The goal of enterprise applications is to improve the organization's productivity and efficiency by providing business logic support functionality.
+
+Besides the business logic, an enterprise application must satisfy a list of non-functional requirements, such as:
+
+* Database transaction and cancellations
+* Administrative functions
+* Authentication and authorization
+* Audit Tracking
+* External Interfaces
+* Reporting Requirements
+* etc.
+
+In general, the satisfaction of these complex requirements need specialized knowledge or choose JUDO!
+
+JUDO Overview
+-------------
+
+A picture is worth a thousand words, this idiom absolutely fits describing JUDO.
+
+Application models developed in JUDO are not only made for developers but also for business users, common people, and anybody interested to understand the system. An application model in JUDO describes a software, but it must be clear that JUDO is not a development method, rather it is a tool that aims to create, modify and deploy a successful software system.
+
+The JUDO framework is a low-code development platform (MDE tool) optimized for creating and operating enterprise automation applications.
+
+The JUDO framework consists of two components, which are well separated but form a coherent system:
+
+* the JUDO development environment supports the work of a custom application development team on a model-driven basis,
+
+* the JUDO application run-time environment provides the full life-cycle of the running application modules.
+
+The JUDO development environment enables IT professionals to focus exclusively on their most important tasks during the implementation project. The development environment clearly separates design, architectural and programming tasks:
+
+* business analysts use formal descriptions to describe the business logic of the application being developed;
+
+* software developers implement only custom code blocks of the application (eg. unique interface components, special data storage solutions) with traditional programming work;
+
+* software architects can modify the software architecture or replace 3rd party components without changing business logic.
