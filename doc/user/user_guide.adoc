@@ -26,20 +26,20 @@ Abstract element;; Abstract elements are not allowed to be instantiated directly
 JUDO User Guide
 ===============
 
-Vision
-------
-
-""
-Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
-""
-
 Preface
 -------
+
+Vision
+~~~~~~
+
+"
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+"
 
 Audience
 ~~~~~~~~
 
-This guide has been prepared for beginners to help them understand the JUDO modeling tool. After completing this giude you will find yourself at a level of expertise from where you can start modeling your own application domains.
+This guide has been prepared for beginners to help them understand the JUDO modeling tool. After completing this guide you will find yourself at a level of expertise from where you can start modeling your own application domains.
 
 Prerequisites
 ~~~~~~~~~~~~~
@@ -65,7 +65,7 @@ That is, we want to express that a set of objects (pencils) are almost the same,
 
 Turning the description around, we can say that a class is a template or recipe for the creation of a particular object. That is, one can use a class to create ("instantiate") objects that are described by the class. Be careful not to make the very beginner's common mistake of equating classes and objects. A class is a specification of a set of objects, it is not the actual object.
 
-A class encapsulates two distinct features: attributes and behaviors. A class specifies the names and types of the attributes that can exist in an object (e.g. color is the name of the atribute in the pencil class and this attribute has a text type). An attribute can be interpreted as a container in a specific object where data values can be stored (e.g. "red" or "blue" or any other color).
+A class encapsulates two distinct features: attributes and behaviors. A class specifies the names and types of the attributes that can exist in an object (e.g. color is the name of the attribute in the pencil class and this attribute has a text type). An attribute can be interpreted as a container in a specific object where data values can be stored (e.g. "red" or "blue" or any other color).
 
 In addition to attributes, a class also defines the behaviors specific to its objects. The behavior is described by the possible messages the object is able to understand along with operations that are appropriate for each message.
 
@@ -131,7 +131,7 @@ Aggregation, represented by a solid line with a hollow diamond
 at the tail end. An aggregation models the notion that one object owns
 another object without being responsible for the creation and destruction of the linked object. If the containing instance is destroyed then the linked object is not destroyed. We can say, that aggregation is not as strong as a composition. Read as "..owns a ..".
 
-An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can keep the car's wheel even if car is destoyed.
+An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can keep the car's wheel even if car is destroyed.
 
 .Example aggregation
 [plantuml]
@@ -150,7 +150,7 @@ Note that the relationship examples are always depend the business domain. In on
 Inheritance
 ~~~~~~~~~~~
 
-Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-orineted descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
+Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-oriented descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
 
 Inheritance or "is-a" (sometimes also called generalization) relationships capture a hierarchical relationship between classes of objects. For instance, a "fruit" is a generalization of "apple", "orange", "mango" and many others. Conversely, we can say that since apples are fruit (i.e. an apple "is-a" fruit), that they inherit all the properties common to all fruit, such as being a container for the seed of a plant.
 
@@ -185,7 +185,7 @@ When you start JUDO Designer you are asked to indicate a workspace directory. As
 
 Note, that you can launch several JUDO Designer applications in parallel, but one workspace can be used only by one JUDO Designer instance that locks it. If you try to use an workspace already in use by an existing JUDO Designer instance, you'll be signaled "Workspace in use or cannot be created, choose a different one".
 
-You can switch at anytime to another workspace from Menu Bar menu:File[Switch Workspace...].
+You can switch at any time to another workspace from Menu Bar menu:File[Switch Workspace...].
 
 
 User Interface Overview
@@ -195,7 +195,7 @@ JUDO Designer is integrated into Eclipse and provides the default views of Eclip
 
 Once you start JUDO Designer, the main window appears. The main window contains
 
-. The Menu Bar which contains the top-level menus, for example File, Edit, Help etc.
+. The Menu Bar which contains the top-level menus, for example File, Edit, Navigate etc.
 
 . The Toolbar which contains buttons with icons to shortcut the most important actions.
 
@@ -227,7 +227,7 @@ New Project
 
 . Press kbd:[Ctrl+N] or select menu:File[New > Project...] from the Menu Bar. This will open the "New Project" window.
 +
-. In the "New Project" window expand the "Other" folder and select "New Judo Project".
+. In the "New Project" window select the "New Judo Project" wizard.
 +
 . Click on the btn:[Next] button. This will open the "Creating new Judo project" dialog.
 +
@@ -235,7 +235,7 @@ New Project
 +
 . Select the project template. You can select either an empty project template or a project template with default data types and measures. It is recommended that you select the `Default Judo Model with Measures and Data types` template for smooth modeling experience.
 +
-. The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namesapce.
+. The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namespace.
 +
 . Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling. 
 ****
@@ -383,7 +383,7 @@ Delete element
 ****
 
 ****
-*An alternaitve way to delete an element:*
+*An alternative way to delete an element:*
 
 . Select the element by clicking on it in the diagram
 +
@@ -400,11 +400,11 @@ Remove element from diagram
 
 . Select the element by clicking on it in the diagram
 +
-. Press the kkbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
+. Press the kbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
 ****
 
 ****
-*An alternaitve solution to delete an element only from the diagram:*
+*An alternative solution to delete an element only from the diagram:*
 
 . Select the element by clicking on it in the diagram
 +
@@ -508,7 +508,7 @@ The rules for the name of an element are the following:
 
 * Names are case-sensitive.
 
-* A name can be an unlimited-length sequence of uppercase and lowercase english letters (A-Z, a-z), digits (0-9) and underscore characters (_).
+* A name can be an unlimited-length sequence of uppercase and lowercase English letters (A-Z, a-z), digits (0-9) and underscore characters (_).
 
 * A name shall have at least one character.
 
@@ -657,7 +657,7 @@ It is not allowed that an entity has two different inherited or non inherited me
 
 . Click on the Inheritance icon in the Palette
 +
-. Click on the entity in the diagram that shall be the dervied entity
+. Click on the entity in the diagram that shall be the derived entity
 +
 . Click on the entity in the diagram that shall be the supertype.
 ****
@@ -665,7 +665,7 @@ It is not allowed that an entity has two different inherited or non inherited me
 Attribute
 ^^^^^^^^^
 
-An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
+An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (i.e. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
 
 Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
@@ -719,7 +719,7 @@ Circular dependency between getter expressions is not allowed.
 
 Identifier:: A simple attribute can be an identifier. If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
 [TIP]
 ====
@@ -803,9 +803,9 @@ Name:: The name is used for identification of the association within the entity.
 
 Target:: The qualified name of the target entity.
 
-Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 +
-An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is \*).
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
 Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
@@ -818,17 +818,17 @@ Circular dependency between getter expressions is not allowed.
 ====
 
 Kind::
-An unidirectional association can simple, aggregation or composition.
+An unidirectional association can be simple, aggregation or composition.
 +
-Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on dervied associations.
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on derived associations.
 +
 Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
 
-Reverse cascade delete:: Reverese cascade delete means that if the target end of an association is deleted, the refering end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+Reverse cascade delete:: Reverse cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
-Range expression:: currently not in use.
+Range expression:: currently not in use
 
 ===== Unidirectional association CRUD properties
 
@@ -867,9 +867,9 @@ Name:: The name is used for identification of the association within the entity.
 
 Target:: The qualified name of the target entity.
 
-Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 +
-An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is \*).
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
 Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
@@ -877,17 +877,17 @@ Relation type:: An unidirectional association can be a simple association or it 
 Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
 
 Kind::
-An unidirectional association can simple, aggregation or composition.
+An unidirectional association can be simple, aggregation or composition.
 +
-Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on dervied associations.
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on derived associations.
 +
 Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
 
-Reverse cascade delete:: Reverese cascade delete means that if the target end of an association is deleted, the refering end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+Reverse cascade delete:: Reverse cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
-Range expression:: currently not in use.
+Range expression:: currently not in use
 
 Operation
 ^^^^^^^^^
@@ -1016,7 +1016,7 @@ Body properties can be found on Body tab of the properties window.
 
 Stateful:: Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application.
 
-Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is impkemented as JCL in the Body property of the operation.
+Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is implemented as JCL in the Body property of the operation.
 
 Body:: The body of the operation which shall contain a JUDO script called JCL.
 
@@ -1143,7 +1143,7 @@ A mixin transfer object acts as the parent, containing the desired members. A su
 Transfer attribute
 ^^^^^^^^^^^^^^^^^^
 
-A transfer object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
+A transfer object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (i.e. lists, sets) but single primitive value only.
 
 Instances of a transfer object must contain values for each attribute that is a member of that transfer object, in accordance with the characteristics of the transfer attribute (data type, required).
 
@@ -1203,7 +1203,7 @@ Circular dependency between getter expressions is not allowed.
 
 Member:: The attribute of the entity to which the transfer attribute is bound.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
 ****
 *To create bound transfer attribute(s) in a mapped transfer object:*
@@ -1254,7 +1254,7 @@ The referring side of a unidirectional transfer relation must be a mapped transf
 
 [NOTE]
 ====
-The referring side of anaggregation transfer relation may be either an umapped or a mapeed transfer object.
+The referring side of an aggregation transfer relation may be either an unmapped or a mapped transfer object.
 ====
 
 ===== Transfer association main properties
@@ -1265,7 +1265,7 @@ Name:: The name is used for identification of the transfer association within th
 
 Target:: The qualified name of the target.
 
-Cardinality:: Transfer association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Transfer association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 +
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
@@ -1285,13 +1285,13 @@ Circular dependency between getter expressions is not allowed.
 ====
 
 Kind::
-An unidirectional association can simple, aggregation.
+An unidirectional association can be simple, aggregation.
 +
 Aggregation is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
-Range expression:: currently not in use.
+Range expression:: currently not in use
 
 ===== Transfer association CRUD properties
 
@@ -1386,7 +1386,7 @@ Demo accesspoint:: It is a read-only flag. If this field is set to yes, the acce
 Exposed graph
 ^^^^^^^^^^^^^
 
-Exposed graphs indicate the accessible services of a given accesspoint. An accesspoint can have multiple exposed graphs. The expose graph exposes the instances of its target class. It may allow the external clients to query, create, delete or update the exposed instances. 
+Exposed graphs indicate the accessible services of a given accesspoint. An accesspoint can have multiple exposed graphs. The exposed graph exposes the instances of its target class. It may allow the external clients to query, create, delete or update the exposed instances. 
 The exposed graph exposes not only the instances of the classes that it targets, but will expose all its relations and the targets of relations recursively.
 
 Besides the instances and relations, the exposed graph also exposes the static and instance based operations of the exposed classes to the external client.
@@ -1424,7 +1424,7 @@ Name:: The name is used for identification of the exposed within the accesspoint
 
 Target:: The qualified name of the target entity or mapped transfer object.
 
-Cardinality:: Exposed graph has a cardinality that provides an inclusive interval to specify the allowable number of instances of target class instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Exposed graph has a cardinality that provides an inclusive interval to specify the allowable number of instances of target class instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 
 Getter expression:: The getter expression is used to return the instances of the target class on client request. The getter expression specifies the instance or set of instances using an expression. The expression must return instances of the same type of class as the exposed graph's target.
 
@@ -1462,7 +1462,7 @@ JQL keywords are case insensitive, so you can write the boolean `true` value as 
 Comments can be used to expression documentation. Two kinds of comments exist:
 
 * Single line comments, starting with `//`
-* Multiline comments, between `/\*` and `*/` characters.
+* Multiline comments, between `/*` and `*/` characters.
 
 ==== Expression types
 
@@ -1494,10 +1494,10 @@ For example if the `Course` class have a single association called `classRoom`, 
 
 [TIP]
 ====
-One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readibility.
+One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readability.
 
 * For one-to-many relations, the selector operator is either `=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
-* For one-to-one relations, the selector operator is either `->` or dot (`.`), eg. `items->product`, or `items.product`
+* For one-to-one relations, the selector operator is either `->` or dot (`.`), e.g. `items->product`, or `items.product`
 ====
 
 ==== Functions
@@ -1565,14 +1565,14 @@ a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE)
 JCL
 ~~~
 
-JUDO provides an implementation independent language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system. The name of the langauge is JUDO Control Language (JCL).
+JUDO provides an implementation independent language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system. The name of the language is JUDO Control Language (JCL).
 
 Statements
 ^^^^^^^^^^
 
 An action consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an object) or a control logic statement.
 
-Statements are optionally terminated by a semi-colon.
+Statements are optionally terminated by a semicolon.
 
 Blocks
 ^^^^^^
@@ -1633,7 +1633,7 @@ Variable declarations are only allowed within blocks. They are visible from any 
 
 Shadowing variables from outer scopes is not allowed.
 
-Variables declared outside of an expression using the var keyword are accessible from within the expressions.
+Variables declared outside of an expression using the `var` keyword are accessible from within the expressions.
 
 *Syntax:*
 
@@ -2060,7 +2060,7 @@ Enumeration literals are not resolved yet by exposed services, they are represen
 Date
 ~~~~
 
-DateType is a calendar date with no time nor timezone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
+DateType is a calendar date with no time nor time zone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
 
 The supported operations of date are the following:
 
@@ -2083,7 +2083,7 @@ Timestamp is a value identifying when a certain event occurred or when a certain
 Timestamp without time zone is invalid.
 ====
 
-Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
+Timestamps have an attribute defining base unit (i.e. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
 
 The supported operations of timestamp are the following:
 
@@ -2102,7 +2102,7 @@ The supported operations of timestamp are the following:
 
 === Object functions
 * `container(type)` evaluates to the container of the object when it is part of a container, which type is `type`, otherwise `undefined`
-* `kindof(type)`, evaluates to `true` if the given object is or a descendant of type eg. `self.field!kindof(Lib::MyType)`
+* `kindof(type)`, evaluates to `true` if the given object is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
 * `typeof(type)` evaluates to `true` if the given object is of type
 * `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
 
@@ -2115,7 +2115,7 @@ The supported operations of timestamp are the following:
 * `count()`
 * `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
 * `asCollection(type)`
-* `filter(<variable name> | <logical expression>)` eg. `self.orderDetails!filter(od | od.price < 10)`
+* `filter(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
 * `min(<variable name> | <selector>)`
 * `max(<variable name> | <selector>)`
 * `avg(<variable name> | <selector>)`
