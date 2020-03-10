@@ -62,7 +62,7 @@ The project requirements are the following:
 Tutorial 1
 ----------
 
-You can see the video version of this tutorial here: http://youtube.com
+You can see the video version of this tutorial here: https://youtu.be/Ec-lBuqvjII
 
 An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model and we will test our application.
 
