@@ -33,8 +33,10 @@ Once you have downloaded your distribution follow the appropriate installation i
 Windows
 ~~~~~~~
 
+We recommend to prefer the self-extracting distribution for your operating system. Self-extracting distributions guide you through the installation process. 
+
+==== To install JUDO Designer on Windows using Self-extracting distribution:
 ****
-*To install JUDO Designer on Windows:*
 
 . Run the downloaded executable.
 
@@ -49,42 +51,101 @@ Windows
 . JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
 ****
 
+==== To install JUDO Designer on Windows using ZIP Distribution:
+
+****
+The ZIP distributions are recommended if you have limited permission on your operating system.
+
+. Unpack the distribution into an empty directory
++
+. Run the judo-designer executable
++
+. JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+****
+
+
+MacOS
+~~~~~
+
+We does not have self-extracting installer currently for MacOS. It will be available soon.
+
+
+==== To install JUDO Designer on MacOS using tar.gz distribution:
+
+****
+. Unpack the given tar.gz. with unarchiver or Keka
++
+[IMPORTANT]
+====
+Because MacOS have some security role which prevent to install the the uncompressed application from user's home directory, it's recommended to move the downloaded tar.gz to /tmp directory and follow the steps from there. 
+====
++
+. Move the application to /Applicartion folder
++
+[IMPORTANT]
+====
+When the application is still unpacked inside home or download directory, the following message can be shown :
+
+image::images/mac-troubleshoot.png[nacc-demaged]
+
+To repair it, open Terminal and execute the following commands:
+
+    xattr -d com.apple.quarantine /Applications/JudoDesigner.app
+====
+
+
+****
+
+
 Linux Debian/Ubuntu
 ~~~~~~~~~~~~~~~~~~~
 
+We recommend to prefer the self-extracting distribution for your operating system. Self-extracting distributions guide you through the installation process. 
+
+==== To install JUDO Designer on Debian/Ubuntu using DEB distribution:
+
+Most of the time the Ubuntu/Debian installs graphical package manager, so double click on the package opens a package manager where the installation is guided.
+
+It can be installed via terminal too:
+
 ****
-*To install JUDO Designer on Debian/Ubuntu:*
 
 . Open a terminal and type
 +
-====
-sudo apt install <JUDO-DESIGNER-DEB>
-====
+----
+sudo dpkg -i judo-designer_latest-linux.gtk.x86_64_all.deb
+----
 +
-where the <JUDO-DESIGNER-DEB> is the full path name of the downloaded .deb distribution.
-
-. To start JUDO Designer type the following command:
+. To start launch JUDO Designer can use the desktop launcher or type the following command:
 +
-====
+----
 /usr/lib/judo-designer/judo-designer
-====
+----
 +
 You can also find the JUDO Designer launch icon in the Start menu.  
 
 . JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
 ****
 
-ZIP distribution
-~~~~~~~~~~~~~~~~
+==== To install JUDO Designer on any Linux using tar.gz distribution:
 
 ****
-*To install JUDO Designer ZIP distribution:*
 
-The ZIP distributions are recommended if you have limited permission on your operating system (Windows or Linux).
+The tar.gz distributions are recommended if you have limited permission on your operating system or does not have DEB package manager
 
 . Unpack the distribution into an empty directory
 +
-. Run the judo-designer executable
+. Open a terminal and type where the application is unpacked
 +
+----
+./add-menuitem.sh
+----
++
+. To start launch JUDO Designer can use the desktop launcher or type the following command on the unpack folder:
++
+----
+./judo-designer
+----
+
 . JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
 ****
