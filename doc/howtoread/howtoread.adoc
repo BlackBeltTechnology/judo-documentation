@@ -1,0 +1,30 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:experimental:
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+How to read JUDO documentation
+==============================
+
+Welcome to the JUDO documentation! The purpose of this short how-to is to help you navigate through JUDO documents.
+
+JUDO documentation has been prepared for beginners to learn the business goals, the basic concepts and features of JUDO Designer. Once you have read the documentation and completed the tutorial, you will have the experience to start modeling your own application domains.
+
+No specific skill is required as a prerequisite to understand the learning material of the JUDO documents. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
+
+For a solid understanding, we recommend that you read the documentation in the following order.
+
+. First, read the JUDO Introduction. This document will help you to understand JUDO's motivation.
+. Then visit the download site to download and install JUDO Designer.
+. Complete the JUDO Tutorials to get hands-on experience.
+. Finally, refer to the JUDO User Guide for important concepts and detailed knowledge.
+
+We wish you a pleasant reading and learning!

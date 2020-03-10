@@ -255,6 +255,11 @@
 									<type>adoc</type>
 									<classifier>tutorial</classifier>
 								</artifact>
+								<artifact>
+									<file>${project.basedir}/doc/howtoread/howtoread.adoc</file>
+									<type>adoc</type>
+									<classifier>howtoread</classifier>
+								</artifact>
 
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.pdf</file>
@@ -286,6 +291,11 @@
                                     <type>pdf</type>
                                     <classifier>tutorial</classifier>
                                 </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/howtoread/howtoread.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>howtoread</classifier>
+                                </artifact>
 
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.html</file>
@@ -316,6 +326,11 @@
                                     <file>${project.basedir}/target/tutorial/tutorial.html</file>
                                     <type>html</type>
                                     <classifier>tutorial</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/howtoread/howtoread.html</file>
+                                    <type>html</type>
+                                    <classifier>howtoread</classifier>
                                 </artifact>
 
 
