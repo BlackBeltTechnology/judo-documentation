@@ -431,6 +431,14 @@ This tutorial is coming soon.
 Tutorial 7
 ----------
 
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_6.zip
+
+You can see the video version of this tutorial here:
+
+video::3alUtTrVN1w[youtube]
+
 [WARNING]
 ====
 This tutorial is coming soon.
