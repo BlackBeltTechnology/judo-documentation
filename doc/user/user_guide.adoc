@@ -817,6 +817,7 @@ Getter expression:: This field is available only if the association is derived. 
 Circular dependency between getter expressions is not allowed.
 ====
 
+[#unidirectional-kind]
 Kind::
 An unidirectional association can be simple, aggregation or composition.
 +
@@ -947,6 +948,7 @@ Main properties can be found on Main tab of the properties window.
 
 Name:: The name is used for identification of the operation within the entity.
 
+[#operation-modifier]
 Modifier:: An operation modifier can be none, abstract or static.
 +
 Operations with modifier none are instance based operations. Instance based operations require an instance of its entity to be created before they can be invoked. With other words, to invoke an instance based operation, we have to create an instance of that entity within the operation is defined. Besides its input parameter an instance based operation has a further hidden parameter called `this`. The `this` parameter refers to the owner entity instance. The `this` parameter can be used anywhere in the body script.
@@ -1470,6 +1472,7 @@ Expressions can be either _Data expressions_ or _Reference expressions_.
 
 Expressions use a predefined variable called `self`. The `self` variable holds a reference to the current instance of the entity type or the mapped transfer object's target entity type.
 
+[#data-expr]
 *Data expressions* represent values of data types, such as strings or integers. A data expression can be
 
 * a literal (e.g. `'Hello world'`, `3.14`),
@@ -1491,6 +1494,7 @@ Any instances of a Data Type with the same value are considered to be equal inst
 * immutable collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
 * navigations, detailed in the following section.
 
+[#nav]
 ==== Navigation
 Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
 an instance or set of instances of interest.
@@ -1537,7 +1541,7 @@ There are some built-in functions for data and reference expressions, e.g. `self
 and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<_list_of_data_types>>.
 
 Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
-`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<_object_and_collection_reference_functions>>.
+`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
 
 [TIP]
 ====
@@ -1612,7 +1616,7 @@ Statements are optionally terminated by a semicolon.
 
 [NOTE]
 ====
-When JCL is used to define instance based operations within the JUDO Designer, a special predefined variable `this` holds a reference to the current instance. Please review section _Modifier_ of <<Operation main properties>>.
+When JCL is used to define instance based operations within the JUDO Designer, a special predefined variable `this` holds a reference to the current instance. Please review <<operation-modifier,modifiers of operation properties of the domain model>>.
 ====
 
 Blocks
@@ -1661,6 +1665,7 @@ Comments may be inserted by the use of the `//` characters at any point in the l
 
 Multiple lines can be commented using the `/*` and `*/` characters. All code is ignored between these characters.
 
+[#var-decl]
 Variable Declaration
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -1858,10 +1863,7 @@ anInstance.otherTestOperation(new model::IntegerWrapper(20))
 
 ===== Delete instance statement
 
-Instances can also be deleted. The keyword `delete` will delete the instance together with its attributes and its containments. Review _Kind_ section of <<Unidirectional association main properties>> to find out more about containment.
-////
-nem tudtam dokumentum linket létrehozni
-////
+Instances can also be deleted. The keyword `delete` will delete the instance together with its attributes and its containments. Review <<unidirectional-kind,kinds of unidirectional association main properties>> to find out more about containment.
 
 *Syntax:*
 
@@ -1884,7 +1886,7 @@ delete model::entities::Product
 
 ===== Accessing instance members
 
-Instance members can be read or written. The members can be accessed through data expressions. Read more about accessing members at <<Data expressions>>.
+Instance members can be read or written. The members can be accessed through data expressions. Read more about accessing members at <<data-expr,data expressions>>.
 
 *Syntax:*
 
@@ -1903,11 +1905,10 @@ Reference set manipulations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 // elamagyarázni, hogy a listákra nincs referencia, azok mindig másolódnak.
-//ezt nem értem
 
 ===== Add and remove statement
 
-Reference sets can be declared and defined as described at <<Variable Declaration>> or accessed through <<Navigations>>. Elements can be added and removed using the `+=` and `-=` operators.
+Reference sets can be declared and defined as described at <<var-decl,variable declarations>> or accessed through <<nav,navigations>>. Elements can be added and removed using the `+=` and `-=` operators.
 
 *Syntax:*
 
@@ -2167,6 +2168,7 @@ The supported operations of timestamp are the following:
 //|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
 
+[#instance-collection-function]
 == Instance and collection reference functions
 
 === Instance functions
