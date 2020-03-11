@@ -356,7 +356,7 @@ If you cannot find the Properties view
 ****
 *To show the Properties view:*
 
-. In the Main Bar select the menu:Window[Show View, Properties]
+In the Main Bar select the menu:Window[Show View, Properties]
 ****
 ====
 
@@ -894,9 +894,9 @@ Operation
 
 An entity can also define behaviors called operations. The operation has a body, which is the piece of code (script) that is executed when the operation is invoked.
 
-When an operation is invoked, the caller may pass a value as a parameter. This value is referred to as input parameter. The input parameter can be a list or a single value. Input parameter is optional, an operation may contain no input parameters. An operation may have one input type at most. The type of the input parameter must be a class (entity or transfer object), no primitive datatype is allowed.
+When an operation is invoked, the caller may pass a value as a parameter. This value is referred to as input parameter. The input parameter can be a list or a single value. Input parameter is optional, an operation may contain no input parameters. An operation may have one input type at most. The type of the input parameter must be a class (entity or transfer object), no primitive data type is allowed.
 
-The operation may return a computed value to its caller (its return value). This value is referred to as output. An operation may have one output type at most. The type of the output parameter must be a class (entity or transfer object), no primitive datatype is allowed.
+The operation may return a computed value to its caller (its return value). This value is referred to as output. An operation may have one output type at most. The type of the output parameter must be a class (entity or transfer object), no primitive data type is allowed.
 
 An operation may return different type of faults. The definition of faults is not implemented yet.
 
@@ -1456,41 +1456,72 @@ Expressions use a special syntax called JQL (Judo Query Language).
 
 An expression is evaluated to a single value (which of course can be a collection etc.) Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
 
-JQL keywords are case insensitive, so you can write the boolean `true` value as `TRUE` or `True` as well.
+JQL keywords are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
 
 ==== Comments
-Comments can be used to expression documentation. Two kinds of comments exist:
+There are two kinds of comment notations:
 
 * Single line comments, starting with `//`
-* Multiline comments, between `/*` and `*/` characters.
+* Multiline comments, between `/*` and `*/`
 
 ==== Expression types
 
 Expressions can be either _Data expressions_ or _Reference expressions_.
 
-*Data expressions* represent a value, such as a string or an integer. A data expression can be
+Expressions use a predefined variable called `self`. The `self` variable holds a reference to the current instance of the entity type or the mapped transfer object's target entity type.
+
+*Data expressions* represent values of data types, such as strings or integers. A data expression can be
 
 * a literal (e.g. `'Hello world'`, `3.14`),
 * an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
 * an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
 
-There are several built-in datatypes for data expressions, see their detailed explanation in the <<_list_of_data_types>> section.
+There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<_list_of_data_types>> section.
+
+[NOTE]
+====
+
+Data Types are identified only by their value.
+Any instances of a Data Type with the same value are considered to be equal instances.
+
+====
 
 *Reference expressions* represent an object or collection of objects. Reference expressions are created via
 
-* immutable collection reference using the syntax `model::entities::MyEntity`, which means all instances of the class `model::entities::MyEntity`, or
-* navigation. The different navigation possibilities are detailed in the following section.
+* immutable collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* navigations, detailed in the following section.
 
 ==== Navigation
-Navigation is the function whereby the associations specified on the Class Diagram are read in order to determine the set of objects that are linked to
-an object or set of objects of interest. The supported navigation types are the following:
+Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
+an instance or set of instances of interest.
+The supported navigation types are the following:
 
-* Object from object navigation: `[object reference]->[single-valued relation]`, e.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` class to represent the associated `Teacher` instance
-* Collection from object navigation: similar to the object from object navigation, but for those associations that are multi-valued: `[object reference]=>[multi-valued relation]`. If a `Teacher` might have zero or more courses, continuing the previous example, `self->teacher=>courses`
-could mean all courses taught by the teacher of the course represented by `self`. This kind of navigation will evaluate to a collection reference.
-* Object from collection navigation: `[collection reference]->[single-valued relation]`, will return a collection of objects that are related to the objects in the given collection reference via the specified relation. Note that a collection reference is returned containing no duplicates.
-For example if the `Course` class have a single association called `classRoom`, starting from a `Teacher` instance `self=>courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. If many courses are assigned to the same class room, the class room will appear only once in the resulting collection.
-* Collection from collection navigation: `[collection reference]=>[multi-valued relation]`, similarly to Object from collection navigation, starting from a collection reference will return a collection of objects that are related to the objects in the given collection reference via the specified relation, without duplicates. For example `self=>courses=>students` in the context of class `Teacher` will return all students associated to any of the courses of the given `Teacher`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+* Instance from instance navigation: 
+----
+[instance reference]->[single-valued relation]
+----
+E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance
+
+* Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
+----
+[instance reference]=>[multi-valued relation]
+----
+Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self->teacher=>courses`
+refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
+
+* Instance from collection navigation:
+----
+[collection reference]->[single-valued relation]
+----
+A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
+For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self=>courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
+
+* Collection from collection navigation:
+----
+[collection reference]=>[multi-valued relation]
+----
+
+Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self=>courses=>students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
 
 [TIP]
 ====
@@ -1505,25 +1536,30 @@ One can use `.` for all navigation parts or use different syntax depending on re
 There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
 and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<_list_of_data_types>>.
 
-Those functions that handle the individual elements of a collection use an iterator variable, for example aggregation functions:
-`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute.
-Note that you can chain functions as well, for example `self=>orders!filter(order | order.price > 100)!max(order | order.discount)` will filter the orders based on their price, then return the maximum discount from these orders.
-For detailed description of the built-in reference functions, see <<_object_and_collection_reference_functions>>.
+Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
+`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<_object_and_collection_reference_functions>>.
 
-[{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.
-Values of an instance of a data type are "identified only by their value.
-(Should be in expression chapter.)#
+[TIP]
+====
+You can chain functions as well!
+
+For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
+
+----
+self=>orders!filter(order | order.price > 100)!max(order | order.discount)
+----
+
+====
 
 ==== Undefined
-Attribute selectors and object references can evaluate to `undefined`.
-Since `undefined` is not a possible value of any data type, it is not considered a "value", but rather a marker (or placeholder) indicating the absence of value.
+Attribute selectors and instance references can evaluate to `undefined`.
+Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
 
-All expressions containing `undefined` values will also evaluate as `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
-Thus comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<_boolean>>.
+All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<_boolean>>.
 
-Navigations from `undefined` references will result in `undefined`, so if any part of a navigation chain is `undefined`, the result of the navigation is `undefined`.
-Functions applied on `undefined` references will result in undefined, e.g. `self=>myObjects!count()`
-will evaluate to `undefined` instead of 0, when `self=>myObjects` is `undefined`.
+Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self=>instances!count()`
+will evaluate to `undefined` instead of 0, when `self=>instances` is `undefined`.
 
 ////
 NOT SUPPORTED: Változók esetében a változó deklarációban lehet jelölni, hogy a változó
@@ -1570,7 +1606,7 @@ JUDO provides an implementation independent language for specifying processing w
 Statements
 ^^^^^^^^^^
 
-An action consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an object) or a control logic statement.
+An action or function consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an instance) or a control logic statement.
 
 Statements are optionally terminated by a semicolon.
 
@@ -1612,6 +1648,8 @@ A block is surrounded by curly braces and optionally has a label.
 Comments
 ^^^^^^^^
 
+Just like JQL, JCL also has to kinds of comment notations.
+
 Comments may be inserted by the use of the `//` characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
 
 Multiple lines can be commented using the `/*` and `*/` characters. All code is ignored between these characters.
@@ -1624,16 +1662,26 @@ The variable needs to be declared with the keyword `var`, which stands for ‘va
 The type of the variable must be explicitly declared. The type can be the following:
 
 - primitive data type
-- transfer object reference
-- transfer object reference set
+- primitive data type set
+- entity type reference
+- entity type reference set
+- transfer object type reference
+- transfer object type reference set
 
-Transfer object sets are expressed by using the name of the transfer object type appended by an opening and a closing brackets.
+Sets are expressed by using the qualified name of the type appended by an opening and a closing square bracket.
 
 Variable declarations are only allowed within blocks. They are visible from any subsequent statements in the block.
 
+[NOTE]
+====
+
+The body of an action or function is a block itself without the surrounding curly braces.
+
+====
+
 Shadowing variables from outer scopes is not allowed.
 
-Variables declared outside of an expression using the `var` keyword are accessible from within the expressions.
+Variables declared outside of an expression using the `var` keyword are accessible from within other expressions.
 
 *Syntax:*
 
@@ -1644,10 +1692,9 @@ var <type> <local variable> [ = <expression> ]
 *Examples:*
 
 ----
-var integer max
-var model::types::integer min = 10 * max
+var model::types::Integer min = 10 * max
 var model::entities::Product product
-var model::entities::Product[] products = model::entites::Product
+var model::entities::Product[] products = model::entities::Product
 ----
 
 Assignments
@@ -1655,9 +1702,14 @@ Assignments
 
 Local variables can be assigned using the `=` operator.
 
-In case of transfer object reference the assignment puts the right hand side reference into the left hand side variable. Note that assignment does not copy the object itself.
+In case of entity type or transfer object type references the assignment puts the right hand side reference into the left hand side variable.
 
-In case of transfer object reference set the assignment copies the right hand side reference set into the left hand side variable. Note that assignment does not copy the objects but it copies their references.
+[NOTE]
+====
+
+Note that assignment does not copy the instance itself, it copies its reference.
+
+====
 
 *Examples:*
 
@@ -1671,7 +1723,7 @@ Control structures
 
 ===== If statement
 
-An if-statement is used to choose between two different values based on a predicate.
+An if statement is used to choose between two different statements based on a predicate.
 
 If the predicate expression is evaluated to true, statements inside the body of `if` are executed and statements inside the body of `else` are skipped from execution.
 
@@ -1714,7 +1766,7 @@ for (ref in references) ref.attr = 'value'
 
 ===== While statement
 
-The while loop is used to execute a certain statement unless the predicate boolean expression is evaluated to false.
+The while loop is used to execute a certain statement as long as the predicate boolean expression is evaluated to true.
 
 *Syntax:*
 
@@ -1740,11 +1792,7 @@ while (i < 10) {
 
 ===== Return statement
 
-The return statement causes to leave the current operation.
-
-The return statement optionally returns with the result of an expression.
-
-The expression must result a reference or a set of references.
+The return statement causes to leave the current operation and optionally returns with the result of an expression. The result of the expression must be reference or set of references to entity types or transfer object types.
 
 *Syntax:*
 
@@ -1765,38 +1813,55 @@ var model::entities::Product[] products = model::entities::Product
 return products
 ----
 
-Transfer object manipulations
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Type manipulations
+^^^^^^^^^^^^^^^^^^
 
 ===== Create instance statement
+
+A new instance of an entity type or transfer object type can be created with the `new` keyword. The newly created instance can be assigned to a variable or returned by a function.
 
 *Syntax:*
 
 ----
-new <type> [<list of member values>]
+new <type> [ (<list of member values>) ]
 ----
 
 *Examples:*
 
 ----
 var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
+var model::entities::Entity e = new model::entities::Entity()
 ----
 
 ----
-anObject.testOperation(new Person(name = "John Doe", age = 20))
+anInstance.testOperation(new Person(name = "John Doe", age = 20))
 ----
 
-If the new transfer object has only one member the name of the member can be omitted:
+[NOTE]
+====
+
+When creating a new instance, all required attributes and relations must be defined in the list of member values.
+
+====
+
+If the entity type or transfer object type has only one member the name of the member can be omitted:
 
 ----
 var model::IntegerWrapper integerWrapper = new model::IntegerWrapper(20)
 ----
 
 ----
-anObject.otherTestOperation(new model::IntegerWrapper(20))
+anInstance.otherTestOperation(new model::IntegerWrapper(20))
 ----
 
+
+
 ===== Delete instance statement
+
+Instances can also be deleted. The keyword `delete` will delete the instance together with its attributes and its containments. Review _Kind_ section of <<Unidirectional association main properties>> to find out more about containment.
+////
+nem tudtam dokumentum linket létrehozni
+////
 
 *Syntax:*
 
@@ -1806,13 +1871,20 @@ delete <reference expression>
 
 *Examples:*
 
+The below example will delete the previously created instance assigned to the `person` variable.
 ----
+var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
 delete person
-delete persons
+----
+
+The below example will delete all `Product` instances.
+----
 delete model::entities::Product
 ----
 
-===== Writing object member statement
+===== Accessing instance members
+
+Instance members can be read or written. The members can be accessed through data expressions. Read more about accessing members at <<Data expressions>>.
 
 *Syntax:*
 
@@ -1827,45 +1899,24 @@ person.name = "John Doe"
 person.children = children
 ----
 
-===== Reading object member statement
-
-*Syntax:*
-
-----
-<reference>.<member>
-----
-
-*Examples:*
-
-----
-person.name
-person.children
-----
-
 Reference set manipulations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 // elamagyarázni, hogy a listákra nincs referencia, azok mindig másolódnak.
+//ezt nem értem
 
-===== Add statement
+===== Add and remove statement
+
+Reference sets can be declared and defined as described at <<Variable Declaration>> or accessed through <<Navigations>>. Elements can be added and removed using the `+=` and `-=` operators.
 
 *Syntax:*
 
+To add elements, the following syntax shall be used.
 ----
 <reference list> += <reference>
 ----
 
-*Examples:*
-
-----
-person.children += child
-person.children += children
-----
-
-===== Remove statement
-
-*Syntax:*
-
+To remove elements, the following syntax shall be used.
 ----
 <reference list> -= <reference>
 ----
@@ -1873,9 +1924,27 @@ person.children += children
 *Examples:*
 
 ----
-person.children -= child
-person.children -= children
+person.cars += car
+person.cars -= car
 ----
+
+[NOTE]
+====
+
+A subset of the set can also be removed from a reference set:
+
+----
+person.cars -= someCars
+----
+
+A reference set can also be added to a reference set:
+
+----
+person.cars += newCars
+----
+
+====
+
 
 List of Data Types
 ------------------
@@ -2027,7 +2096,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 Enumeration
 ~~~~~~~~~~~
 
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with fully qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with the qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
 
 Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
 
@@ -2098,12 +2167,12 @@ The supported operations of timestamp are the following:
 //|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
 
-== Object and collection reference functions
+== Instance and collection reference functions
 
-=== Object functions
-* `container(type)` evaluates to the container of the object when it is part of a container, which type is `type`, otherwise `undefined`
-* `kindof(type)`, evaluates to `true` if the given object is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
-* `typeof(type)` evaluates to `true` if the given object is of type
+=== Instance functions
+* `container(type)` evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`
+* `kindof(type)`, evaluates to `true` if the given instance is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
+* `typeof(type)` evaluates to `true` if the given instance is of type
 * `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
 
 === Collection functions
