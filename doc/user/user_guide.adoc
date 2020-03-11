@@ -1454,7 +1454,7 @@ Expressions
 
 Expressions use a special syntax called JQL (Judo Query Language).
 
-An expression is evaluated to a single value (which of course can be a collection etc.) Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
+An expression is evaluated to a single value, which can be a reference, collection, etc. Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
 
 JQL keywords are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
 
@@ -1486,7 +1486,7 @@ Any instances of a Data Type with the same value are considered to be equal inst
 
 ====
 
-*Reference expressions* represent an object or collection of objects. Reference expressions are created via
+*Reference expressions* represent an instance or collection of instance. Reference expressions are created via
 
 * immutable collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
 * navigations, detailed in the following section.
@@ -1610,14 +1610,21 @@ An action or function consists of a number of statements. Each statement can be 
 
 Statements are optionally terminated by a semicolon.
 
+[NOTE]
+====
+When JCL is used to define instance based operations within the JUDO Designer, a special predefined variable `this` holds a reference to the current instance. Please review section _Modifier_ of <<Operation main properties>>.
+====
+
 Blocks
 ^^^^^^
 
-The block statement allows to have statement sequences.
+The block statement allows to have statement sequences. Blocks are also allowed to have blocks inside. A block is surrounded by curly braces and optionally has a label.
 
-Blocks are allowed to have blocks inside.
-
-A block is surrounded by curly braces and optionally has a label.
+//ez igaz?
+[NOTE]
+====
+When JCL is used to define an operation body within the JUDO Designer, the _Body_ itself is a block without explicit curly braces.
+====
 
 // syntax statements should use optional []
 
@@ -1671,13 +1678,6 @@ The type of the variable must be explicitly declared. The type can be the follow
 Sets are expressed by using the qualified name of the type appended by an opening and a closing square bracket.
 
 Variable declarations are only allowed within blocks. They are visible from any subsequent statements in the block.
-
-[NOTE]
-====
-
-The body of an action or function is a block itself without the surrounding curly braces.
-
-====
 
 Shadowing variables from outer scopes is not allowed.
 
