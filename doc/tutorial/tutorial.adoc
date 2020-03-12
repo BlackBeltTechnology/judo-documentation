@@ -204,6 +204,15 @@ image::images/start_application_button.png[start application button]
 image::images/application_started.png[application started]
 ****
 
+[NOTE]
+====
+When you start your modeled application on Windows, you may see the following error message in the Console view:
+----
+org.osgi.framework.BundleException: Unable to resolve hu.blackbelt.judo.application-listener
+----
+The error does not affect the operation of the application.
+====
+
 Test the application
 ~~~~~~~~~~~~~~~~~~~~
 

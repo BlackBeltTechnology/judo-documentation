@@ -38,6 +38,8 @@ To install JUDO Designer on Windows using Self-extracting distribution:
 ****
 . Run the downloaded executable.
 
+. If an earlier version of JUDO Designer is installed on your computer, manually delete the folder where it is installed
+
 . Windows Defender may warn you that an unrecognized app will start. Our distribution package does not put your PC at risk. To continue the installation select the Run anyway option.
 
 . The installer asks for the destination folder. Use `judo-designer` within your home directory, if it is not set. Click on the btn:[Install] button.
@@ -47,6 +49,15 @@ To install JUDO Designer on Windows using Self-extracting distribution:
 . Find and run JUDO Designer in Windows Start menu.
 
 . JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+
+[NOTE]
+====
+When you start your modeled application on Windows, you may see the following error message in the Console view:
+----
+org.osgi.framework.BundleException: Unable to resolve hu.blackbelt.judo.application-listener
+----
+The error does not affect the operation of the application.
+====
 ****
 
 Windows archive
@@ -60,6 +71,15 @@ The ZIP distributions are recommended if you have limited permission on your ope
 . Run the judo-designer executable
 +
 . JUDO Designer asks for the workspace. If the predefined workspace folder is OK, click btn:[Launch] button.
+
+[NOTE]
+====
+When you start your modeled application on Windows, you may see the following error message in the Console view:
+----
+org.osgi.framework.BundleException: Unable to resolve hu.blackbelt.judo.application-listener
+----
+The error does not affect the operation of the application.
+====
 ****
 
 MacOS executable
