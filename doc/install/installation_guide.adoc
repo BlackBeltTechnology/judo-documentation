@@ -38,7 +38,7 @@ To install JUDO Designer on Windows using Self-extracting distribution:
 ****
 . Run the downloaded executable.
 
-. If an earlier version of JUDO Designer is installed on your computer, manually delete the folder where it is installed
+. If an earlier version of JUDO Designer is installed on your computer, manually delete the folder where it is installed or run the uninstall.exe
 
 . Windows Defender may warn you that an unrecognized app will start. Our distribution package does not put your PC at risk. To continue the installation select the Run anyway option.
 
