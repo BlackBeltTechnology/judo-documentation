@@ -373,7 +373,7 @@ Create additional entities with attributes
 
 Proceeding with the tutorial, we will add the new `Course` and `Attendance` entities just as we did with the `Student` entity in the previous tutorial step.
 
-Add a new `Gradebook::types::String`-typed attribute to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view.
+Add a new attribute with `String` datatype to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view.
 
 After doing so, you should see something like this:
 
@@ -473,9 +473,36 @@ Note that after selecting cardinality with a lower bound of 1, the assocation en
 Add and modify another association
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Let's define a bidirectional association between our newly created entities - `Attendance` and `Course` - as well.
+
+****
 ====
-_todo short_
+_todo how-to vs what-happened ?_
 ====
+****
+
+After doing so, set the cardinality of the `Course` association end to _1..1_ and the opposite end pointing to `Attendance` to _0..*_, since each `Attendance` of a `Student` must be linked to exactly one `Course` instance, but also each `Attendance` of a `Course` must have exactly one `Student` instance.
+
+****
+====
+_todo how-to vs what-happened ?_
+====
+****
+
+Add initializer for the application
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+====
+todo: info on things below
+====
+
+****
+====
+todo: 
+palette: new entity; window: name; prop: abstract; 
+palette: action; window: name; prop: static; prop: initializer
+body: pasted text
+====
+****
 
 Start the application
 ~~~~~~~~~~~~~~~~~~~~~
