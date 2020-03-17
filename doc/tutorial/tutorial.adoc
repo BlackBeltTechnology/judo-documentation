@@ -371,66 +371,46 @@ image::images/import_wizard_dialog.png[import wizard dialog]
 Create additional entities with attributes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Proceeding with the tutorial, we will add the new `Course` and `Attendance` entities just as we did with the `Student` entity in the previous tutorial step.
+Proceeding with the tutorial, we will add the new `Course` and `Attendance` entities just as we did with the `Student` entity in the previous tutorial.
 
 Add a new attribute with `String` datatype to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view.
 
-After doing so, you should see something like this:
+After doing so, you should see these entities:
 
-====
-_picture of result so far goes here_
-====
+image::images/student_attendance_course_entities_without_associations.png[student-attendance-course entities]
 
 If you're in doubt, check the corresponding parts of the previous tutorial.
 
-====
-_link to step1 - add new entity & new attribute & modifying attribute goes here_
-====
-
-====
-_explaining moving objects?_
-====
-
 New associations
 ~~~~~~~~~~~~~~~~
-An entity may also navigation descriptions /*todocheck: is this even a thing */ called assocations. An assocation is a relationship between entities showing that instances of entities could be linked to each other in run-time.
-
-====
-_todo: elaborate?_
-====
+An entity may also assocations. An assocation is a relationship between entities showing that instances of entities could be linked to each other in run-time.
 
 ====
 _todo: pics_
 ====
-Add a new Bidirectional assocation between `Student` and `Course`
+Add a new Bidirectional assocation between `Student` and `Course`:
 
 ****
-
-====
-_todo: (1) pic of icon_
-====
-
-====
-_todo: (2) pic between two linking_
-====
-
-====
-_todo: (3) pic result after linking_
-====
-
-====
-_todo: (4) pic after select_
-====
-
 . Click on the Bidirectional assocation icon in the Palette
++
+image::images/bidirectional_association_icon.png[bidirectional association icon]
 
 . First, click on the `Attendance` entity in the diagram
++
+image::images/bidirectional_association_between_linking.png[bidirectional association between linking]Iro
++
+====
+todo: fix pic below
+====
+image::images/bidirectional_association_before_linking.png[bidirectional association before linking]
 
-. After that, click on the `Student` entity, effectively linking the two entities.
+. After that, click on the `Student` entiore_linking.png[bidirectional association before linking]ty, effectively linking the two entities.
+
+image::images/bidirectional_association_after_linking.png[bidirectional association after linking]
 
 ****
 
-Now, you have created your first association. It should automatically be selected, but you can manually reselect the created association by clicking on the arrowed line or the text its on either end.
+Now, you have created your first association. It should automatically be selected, but you can manually reselect the created association by clicking on the arrowed line or the text on its either end.
 
 [NOTE]
 ====
@@ -491,9 +471,6 @@ _todo how-to vs what-happened ?_
 
 Add initializer for the application
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-====
-todo: info on things below
-====
 
 ****
 ====
