@@ -1,0 +1,45 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:experimental:
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+JUDO Known Issues
+=================
+
+We're always working to resolve problems related to JUDO. If your problem is listed below, we know about it and are working to fix it. If your problem isn't listed below, please report an issue here:
+
+
+JUDO Designer dark theme problem
+--------------------------------
+
+Problem
+^^^^^^^
+When you switch to dark theme in JUDO Designer, some parts of the user interface do not appear in dark.
+
+Resolution
+^^^^^^^^^^
+Currently we do not support dark theme, please use the light theme.
+
+
+Pop-up menu doesn't show new element sub-menu in table views
+------------------------------------------------------------
+
+Problem
+^^^^^^^
+If there is no element in the table view (units, access points, types),
+the corresponding new line sub-menu will not appear in the pop-up menu.
+
+
+Resolution
+^^^^^^^^^^
+Click on the corresponding new element in the button bar to add the very first element to the table.
+
+
