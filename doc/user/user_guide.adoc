@@ -1491,7 +1491,7 @@ Any instances of a Data Type with the same value are considered to be equal inst
 
 ====
 
-*Reference expressions* represent an instance or collection of instance. Reference expressions are created via
+*Reference expressions* represent an instance or collection of instances. Reference expressions are created via
 
 * immutable collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
 * navigations, detailed in the following section.
@@ -1506,7 +1506,7 @@ The supported navigation types are the following:
 ----
 [instance reference]->[single-valued relation]
 ----
-E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance
+E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
 
 * Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
 ----
