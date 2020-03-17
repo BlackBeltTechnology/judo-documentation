@@ -1,0 +1,341 @@
+= Judo objects lifecycle
+:icons: font
+
+Understanding the concept of *entities* and *transfer objects*, their relation and behavior when creating, using, updating and deleting them is crucial when working with Judo.
+
+_Entities_ represent persistent data, independent of the underlying data storage mechanism. When modeling the business domain, the persistent data is defined in terms of entity types, their attributes and relations.
+Actual data is stored by creating instances of entity types. A very important aspect of entities is that they have *identities*, that is, all instances of an entity have a (universally) unique identifier that never changes.
+
+A _transfer object_ is a data container that can be transferred between the service layer and any upper layers (e.g. user interface or external system). A transfer object also can have attributes and relations.
+Additionally, transfer objects may contain business logic and activities such as internal consistency checking and basic validation.
+
+[IMPORTANT]
+Based on best practice, when working with Judo, one can never directly query and manipulate entities. All interaction with persistent data is carried out via transfer objects.
+This way the entity model, ie. the persistent data model, can change independently of the upper layers, and similarly, changes in the requirements or structure of the user interface or
+the provided API can be changed without affecting the entity model.
+
+As interaction with persistent data (ie. entities) is always done using transfer objects, a mapping must be defined between entities and transfer objects.
+As an example this mapping might include the definition of how attributes of an entity type are represented as the attributes of a transfer object type.
+In Judo there exists an automated mechanism of this mapping, to eliminate the error-prone and tedious task of creating this mapping manually, via the so called *mapped transfer objects*.
+A mapped transfer object is a data container with a binding to an entity. All attributes and relations of this target entity can be made available through this transfer object, these are the *bound* attributes and relations.
+However, as mapped transfer objects are data containers, one can define unbound attributes and relations, which are totally independent from the bound entity.
+
+Unmapped transfer objects have no such connection to an entity, they generally act as data transfer objects. However, as unmapped transfer objects can contain relations to other transfer objects, including mapped ones, later we discuss their behavior when in relation with mapped transfer objects.
+
+== Default transfer objects
+
+In the simplest scenario you would like to define an entity of the business domain and execute traditional CRUD (create/retrieve/update/delete) operations in your application.
+As we mentioned in the previous section, all interaction with persistent data is done via transfer objects. To help with these operations, Judo will automatically create a mapped
+transfer object for all defined entities, where all attributes and relations of the entity are mapped to the respective transfer object attribute or relation.
+
+As an example look at the following simple model, where a Student can enroll to Courses:
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Course {
+        name : string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+    }
+Student "*" - "*" Course
+}
+@enduml
+----
+
+For these entities Judo automatically creates default transfer objects:
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Course {
+        name : string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+    }
+Student "*" - "*" Course
+}
+
+namespace default_transfer_objects {
+    class Course {
+        name : string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+    }
+Student "*" - "*" Course
+}
+
+entities.Student <.. default_transfer_objects.Student : target
+entities.Course <.. default_transfer_objects.Course : target
+@enduml
+----
+
+[NOTE]
+This is a simplified conceptual diagram, the actual package names and structure for default transfer objects will be different.
+
+These default transfer objects are not visible for the user (by default) and the user doesn't have to explicitly refer to their name.
+For example in a script you write the following to create a new instance of Student:
+
+[source, javascript]
+----
+new entities::Student(firstName = 'John', lastName = 'Doe')
+----
+
+But behind the scenes the framework will create a transfer object containing the given attribute values and send that to the backend.
+
+Also, when querying for all students, the result will contain a list of transfer objects. See the following script:
+
+[source, javascript]
+----
+return entities::Student
+----
+
+The result of this operation when called through the REST API will result something like the following JSON:
+
+[source, javascript]
+[ {
+    lastName : 'John',
+    firstName : 'Doe',
+    '__identifier' : '932ec9ec-6860-11ea-bc55-0242ac130003',
+    '__entityType' : 'entities.Student'
+} ]
+
+As all mapping between attributes and relations are automatically created and filled, these default transfer objects behave and look like the entities themselves.
+However, the distinction between entities and transfer objects are a fundamental concept in Judo.
+In the following section we elaborate on the importance and consequences of this distinction.
+
+== Custom mapped transfer objects
+
+Let's look at the following change in the model: the Student entity has a legacy identifier, which is no longer in use, but for consistency with old data, it is still part of the data model.
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+----
+
+As this new field is only used in internal processes, it should not appear on the user interface, or be part of the API,
+so it makes sense to define a transfer object, which represent this Student entity, but _does not_ contain the legacy id. We can create the following mapped transfer object:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+----
+
+It is important to note that this transfer object actually _represent_ the mapped entity, they have a _shared identity_.
+Let's look at the following script:
+
+[source, javascript]
+----
+new entities::Student(firstName = 'John', lastName = 'Smith')
+return transfer_objects::StudentInfo
+----
+
+We created a new instance of Student entity (via its default transfer object behind the scenes), and then returned the collection of all `transfer_objects::StudentInfo` instances.
+When calling the operation via the REST API, the following JSON is returned:
+
+[source]
+----
+[ {
+    lastName : 'John',
+    firstName : 'Doe',
+    '__identifier' : '932ec9ec-6860-11ea-bc55-0242ac130003',
+    '__entityType' : 'entities.Student'
+} ]
+----
+
+The legacy id, which is not part of the transfer object type definition will not be part of the returned structure.
+
+== Lifecycle of mapped transfer objects and entities
+
+The _shared identity_ of mapped transfer objects and entities have important consequences.
+Let's define a mapped transfer object for the Student entity in the previous section, which contains the legacy id only. (You can set up transfer object attributes to be bound to different entity attributes, but for the sake of simplicity here we assume that attributes are bound based on their name.)
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+    }
+    class LegacyStudentInfo {
+        legacyId : long
+    }
+}
+namespace default_transfer_objects {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+transfer_objects.LegacyStudentInfo ..> entities.Student : target
+default_transfer_objects.Student ..> entities.Student : target
+----
+
+As you can see in the picture, the Student entity is the target of three different mapped transfer objects.
+That means for example, that you can create and retrieve Student entities via any of these transfer objects.
+
+And what is even more important, you can also update and delete Student entities via any of these transfer objects.
+
+[IMPORTANT]
+It is crucial to remember that mapped transfer objects have shared identity with the entity and thus with each other as well.
+It can be understood as if the mapped transfer objects are actually references of the given entity. When the entity is changed or
+deleted, the mapped transfer objects are changed or deleted as well.
+
+As an example look at the following script, operating on the previous model:
+
+[source, javascript]
+----
+var entities::Student student1 = new entities::Student('firstName' = 'Joe', lastName = 'Bloggs', legacyId = 1)
+var entities::Student student2 = new entities::Student('firstName' = 'Alice', lastName = 'Roe', legacyId = 2)
+var entities::Student student3 = new entities::Student('firstName' = 'Bob', lastName = 'Public', legacyId = 3) // <1>
+
+var transfer_objects::StudentInfo[] studentInfos = transfer_objects::StudentInfo // <2>
+
+for (student in studentInfos) {
+    if (student.firstName == 'Bob') {
+        delete studentInfo; // <3>
+    } else {
+        studentInfo.firstName = studentInfo.firstName + '_'
+    }
+} // <4>
+
+for (student in transfer_objects::LegacyStudentInfo) {
+    student.legacyId = student.legacyId * 10
+} // <5>
+
+student2.legacyId = 0
+
+return entities::Student // <6>
+----
+<1> Here we create three instances of Student entites
+<2> The `studentInfos` variable now contains 3 transfer objects, according to the 3 entity instances
+<3> Deleting the `studentInfo` will mean the following: due to the shared identity, the instance (with first name Bob)
+will be deleted from the database, and also the `studentInfos` variable will no longer contain that transfer object.
+<4> At the end of this iteration, the `studentInfos` variable contains only two students.
+<5> Iterating through all `LegacyStudentInfo` effectively means iterating through all `Student` entities via the `LegacyStudentInfo` transfer object.
+As we deleted an instance, only 2 instance will be handled here.
+<6> The result of this operation will be the following:
+
+[source, javascript]
+----
+[ { 'firstName' : 'Joe_', 'lastName' : 'Bloggs', 'legacyId' : 100, '__identifier' : '...', '__entityType' : 'entities.Student' },
+  { 'firstName' : 'Alice_', 'lastName' : 'Roe', 'legacyId' : 0, '__identifier' : '...', '__entityType' : 'entities.Student' }
+]
+----
+
+Note that regardless of what transfer object we used to manipulate the entity, all transfer objects representing the entity, and also
+the content of the database got updated or deleted.
+
+=== Updating/deleting unmapped transfer object relations
+
+Based on the previous section, the behavior of unmapped transfer objects should be straightforward.
+Let's use the following model:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+    }
+}
+namespace services {
+    class StudentList {
+        customValue : string
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+services.StudentList o-> "students" transfer_objects.StudentInfo
+----
+
+Look at the following script:
+
+[source,javascript]
+----
+var services::StudentList list = new services::StudentList('Custom')
+var transfer_objects::StudentInfo student = new transfer_objects::StudentInfo(firstName = 'Bob', lastName = 'Public')
+list += student
+list += new transfer_objects::StudentInfo(firstName = 'John', lastName = 'Doe')
+list += new transfer_objects::StudentInfo(firstName = 'Alice', lastName = 'Wonder')
+for (student in entities::Student) {
+  student.firstName = '_' + student.firstName
+}
+delete student
+return list
+----
+
+The resulting JSON object will something like this:
+[source, javascript]
+----
+{ 'students' : [
+    { 'firstName' : '_John', 'lastName' : 'Doe', '__identifier': ... },
+    { 'firstName' : '_Alice', 'lastName' : 'Wonder', '__identifier': ... },
+],
+  'customValue' : 'Custom'
+}
+----
+
+It is worth noting the following:
+
+- the resulting `StudentList` transfer object doesn't contain an `__identifier`value, as it doesn't have an identity
+- when updating first names, we iterated through a list of `entities::Student` instances. This change affected the list of `StudentInfo` objects inside the `students` relation of `StudentList`. This demonstrates shared identity.
+- though we added three mapped transfer objects to the `students` relation of `StudentList` transfer object, only two is in the returned result: the `delete student` statement removed the entity,
+so all references to that entity becomes invalid, so they no longer appear.
+
+=== Scope of modifications
+
+Note that invoking a script starts a session, where changes only affect entities (and transfer objects) in this session.
+So if a script deletes or updates an entity, all references to that entity during the execution of the script
+(in transfer objects, local variables, lists etc.) will reflect those changes.
+However, scripts running in parallel will not affect each other this way.
