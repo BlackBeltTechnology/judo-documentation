@@ -373,6 +373,90 @@ image::images/import_wizard_dialog.png[import wizard dialog]
 This tutorial is coming soon.
 ====
 
+Create additional entities with attributes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Proceeding with the tutorial, we will add the new `Course` and `Attendance` entities just as we did with the `Student` entity in the previous tutorial step.
+
+Add a new `Gradebook::types::String`-typed attribute to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view.
+
+If you're in doubt, check the corresponding Tutorial Steps in the previous one 
+
+====
+_link to step1 - add new entity & new attribute & modifying attribute goes here_
+====
+
+====
+_picture of result so far goes here_
+====
+
+====
+_explaining moving objects?_
+====
+
+New associations
+~~~~~~~~~~~~~~~~
+An entity may also navigation descriptions /*todocheck: is this even a thing */ called assocations. An assocation is a relationship between entities showing that instances of entities could be linked to each other in run-time.
+
+====
+_todo: elaborate?_
+====
+
+====
+_todo: pics_
+====
+
+****
+
+====
+_todo: pic of icon_
+====
+
+====
+_todo: pic between two linking_
+====
+
+====
+_todo: pic result after linking_
+====
+. Add a new Bidirectional assocation between `Student` and `Course`
+.. Click on the Bidirectional assocation icon in the Palette
+
+.. First, click on the `Attendance` entity in the diagram
+
+.. After that, click on the `Student` entity, effectively linking the two
+
+.
+
+****
+====
+_todo detailed_
+====
+
+Modify relations
+~~~~~~~~~~~~~~~~
+
+====
+_todo detailed_
+====
+
+Start the application
+~~~~~~~~~~~~~~~~~~~~~
+
+====
+_todo short_
+====
+
+Test the application
+~~~~~~~~~~~~~~~~~~~~
+
+====
+_todo short_
+====
+
+Conclusion
+~~~~~~~~~~
+
 Tutorial 3
 ----------
 
