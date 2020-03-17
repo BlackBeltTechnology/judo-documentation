@@ -62,7 +62,9 @@ The project requirements are the following:
 Tutorial 1
 ----------
 
-You can see the video version of this tutorial here: http://youtube.com
+You can see the video version of this tutorial here:
+
+video::Ec-lBuqvjII[youtube]
 
 An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model and we will test our application.
 
@@ -202,6 +204,15 @@ image::images/start_application_button.png[start application button]
 image::images/application_started.png[application started]
 ****
 
+[NOTE]
+====
+When you start your modeled application on Windows, you may see the following error message in the Console view:
+----
+org.osgi.framework.BundleException: Unable to resolve hu.blackbelt.judo.application-listener
+----
+The error does not affect the operation of the application.
+====
+
 Test the application
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -312,3 +323,133 @@ You have learned
 * how to invoke the application services.
 
 Continue with the next tutorial!
+
+Tutorial 2
+----------
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_1.zip
+
+You can see the video version of this tutorial here:
+
+video::duxO86XzpYQ[youtube]
+
+Optionally you can download and import the result of the previous tutorial as follows:
+
+****
+. Download the above ZIP file into a local folder.
+
+. If you have an existing Gradebook model in your JUDO Designer
+
+.. Select the Gradebook project in the Model Explorer
++
+image::images/select_gradebook_project.png[select gradebook project]
+
+.. Right click on the Gradebook project and select menu:Delete[] from the local menu
+
+.. Check the "Delete project contents on disk (cannot be undone)" option in the dialog
+
+.. Click on the btn:[OK] button
+
+. Select menu:File[Import...] in the Menu Bar.
+
+. Select the "Existing Projects into Workspace" wizard in the Import dialog.
++
+image::images/import_wizard_dialog.png[import wizard dialog]
+
+. Click on the btn:[Next >] button.
+
+. Check the "Select archive file:" option in the Import dialog.
+
+. Click on the btn:[Browse...] button and locate the downloaded ZIP file.
+
+. Click on the btn:[Finish]
+
+****
+
+[WARNING]
+====
+This tutorial is coming soon.
+====
+
+Tutorial 3
+----------
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_2.zip
+
+You can see the video version of this tutorial here:
+
+video::oI1dv8d62E0[youtube]
+
+[WARNING]
+====
+This tutorial is coming soon.
+====
+
+Tutorial 4
+----------
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_3.zip
+
+You can see the video version of this tutorial here:
+
+video::UsG-J-aav1A[youtube]
+
+[WARNING]
+====
+This tutorial is coming soon.
+====
+
+Tutorial 5
+----------
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_4.zip
+
+You can see the video version of this tutorial here:
+
+video::_m95gOSdVXI[youtube]
+
+[WARNING]
+====
+This tutorial is coming soon.
+====
+
+Tutorial 6
+----------
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_5.zip
+
+You can see the video version of this tutorial here:
+
+video::oAPRNl35Oio[youtube]
+
+[WARNING]
+====
+This tutorial is coming soon.
+====
+
+Tutorial 7
+----------
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_6.zip
+
+You can see the video version of this tutorial here:
+
+video::3alUtTrVN1w[youtube]
+
+[WARNING]
+====
+This tutorial is coming soon.
+====
+

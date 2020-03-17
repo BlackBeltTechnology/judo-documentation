@@ -56,7 +56,7 @@
 
         <project-shortname>judo-documentation</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-documentation</project-repositoryId>
-        <judo-epp-designer-version>1.0.0.20200309_164502_0c503d3_develop</judo-epp-designer-version>
+        <judo-epp-designer-version>1.0.0.20200316_214831_04a3601_develop</judo-epp-designer-version>
 
 	</properties>
 
@@ -255,6 +255,11 @@
 									<type>adoc</type>
 									<classifier>tutorial</classifier>
 								</artifact>
+								<artifact>
+									<file>${project.basedir}/doc/howtoread/howtoread.adoc</file>
+									<type>adoc</type>
+									<classifier>howtoread</classifier>
+								</artifact>
 
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.pdf</file>
@@ -286,6 +291,11 @@
                                     <type>pdf</type>
                                     <classifier>tutorial</classifier>
                                 </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/howtoread/howtoread.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>howtoread</classifier>
+                                </artifact>
 
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.html</file>
@@ -316,6 +326,11 @@
                                     <file>${project.basedir}/target/tutorial/tutorial.html</file>
                                     <type>html</type>
                                     <classifier>tutorial</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/howtoread/howtoread.html</file>
+                                    <type>html</type>
+                                    <classifier>howtoread</classifier>
                                 </artifact>
 
 
@@ -536,6 +551,36 @@
                 </plugins>
             </build>
         </profile>
+
+        <profile>
+            <id>upload-to-download-site</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>wagon-maven-plugin</artifactId>
+                        <version>2.0.0</version>
+                        <executions>
+                            <execution>
+                                <id>upload-to-download-site</id>
+                                <phase>deploy</phase>
+                                <goals>
+                                    <goal>upload</goal>
+                                </goals>
+                                <configuration>
+                                    <serverId>judong-nexus-distribution</serverId>
+                                    <fromDir>${basedir}/target/repository</fromDir>
+                                    <includes>*/**</includes>
+                                    <url>${env.DOWNLOAD_SITE_HOST}</url>
+                                    <toDir>documentation/latest</toDir>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
     </profiles>
 
 </project>

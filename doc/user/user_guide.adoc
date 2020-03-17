@@ -39,12 +39,14 @@ Enable business domain experts and software professionals to work together effic
 Audience
 ~~~~~~~~
 
-This guide has been prepared for beginners to help them understand the JUDO modeling tool. After completing this guide you will find yourself at a level of expertise from where you can start modeling your own application domains.
+This guide has been prepared for beginners to learn the basic concepts and features of JUDO Designer. Once you have completed this guide and the JUDO Tutorial, you will have the experience to start modeling your own application domains.
 
 Prerequisites
 ~~~~~~~~~~~~~
 
 No specific skill is required as a prerequisite to understand the learning material in this guide. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
+
+We also recommend that you complete the JUDO tutorial to have a hands-on experience before reading this user guide.
 
 Conceptual Model
 ----------------
