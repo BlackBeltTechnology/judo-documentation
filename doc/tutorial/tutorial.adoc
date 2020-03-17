@@ -368,11 +368,6 @@ image::images/import_wizard_dialog.png[import wizard dialog]
 
 ****
 
-[WARNING]
-====
-This tutorial is coming soon.
-====
-
 Create additional entities with attributes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -380,14 +375,16 @@ Proceeding with the tutorial, we will add the new `Course` and `Attendance` enti
 
 Add a new `Gradebook::types::String`-typed attribute to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view.
 
-If you're in doubt, check the corresponding Tutorial Steps in the previous one 
-
-====
-_link to step1 - add new entity & new attribute & modifying attribute goes here_
-====
+After doing so, you should see something like this:
 
 ====
 _picture of result so far goes here_
+====
+
+If you're in doubt, check the corresponding parts of the previous tutorial.
+
+====
+_link to step1 - add new entity & new attribute & modifying attribute goes here_
 ====
 
 ====
@@ -405,39 +402,79 @@ _todo: elaborate?_
 ====
 _todo: pics_
 ====
+Add a new Bidirectional assocation between `Student` and `Course`
 
 ****
 
 ====
-_todo: pic of icon_
+_todo: (1) pic of icon_
 ====
 
 ====
-_todo: pic between two linking_
+_todo: (2) pic between two linking_
 ====
 
 ====
-_todo: pic result after linking_
+_todo: (3) pic result after linking_
 ====
-. Add a new Bidirectional assocation between `Student` and `Course`
-.. Click on the Bidirectional assocation icon in the Palette
 
-.. First, click on the `Attendance` entity in the diagram
+====
+_todo: (4) pic after select_
+====
 
-.. After that, click on the `Student` entity, effectively linking the two
+. Click on the Bidirectional assocation icon in the Palette
 
-.
+. First, click on the `Attendance` entity in the diagram
+
+. After that, click on the `Student` entity, effectively linking the two entities.
 
 ****
+
+Now, you have created your first association. It should automatically be selected, but you can manually reselect the created association by clicking on the arrowed line or the text its on either end.
+
+[NOTE]
 ====
-_todo detailed_
+Note that just like with previous model elements, you can select an association through the Model Explorer by opening any of its entities' element.
 ====
 
-Modify relations
-~~~~~~~~~~~~~~~~
+Proceed by modifying this association in its properties window.
+
+Modify associations
+~~~~~~~~~~~~~~~~~~
+
+Every association end has a property of cardinality, which is a inclusive interval defining the allowed number of instances of target entity instances. This means a lower and an upper bound, seperated with two dots. 
+
+The lower bound must be 0 or a positive integer. The upper bound must be greater than or equal to the lower bound. Upper bound can be unlimited, marked by an asterisk (\*), denoting unlimited number of elements.
+
+[WARNING]
+====
+Lower bounds other than 0 or 1 and upper bounds other than 1 or * will be added in a later version.
+====
 
 ====
-_todo detailed_
+_todo: pic for (1)_
+_todo: pic for (2)_
+_todo: pic for bold(3)_
+====
+
+****
+. Select the cardinality of _0..*_ for the `Attendance` end of the association, representing that every `Student` instances can have an unlimited number of `Attendance` instances
+
+. Also in the Properties Window, rename the end point to _attendances_, better showing this multiplicity
+
+. Scroll down and choose cardinality of a _1..1_ for the other, `Student` end of the same assocation, representing the every `Attendance` instances have _exactly one_ partaking student.
+
+[NOTE]
+====
+Note that after selecting cardinality with a lower bound of 1, the assocation end is hightlighted in bold on the Diagram View[todo: find better word], implying that it is _required_. In contrast, if lower bound is set to 0, it is considered _optional_.
+====
+****
+
+Add and modify another association
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+====
+_todo short_
 ====
 
 Start the application
