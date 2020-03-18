@@ -417,7 +417,7 @@ The lower bound must be a positive integer or zero. The upper bound must be grea
 
 [WARNING]
 ====
-Lower bounds other than 0 or 1 and upper bounds other than 1 or * will be added in a later version of JUDO.
+Cardinality other than _[0..1]_, _[1..1]_, _[0..*]_ will be added in a later version of JUDO.
 ====
 
 Proceed by modifying the newly created association in its Properties Window.
@@ -452,7 +452,7 @@ Add and modify another association
 
 Let's define another bidirectional association between the two newly created entities - `Attendance` and `Course` - as well.
 
-Set the `Lower` bound of _course_ to _1_, and the `Upper` bound of _attendance_ to _*_. As previously, you should rename _attendance_ to _attendances_.
+Set the `Cardinality` of _course_ to _[1..1]_, and the `Cardinality` of _attendance_ to _[0..*]_. As previously, you should rename _attendance_ to _attendances_.
 
 After doing so, the following is seen in the Diagram View:
 
@@ -482,7 +482,7 @@ image::images/initgradebook_base.png[initgradebook base]
 +
 image::images/initgradebook_static.png[initgradebook static]
 
-. Now go to the Body page /*todo: better word*/ and set `Stateful` to _Yes_
+. Now go to Body properties and set `Stateful` to _Yes_
 +
 image::images/initgradebook_stateful.png[initgradebook stateful]
 
@@ -519,22 +519,39 @@ define action, static, initializer, stateful
 ====
 ****
 
-Start the application
-~~~~~~~~~~~~~~~~~~~~~
-
-====
-_todo short_
-====
-
 Test the application
 ~~~~~~~~~~~~~~~~~~~~
+After you've saved and started your application, opening the application in browser - explained in the previous tutorial -, the `Swagger UI` shows a lot more services in this version of the model.
 
-====
-_todo short_
-====
+First, let's see those students created by our `initGradebook()` action.
+
+****
+. Get the list of Students:
++
+image::images/tutorial2_student_response.png[tutorial2 student response]
+
+. Get the list of Courses:
++
+image::images/tutorial2_course_response.png[tutorial2 course response]
+
+. Get the list of Attendances:
++
+image::images/tutorial2_attendance_response.png[tutorial2 attendance response]
+****
 
 Conclusion
 ~~~~~~~~~~
+
+Good job!
+
+You have learned
+
+* how to create and modify associations,
+* how to modify entities,
+* how to create and modify actions and
+* how to write your own code.
+
+Continue with the next tutorial!
 
 Tutorial 3
 ----------
