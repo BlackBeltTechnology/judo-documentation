@@ -383,11 +383,8 @@ If you're in doubt, check the corresponding parts of the previous tutorial.
 
 New associations
 ~~~~~~~~~~~~~~~~
-An entity may also assocations. An assocation is a relationship between entities showing that instances of entities could be linked to each other in run-time.
+An entity may also contain assocations. An assocation is a relationship between entities showing that instances of entities could be linked to each other in run-time.
 
-====
-_todo: pics_
-====
 Add a new Bidirectional assocation between `Student` and `Course`:
 
 ****
@@ -395,89 +392,130 @@ Add a new Bidirectional assocation between `Student` and `Course`:
 +
 image::images/bidirectional_association_icon.png[bidirectional association icon]
 
-. First, click on the `Attendance` entity in the diagram
+. First, click on the `Attendance` entity in the diagram:
 +
-image::images/bidirectional_association_between_linking.png[bidirectional association between linking]Iro
+image::images/bidirectional_association_between_linking.png[bidirectional association between linking]
+
 +
-====
-todo: fix pic below
-====
 image::images/bidirectional_association_before_linking.png[bidirectional association before linking]
 
-. After that, click on the `Student` entiore_linking.png[bidirectional association before linking]ty, effectively linking the two entities.
+. Secondly, click on the `Student` entity, linking the two entities together
 
 image::images/bidirectional_association_after_linking.png[bidirectional association after linking]
 
 ****
 
-Now, you have created your first association. It should automatically be selected, but you can manually reselect the created association by clicking on the arrowed line or the text on its either end.
+Now, you have created your first association.
 
-[NOTE]
-====
-Note that just like with previous model elements, you can select an association through the Model Explorer by opening any of its entities' element.
-====
 
-Proceed by modifying this association in its properties window.
 
 Modify associations
 ~~~~~~~~~~~~~~~~~~
 
-Every association end has a property of cardinality, which is a inclusive interval defining the allowed number of instances of target entity instances. This means a lower and an upper bound, seperated with two dots. 
-
-The lower bound must be 0 or a positive integer. The upper bound must be greater than or equal to the lower bound. Upper bound can be unlimited, marked by an asterisk (\*), denoting unlimited number of elements.
+Every association end has a property of cardinality, which is an inclusive interval defining the allowed number of instances of target entity instances. 
+The lower bound must be a positive integer or zero. The upper bound must be greater than or equal to the lower bound. Upper bound can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
 
 [WARNING]
 ====
-Lower bounds other than 0 or 1 and upper bounds other than 1 or * will be added in a later version.
+Lower bounds other than 0 or 1 and upper bounds other than 1 or * will be added in a later version of JUDO.
 ====
 
-====
-_todo: pic for (1)_
-_todo: pic for (2)_
-_todo: pic for bold(3)_
-====
+Proceed by modifying the newly created association in its Properties Window.
 
 ****
-. Select the cardinality of _0..*_ for the `Attendance` end of the association, representing that every `Student` instances can have an unlimited number of `Attendance` instances
+. Click on either the association arrow or the corresponding texts
++
+image::bidirectional_association_select.png[bidirectional association select]
+
+. In the properties of _attendance_, set the `Cardinality` to _[0,*]_, representing that every `Student` instances can have an _unlimited number_ of `Attendance` instances.
++
+image::images/bidirectional_association_attendance_cardinality.png[attendance cardinality]
 
 . Also in the Properties Window, rename the end point to _attendances_, better showing this multiplicity
 
-. Scroll down and choose cardinality of a _1..1_ for the other, `Student` end of the same assocation, representing the every `Attendance` instances have _exactly one_ partaking student.
-
+. Scroll down and in the properties of _student_, set the `Cardinality` to _[1..1]_, representing the every `Attendance` instances must have _exactly one_ partaking student.
++
+image::images/bidirectional_association_student_cardinality.png[student cardinality]
++
 [NOTE]
 ====
-Note that after selecting cardinality with a lower bound of 1, the assocation end is hightlighted in bold on the Diagram View[todo: find better word], implying that it is _required_. In contrast, if lower bound is set to 0, it is considered _optional_.
+Note that after selecting cardinality with a lower bound of 1, the assocation end is highlighted in bold on the Diagram View, implying that it is _required_. In contrast, if lower bound is set to 0, it is considered _optional_.
 ====
 ****
+
+. The result is the following:
++
+image::images/bidirectional_association_first_result.png[bidirectional associations result]
 
 Add and modify another association
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let's define a bidirectional association between our newly created entities - `Attendance` and `Course` - as well.
+Let's define another bidirectional association between the two newly created entities - `Attendance` and `Course` - as well.
 
-****
-====
-_todo how-to vs what-happened ?_
-====
-****
+Set the `Lower` bound of _course_ to _1_, and the `Upper` bound of _attendance_ to _*_. As previously, you should rename _attendance_ to _attendances_.
 
-After doing so, set the cardinality of the `Course` association end to _1..1_ and the opposite end pointing to `Attendance` to _0..*_, since each `Attendance` of a `Student` must be linked to exactly one `Course` instance, but also each `Attendance` of a `Course` must have exactly one `Student` instance.
+After doing so, the following is seen in the Diagram View:
 
-****
-====
-_todo how-to vs what-happened ?_
-====
-****
+image::images/bidirectional_associations_result.png[associations result]
+
+These associations represents that each `Attendance` of a `Student` must be linked to exactly one `Course` instance, but also each `Attendance` of a `Course` must have exactly one `Student` instance.
 
 Add initializer for the application
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+To test our progession so far, instantiate our entities with their corresponding associations.
+****
+. In order to do so, create a new `Gradebook` entity and set it to abstract in the Property Window
+
++
+image::images/gradebook_abstract_entity.png[abstract gradebook entity]
+
+. Click on the Action icon in the Palette
++
+image::images/action_icon.png[action icon]
+
+. Drop it on the `Gradebook` entity and name it to _initGradebook_
++
+image::images/initgradebook_base.png[initgradebook base]
+
+. In the Properties Window, set its `Modifier` to _STATIC_
++
+image::images/initgradebook_static.png[initgradebook static]
+
+. Now go to the Body page /*todo: better word*/ and set `Stateful` to _Yes_
++
+image::images/initgradebook_stateful.png[initgradebook stateful]
+
+. To add an initializer script, first, also set `Custom implementation` to _No_ and paste the following code into `Body`:
++
+----
+var Gradebook::Student student_1 = new Gradebook::Student(studentID = "id1", firstName = "Harry", lastName = "Potter")
+var Gradebook::Student student_2 = new Gradebook::Student(studentID = "id2", firstName = "Ron", lastName = "Weasley")
+var Gradebook::Student student_3 = new Gradebook::Student(studentID = "id3", firstName = "Hermione", lastName = "Granger")
+
+var Gradebook::Course course_1 = new Gradebook::Course(name = "Flying")
+var Gradebook::Course course_2 = new Gradebook::Course(name = "History of Magic")
+
+for (course in Gradebook::Course) {
+	for (student in Gradebook::Student) {
+		var Gradebook::Attendance attendance = new Gradebook::Attendance(course = course, student = student)
+	}
+}
+
+----
++
+image::images/initgradebook_with_body.png[initgradebook with body]
+****
+
+This tutorial step's final diagram should look like this:
++
+image::images/tutorial2_result.png[tutorial2 result]
+
+
 ****
 ====
 todo: 
-palette: new entity; window: name; prop: abstract; 
-palette: action; window: name; prop: static; prop: initializer
-body: pasted text
+define action, static, initializer, stateful
 ====
 ****
 
