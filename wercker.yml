@@ -220,3 +220,20 @@ release:
              git push origin --all
              git push origin --tags
 
+upload:
+  steps:
+
+    - add-to-known_hosts:
+      hostname: $DOWNLOAD_SITE_HOST
+      fingerprint: $DOWNLOAD_SITE_FINGERPRINT
+
+    - script:
+      name: Save SSH key
+      code: |-
+             echo "$DOWNLOAD_SITE_KEY" | base64 -d > $HOME/.ssh/id_rsa
+             chmod 600 $HOME/.ssh/id_rsa
+    - script:
+      name: Upload documentations
+      code: |-
+             scp -v -i $HOME/.ssh/id_rsa -r $WERCKER_SOURCE_DIR/target/* $DOWNLOAD_SITE_USER@$DOWNLOAD_SITE_HOST:~/public_html/documentation/latest/
+             scp -v -i $HOME/.ssh/id_rsa -r $WERCKER_SOURCE_DIR/site/* $DOWNLOAD_SITE_USER@$DOWNLOAD_SITE_HOST:~/public_html/documentation/
