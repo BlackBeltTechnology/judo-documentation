@@ -373,7 +373,7 @@ Create additional entities with attributes
 
 Proceeding with the tutorial, we will add the new `Course` and `Attendance` entities just as we did with the `Student` entity in the previous tutorial.
 
-Add a new attribute with `String` datatype to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view.
+Add a new attribute with `String` datatype to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view, since every course must have a name.
 
 After doing so, you should see these entities:
 
@@ -407,13 +407,13 @@ image::images/bidirectional_association_after_linking.png[bidirectional associat
 
 Now, you have created your first association.
 
-
-
 Modify associations
 ~~~~~~~~~~~~~~~~~~
 
-Every association end has a property of cardinality, which is an inclusive interval defining the allowed number of instances of target entity instances. 
-The lower bound must be a positive integer or zero. The upper bound must be greater than or equal to the lower bound. Upper bound can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
+Every association end has a property of cardinality, which is an inclusive interval defining the allowed number of instances of target entity instances.
+
+The lower bound must be a positive integer or zero. 
+The upper bound must be greater than or equal to the lower bound. This can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
 
 [WARNING]
 ====
@@ -463,10 +463,16 @@ These associations represents that each `Attendance` of a `Student` must be link
 Add initializer for the application
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To test our progession so far, instantiate our entities with their corresponding associations.
+Before testing our progession so far, we should create a new _abstract entity_ with an _operation_ that instantiates our entities with their associations.
+
+An _abstract entity_ is an entity that can not be instantiated.
+
+_Operations_ are behaviors that can be defined by an entity. The operation has a body, which is the piece of code (script) that is executed when the operation is invoked.
+
+For more informations on these, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
+
 ****
 . In order to do so, create a new `Gradebook` entity and set it to abstract in the Property Window
-
 +
 image::images/gradebook_abstract_entity.png[abstract gradebook entity]
 
@@ -478,15 +484,19 @@ image::images/action_icon.png[action icon]
 +
 image::images/initgradebook_base.png[initgradebook base]
 
-. In the Properties Window, set its `Modifier` to _STATIC_
+. Since our `Gradebook` entity is abstract, it's not possible to instantiate it, so in order to invoke it, we turn its `Modifier` to _STATIC_ in the Properties Window
 +
 image::images/initgradebook_static.png[initgradebook static]
 
-. Now go to Body properties and set `Stateful` to _Yes_
+. The `Initializer` option ensures that the operation is called immediately after the application starts
++
+image::images/initgradebook_initializer.png[initgradebook initializer]
+
+. Now go to Body properties and set `Stateful` to _Yes_. This option is used when the operation changes, creates or deletes any entity instances
 +
 image::images/initgradebook_stateful.png[initgradebook stateful]
 
-. To add an initializer script, first, also set `Custom implementation` to _No_ and paste the following code into `Body`:
+. To add an initializer script, first, also set `Custom implementation` to _No_ and paste the following code into `Body`
 +
 ----
 var Gradebook::Student student_1 = new Gradebook::Student(studentID = "id1", firstName = "Harry", lastName = "Potter")
@@ -507,17 +517,9 @@ for (course in Gradebook::Course) {
 image::images/initgradebook_with_body.png[initgradebook with body]
 ****
 
-This tutorial step's final diagram should look like this:
-+
+The final diagram in this tutorial should look like this
+
 image::images/tutorial2_result.png[tutorial2 result]
-
-
-****
-====
-todo: 
-define action, static, initializer, stateful
-====
-****
 
 Test the application
 ~~~~~~~~~~~~~~~~~~~~
@@ -549,7 +551,7 @@ You have learned
 * how to create and modify associations,
 * how to modify entities,
 * how to create and modify actions and
-* how to write your own code.
+* how to write your an initializer script.
 
 Continue with the next tutorial!
 
