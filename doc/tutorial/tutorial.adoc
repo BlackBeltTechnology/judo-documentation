@@ -530,9 +530,9 @@ image::images/tutorial2_result.png[tutorial2 result]
 
 Test the application
 ~~~~~~~~~~~~~~~~~~~~
-First things first, *save your model* and *start your application*.
+First things first, *save* your model then *validate* it. If everything checks out, *start* your application and *open* `Swagger UI`.
 
-If you *open the application in your browser*, the `Swagger UI` shows all those new services we have added in this version of the model.
+It will show all those new services we have added to the model throughout this tutorial.
 
 [Note]
 ====
