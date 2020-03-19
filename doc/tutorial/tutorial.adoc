@@ -386,8 +386,22 @@ video::oI1dv8d62E0[youtube]
 
 [WARNING]
 ====
-This tutorial is coming soon.
+-add entity Grade, 
+    -required attr points (integer)
+    -req attr letter (strint)
+    -attr note (text)
+-add attr to Student fullName (String), set derived, add getter expression
+-add req attr to Attendance courseName (String), set derived, add getter expression
+    -add studentName (string), required, derived, getter expr
+    -add gradePointsAverage (float), derived, getter expr
+-unidir assoc att->grade (0..*), rename
+-add lines to initGradebook()
+
+-run app, get Attendance
 ====
+
+Add entity to represent grades
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Tutorial 4
 ----------
