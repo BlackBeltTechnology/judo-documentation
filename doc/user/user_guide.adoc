@@ -26,15 +26,15 @@ Abstract element;; Abstract elements are not allowed to be instantiated directly
 JUDO User Guide
 ===============
 
-Vision
-------
-
-""
-Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
-""
-
 Preface
 -------
+
+Vision
+~~~~~~
+
+"
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+"
 
 Audience
 ~~~~~~~~
@@ -67,7 +67,7 @@ That is, we want to express that a set of objects (pencils) are almost the same,
 
 Turning the description around, we can say that a class is a template or recipe for the creation of a particular object. That is, one can use a class to create ("instantiate") objects that are described by the class. Be careful not to make the very beginner's common mistake of equating classes and objects. A class is a specification of a set of objects, it is not the actual object.
 
-A class encapsulates two distinct features: attributes and behaviors. A class specifies the names and types of the attributes that can exist in an object (e.g. color is the name of the atribute in the pencil class and this attribute has a text type). An attribute can be interpreted as a container in a specific object where data values can be stored (e.g. "red" or "blue" or any other color).
+A class encapsulates two distinct features: attributes and behaviors. A class specifies the names and types of the attributes that can exist in an object (e.g. color is the name of the attribute in the pencil class and this attribute has a text type). An attribute can be interpreted as a container in a specific object where data values can be stored (e.g. "red" or "blue" or any other color).
 
 In addition to attributes, a class also defines the behaviors specific to its objects. The behavior is described by the possible messages the object is able to understand along with operations that are appropriate for each message.
 
@@ -133,7 +133,7 @@ Aggregation, represented by a solid line with a hollow diamond
 at the tail end. An aggregation models the notion that one object owns
 another object without being responsible for the creation and destruction of the linked object. If the containing instance is destroyed then the linked object is not destroyed. We can say, that aggregation is not as strong as a composition. Read as "..owns a ..".
 
-An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can keep the car's wheel even if car is destoyed.
+An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can keep the car's wheel even if car is destroyed.
 
 .Example aggregation
 [plantuml]
@@ -152,7 +152,7 @@ Note that the relationship examples are always depend the business domain. In on
 Inheritance
 ~~~~~~~~~~~
 
-Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-orineted descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
+Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-oriented descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
 
 Inheritance or "is-a" (sometimes also called generalization) relationships capture a hierarchical relationship between classes of objects. For instance, a "fruit" is a generalization of "apple", "orange", "mango" and many others. Conversely, we can say that since apples are fruit (i.e. an apple "is-a" fruit), that they inherit all the properties common to all fruit, such as being a container for the seed of a plant.
 
@@ -187,7 +187,7 @@ When you start JUDO Designer you are asked to indicate a workspace directory. As
 
 Note, that you can launch several JUDO Designer applications in parallel, but one workspace can be used only by one JUDO Designer instance that locks it. If you try to use an workspace already in use by an existing JUDO Designer instance, you'll be signaled "Workspace in use or cannot be created, choose a different one".
 
-You can switch at anytime to another workspace from Menu Bar menu:File[Switch Workspace...].
+You can switch at any time to another workspace from Menu Bar menu:File[Switch Workspace...].
 
 
 User Interface Overview
@@ -197,7 +197,7 @@ JUDO Designer is integrated into Eclipse and provides the default views of Eclip
 
 Once you start JUDO Designer, the main window appears. The main window contains
 
-. The Menu Bar which contains the top-level menus, for example File, Edit, Help etc.
+. The Menu Bar which contains the top-level menus, for example File, Edit, Navigate etc.
 
 . The Toolbar which contains buttons with icons to shortcut the most important actions.
 
@@ -229,7 +229,7 @@ New Project
 
 . Press kbd:[Ctrl+N] or select menu:File[New > Project...] from the Menu Bar. This will open the "New Project" window.
 +
-. In the "New Project" window expand the "Other" folder and select "New Judo Project".
+. In the "New Project" window select the "New Judo Project" wizard.
 +
 . Click on the btn:[Next] button. This will open the "Creating new Judo project" dialog.
 +
@@ -237,7 +237,7 @@ New Project
 +
 . Select the project template. You can select either an empty project template or a project template with default data types and measures. It is recommended that you select the `Default Judo Model with Measures and Data types` template for smooth modeling experience.
 +
-. The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namesapce.
+. The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namespace.
 +
 . Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling. 
 ****
@@ -358,7 +358,7 @@ If you cannot find the Properties view
 ****
 *To show the Properties view:*
 
-. In the Main Bar select the menu:Window[Show View, Properties]
+In the Main Bar select the menu:Window[Show View, Properties]
 ****
 ====
 
@@ -385,7 +385,7 @@ Delete element
 ****
 
 ****
-*An alternaitve way to delete an element:*
+*An alternative way to delete an element:*
 
 . Select the element by clicking on it in the diagram
 +
@@ -402,11 +402,11 @@ Remove element from diagram
 
 . Select the element by clicking on it in the diagram
 +
-. Press the kkbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
+. Press the kbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
 ****
 
 ****
-*An alternaitve solution to delete an element only from the diagram:*
+*An alternative solution to delete an element only from the diagram:*
 
 . Select the element by clicking on it in the diagram
 +
@@ -510,7 +510,7 @@ The rules for the name of an element are the following:
 
 * Names are case-sensitive.
 
-* A name can be an unlimited-length sequence of uppercase and lowercase english letters (A-Z, a-z), digits (0-9) and underscore characters (_).
+* A name can be an unlimited-length sequence of uppercase and lowercase English letters (A-Z, a-z), digits (0-9) and underscore characters (_).
 
 * A name shall have at least one character.
 
@@ -659,7 +659,7 @@ It is not allowed that an entity has two different inherited or non inherited me
 
 . Click on the Inheritance icon in the Palette
 +
-. Click on the entity in the diagram that shall be the dervied entity
+. Click on the entity in the diagram that shall be the derived entity
 +
 . Click on the entity in the diagram that shall be the supertype.
 ****
@@ -667,7 +667,7 @@ It is not allowed that an entity has two different inherited or non inherited me
 Attribute
 ^^^^^^^^^
 
-An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
+An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (i.e. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
 
 Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
 
@@ -721,7 +721,7 @@ Circular dependency between getter expressions is not allowed.
 
 Identifier:: A simple attribute can be an identifier. If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
 [TIP]
 ====
@@ -805,9 +805,9 @@ Name:: The name is used for identification of the association within the entity.
 
 Target:: The qualified name of the target entity.
 
-Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 +
-An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is \*).
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
 Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
@@ -819,18 +819,19 @@ Getter expression:: This field is available only if the association is derived. 
 Circular dependency between getter expressions is not allowed.
 ====
 
+[#unidirectional-kind]
 Kind::
-An unidirectional association can simple, aggregation or composition.
+An unidirectional association can be simple, aggregation or composition.
 +
-Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on dervied associations.
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on derived associations.
 +
 Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
 
-Reverse cascade delete:: Reverese cascade delete means that if the target end of an association is deleted, the refering end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+Reverse cascade delete:: Reverse cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
-Range expression:: currently not in use.
+Range expression:: currently not in use
 
 ===== Unidirectional association CRUD properties
 
@@ -869,9 +870,9 @@ Name:: The name is used for identification of the association within the entity.
 
 Target:: The qualified name of the target entity.
 
-Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 +
-An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is *).
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is \*).
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
 Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
@@ -879,26 +880,26 @@ Relation type:: An unidirectional association can be a simple association or it 
 Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
 
 Kind::
-An unidirectional association can simple, aggregation or composition.
+An unidirectional association can be simple, aggregation or composition.
 +
-Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on dervied associations.
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on derived associations.
 +
 Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
 
-Reverse cascade delete:: Reverese cascade delete means that if the target end of an association is deleted, the refering end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+Reverse cascade delete:: Reverse cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
-Range expression:: currently not in use.
+Range expression:: currently not in use
 
 Operation
 ^^^^^^^^^
 
 An entity can also define behaviors called operations. The operation has a body, which is the piece of code (script) that is executed when the operation is invoked.
 
-When an operation is invoked, the caller may pass a value as a parameter. This value is referred to as input parameter. The input parameter can be a list or a single value. Input parameter is optional, an operation may contain no input parameters. An operation may have one input type at most. The type of the input parameter must be a class (entity or transfer object), no primitive datatype is allowed.
+When an operation is invoked, the caller may pass a value as a parameter. This value is referred to as input parameter. The input parameter can be a list or a single value. Input parameter is optional, an operation may contain no input parameters. An operation may have one input type at most. The type of the input parameter must be a class (entity or transfer object), no primitive data type is allowed.
 
-The operation may return a computed value to its caller (its return value). This value is referred to as output. An operation may have one output type at most. The type of the output parameter must be a class (entity or transfer object), no primitive datatype is allowed.
+The operation may return a computed value to its caller (its return value). This value is referred to as output. An operation may have one output type at most. The type of the output parameter must be a class (entity or transfer object), no primitive data type is allowed.
 
 An operation may return different type of faults. The definition of faults is not implemented yet.
 
@@ -949,6 +950,7 @@ Main properties can be found on Main tab of the properties window.
 
 Name:: The name is used for identification of the operation within the entity.
 
+[#operation-modifier]
 Modifier:: An operation modifier can be none, abstract or static.
 +
 Operations with modifier none are instance based operations. Instance based operations require an instance of its entity to be created before they can be invoked. With other words, to invoke an instance based operation, we have to create an instance of that entity within the operation is defined. Besides its input parameter an instance based operation has a further hidden parameter called `this`. The `this` parameter refers to the owner entity instance. The `this` parameter can be used anywhere in the body script.
@@ -1018,7 +1020,7 @@ Body properties can be found on Body tab of the properties window.
 
 Stateful:: Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application.
 
-Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is impkemented as JCL in the Body property of the operation.
+Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is implemented as JCL in the Body property of the operation.
 
 Body:: The body of the operation which shall contain a JUDO script called JCL.
 
@@ -1145,7 +1147,7 @@ A mixin transfer object acts as the parent, containing the desired members. A su
 Transfer attribute
 ^^^^^^^^^^^^^^^^^^
 
-A transfer object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (ie. lists, sets) but single primitive value only.
+A transfer object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (i.e. lists, sets) but single primitive value only.
 
 Instances of a transfer object must contain values for each attribute that is a member of that transfer object, in accordance with the characteristics of the transfer attribute (data type, required).
 
@@ -1205,7 +1207,7 @@ Circular dependency between getter expressions is not allowed.
 
 Member:: The attribute of the entity to which the transfer attribute is bound.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
 ****
 *To create bound transfer attribute(s) in a mapped transfer object:*
@@ -1256,7 +1258,7 @@ The referring side of a unidirectional transfer relation must be a mapped transf
 
 [NOTE]
 ====
-The referring side of anaggregation transfer relation may be either an umapped or a mapeed transfer object.
+The referring side of an aggregation transfer relation may be either an unmapped or a mapped transfer object.
 ====
 
 ===== Transfer association main properties
@@ -1267,7 +1269,7 @@ Name:: The name is used for identification of the transfer association within th
 
 Target:: The qualified name of the target.
 
-Cardinality:: Transfer association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Transfer association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 +
 Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
 
@@ -1287,13 +1289,13 @@ Circular dependency between getter expressions is not allowed.
 ====
 
 Kind::
-An unidirectional association can simple, aggregation.
+An unidirectional association can be simple, aggregation.
 +
 Aggregation is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
 
-Default expression:: currently not in use.
+Default expression:: currently not in use
 
-Range expression:: currently not in use.
+Range expression:: currently not in use
 
 ===== Transfer association CRUD properties
 
@@ -1388,7 +1390,7 @@ Demo accesspoint:: It is a read-only flag. If this field is set to yes, the acce
 Exposed graph
 ^^^^^^^^^^^^^
 
-Exposed graphs indicate the accessible services of a given accesspoint. An accesspoint can have multiple exposed graphs. The expose graph exposes the instances of its target class. It may allow the external clients to query, create, delete or update the exposed instances. 
+Exposed graphs indicate the accessible services of a given accesspoint. An accesspoint can have multiple exposed graphs. The exposed graph exposes the instances of its target class. It may allow the external clients to query, create, delete or update the exposed instances. 
 The exposed graph exposes not only the instances of the classes that it targets, but will expose all its relations and the targets of relations recursively.
 
 Besides the instances and relations, the exposed graph also exposes the static and instance based operations of the exposed classes to the external client.
@@ -1426,7 +1428,7 @@ Name:: The name is used for identification of the exposed within the accesspoint
 
 Target:: The qualified name of the target entity or mapped transfer object.
 
-Cardinality:: Exposed graph has a cardinality that provides an inclusive interval to specify the allowable number of instances of target class instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (\*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+Cardinality:: Exposed graph has a cardinality that provides an inclusive interval to specify the allowable number of instances of target class instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
 
 Getter expression:: The getter expression is used to return the instances of the target class on client request. The getter expression specifies the instance or set of instances using an expression. The expression must return instances of the same type of class as the exposed graph's target.
 
@@ -1456,50 +1458,83 @@ Expressions
 
 Expressions use a special syntax called JQL (Judo Query Language).
 
-An expression is evaluated to a single value (which of course can be a collection etc.) Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
+An expression is evaluated to a single value, which can be a reference, collection, etc. Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
 
-JQL keywords are case insensitive, so you can write the boolean `true` value as `TRUE` or `True` as well.
+JQL keywords are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
 
 ==== Comments
-Comments can be used to expression documentation. Two kinds of comments exist:
+There are two kinds of comment notations:
 
 * Single line comments, starting with `//`
-* Multiline comments, between `/\*` and `*/` characters.
+* Multiline comments, between `/*` and `*/`
 
 ==== Expression types
 
 Expressions can be either _Data expressions_ or _Reference expressions_.
 
-*Data expressions* represent a value, such as a string or an integer. A data expression can be
+Expressions use a predefined variable called `self`. The `self` variable holds a reference to the current instance of the entity type or the mapped transfer object's target entity type.
+
+[#data-expr]
+*Data expressions* represent values of data types, such as strings or integers. A data expression can be
 
 * a literal (e.g. `'Hello world'`, `3.14`),
 * an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
 * an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
 
-There are several built-in datatypes for data expressions, see their detailed explanation in the <<_list_of_data_types>> section.
+There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<_list_of_data_types>> section.
 
-*Reference expressions* represent an object or collection of objects. Reference expressions are created via
+[NOTE]
+====
 
-* immutable collection reference using the syntax `model::entities::MyEntity`, which means all instances of the class `model::entities::MyEntity`, or
-* navigation. The different navigation possibilities are detailed in the following section.
+Data Types are identified only by their value.
+Any instances of a Data Type with the same value are considered to be equal instances.
 
+====
+
+*Reference expressions* represent an instance or collection of instances. Reference expressions are created via
+
+* immutable collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* navigations, detailed in the following section.
+
+[#nav]
 ==== Navigation
-Navigation is the function whereby the associations specified on the Class Diagram are read in order to determine the set of objects that are linked to
-an object or set of objects of interest. The supported navigation types are the following:
+Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
+an instance or set of instances of interest.
+The supported navigation types are the following:
 
-* Object from object navigation: `[object reference]->[single-valued relation]`, e.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` class to represent the associated `Teacher` instance
-* Collection from object navigation: similar to the object from object navigation, but for those associations that are multi-valued: `[object reference]=>[multi-valued relation]`. If a `Teacher` might have zero or more courses, continuing the previous example, `self->teacher=>courses`
-could mean all courses taught by the teacher of the course represented by `self`. This kind of navigation will evaluate to a collection reference.
-* Object from collection navigation: `[collection reference]->[single-valued relation]`, will return a collection of objects that are related to the objects in the given collection reference via the specified relation. Note that a collection reference is returned containing no duplicates.
-For example if the `Course` class have a single association called `classRoom`, starting from a `Teacher` instance `self=>courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. If many courses are assigned to the same class room, the class room will appear only once in the resulting collection.
-* Collection from collection navigation: `[collection reference]=>[multi-valued relation]`, similarly to Object from collection navigation, starting from a collection reference will return a collection of objects that are related to the objects in the given collection reference via the specified relation, without duplicates. For example `self=>courses=>students` in the context of class `Teacher` will return all students associated to any of the courses of the given `Teacher`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+* Instance from instance navigation: 
+----
+[instance reference]->[single-valued relation]
+----
+E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
+
+* Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
+----
+[instance reference]=>[multi-valued relation]
+----
+Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self->teacher=>courses`
+refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
+
+* Instance from collection navigation:
+----
+[collection reference]->[single-valued relation]
+----
+A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
+For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self=>courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
+
+* Collection from collection navigation:
+----
+[collection reference]=>[multi-valued relation]
+----
+
+Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self=>courses=>students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
 
 [TIP]
 ====
-One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readibility.
+One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readability.
 
 * For one-to-many relations, the selector operator is either `=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
-* For one-to-one relations, the selector operator is either `->` or dot (`.`), eg. `items->product`, or `items.product`
+* For one-to-one relations, the selector operator is either `->` or dot (`.`), e.g. `items->product`, or `items.product`
 ====
 
 ==== Functions
@@ -1507,25 +1542,30 @@ One can use `.` for all navigation parts or use different syntax depending on re
 There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
 and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<_list_of_data_types>>.
 
-Those functions that handle the individual elements of a collection use an iterator variable, for example aggregation functions:
-`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute.
-Note that you can chain functions as well, for example `self=>orders!filter(order | order.price > 100)!max(order | order.discount)` will filter the orders based on their price, then return the maximum discount from these orders.
-For detailed description of the built-in reference functions, see <<_object_and_collection_reference_functions>>.
+Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
+`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
 
-[{TBD}]#All copies of an instance of a data type and any instances of that data type with the same value are considered to be equal instances.
-Values of an instance of a data type are "identified only by their value.
-(Should be in expression chapter.)#
+[TIP]
+====
+You can chain functions as well!
+
+For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
+
+----
+self=>orders!filter(order | order.price > 100)!max(order | order.discount)
+----
+
+====
 
 ==== Undefined
-Attribute selectors and object references can evaluate to `undefined`.
-Since `undefined` is not a possible value of any data type, it is not considered a "value", but rather a marker (or placeholder) indicating the absence of value.
+Attribute selectors and instance references can evaluate to `undefined`.
+Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
 
-All expressions containing `undefined` values will also evaluate as `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
-Thus comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<_boolean>>.
+All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<_boolean>>.
 
-Navigations from `undefined` references will result in `undefined`, so if any part of a navigation chain is `undefined`, the result of the navigation is `undefined`.
-Functions applied on `undefined` references will result in undefined, e.g. `self=>myObjects!count()`
-will evaluate to `undefined` instead of 0, when `self=>myObjects` is `undefined`.
+Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self=>instances!count()`
+will evaluate to `undefined` instead of 0, when `self=>instances` is `undefined`.
 
 ////
 NOT SUPPORTED: Változók esetében a változó deklarációban lehet jelölni, hogy a változó
@@ -1567,23 +1607,30 @@ a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE)
 JCL
 ~~~
 
-JUDO provides an implementation independent language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system. The name of the langauge is JUDO Control Language (JCL).
+JUDO provides an implementation independent language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system. The name of the language is JUDO Control Language (JCL).
 
 Statements
 ^^^^^^^^^^
 
-An action consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an object) or a control logic statement.
+An action or function consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an instance) or a control logic statement.
 
-Statements are optionally terminated by a semi-colon.
+Statements are optionally terminated by a semicolon.
+
+[NOTE]
+====
+When JCL is used to define instance based operations within the JUDO Designer, a special predefined variable `this` holds a reference to the current instance. Please review <<operation-modifier,modifiers of operation properties of the domain model>>.
+====
 
 Blocks
 ^^^^^^
 
-The block statement allows to have statement sequences.
+The block statement allows to have statement sequences. Blocks are also allowed to have blocks inside. A block is surrounded by curly braces and optionally has a label.
 
-Blocks are allowed to have blocks inside.
-
-A block is surrounded by curly braces and optionally has a label.
+//ez igaz?
+[NOTE]
+====
+When JCL is used to define an operation body within the JUDO Designer, the _Body_ itself is a block without explicit curly braces.
+====
 
 // syntax statements should use optional []
 
@@ -1614,10 +1661,13 @@ A block is surrounded by curly braces and optionally has a label.
 Comments
 ^^^^^^^^
 
+Just like JQL, JCL also has to kinds of comment notations.
+
 Comments may be inserted by the use of the `//` characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
 
 Multiple lines can be commented using the `/*` and `*/` characters. All code is ignored between these characters.
 
+[#var-decl]
 Variable Declaration
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -1626,16 +1676,19 @@ The variable needs to be declared with the keyword `var`, which stands for ‘va
 The type of the variable must be explicitly declared. The type can be the following:
 
 - primitive data type
-- transfer object reference
-- transfer object reference set
+- primitive data type set
+- entity type reference
+- entity type reference set
+- transfer object type reference
+- transfer object type reference set
 
-Transfer object sets are expressed by using the name of the transfer object type appended by an opening and a closing brackets.
+Sets are expressed by using the qualified name of the type appended by an opening and a closing square bracket.
 
 Variable declarations are only allowed within blocks. They are visible from any subsequent statements in the block.
 
 Shadowing variables from outer scopes is not allowed.
 
-Variables declared outside of an expression using the var keyword are accessible from within the expressions.
+Variables declared outside of an expression using the `var` keyword are accessible from within other expressions.
 
 *Syntax:*
 
@@ -1646,10 +1699,9 @@ var <type> <local variable> [ = <expression> ]
 *Examples:*
 
 ----
-var integer max
-var model::types::integer min = 10 * max
+var model::types::Integer min = 10 * max
 var model::entities::Product product
-var model::entities::Product[] products = model::entites::Product
+var model::entities::Product[] products = model::entities::Product
 ----
 
 Assignments
@@ -1657,9 +1709,14 @@ Assignments
 
 Local variables can be assigned using the `=` operator.
 
-In case of transfer object reference the assignment puts the right hand side reference into the left hand side variable. Note that assignment does not copy the object itself.
+In case of entity type or transfer object type references the assignment puts the right hand side reference into the left hand side variable.
 
-In case of transfer object reference set the assignment copies the right hand side reference set into the left hand side variable. Note that assignment does not copy the objects but it copies their references.
+[NOTE]
+====
+
+Note that assignment does not copy the instance itself, it copies its reference.
+
+====
 
 *Examples:*
 
@@ -1673,7 +1730,7 @@ Control structures
 
 ===== If statement
 
-An if-statement is used to choose between two different values based on a predicate.
+An if statement is used to choose between two different statements based on a predicate.
 
 If the predicate expression is evaluated to true, statements inside the body of `if` are executed and statements inside the body of `else` are skipped from execution.
 
@@ -1716,7 +1773,7 @@ for (ref in references) ref.attr = 'value'
 
 ===== While statement
 
-The while loop is used to execute a certain statement unless the predicate boolean expression is evaluated to false.
+The while loop is used to execute a certain statement as long as the predicate boolean expression is evaluated to true.
 
 *Syntax:*
 
@@ -1742,11 +1799,7 @@ while (i < 10) {
 
 ===== Return statement
 
-The return statement causes to leave the current operation.
-
-The return statement optionally returns with the result of an expression.
-
-The expression must result a reference or a set of references.
+The return statement causes to leave the current operation and optionally returns with the result of an expression. The result of the expression must be reference or set of references to entity types or transfer object types.
 
 *Syntax:*
 
@@ -1767,38 +1820,52 @@ var model::entities::Product[] products = model::entities::Product
 return products
 ----
 
-Transfer object manipulations
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Type manipulations
+^^^^^^^^^^^^^^^^^^
 
 ===== Create instance statement
+
+A new instance of an entity type or transfer object type can be created with the `new` keyword. The newly created instance can be assigned to a variable or returned by a function.
 
 *Syntax:*
 
 ----
-new <type> [<list of member values>]
+new <type> [ (<list of member values>) ]
 ----
 
 *Examples:*
 
 ----
 var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
+var model::entities::Entity e = new model::entities::Entity()
 ----
 
 ----
-anObject.testOperation(new Person(name = "John Doe", age = 20))
+anInstance.testOperation(new Person(name = "John Doe", age = 20))
 ----
 
-If the new transfer object has only one member the name of the member can be omitted:
+[NOTE]
+====
+
+When creating a new instance, all required attributes and relations must be defined in the list of member values.
+
+====
+
+If the entity type or transfer object type has only one member the name of the member can be omitted:
 
 ----
 var model::IntegerWrapper integerWrapper = new model::IntegerWrapper(20)
 ----
 
 ----
-anObject.otherTestOperation(new model::IntegerWrapper(20))
+anInstance.otherTestOperation(new model::IntegerWrapper(20))
 ----
 
+
+
 ===== Delete instance statement
+
+Instances can also be deleted. The keyword `delete` will delete the instance together with its attributes and its containments. Review <<unidirectional-kind,kinds of unidirectional association main properties>> to find out more about containment.
 
 *Syntax:*
 
@@ -1808,13 +1875,20 @@ delete <reference expression>
 
 *Examples:*
 
+The below example will delete the previously created instance assigned to the `person` variable.
 ----
+var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
 delete person
-delete persons
+----
+
+The below example will delete all `Product` instances.
+----
 delete model::entities::Product
 ----
 
-===== Writing object member statement
+===== Accessing instance members
+
+Instance members can be read or written. The members can be accessed through data expressions. Read more about accessing members at <<data-expr,data expressions>>.
 
 *Syntax:*
 
@@ -1829,45 +1903,23 @@ person.name = "John Doe"
 person.children = children
 ----
 
-===== Reading object member statement
-
-*Syntax:*
-
-----
-<reference>.<member>
-----
-
-*Examples:*
-
-----
-person.name
-person.children
-----
-
 Reference set manipulations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 // elamagyarázni, hogy a listákra nincs referencia, azok mindig másolódnak.
 
-===== Add statement
+===== Add and remove statement
+
+Reference sets can be declared and defined as described at <<var-decl,variable declarations>> or accessed through <<nav,navigations>>. Elements can be added and removed using the `+=` and `-=` operators.
 
 *Syntax:*
 
+To add elements, the following syntax shall be used.
 ----
 <reference list> += <reference>
 ----
 
-*Examples:*
-
-----
-person.children += child
-person.children += children
-----
-
-===== Remove statement
-
-*Syntax:*
-
+To remove elements, the following syntax shall be used.
 ----
 <reference list> -= <reference>
 ----
@@ -1875,9 +1927,27 @@ person.children += children
 *Examples:*
 
 ----
-person.children -= child
-person.children -= children
+person.cars += car
+person.cars -= car
 ----
+
+[NOTE]
+====
+
+A subset of the set can also be removed from a reference set:
+
+----
+person.cars -= someCars
+----
+
+A reference set can also be added to a reference set:
+
+----
+person.cars += newCars
+----
+
+====
+
 
 List of Data Types
 ------------------
@@ -2029,7 +2099,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 Enumeration
 ~~~~~~~~~~~
 
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with fully qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with the qualified name of enumeration tagged with literal, for example `example::Titles#MR` or `example::Color#red`.
 
 Enumeration members can not be ordered by their numeric part. Numeric part is only for run-time storage and to help model refactoring and data migration.
 
@@ -2062,7 +2132,7 @@ Enumeration literals are not resolved yet by exposed services, they are represen
 Date
 ~~~~
 
-DateType is a calendar date with no time nor timezone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
+DateType is a calendar date with no time nor time zone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
 
 The supported operations of date are the following:
 
@@ -2085,7 +2155,7 @@ Timestamp is a value identifying when a certain event occurred or when a certain
 Timestamp without time zone is invalid.
 ====
 
-Timestamps have an attribute defining base unit (ie. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
+Timestamps have an attribute defining base unit (i.e. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
 
 The supported operations of timestamp are the following:
 
@@ -2100,12 +2170,13 @@ The supported operations of timestamp are the following:
 //|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
 
-== Object and collection reference functions
+[#instance-collection-function]
+== Instance and collection reference functions
 
-=== Object functions
-* `container(type)` evaluates to the container of the object when it is part of a container, which type is `type`, otherwise `undefined`
-* `kindof(type)`, evaluates to `true` if the given object is or a descendant of type eg. `self.field!kindof(Lib::MyType)`
-* `typeof(type)` evaluates to `true` if the given object is of type
+=== Instance functions
+* `container(type)` evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`
+* `kindof(type)`, evaluates to `true` if the given instance is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
+* `typeof(type)` evaluates to `true` if the given instance is of type
 * `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
 
 === Collection functions
@@ -2117,7 +2188,7 @@ The supported operations of timestamp are the following:
 * `count()`
 * `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
 * `asCollection(type)`
-* `filter(<variable name> | <logical expression>)` eg. `self.orderDetails!filter(od | od.price < 10)`
+* `filter(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
 * `min(<variable name> | <selector>)`
 * `max(<variable name> | <selector>)`
 * `avg(<variable name> | <selector>)`
