@@ -384,24 +384,141 @@ You can see the video version of this tutorial here:
 
 video::oI1dv8d62E0[youtube]
 
-[WARNING]
-====
--add entity Grade, 
-    -required attr points (integer)
-    -req attr letter (strint)
-    -attr note (text)
--add attr to Student fullName (String), set derived, add getter expression
--add req attr to Attendance courseName (String), set derived, add getter expression
-    -add studentName (string), required, derived, getter expr
-    -add gradePointsAverage (float), derived, getter expr
--unidir assoc att->grade (0..*), rename
--add lines to initGradebook()
+Content
+~~~~~~~
 
--run app, get Attendance
+In this tutorial, we will extend our model to manage grades and learn how to create derived attributes.
+
+Create entity to represent grades
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+====
+. Create a new entity with the name `Grade`.
+.. Add a new attribute `points` with type of `Integer`
+.. Add a new *required* attribute `letter` with type of `String`
+.. Add a new attribute `note` with type of `Text`
+.. Drop a Unidirectional Assocation from the Palette pointing from `Attendance` entity to the new `Grade` entity. Set the association's `Cardinality` to *0..** while renaming it to _grades_
+. Now the result is:
++
+image::images/placeholder.png[todo: Grade result]
 ====
 
-Add entity to represent grades
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Add derived attributes to the model
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Take a look at our `Student` entity's *firstName* and *lastName* attributes.
+Let's imagine that we need a new attribute named *fullName* which includes the first and the last name of our students, but we don't want to set it manually each time a new `Student` is instantiated.
+
+Luckily, we have *derived attributes* at our disposal.
+
+[NOTE]
+====
+A derived attribute is a kind of attribute that provides a flexible mechanism to read its value.
+
+They can be used as if they were ordinary attributes, but they are not allowed to [be?] set, instead, they have a special expression called *getter expression* to return the derived attribute's value.
+====
+
+Adding derived attributes to our model is very easy:
+====
+. Drop a derived attribute named *fullName* from the Palette to the `Student` entity with type of `String`
++
+image::images/placeholder.png[todo: derived attribute base]
+
+. Select *fullName* and in its Properties Window, and write the following into the `Getter expression` box:
++
+[source,]
+----
+self.lastName + ", " + self.firstName
+----
+These refer to the `Student` instances' own *lastName* and *firstName* attributes.
++
+image::images/placeholder.png[rodo: fullName expression]
+====
+
+[NOTE]
+====
+You can also set an ordinary attribute to derived by switching the corresponding property in the attribute's Properties Window.
+
+image::images/placeholder.png[todo: set attribute as derived]
+====
+
+Let's add some more derived attributes throughout the model to make our application more flexible!
+
+====
+. Repeating the previous step, add a new derived attribute named *courseName* - this time marking it *Required* as well - to the `Attendance` entity with the following getter expression:
++
+[source,]
+----
+self.course.name
+----
++
+image::images/placeholder.png[todo: courseName expression]
+
+Which is a navigation through the `Attendance` instances' _course_ association end, returning the corresponding `Course` instance's *name* attribute.
+
+. Add another *Required* `String`-typed derived attribute to `Attendance` with the name of *studentName*, and write the following getter expression:
++
+[source,]
+----
+self.student.fullName
+----
+This navigates to `Student` instances and returns the value of the newly defined *fullName* derived attribute.
+
+. Proceed by adding another derived attribute with type of `Float`, with getter expression
++
+[source,]
+----
+self.grades!avg(grade | grade.points)
+----
+This expression navigates the `Attendance` instances' _all_ associated `Grade` instances through the _grades_ association end and returns the average of all `Grade`'s *points* attribute value.
+====
+
+[NOTE]
+====
+To read more about expressions and their built-in functions, check http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]
+====
+
+Update initializer operation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Now that we extended our model with new elements, let's get back to our `initGradebook()` initializer script.
+
+Modify it by adding the hightlighted lines into it's *body*.
+
+[source,]
+----
+if (course.name == "Flying" and student.lastName == "Potter") {
+    attendance.grades += new Gradebook::Grade(points = 6, letter = "A")
+    attendance.grades += new Gradebook::Grade(points = 4, letter = "C")
+}
+----
+
+image::images/placeholder.png[todo: initscript after]
+
+We are all set to go!
+
+Test application
+~~~~~~~~~~~~~~~~
+
+As always, *save* and *validate* our model.
+If everything checks out, *start* the application and *open* the Swagger UI.
+
+To test our progress, execute the `get` method of `Attendance` entity.
+The result is this:
+
+image::images/placeholder.png[todo: swagger result]
+
+Conclusion
+~~~~~~~~~~
+
+Good job finishing Tutorial 3!
+
+You have learned
+
+* how to create derived attributes,
+
+* how to write getter expressions and
+
+* how to use built-in functions.
+
+Continue with the next tutorial!
 
 Tutorial 4
 ----------
