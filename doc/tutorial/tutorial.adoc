@@ -393,10 +393,10 @@ Create entity to represent grades
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ====
 . Create a new entity with the name `Grade`.
-.. Add new *required* attribute `points` with type of `Integer`
-.. Add new *required* attribute `letter` with type of `String`
-.. Add new attribute `note` with type of `Text`
-.. Drop a _Unidirectional assocation_ from the Palette pointing from `Attendance` entity to the new `Grade` entity. Set the association's `Cardinality` to *0..** while renaming it to _grades_
+.. Add a new *required* attribute `points` with `Integer` type
+.. Add a new *required* attribute `letter` with `String` type
+.. Add a new attribute `note` with `Text` type
+.. Drop a _Unidirectional assocation_ from the Palette pointing from the `Attendance` entity to the new `Grade` entity. Set the association's `Cardinality` to *0..** while renaming it to _grades_
 . The resulting diagram is:
 +
 image::images/tutorial3_grade_result.png[Grade result]
@@ -430,28 +430,28 @@ Adding derived attributes to our model is very easy:
 +
 image::images/tutorial3_fullName_base.png[todo: derived attribute fullName base]
 
-. Select *fullName* and in its Properties Window, write the following into the `Getter expression` box:
+. Select the created *fullName* attribute. In its Properties Window, write the following into the `Getter expression` box:
 +
 [source,]
 ----
 self.lastName + ", " + self.firstName
 ----
-This refers to the `Student` instances' own *lastName* and *firstName* attributes, seperated by a comma and a space.
+This refers to the `Student` instances' own *lastName* and *firstName* attribute value, seperated by a comma and a space.
 +
 image::images/tutorial3_fullName_expression.png[fullName expression]
 ====
 
 [NOTE]
 ====
-You can also set an ordinary attribute to derived by switching the `Attribute type` property in the attribute's Properties Window.
+You can also set any attribute to derived by switching the `Attribute type` in the attribute's Properties Window.
 
 image::images/tutorial3_fullName_to_derived.png[set attribute as derived]
 ====
 
-Let's add some more derived attributes throughout the model to make our application more flexible!
+Let's add some more derived attributes to the model to make our application more flexible!
 
 ====
-. Repeating the previous steps, add a new derived attribute named *courseName* - marking it *required* this time - to the `Attendance` entity with the following getter expression:
+. Just like we did before, add a new derived attribute named *courseName* - marking it *required* this time - to the `Attendance` entity with the following getter expression:
 +
 [source,]
 ----
@@ -469,16 +469,16 @@ image::images/tutorial3_courseName_result.png[courseName result]
 self.student.fullName
 ----
 +
-This navigates to `Student` instances and returns the value of the newly defined *fullName* derived attribute.
+This navigates to `Student` instances and returns the value of the *fullName* derived attribute.
 
-. Proceed by adding another derived attribute with type of `Float`, with getter expression
+. Proceed by adding another derived attribute with type of `Float`, with the following getter expression:
 +
 [source,]
 ----
 self.grades!avg(grade | grade.points)
 ----
 +
-This expression navigates the `Attendance` instances' _all_ associated `Grade` instances through the _grades_ association end and returns the average of all `Grade`'s *points* attribute value.
+This expression navigates `Attendance`'s _all_ associated `Grade` instances and returns the *average* value of all their *points*.
 ====
 
 [NOTE]
@@ -492,9 +492,9 @@ image::images/tutorial3_diagram_result.png[tutorial 3 diagram result]
 
 Update initializer operation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Now that we extended our model with new elements, let's get back to our `initGradebook()` initializer script.
+Now that we've extended our model with new elements, let's get back to our `initGradebook()` initializer script.
 
-Modify it by adding the highlighted lines into it's `Body`.
+Give some grades to Mr. Potter to his Flying course attendances by adding the highlighted lines into the script.
 
 [source,]
 ----
@@ -506,19 +506,18 @@ if (course.name == "Flying" and student.lastName == "Potter") {
 
 image::images/tutorial3_initGradebook_result.png[todo: initscript result]
 
-We are all set to go!
-
 Test application
 ~~~~~~~~~~~~~~~~
 
 As always, *save* and *validate* our model.
 If everything checks out, *start* the application and *open* the Swagger UI.
 
-To test our progress, execute the `get` method of `Attendance` entity.
+In order to , execute the `get` method of `Attendance` entity.
 
-The response is:
+If you followed the tutorial carefully, the response should be:
 
 image::images/tutorial3_swagger.png[todo: swagger result]
+
 
 Conclusion
 ~~~~~~~~~~
@@ -527,7 +526,7 @@ Good job finishing Tutorial 3!
 
 You have learned
 
-* how to create derived attributes,
+* how to create and modify derived attributes,
 
 * how to write getter expressions and
 
