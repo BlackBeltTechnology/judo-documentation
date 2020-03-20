@@ -420,7 +420,7 @@ Every association end has a property of cardinality, which is an inclusive inter
 The lower bound must be a positive integer or zero. 
 The upper bound must be greater than or equal to the lower bound. This can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
 
-[WARNING]
+[NOTE]
 ====
 Cardinality other than `0..1`, `1..1`, `0..*` will be added in a later version of JUDO.
 ====
@@ -430,7 +430,7 @@ Proceed by modifying the newly created association in its Properties Window.
 ****
 . Click on either the association arrow or the corresponding texts
 +
-image::bidirectional_association_select.png[bidirectional association select]
+image::images/bidirectional_association_select.png[bidirectional association select]
 
 . In the properties of _attendance_, set the `Cardinality` to `0..*`, representing that every `Student` instances can have an _unlimited number_ of `Attendance` instances
 +
@@ -473,7 +473,7 @@ Before testing our progression so far, we should create a new _abstract entity_ 
 
 An _abstract entity_ is an entity that can not be instantiated.
 
-_Operations_ are behaviors that can be defined by an entity. The operation has a body, which is the piece of code (script) that is executed when the operation is invoked.
+_Operations_ are behaviors that can be defined by an entity. An operation has a body, which is a piece of code (script) that is executed when the operation is invoked.
 [NOTE]
 ====
 For more informations on operations and their properties, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
@@ -484,11 +484,11 @@ For more informations on operations and their properties, check the http://downl
 +
 image::images/gradebook_abstract_entity.png[abstract gradebook entity]
 
-. Click on the Action icon in the Palette
+. Find the `Action` icon in the Palette and then drag and drop it on our `Gradebook` entity
 +
 image::images/action_icon.png[action icon]
 
-. Drop it on the `Gradebook` entity and name it to _initGradebook_.
+. Name it to _initGradebook_ and the result is:
 +
 image::images/initgradebook_base.png[initgradebook base]
 
@@ -499,10 +499,6 @@ image::images/initgradebook_static.png[initgradebook static]
 .. After doing so, you may have noticed that the `Initializer` option below is no longer greyed out. Setting `Initializer` to _Yes_ ensures that this operation will be called *immediately* after the application starts
 +
 image::images/initgradebook_initializer.png[initgradebook initializer]
-
-.. Now go to Body properties and set `Stateful` to _Yes_. This option is used when the operation changes, creates or deletes any entity instances
-+
-image::images/initgradebook_stateful.png[initgradebook stateful]
 
 .. To add the initializer script, we must also set `Custom implementation` to _No_ and paste the following code into `Body`
 +
