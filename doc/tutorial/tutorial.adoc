@@ -402,7 +402,29 @@ video::UsG-J-aav1A[youtube]
 
 [WARNING]
 ====
-This tutorial is coming soon.
+TODO:
+-new entity Teacher
+    -bidir assoc teacher-course (c: 0..* & +s)
+    +result pic
+
+-new diagram person
+    -pull in teacher, student
+    -add abstract entity Person, inheritance
+    -pull firstName, lastName, /fullName to parent => Teacher gets them
+    +pics
+    
+-initGradebook
+    -add lines
+    +pic
+    -modify existing lines
+    +pic
+    +result pic
+-test
+    -get Student/get
+    +pic
+    -get Teacher/get
+    +pic
+-conclusion
 ====
 
 Tutorial 5
