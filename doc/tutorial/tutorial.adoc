@@ -679,35 +679,67 @@ image::images/tutorial4_inheritance_linking_result.png[linking inheritance resul
 
 .. Drag an drop the `firstName`, `lastName`, `fullName` attributes from `Student` to `Person` on the diagram
 
-.. When you finish, the diagram should show you this:
+.. When you finish, the *Person* diagram should show you this:
 +
 image::images/tutorial4_inheritance_attributes_result.png[inheriting attributes result]
 
 ====
 
-As you can see, by moving attributes from subtype (`Student`) to supertype (`Person`), all subtypes gets the elements of `Person`, like our previously added `Teacher`, also showing the original source of inherited elements.
+As you can see, by moving attributes from subtype (`Student`) to supertype (`Person`), all subtypes of `Person` gets it's elements - like our newly created `Teacher` - also showing the original source of inherited elements.
 
-On the other hand, we can still add any specific fields to subtypes (e.g. the *studentID* attribute of `Student`).
+On the other hand, we can still add any subtypes-specific fields (e.g. the *studentID* attribute of `Student`).
 
 Updating initializer script
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-[WARNING]
+Let's get back to our initializer operation (`initGradebook()`) on our original *Gradebook* diagram and *modify the script body*!
+
 ====
-* initGradebook
-** add lines +pic
-** modify existing lines +pic
-** result +pic
-* test
-** get Student/get +pic
-** get Teacher/get +pic
+. First, add the necessary `Teacher` instances
++
+[source,]
+----
+var Gradebook::Teacher teacher_1 = new Gradebook::Teacher(firstName = "Rolanda", lastName = "Hooch") //Flying
+var Gradebook::Teacher teacher_2 = new Gradebook::Teacher(firstName = "Cuthbert", lastName = "Binns") //History of Magic
+----
++
+image::images/tutorial4_initialize_teachers.png[initialize teachers]
+
+. Second, modify the existing `Course` instantiations by adding the teachers to their respective courses:
++
+image::images/tutorial4_initialize_courses.png[modify course initalization]
 ====
+
+Now we are set to go!
 
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
+As always, *save* and *validate* our model. If everything checks out, *start* the application and *open* the Swagger UI.
+
+* Execute the `get` method of `Student`:
+
+image::images/tutorial4_swagger_student.png[get students in swagger]
+
+* Execute the `get` method of `Teacher`:
+
+image::images/tutorial4_swagger_teacher.png[get teachers in swagger]
+
+As you can see, both `Student` and `Teacher` instances contain the inherited attributes from their `Person` supertype.
 
 Conclusion
 ~~~~~~~~~~
+
+Good job finishing Tutorial 3!
+
+You have learned
+
+* how create new diagrams,
+
+* how to define inheritance between entities,
+
+* how to inherit attributes from supertypes
+
+Continue with the next tutorial!
 
 Tutorial 5
 ----------
