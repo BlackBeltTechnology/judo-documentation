@@ -471,7 +471,7 @@ self.student.fullName
 +
 This navigates to `Student` instances and returns the value of the *fullName* derived attribute.
 
-. Proceed by adding another derived attribute with type of `Float`, with the following getter expression:
+. Proceed by adding another derived attribute with type of `Float` and name of *gradePointsAverage*, with the following getter expression:
 +
 [source,]
 ----
@@ -512,12 +512,11 @@ Test application
 As always, *save* and *validate* our model.
 If everything checks out, *start* the application and *open* the Swagger UI.
 
-In order to , execute the `get` method of `Attendance` entity.
+In order to check the newly added fields of all `Attendance` instances - including the one we gave grades to -, execute the `get` method of `Attendance` entity.
 
 If you followed the tutorial carefully, the response should be:
 
 image::images/tutorial3_swagger.png[todo: swagger result]
-
 
 Conclusion
 ~~~~~~~~~~
