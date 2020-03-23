@@ -595,7 +595,7 @@ image::images/tutorial3_grade_result.png[Grade result]
 
 [NOTE]
 ====
-Unidirectional associations difer from bidirectional associations in that they're _only_ navigable from the containing entity (`Attendance`) to the target entity (`Grade`).
+Unidirectional associations differ from bidirectional associations in that they're _only_ navigable from the containing entity (`Attendance`) to the target entity (`Grade`).
 
 For more information on associations, check Tutorial 2 and the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]
 ====
@@ -642,7 +642,7 @@ image::images/tutorial3_fullName_to_derived.png[set attribute as derived]
 Let's add some more derived attributes to the model to make our application more flexible!
 
 ====
-. Just like we did before, add a new derived attribute named *courseName* - marking it *required* this time - to the `Attendance` entity with the following getter expression:
+. Just like we did before, add a new `String`-typed derived attribute named *courseName* - marking it *required* this time - to the `Attendance` entity with the following getter expression:
 +
 [source,]
 ----
@@ -662,7 +662,7 @@ self.student.fullName
 +
 This navigates to `Student` instances and returns the value of the *fullName* derived attribute.
 
-. Proceed by adding another derived attribute with type of `Float` and name of *gradePointsAverage*, with the following getter expression:
+. Proceed by adding another derived attribute with type of `Float` and name of *gradePointsAverage* to `Attendance`, with the following getter expression:
 +
 [source,]
 ----
