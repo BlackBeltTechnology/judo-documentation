@@ -236,6 +236,11 @@
 									<classifier>JUDO2_specification</classifier>
 								</artifact>
 								<artifact>
+									<file>${project.basedir}/doc/spec/gui.adoc</file>
+									<type>adoc</type>
+									<classifier>gui</classifier>
+								</artifact>
+								<artifact>
 									<file>${project.basedir}/doc/user/user_guide.adoc</file>
 									<type>adoc</type>
 									<classifier>user_guide</classifier>
@@ -277,6 +282,11 @@
                                     <classifier>JUDO2_specification</classifier>
                                 </artifact>
                                 <artifact>
+                                    <file>${project.basedir}/target/spec/gui.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>gui</classifier>
+                                </artifact>
+                                <artifact>
                                     <file>${project.basedir}/target/user/user_guide.pdf</file>
                                     <type>pdf</type>
                                     <classifier>user_guide</classifier>
@@ -316,6 +326,11 @@
                                     <file>${project.basedir}/target/spec/JUDO2_specification.html</file>
                                     <type>html</type>
                                     <classifier>JUDO2_specification</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/spec/gui.html</file>
+                                    <type>html</type>
+                                    <classifier>gui</classifier>
                                 </artifact>
                                 <artifact>
                                     <file>${project.basedir}/target/user/user_guide.html</file>

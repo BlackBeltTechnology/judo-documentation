@@ -1,0 +1,175 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+////
+Glossary
+--------
+
+--
+[horizontal]
+Abstract element;; Abstract elements are not allowed to be instantiated directly.
+--
+////
+
+JUDO2 GUI Specification
+=======================
+
+.Field
+[plantuml]
+----
+@startsalt
+{
+    First name | "John     "
+}
+@endsalt
+----
+
+.Vertical alignment
+[plantuml]
+----
+@startsalt
+{
+    Student ID | "AB12345  "
+    First name | "John     "
+    Last name  | "Doe      "
+}
+@endsalt
+----
+
+.Horizontal alignment
+[plantuml]
+----
+@startsalt
+{
+    Student ID | "AB12345  " |
+    First name | "John     " |
+    Last name  | "Doe      "
+}
+@endsalt
+----
+
+.Grouping
+[plantuml]
+----
+@startsalt
+{
+    {
+        Student ID | "AB12345  "
+    }
+    {+
+        First name | "John     " |
+        Last name  | "Doe      "
+    }
+}
+@endsalt
+----
+
+.View Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Edit ] | [ Delete ] | [ Operation ]
+    }
+    ----
+    {
+        Student ID | "AB12345                 "
+        First name | "John                    "
+        Last name  | "Doe                     "
+    }
+}
+@endsalt
+----
+
+.Edit Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Ok ] | [ Cancel ]
+    }
+    ----
+    {
+        Student ID | "AB12345                 "
+        First name | "John                    "
+        Last name  | "Doe                     "
+    }
+}
+@endsalt
+----
+
+.Grid
+[plantuml]
+----
+@startsalt
+{
+    {
+        [ New ]
+    }
+    {SI
+        {#
+            Course  | Teacher  | GPA
+            Maths   | Mister X | D   | { [ Edit ] | [ Delete ] }
+            Physics | Miss Y   | C   | { [ Edit ] | [ Delete ] }
+        }
+    }
+}
+@endsalt
+----
+
+Grid is continuous scrolling
+
+.Master-detail
+[plantuml]
+----
+@startsalt
+{
+    {
+        {
+            [ New ]
+        }
+        {#
+            Course  | GPA
+            Maths   | D   | [ Delete ]
+            Physics | C   | [ Delete ]
+        }
+    }
+    --
+    {+
+        {
+            [ Edit ] | [ Delete ] | [ Operation ]
+        }
+        ----
+        {
+            Course     | "Maths      "
+            Teacher    | "John Doe   "
+            GPA        | "D          "
+        }
+    }
+}
+@endsalt
+----
+
+.Title
+[plantuml]
+----
+@startsalt
+{+
+    {^"My group box"
+      fitsName | "John    "
+      lastName | "Doe     "
+      [Cancel] | [  OK   ]
+    }
+}
+@endsalt
+----
