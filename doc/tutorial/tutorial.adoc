@@ -895,7 +895,25 @@ video::_m95gOSdVXI[youtube]
 
 [WARNING]
 ====
-This tutorial is coming soon.
+TODO:
+-new package Teacher
+
+-turn on service layer
+-new mapped transferObject (create, select entityType, rename to Course)
+    -context menu, add attribute -> add all attributes
+-new unmapped transferObject Attendee
+    -add mapping (to Attendence)
+    -context menu, add attribute studentName
+-new aggregation (create, 0..*, rename to attendees)
+    -bound, set member to attendances
+    -context menu, add relation grades
+        -set as aggregation
+-add accesspoint (name: ForTeachers)
+    -add exposedGraph (-> course)
+    
+-swagger
+    -select definition ForTeachers
+    -get course
 ====
 
 Tutorial 6
