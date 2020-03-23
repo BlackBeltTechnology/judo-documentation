@@ -922,14 +922,14 @@ image::images/tutorial5_package_created.png[package created]
 ====
 
 Add service layer to the application
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 We need teachers to list their taught courses without giving them any unnecessary access to the domain model.
 
 To define custom visibility and access to our application, we must create our own service layer.
 
-This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Access Points*.
+This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Accesspoints*.
 
-We will cover both of these but first, we must turn on these more advanced features by checking *Service Layer* in our model view:
+We will cover both of these, but first, we must turn on these more advanced features by checking *Service Layer* in our model view:
 
 image::images/tutorial5_service_layer.png[service layer]
 
@@ -938,18 +938,16 @@ image::images/tutorial5_service_layer.png[service layer]
 You can read more about the service layer and it's building blocks in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
 ====
 
-Add Mapped Transfer Objects
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As you can see, our Palette has been extended with some new elements and now we can create our own *transfer objects*.
 
-As you can see, our Palette has been extended with some new elements and now we can create our own _transfer objects_.
+Add transfer objects
+~~~~~~~~~~~~~~~~~~~~
 
-A *transfer object* is a container for a set of aggregated and derived data that is _transferred_ between the service layer and any upper layers, like user interfacec or external systems.
+A `transfer object` is a container for a set of aggregated and derived data that is _transferred_ between the service layer and any upper layers, like user interfacec or external systems. Transfer objects _may_ designate an `Entity` to be the target of it's *mapping*.
 
-Transfer objects _may_ designate an `Entity` to be the target of it's _mapping_.
+`Mapping` is a configuration approach that copies values to and from an entity instance and a transfer object instance in a predefined way.
 
-*Mapping* is a configuration approach that copies values to and from an entity instance and a transfer object instance in a predefined way.
-
-Transfer objects with mapping are called *mapped* transfer objects, while the ones without it are called *unmapped* transfer objects.
+Transfer objects with mapping are called *mapped* transfer objects, while without one, they are called *unmapped* transfer objects.
 
 Let's create a mapped transfer object for our previously created `Course` entity!
 
@@ -965,7 +963,7 @@ image::images/tutorial5_mapped_transferobject_select_entitytype.png[mapped trans
 . Select this newly created transfer object and in it's properties menu, rename it to `Course`
 +
 image::images/tutorial5_mto_course_base.png[mapped transfer course base]
-tutorial5_mto_course_add_attributes.png
+
 . Right-click on the `Course` transfer object and select _Add attributes from mapped entity_ 
 +
 image::images/tutorial5_mto_course_add_attributes.png[mapped transfer course add attributes]
@@ -982,7 +980,7 @@ image::images/tutorial5_mto_course_result.png[mapped transfer course result]
 
 [NOTE]
 ====
-You can define mapped transfer objects by adding *mapping* to any previously created *unmapped* transfer objects.
+You can also define mapped transfer objects by adding *mapping* to any previously created *unmapped* transfer objects.
 ====
 
 Try adding another transfer object in a different way:
@@ -1006,23 +1004,23 @@ image::images/tutorial5_attendee_link.png[mapping link]
 Add transfer association
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let's add an _aggregation_ to our transfer objects.
+Let's add _aggregations_ to our transfer objects.
 
-*Aggregation* is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
+`Aggregation` is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
 
 ====
 . Add a new `Aggregation` by selecting Aggregation in the Palette and link the `Course` transfer object to the `Attendee` transfer object
 +
 image::images/tutorial5_create_aggregation.png[create aggregation]
 
-. In the newly created *attendee* association's Properties Window, set `Cardinality` to *0..**, check `BOUND` and then you can set the bound `Member` to *Gradebook::Course.attendances*. You should also rename it to *attendees*
+. In the newly created *attendee* association's Properties Window, set `Cardinality` to *0..**, check `BOUND` and then you can set the bound `Member` to `Gradebook::Course.attendances`. You should also rename it to *attendees*
 +
-image::images/tutorial5_setup_attendees.png[setup attendees]
+image::images/tutorial5_set_aggregation_properties.png[setup attendees]
 ====
 
 [NOTE]
 ====
-By setting *binding* to `Course` entities _attendances_ association, we ensured that the instances in the transfer associations and the instances in the entity's association are always the same at run-time.
+By setting *binding* to `Course` transfer object's _attendances_ association, we ensured that the instances in the transfer associations and the instances in the entity's association are always the same at run-time.
 ====
 
 We can also add another new transfer association similarly how we added transfer attributes in the previous step.
@@ -1041,23 +1039,64 @@ We can also add another new transfer association similarly how we added transfer
 image::images/tutorial5_setup_grades_result.png[setup attendees]
 ====
 
-Add access point
+Add accesspoint
 ~~~~~~~~~~~~~~~~
-TODO
--add accesspoint (name: ForTeachers)
-    -add exposedGraph (-> course)
+Another building blocks of the service layer are _accesspoints_.
+
+An `Accesspoint` is a gate for the external clients to access the services provided by our application. That is, an accesspoint _exposes services_ to the outside world. We can consider the accesspoints as the embodiments of external clients within the application.
+
+`Exposed graphs` indicate the accessible services of a given accesspoint. It exposes the instances of its target class and all its relations and the targets of relations recursively.
+
+[NOTE]
+====
+You can read more about accesspoints and exposed graphs in the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
+====
+
+Let's add an accesspoint to our model!
+
+====
+. Drag and drop the `Accesspoint` icon into our `teachers` package with the name of *ForTeachers*
++
+image::images/tutorial5_accesspoint_icon.png[accesspoint icon]
+
+. Drag and drop the `ExposedGraph` icon on the `ForTeachers` accesspoint and *link it* to the `Course` transfer object
++
+image::images/tutorial5_exposedgraph_icon.png[exposedgraph icon]
+
+. This tutorial's final diagram is this:
++
+image::images/tutorial5_result_diagram.png[exposedgraph icon]
+====
+
 
 
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
-TODO
--swagger
-    -select definition ForTeachers
-    -get course
+As usual, *start* the project and then *open* the Swagger UI!
+
+This time though, we will first select our newly created `ForTeachers` definition schema in the upper right corner:
+
+image::images/tutorial5_swagger_forteachers.png[swagger forteachers]
+
+After that, `get` the `course` of every teacher through our `ForTeachers` accesspoint.
+
+The response should be this:
+
+image::images/tutorial5_swagger_get_course.png[swagger get course]
 
 Conclusion
 ~~~~~~~~~~
-TODO
+
+Well done!
+
+You have learned
+
+* how to create packages,
+* how to create and modify transfer objects,
+* how to create and modify transfer attributes and transfer associations and
+* how to create accesspoints with exposed graphs.
+
+Continue with the next tutorial!
 
 Tutorial 6
 ----------
