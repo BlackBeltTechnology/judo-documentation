@@ -780,7 +780,7 @@ image::images/tutorial4_person_diagram_open.png[name person diagram]
 
 [NOTE]
 ====
-Additional diagrams give us a new view and make the structure well seperated, but the underlying data model is always the same, meaning that we can access any previously added elements in this diagram as well.
+Additional diagrams give us new views on our model and make the structure well seperated. On the other hand, the underlying data model is always the same, meaning that we can access any previously added elements in this diagram as well.
 ====
 
 Now we can fill our *Person* diagram:
@@ -794,14 +794,15 @@ image::images/tutorial4_person_add_teacher.png[add teacher to person diagram]
 +
 image::images/tutorial4_person_add_student.png[add student to person diagram]
 
-. Create a new entity with the name `Person` then - since we won't be instantiating it, only it's subtypes - set it `abstract` in it's Properties. After doing so, your diagram should look like this:
+. Create a new entity with the name `Person`. Then - since we won't be instantiating it, only it's subtypes - set it `abstract` in it's Properties. After doing so, your diagram should look like this:
 +
 image::images/tutorial4_person_diagram_entities_base.png[person diagram base with entities]
 ====
 
+In the next step, we will add the inheritance mechanism to these entities.
 
 ====
-. To draw inheritance between these entities,
+. To draw inheritance between entities,
 
 .. Select `Inheritance` from the Palette
 +
