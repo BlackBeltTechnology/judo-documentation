@@ -893,17 +893,14 @@ You can see the video version of this tutorial here:
 
 video::_m95gOSdVXI[youtube]
 
-Add new package for teachers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Add new package
+~~~~~~~~~~~~~~~
 
 In order to provide better structure for the system model, you can create *packages*.
 
-Packages are elements used to group together other - semantically related - elements of the model.
+`Packages` are elements used to group together other, semantically related elements of the model, including packages - organized in a hierarchy.
 
-[WARNING]
-====
-Removing a package from your model also removes all elements owned by the package.
-====
+Keep in mind that removing a package from your model also removes all elements owned by the package.
 
 [NOTE]
 ====
@@ -921,22 +918,16 @@ image::images/tutorial5_package_icon.png[package icon]
 image::images/tutorial5_package_created.png[package created]
 ====
 
-Add service layer to the application
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-We need teachers to list their taught courses without giving them any unnecessary access to the domain model.
+Enable modifying the service layer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To define custom visibility and access to our application, we must create our own service layer.
+We want to enable teachers to list their taught courses without giving them any unnecessary access to the domain model.
 
-This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Accesspoints*.
+To define custom visibility and access to our application, we must create our own service layer. This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Accesspoints*.
 
 We will cover both of these, but first, we must turn on these more advanced features by checking *Service Layer* in our model view:
 
 image::images/tutorial5_service_layer.png[service layer]
-
-[NOTE]
-====
-You can read more about the service layer and it's building blocks in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
-====
 
 As you can see, our Palette has been extended with some new elements and now we can create our own *transfer objects*.
 
@@ -947,9 +938,9 @@ A `transfer object` is a container for a set of aggregated and derived data that
 
 `Mapping` is a configuration approach that copies values to and from an entity instance and a transfer object instance in a predefined way.
 
-Transfer objects with mapping are called *mapped* transfer objects, while without one, they are called *unmapped* transfer objects.
+Transfer objects with mapping are called *mapped transfer objects*, while without one, they are called *unmapped transfer objects*.
 
-Let's create a mapped transfer object for our previously created `Course` entity!
+Let's create a mapped transfer object with mapping to our previously created `Course` entity!
 
 ====
 . Drag and drop a `Mapped TransferObject` from the Palette into our `teachers` package
@@ -978,12 +969,7 @@ image::images/tutorial5_mto_course_result.png[mapped transfer course result]
 
 ====
 
-[NOTE]
-====
-You can also define mapped transfer objects by adding *mapping* to any previously created *unmapped* transfer objects.
-====
-
-Try adding another transfer object in a different way:
+You can also define `mapped transfer objects` by adding *mapping* to any previously created `unmapped transfer objects`:
 
 ====
 . Drag and drop an `Unmapped TransferObject` from the Palette into our `teachers` package and name it *Attendee*
@@ -998,11 +984,15 @@ image::images/tutorial5_mapping_icon.png[mapping icon]
 +
 image::images/tutorial5_attendee_link.png[mapping link]
 
-. Now - as previously with the `Course` transfer object -, add mapped entity's attribute *studentName*
+. Now - like previously with the `Course` transfer object -, add mapped entity's (`Attendance`'s) *studentName* attribute
 ====
 
 Add transfer association
 ~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Transfer association` is a relationship between two transfer objects or between a transfer object and an entity. It is used to show that instances could be linked to each other in run-time.
+
+Transfer associations may only be unidirectional associations or aggregations.
 
 Let's add _aggregations_ to our transfer objects.
 
@@ -1047,11 +1037,6 @@ An `Accesspoint` is a gate for the external clients to access the services provi
 
 `Exposed graphs` indicate the accessible services of a given accesspoint. It exposes the instances of its target class and all its relations and the targets of relations recursively.
 
-[NOTE]
-====
-You can read more about accesspoints and exposed graphs in the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
-====
-
 Let's add an accesspoint to our model!
 
 ====
@@ -1068,7 +1053,10 @@ image::images/tutorial5_exposedgraph_icon.png[exposedgraph icon]
 image::images/tutorial5_result_diagram.png[exposedgraph icon]
 ====
 
-
+[NOTE]
+====
+You can read more about the service layer and it's building blocks in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
+====
 
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
