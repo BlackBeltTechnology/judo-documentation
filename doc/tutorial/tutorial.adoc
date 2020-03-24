@@ -177,7 +177,7 @@ image::images/student_entity_full.png[student entity full]
 Start the application
 ~~~~~~~~~~~~~~~~~~~~~
 
-First, you should save your Gradebook project!
+First, save your Gradebook project!
 
 ****
 You can save the project by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
@@ -458,7 +458,7 @@ Add and modify another association
 
 Let's define another bidirectional association between the two newly created entities - `Attendance` and `Course` - as well.
 
-Set the `Cardinality` of association end _course_ to `1..1`, and the `Cardinality` of association end _attendance_ to `0..*`. As previously, you should rename _attendance_ to _attendances_.
+Set the `Cardinality` of association end _course_ to `1..1`, and the `Cardinality` of association end _attendance_ to `0..*`. As previously, rename _attendance_ to _attendances_.
 
 After doing so, the following is seen in the Diagram View:
 
@@ -469,7 +469,7 @@ These associations represents that each `Attendance` of a `Student` must be link
 Add initializer for the application
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Before testing our progression so far, we should create a new _abstract entity_ with an _operation_ that instantiates our entities with their associations.
+Before testing our progression so far, we create a new _abstract entity_ with an _operation_ that instantiates our entities with their associations.
 
 An _abstract entity_ is an entity that can not be instantiated.
 
@@ -705,7 +705,7 @@ If everything checks out, *start* the application and *open* the Swagger UI.
 
 In order to check the newly added fields of all `Attendance` instances - including the one we gave grades to -, execute the `get` method of `Attendance` entity.
 
-If you followed the tutorial carefully, the response should be:
+If you followed the tutorial carefully, the response is:
 
 image::images/tutorial3_swagger.png[todo: swagger result]
 
@@ -913,17 +913,17 @@ To create a package:
 +
 image::images/tutorial5_package_icon.png[package icon]
 
-. Name it *Teacher* and resize it in order to fit some elements:
+. Name it to *teachers* and resize the package in order to fit some elements:
 +
 image::images/tutorial5_package_created.png[package created]
 ====
 
-Enable modifying the service layer
+Enable the service layer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 We want to enable teachers to list their taught courses without giving them any unnecessary access to the domain model.
 
-To define custom visibility and access to our application, we must create our own service layer. This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Accesspoints*.
+To define custom visibility and access to our application, we must extend the service layer. This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Accesspoints*.
 
 We will cover both of these, but first, we must turn on these more advanced features by checking *Service Layer* in our model view:
 
@@ -934,7 +934,7 @@ As you can see, our Palette has been extended with some new elements and now we 
 Add transfer objects
 ~~~~~~~~~~~~~~~~~~~~
 
-A `transfer object` is a container for a set of aggregated and derived data that is _transferred_ between the service layer and any upper layers, like user interfacec or external systems. Transfer objects _may_ designate an `Entity` to be the target of it's *mapping*.
+A `transfer object` is a container for a set of aggregated and derived data that is _transferred_ between the service layer and any upper layers, like user interfaces or external systems. Transfer objects _may_ designate an `Entity` to be the target of it's *mapping*.
 
 `Mapping` is a configuration approach that copies values to and from an entity instance and a transfer object instance in a predefined way.
 
@@ -1003,7 +1003,7 @@ Let's add _aggregations_ to our transfer objects.
 +
 image::images/tutorial5_create_aggregation.png[create aggregation]
 
-. In the newly created *attendee* association's Properties Window, set `Cardinality` to *0..**, check `BOUND` and then you can set the bound `Member` to `Gradebook::Course.attendances`. You should also rename it to *attendees*
+. In the newly created *attendee* association's Properties Window, set `Cardinality` to *0..**, check `BOUND` and then you can set the bound `Member` to `Gradebook::Course.attendances`. Rename it to *attendees*
 +
 image::images/tutorial5_set_aggregation_properties.png[setup attendees]
 ====
@@ -1044,7 +1044,7 @@ Let's add an accesspoint to our model!
 +
 image::images/tutorial5_accesspoint_icon.png[accesspoint icon]
 
-. Drag and drop the `ExposedGraph` icon on the `ForTeachers` accesspoint and *link it* to the `Course` transfer object
+. As with associations in the previous tutorials, click on the `ExposedGraph` icon in the Palette then connect `ForTeachers` accesspoint with `Course` transfer object
 +
 image::images/tutorial5_exposedgraph_icon.png[exposedgraph icon]
 
@@ -1068,7 +1068,7 @@ image::images/tutorial5_swagger_forteachers.png[swagger forteachers]
 
 After that, `get` the `course` of every teacher through our `ForTeachers` accesspoint.
 
-The response should be this:
+The response is this:
 
 image::images/tutorial5_swagger_get_course.png[swagger get course]
 
@@ -1199,7 +1199,7 @@ image::images/tutorial6_swagger_paste_identifier.png[tutorial6 swagger paste ide
 +
 image::images/tutorial6_swagger_modify_query.png[tutorial6 swagger modify query]
 
-.. After doing so, go ahead and btn:[Execute] the query and you should see this:
+.. After doing so, go ahead and btn:[Execute] the query.
 +
 image::images/tutorial6_swagger_evaluate_result.png[tutorial6 evaluate result]
 
