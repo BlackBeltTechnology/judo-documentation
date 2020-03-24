@@ -773,7 +773,7 @@ image::images/tutorial4_person_new_diagram.png[new person diagram]
 +
 image::images/tutorial4_person_diagram_name.png[name person diagram]
 
-. Open resulting diagram in the Model Explorer
+. The created diagram is automatically opened, but you can reopen it later in the Model Explorer
 +
 image::images/tutorial4_person_diagram_open.png[name person diagram]
 ====
