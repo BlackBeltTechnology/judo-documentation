@@ -1236,6 +1236,46 @@ video::3alUtTrVN1w[youtube]
 
 [WARNING]
 ====
-This tutorial is coming soon.
+TODO:
+- create Students package
+    - add Entity `MyGradebook`, set abstract
+    - add Mapped TransferObject, mapping `Attendance` entity, set name MyCourse
+        - add derived String attribute studentID, set required
+        - getter expression: self.student.studentID
+        - add attribute from mapped, courseName & gradePointsAverage, set courseName required
+        - add String attribute gpa
+        - add aggregation targeting grade
+            - rename to grades, card 0..*
+            - set BOUND
+                - to: Attendance.grades
+    - add unmapped transferobject, with name StudentID
+        - add String attribute identifier, set required
+    - add Function MyGradebook -> MyCourse, name: get
+        - set Modifier STATIC
+        - new input: Package Students :: StudentID
+        - output: 0..*
+    - new accesspoint ForStudents
+        - add exposedGraph targeting MyGradebook
+        
+    - add body to Students::MyGradebook.get
+
+var Gradebook::Students::MyCourse[] myCourses
+
+for (course in Gradebook::Students::MyCourse) {
+    if (course.studentID == input.identifier) {
+        if (course.gradePointsAverage >= 5.5) course.gpa = "A"
+        if (course.gradePointsAverage >= 4.5 and course.gradePointsAverage < 5.5) course.gpa = "B"
+        if (course.gradePointsAverage >= 3.5 and course.gradePointsAverage < 4.5) course.gpa = "C"
+        if (course.gradePointsAverage >= 2.5 and course.gradePointsAverage < 3.5) course.gpa = "D"
+        if (course.gradePointsAverage >= 1.5 and course.gradePointsAverage < 2.5) course.gpa = "E"
+        if (course.gradePointsAverage < 1.5) course.gpa = "F"
+        
+        myCourses += course
+    }
+}
+
+- test
+
+- conclusion
 ====
 
