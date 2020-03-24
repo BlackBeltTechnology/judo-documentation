@@ -1097,10 +1097,87 @@ You can see the video version of this tutorial here:
 
 video::oAPRNl35Oio[youtube]
 
-[WARNING]
+Add new transfer object for grades
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+todo: elaborate
 ====
-This tutorial is coming soon.
+. Drag and drop a new `Unmapped TransferObject` with the name of *Grade*
+
+. Add a new *String*-typed attribute named *letter* and set it to `Required` in it's property window
+
+. Add a new *Text*-typed attribute named *note*
+
+. The result is:
++
+image::images/tutorial6_grade_transferobject_result.png[grade transfer object result]
 ====
+
+
+Evaluate grades with an operation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+todo: elaborate
+====
+. Add a new `Action` to the `Attendance` entity and name it to *evaluate*
+
+. Add the `Grade` transfer object as a `New input` parameter of `evaluate` action:
++
+[NOTE]
+----
+todo: elaborate(newinput)
+
+todo: pic of New input window
+todo: pic of Selection Wizard
+----
+
+.. In `evaluate`'s Property Windows, click the `Input/Output` tab and press the btn:[New input] button
++
+image::images/tutorial6_evaluate_new_input.png[evaluate new input]
+
+.. In the `New Input` window, select a new target by clicking the btn:[...] button to browse available target
++
+image::images/tutorial6_evaluate_new_input_target.png[evaluate new input target]
+
+.. Find the `Grade` transfer object in the `teachers` package of our `Gradebook` model
++
+image::images/tutorial6_evaluate_new_input_add_grade.png[evaluate new input grade]
+
+.. Set `Custom implementation` to *No* and add the following body:
++
+[source,]
+----
+var Gradebook::Grade grade = new Gradebook::Grade(letter = input.letter, note = input.note, points = 0)
+
+this.grades += grade
+
+if (grade.letter == "A") grade.points = 6
+if (grade.letter == "B") grade.points = 5
+if (grade.letter == "C") grade.points = 4
+if (grade.letter == "D") grade.points = 3
+if (grade.letter == "E") grade.points = 2
+if (grade.letter == "F") grade.points = 1
+----
++
+image::images/tutorial6_evaluate_body.png[evaluate body]
+
+. Create a new `Action` to the `Attendee` transfer object by right-clicking on it and adding operation from it's mapped entity `Attendance`
++
+image::images/tutorial6_new_operation_from_mapped_entity.png[new operation from mapped entity]
+
+. The resulting diagram is:
++
+image::images/tutorial6_evaluate_result.png[evaluate result]
+====
+
+
+Testing the application
+~~~~~~~~~~~~~~~~~~~~~~~
+
+TODO
+
+Conclusion
+~~~~~~~~~~
+
+TODO
 
 Tutorial 7
 ----------
