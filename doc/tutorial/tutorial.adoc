@@ -1099,7 +1099,13 @@ video::oAPRNl35Oio[youtube]
 
 Add new transfer object for grades
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-todo: elaborate
+
+Teachers also want to evaluate students by giving them grades to their performance.
+
+For this purpose, we will extend our service layer with the necessary transfer objects and operations.
+
+Let's create a transfer object to expose the `Grade` entity the following way:
+
 ====
 . Drag and drop a new `Unmapped TransferObject` with the name of *Grade*
 
@@ -1115,19 +1121,13 @@ image::images/tutorial6_grade_transferobject_result.png[grade transfer object re
 
 Evaluate grades with an operation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-todo: elaborate
+
+To add the necessary logic behind evaluation, we need a new operation which can be called by teachers (and only by them!) to give new grades to student. We also want to simplify it by reducing the number of fields to be given by the users.
+
 ====
-. Add a new `Action` to the `Attendance` entity and name it to *evaluate*
+. Add a new `Action` to the `Attendance` entity and name it *evaluate*
 
 . Add the `Grade` transfer object as a `New input` parameter of `evaluate` action:
-+
-[NOTE]
-----
-todo: elaborate(newinput)
-
-todo: pic of New input window
-todo: pic of Selection Wizard
-----
 
 .. In `evaluate`'s Property Windows, click the `Input/Output` tab and press the btn:[New input] button
 +
@@ -1137,9 +1137,13 @@ image::images/tutorial6_evaluate_new_input.png[evaluate new input]
 +
 image::images/tutorial6_evaluate_new_input_target.png[evaluate new input target]
 
-.. Find the `Grade` transfer object in the `teachers` package of our `Gradebook` model
+.. Find the `Grade` transfer object in the `teachers` package of our `Gradebook` model and press the btn:[Finish] button
 +
 image::images/tutorial6_evaluate_new_input_add_grade.png[evaluate new input grade]
+
+.. Add `Grade` as input target by pressing the btn:[OK] button
++
+image::images/tutorial6_evaluate_new_input_ok.png[evaluate new input ok]
 
 .. Set `Custom implementation` to *No* and add the following body:
 +
@@ -1159,7 +1163,7 @@ if (grade.letter == "F") grade.points = 1
 +
 image::images/tutorial6_evaluate_body.png[evaluate body]
 
-. Create a new `Action` to the `Attendee` transfer object by right-clicking on it and adding operation from it's mapped entity `Attendance`
+. Create a new `Action` to the `Attendee` transfer object by right-clicking on it and adding operation from it's mapped entity `Attendance` and selecting our `evaluate` operation
 +
 image::images/tutorial6_new_operation_from_mapped_entity.png[new operation from mapped entity]
 
@@ -1172,12 +1176,52 @@ image::images/tutorial6_evaluate_result.png[evaluate result]
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-TODO
+*Save* our model and *start* the application, then select the `ForTeachers` definition schema in the upper right corner.
+
+====
+. First, run the `get` method of `course` through the `ForTeachers` accesspoint:
++
+image::images/tutorial6_swagger_get_course.png[tutorial6 swagger get course]
++
+As you can see, each course is now extended with it's attendees and their grades
+
+. Before moving further, *copy* Harry Potter's `Attendance`'s *__identifier*, we will need it for the next test:
++
+image::images/tutorial6_swagger_copy_identifier.png[tutorial6 swagger copy identifier]
+
+. Now, try out the `evaluate` method of `Attendee` transfer object by pressing the btn:[Try out] button and setting up the query:
+
+.. *Paste the copied identifier* into the field below
++
+image::images/tutorial6_swagger_paste_identifier.png[tutorial6 swagger paste identifier]
+
+.. Remove the *"note": "string",* line from the input field and modify the *"letter"* value from "string" to *"B"*
++
+image::images/tutorial6_swagger_modify_query.png[tutorial6 swagger modify query]
+
+.. After doing so, go ahead and btn:[Execute] the query and you should see this:
++
+image::images/tutorial6_swagger_evaluate_result.png[tutorial6 evaluate result]
+
+. Finally, scroll back to the `get` method of `course` and you can check the evaluation in the response body
++
+image::images/tutorial6_swagger_get_course_updated.png[tutorial6 get updated course]
++
+As you can see, we have successfully added a new grade to Harry Potter through our `ForTeacher` accesspoint.
+====
 
 Conclusion
 ~~~~~~~~~~
 
-TODO
+Congratulation!
+
+You have learned
+
+* how to create operations with input parameters,
+* how to create unmapped transfer object accessing entity's operation and
+* how to run methods in Swagger UI using identifiers
+
+Continue with the next tutorial!
 
 Tutorial 7
 ----------
