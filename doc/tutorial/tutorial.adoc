@@ -913,7 +913,7 @@ To create a package:
 +
 image::images/tutorial5_package_icon.png[package icon]
 
-. Name it to *teachers* and resize the package in order to fit some elements:
+. Name it to *Teachers* and resize the package in order to fit some elements:
 +
 image::images/tutorial5_package_created.png[package created]
 ====
@@ -1234,31 +1234,100 @@ You can see the video version of this tutorial here:
 
 video::3alUtTrVN1w[youtube]
 
-[WARNING]
-====
-TODO:
-- create Students package
-    - add Entity `MyGradebook`, set abstract
-    - add Mapped TransferObject, mapping `Attendance` entity, set name MyCourse
-        - add derived String attribute studentID, set required
-        - getter expression: self.student.studentID
-        - add attribute from mapped, courseName & gradePointsAverage, set courseName required
-        - add String attribute gpa
-        - add aggregation targeting grade
-            - rename to grades, card 0..*
-            - set BOUND
-                - to: Attendance.grades
-    - add unmapped transferobject, with name StudentID
-        - add String attribute identifier, set required
-    - add Function MyGradebook -> MyCourse, name: get
-        - set Modifier STATIC
-        - new input: Package Students :: StudentID
-        - output: 0..*
-    - new accesspoint ForStudents
-        - add exposedGraph targeting MyGradebook
-        
-    - add body to Students::MyGradebook.get
+Add access for student
+~~~~~~~~~~~~~~~~~~~~~~
 
+In Tutorial 5, we created a package containing an accesspoint exposing some transfer objects in order to let teachers get their course and grade students.
+
+In this tutorial, we will create a similar package for students to read their own gradebook:
+
+====
+. Create a new package called `Students`
+
+. Drag and drop a new `MyGradebook` entity into this package and set is `abstract`
+
+. Drag and drop a new *Mapped TransferObject* into this package mapping the `Attendance` entity. Set it's name to `MyCourse`.
+
+.. Add *String*-typed *derived attribute* to `MyCourse` called `studentID` with the *getter expression*:
++
+[source,]
+----
+self.student.studentID
+----
+
+.. *Add attributes from mapped entity* `courseName` and `gradePointsAverage`. Set `courseName` to *required*
+
+.. Add *String*-typed *attribute* called `gpa`
+
+.. Add `Aggregation` targeting `Grade`. Set *Cardinality* to *0..** and rename the association end to _grades_. Set it `BOUND` to `Attendance`'s `grades` associations
+
+.. The resulting `MyCourse` transfer object:
++
+image::images/tutorial7_mycourse_result.png[tutorial7 mycourse result]
+
+. Add `Unmapped TransferObject` called `StudentID`
+
+.. Add *String*-typed attribute `identifier`, set it *required*
+
+. Result is
++
+image::images/tutorial7_studentid_result.png[tutorial7 studentid result]
+
+====
+
+Add function to the model
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+//todo: elaborate
+
+====
+. Select `Function` in the Palette
++
+image::images/tutorial7_function_icon.png[tutorial7 function icon]
+
+. Connect `MyGradebook` to `MyCourse`, name the function to `get`
++
+image::images/tutorial7_function_connected.png[tutorial7 function connected]
+
+. In it's *Property Window*
+
+.. Set the `Modifier` to *STATIC*
++
+image::images/tutorial7_function_static.png[tutorial7 function static]
+
+.. Add the `StudentID` transfer object as `New input` 
++
+image::images/tutorial7_function_input.png[tutorial7 function input]
+
+.. todo: output: 0..* // entitás szinten nem lévő listát ad vissza
+
+====
+
+Add accesspoint for students
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+//todo: elaborate
+
+====
+. Create a new accesspoint into the `Students` package named `ForStudents`
+
+. Add a new exposed graph to it targeting `MyGradebook`
+
+. Result is:
++
+image::images/tutorial7_forstudents_accesspoint.png[tutorial7 forstudents accesspoint]
+
+====
+
+Add operation body for getting grades
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+//todo: elaborate
+
+
+Select the `MyGradebook` abstract entity and in the Property Window and add the following body to the `get` operation:
+[source,]
+----
 var Gradebook::Students::MyCourse[] myCourses
 
 for (course in Gradebook::Students::MyCourse) {
@@ -1273,9 +1342,14 @@ for (course in Gradebook::Students::MyCourse) {
         myCourses += course
     }
 }
+----
 
-- test
+Testing the application
+~~~~~~~~~~~~~~~~~~~~~~~
 
-- conclusion
-====
+//todo
 
+Conclusion
+~~~~~~~~~~
+
+//todo
