@@ -1255,7 +1255,7 @@ In this tutorial, we will create a similar package for students to read their ow
 self.student.studentID
 ----
 
-.. *Add attributes from mapped entity* `courseName` and `gradePointsAverage`. Set `courseName` to *required*
+.. *Add attributes from mapped entity* `courseName` and `gradePointsAverage`.
 
 .. Add *String*-typed *attribute* called `gpa`
 
@@ -1269,7 +1269,7 @@ image::images/tutorial7_mycourse_result.png[tutorial7 mycourse result]
 
 .. Add *String*-typed attribute `identifier`, set it *required*
 
-. Result is
+.. Result so is:
 +
 image::images/tutorial7_studentid_result.png[tutorial7 studentid result]
 
@@ -1279,13 +1279,15 @@ Add function to the model
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //todo: elaborate
-
+// entitás szinten nem lévő listát ad vissza
 ====
 . Select `Function` in the Palette
 +
 image::images/tutorial7_function_icon.png[tutorial7 function icon]
 
 . Connect `MyGradebook` to `MyCourse`, name the function to `get`
++
+image::images/tutorial7_connecting_function.png[tutorial7 connection function]
 +
 image::images/tutorial7_function_connected.png[tutorial7 function connected]
 
@@ -1299,7 +1301,13 @@ image::images/tutorial7_function_static.png[tutorial7 function static]
 +
 image::images/tutorial7_function_input.png[tutorial7 function input]
 
-.. todo: output: 0..* // entitás szinten nem lévő listát ad vissza
+.. Set the `Output parameter`'s `Cardinality` to *0..** 
++
+image::images/tutorial7_function_output.png[tutorial7 function output]
+
+. Resulting package so far:
++
+image::images/tutorial7_function_result.png[tutorial7 function result]
 
 ====
 
@@ -1319,13 +1327,14 @@ image::images/tutorial7_forstudents_accesspoint.png[tutorial7 forstudents access
 
 ====
 
-Add operation body for getting grades
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Add operation body to read grades
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 //todo: elaborate
 
+====
+Select the `MyGradebook` abstract entity's `get` function and in the Property Window, *paste* the following body:
 
-Select the `MyGradebook` abstract entity and in the Property Window and add the following body to the `get` operation:
 [source,]
 ----
 var Gradebook::Students::MyCourse[] myCourses
@@ -1343,6 +1352,21 @@ for (course in Gradebook::Students::MyCourse) {
     }
 }
 ----
+
+image::images/tutorial7_function_body.png[tutorial7 function body]
+====
+
+By doing so, we finished drawing our final model diagram!
+
+====
+. Gradebook diagram:
++
+image::images/tutorial7_gradebook_result.png[tutorial7 gradebook result]
+
+. Person diagram:
++
+image::images/tutorial7_person_result.png[tutorial7 person result]
+====
 
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
