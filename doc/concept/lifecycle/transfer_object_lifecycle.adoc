@@ -1,5 +1,4 @@
 :icons: font
-:plantumlconfig: plantuml.cfg
 :source-highlighter: rouge
 
 = Judo objects lifecycle
@@ -236,16 +235,16 @@ var entities::Student student3 = new entities::Student('firstName' = 'Bob', last
 
 var transfer_objects::StudentInfo[] studentInfos = transfer_objects::StudentInfo // <2>
 
-for (student in studentInfos) {
-    if (student.firstName == 'Bob') {
+for (studentInfo in studentInfos) {
+    if (studentInfo.firstName == 'Bob') {
         delete studentInfo; // <3>
     } else {
         studentInfo.firstName = studentInfo.firstName + '_'
     }
 } // <4>
 
-for (student in transfer_objects::LegacyStudentInfo) {
-    student.legacyId = student.legacyId * 10
+for (legacyStudentInfo in transfer_objects::LegacyStudentInfo) {
+    legacyStudentInfo.legacyId = legacyStudentInfo.legacyId * 10
 } // <5>
 
 student2.legacyId = 0
@@ -268,8 +267,50 @@ As we deleted an instance, only 2 instance will be handled here.
 ]
 ----
 
-Note that regardless of what transfer object we used to manipulate the entity, all transfer objects representing the entity, and also
+Note that regardless of which transfer object we used to manipulate the entity, all transfer objects representing the entity, and also
 the content of the database got updated or deleted.
+
+=== Unbound attributes and relations
+In a mapped transfer object you can have attributes and relations that do not have a corresponding attribute or relation in the entity. These are the *unbound* attributes and relations. Their behavior is relatively straightforward: unbound attributes and relations are kept intact when the mapped entity instance changes. Look at the following example:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+        extraField : string
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+----
+
+[source, javascript]
+----
+var transfer_objects::StudentInfo studentInfo = new transfer_objects::StudentInfo(firstName = 'John', lastName = 'Doe', extraField='CustomValue') // <1>
+for (student in entities::Student) {
+    student.firstName = '_' + student.firstName // <2>
+}
+return studentInfo // <3>
+----
+
+<1> Here we create a new transfer object, but through that also a new instance of the Student entity
+<2> We iterate through all the Student instances and change an attribute
+<3> When we return the `studentInfo` variable, it's `firstName` attribute is now changed (due to the shared identity with the Student instance we changed during the iteration. However, the `extraField` attribute is kept intact. So we get a JSON like the listing below.
+
+[source, javascript]
+----
+{ 'firstName': '_John', 'lastName': 'Doe', 'extraField': 'CustomValue', '__entityType': 'entities.Student', '__identifier': '...' }
+----
 
 === Updating/deleting unmapped transfer object relations
 
@@ -342,3 +383,115 @@ When a script is called a new transaction is started. When a running script invo
 Transaction isolation level depends on the underlying database setting.
 
 During the execution of a script (and the scripts invoked from it), when a script deletes or updates an entity, all references to that entity during the execution of the script (in transfer objects, local variables, lists etc.) will reflect those changes. However, scripts running in parallel will not affect each other this way.
+
+== Immutable copies in scripts
+In the previous sections we've shown that due to the shared identity of transfer objects and entities, any change on bound attributes and relations will be visible in all transfer objects mapped to the same entity. This can have a negative effect on performance as the value of these attributes and relations might need to be reloaded from the database.
+Look at the following script:
+
+[source, javascript]
+----
+var entities::Student[] students
+for (student in entities::Student) {
+    this.otherOperation();
+    if (student.firstName == 'John') {
+        students += student
+    }
+}
+----
+
+This script collects all Students called John to a list. However, as `this.otherOperation()` call might affect the instances of the student entities, the script will reload the entity represented by the loop variable `student`, before accessing its `firstName` attribute. This might be the expected behavior, but depending on the requirements the reloading of `student` could be an unnecessary extra query, either because we know that `this.otherOperation()` would not affect the instances we work with, or we don't want or need the changes performed there.
+
+To help with these situations the script language provides the `immutable` keyword to create copies of transfer objects, which are no longer reloaded when the entities are changed, neither can they be used to change the underlying the entity. Look at the usage of `immutable` keyword in the previous script:
+
+[source, javascript]
+----
+var entities::Student[] students
+for (immutable student in entities::Student) {
+    this.otherOperation();
+    if (student.firstName == 'John') {
+        students += student
+    }
+}
+----
+
+As `student` is now annotated with the `immutable` keyword, its content will not be reloaded after the `this.otherOperation()` call, so even if `this.otherOperation()` changed its `firstName` attribute, the script will ignore that.
+As the name of the `immutable` keyword implies, contents of these immutable copies can not be changed. So as an example it is not allowed to update `firstName` attribute as `student.firstName = '_' + student.firstName`.
+
+To create a copy of a transfer object, use the the `immutable` keyword. If you assign an immutable copy to a variable, you must add the `immutable` keyword to the type declaration:
+
+[source, javascript]
+----
+var entities::Student student = new entities::Student(firstName = 'John', lastName = 'Doe')
+var immutable entities::Student copy = immutable student
+student.firstName = 'Joe'
+// INVALID: copy.firstName = 'George'
+return copy // Returns: { firstName: 'John', lastName: 'Doe', ... } (other fields are the same as in student)
+----
+
+You can create immutable copies of any transfer object, referenced entities, lists etc. Some examples:
+
+[source, javascript]
+----
+var immutable entities::Student studentCopy = immutable new Student('firstName'=...) <1>
+var immutable entities::Course[] coursesCopy = immutable student.courses <2>
+var immutable entities::Student[] studentCopies = immutable new Student[] {
+        studentCopy, // an immutable variable
+        immutable new Student('firstName'=...)
+        // new Student(...) --> invalid, as a list of immutable objects cannot contain mutable objects
+    }
+----
+
+<1> A new Student entity is created in the database, then its immutable copy is assigned to the `studentCopy` variable
+<2> The `immutable` keyword for lists means that the given list only contain immutable copies. You can still add and remove elements from the list.
+
+=== Relations in immutable copies
+As immutable copies are essentially detached from the underlying data, you can only navigate through relations which are already fetched from the database. Look at the following model and script:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Course {
+        name : string
+    }
+    class Book {
+        title: string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+    }
+Student "*" -- "*" Course
+Student  o- "*" Book : "     books "
+}
+@enduml
+----
+
+[source, javascript]
+----
+for (student in entities::Student) {
+    for (course in student.courses) { // this is valid
+        // ...
+    }
+    var immutable entities::Student studentCopy = immutable student;
+    for (course in studentCopy.courses) { // this is invalid, as studentCopy doesn't have the courses relation fetched from the database, because it is not an aggregation or composition
+    }
+    for (books in studentCopy.books) { // this is valid, as the books relation is fetched along with the student, because it is modeled as aggregation
+        // ...
+    }
+}
+----
+
+=== Make an immutable object to mutable
+You can have the script reload the entity represented by the immutable object  using the `mutable` keyword, this way getting an instance that you also can modify:
+
+[source, javascript]
+----
+for (immutable student in entities::Student) {
+    this.otherOperation()
+    if (student.firstName == 'John') {
+        var entities::Student persistentStudent = mutable student
+        persistentStudent.firstName = 'Joe'
+    }
+----
