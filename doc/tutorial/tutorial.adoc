@@ -1351,6 +1351,8 @@ for (course in Gradebook::Students::MyCourse) {
         myCourses += course
     }
 }
+
+return myCourses
 ----
 
 image::images/tutorial7_function_body.png[tutorial7 function body]
@@ -1371,9 +1373,39 @@ image::images/tutorial7_person_result.png[tutorial7 person result]
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-//todo
+As previously, *run* the application and *open* the Swagger UI!
+
+====
+. Select our newly created `ForStudents` accesspoint
++
+image::images/tutorial7_swagger_forstudents.png[tutorial7 swagger forstudents]
+
+. Select the `get` method of `MyGradebook` and modify it's input to
++
+[source,]
+----
+{
+  "identifier": "id1"
+}
+----
++
+image::images/tutorial7_swagger_get_mygradebook_input.png[tutorial7 swagger get mygradebook input]
+
+. Run the query by pressing the btn:[Execute] button. The result is:
++
+image::images/tutorial7_swagger_get_mygradebook_result.png[tutorial7 swagger get mygradebook result]
+====
 
 Conclusion
 ~~~~~~~~~~
 
-//todo
+Good job!
+
+In this tutorial, you have learned
+
+* how to create functions with output
+* how to expose different parts of the application to different users
+
+You have successfully completed this tutorial. Congratulations!
+
+For more detailed information on topics throughout this tutorial, don't forget to read the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide].
