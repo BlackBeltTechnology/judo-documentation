@@ -436,7 +436,7 @@ image::images/bidirectional_association_select.png[bidirectional association sel
 +
 image::images/bidirectional_association_attendance_cardinality.png[attendance cardinality]
 
-. Also in the Properties Window, rename the end point to _attendances_, better showing this multiplicity
+. Also in the Properties Window, *rename* the end point to `attendances`, better showing this multiplicity
 
 . Scroll down and in the properties of _student_, set the `Cardinality` to `1..1`, representing the every `Attendance` instances must have _exactly one_ partaking student
 +
@@ -458,7 +458,7 @@ Add and modify another association
 
 Let's define another bidirectional association between the two newly created entities - `Attendance` and `Course` - as well.
 
-Set the `Cardinality` of association end _course_ to `1..1`, and the `Cardinality` of association end _attendance_ to `0..*`. As previously, rename _attendance_ to _attendances_.
+Set the `Cardinality` of association end _course_ to `1..1`, and the `Cardinality` of association end _attendance_ to `0..*`. As previously, *rename* `attendance` to `attendances`.
 
 After doing so, the following is seen in the Diagram View:
 
@@ -649,9 +649,9 @@ Let's add some more derived attributes to the model to make our application more
 self.course.name
 ----
 +
-Which is a navigation through the `Attendance` instances' _course_ association end, returning the corresponding `Course` instance's *name* attribute.
-+
 image::images/tutorial3_courseName_result.png[courseName result]
++
+Which is a navigation through the `Attendance` instances' _course_ association end, returning the corresponding `Course` instance's *name* attribute.
 
 . Add another *required* `String`-typed derived attribute to `Attendance` with the name of *studentName*, and write the following getter expression:
 +
@@ -669,7 +669,7 @@ This navigates to `Student` instances and returns the value of the *fullName* de
 self.grades!avg(grade | grade.points)
 ----
 +
-This expression navigates `Attendance`'s _all_ associated `Grade` instances and returns the *average* value of all their *points*.
+This expression navigates an `Attendance` instance's _all_ associated `Grade` instances and returns the *average* value of all their *points*.
 ====
 
 [NOTE]
@@ -855,7 +855,7 @@ Now we are set to go!
 
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
-As always, *save* and *validate* our model. If everything checks out, *start* the application and *open* the Swagger UI.
+As always, *save* our model, *start* the application and *open* the Swagger UI.
 
 * Execute the `get` method of `Student`:
 
@@ -943,7 +943,7 @@ Transfer objects with mapping are called *mapped transfer objects*, while withou
 Let's create a mapped transfer object with mapping to our previously created `Course` entity!
 
 ====
-. Drag and drop a `Mapped TransferObject` from the Palette into our `teachers` package
+. Drag and drop a `Mapped TransferObject` from the Palette into our `Teachers` package
 +
 image::images/tutorial5_mapped_transferobject_icon.png[mapped transfer object icon]
 
@@ -972,7 +972,7 @@ image::images/tutorial5_mto_course_result.png[mapped transfer course result]
 You can also define `mapped transfer objects` by adding *mapping* to any previously created `unmapped transfer objects`:
 
 ====
-. Drag and drop an `Unmapped TransferObject` from the Palette into our `teachers` package and name it *Attendee*
+. Drag and drop an `Unmapped TransferObject` from the Palette into our `Teachers` package and name it *Attendee*
 +
 image::images/tutorial5_unmapped_transferobject_icon.png[unmapped transfer object icon]
 
@@ -1040,7 +1040,7 @@ An `Accesspoint` is a gate for the external clients to access the services provi
 Let's add an accesspoint to our model!
 
 ====
-. Drag and drop the `Accesspoint` icon into our `teachers` package with the name of *ForTeachers*
+. Drag and drop the `Accesspoint` icon into our `Teachers` package with the name of *ForTeachers*
 +
 image::images/tutorial5_accesspoint_icon.png[accesspoint icon]
 
@@ -1107,7 +1107,7 @@ For this purpose, we will extend our service layer with the necessary transfer o
 Let's create a transfer object to expose the `Grade` entity the following way:
 
 ====
-. Drag and drop a new `Unmapped TransferObject` with the name of *Grade*
+. Drag and drop a new `Unmapped TransferObject` with the name of *Grade* into the `Teachers` package
 
 . Add a new *String*-typed attribute named *letter* and set it to `Required` in it's property window
 
@@ -1137,7 +1137,7 @@ image::images/tutorial6_evaluate_new_input.png[evaluate new input]
 +
 image::images/tutorial6_evaluate_new_input_target.png[evaluate new input target]
 
-.. Find the `Grade` transfer object in the `teachers` package of our `Gradebook` model and press the btn:[Finish] button
+.. Find the `Grade` transfer object in the `Teachers` package of our `Gradebook` model and press the btn:[Finish] button
 +
 image::images/tutorial6_evaluate_new_input_add_grade.png[evaluate new input grade]
 
