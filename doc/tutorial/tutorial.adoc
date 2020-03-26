@@ -27,17 +27,17 @@ Preface
 Audience
 ~~~~~~~~
 
-This tutorial has been prepared for beginners to learn the basic concepts and features of JUDO Designer. Once you have completed this tutorial and the JUDO User Guide, you will have the experience to start modeling your own application domains.
+This tutorial has been prepared for beginners to learn the basic concepts and features of JUDO Designer. Once you have completed this tutorial and the https://download.judo.codes/documentation/1.0-beta1/user/user_guide.html[JUDO User Guide], you will have the experience to start modeling your own application domains.
 
 Prerequisites
 ~~~~~~~~~~~~~
 
-Before you begin the steps of this tutorial, read the JUDO Introduction and install JUDO Designer on your computer. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
+Before you begin the steps of this tutorial, read the https://download.judo.codes/documentation/1.0-beta1/intro/introduction.html[JUDO Introduction] and install JUDO Designer on your computer. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
 
 Installation
 ------------
 
-For JUDO Designer installation read the JUDO Installation Guide.
+For JUDO Designer installation read the https://download.judo.codes/documentation/1.0-beta1/install/installation_guide.html[JUDO Installation Guide].
 
 Project Overview
 ----------------
@@ -64,7 +64,7 @@ Tutorial 1
 
 You can see the video version of this tutorial here:
 
-video::Ec-lBuqvjII[youtube]
+video::Ec-lBuqvjII[youtube, height=720, width=1280]
 
 An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model and we will test our application.
 
@@ -333,7 +333,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_1
 
 You can see the video version of this tutorial here:
 
-video::duxO86XzpYQ[youtube]
+video::duxO86XzpYQ[youtube, height=720, width=1280]
 
 Optionally you can download and import the result of the previous tutorial as follows:
 
@@ -573,7 +573,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_2
 
 You can see the video version of this tutorial here:
 
-video::oI1dv8d62E0[youtube]
+video::oI1dv8d62E0[youtube, height=720, width=1280]
 
 Content
 ~~~~~~~
@@ -733,7 +733,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_3
 
 You can see the video version of this tutorial here:
 
-video::UsG-J-aav1A[youtube]
+video::UsG-J-aav1A[youtube, height=720, width=1280]
 
 Create entity to represent teachers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -891,7 +891,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_4
 
 You can see the video version of this tutorial here:
 
-video::_m95gOSdVXI[youtube]
+video::_m95gOSdVXI[youtube, height=720, width=1280]
 
 Add new package
 ~~~~~~~~~~~~~~~
@@ -1097,7 +1097,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_5
 
 You can see the video version of this tutorial here:
 
-video::oAPRNl35Oio[youtube]
+video::oAPRNl35Oio[youtube, height=720, width=1280]
 
 Add new transfer object for grades
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1234,7 +1234,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_6
 
 You can see the video version of this tutorial here:
 
-video::3alUtTrVN1w[youtube]
+video::3alUtTrVN1w[youtube, height=720, width=1280]
 
 Add package for students
 ~~~~~~~~~~~~~~~~~~~~~~~~
