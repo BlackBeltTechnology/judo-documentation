@@ -742,7 +742,7 @@ Now that we have made progress on representing students with grades in the previ
 
 ====
 . Create a new entity with the name `Teacher`.
-.. Drop a _Bidirectional assocation_ from the Palette pointing from the `Teacher` entity to the new `Course` entity. Set the association's _course_ end's `Cardinality` to *0..** while renaming it to _courses_
+. Drop a _Bidirectional assocation_ from the Palette pointing from the `Teacher` entity to the new `Course` entity. Set the association's _course_ end's `Cardinality` to *0..** while renaming it to _courses_
 . The resulting diagram is:
 +
 image::images/tutorial4_teacher_base.png[Teacher result]
@@ -780,7 +780,7 @@ image::images/tutorial4_person_diagram_open.png[name person diagram]
 
 [NOTE]
 ====
-Additional diagrams give us new views on our model and make the structure well seperated. On the other hand, the underlying data model is always the same, meaning that we can access any previously added elements in this diagram as well.
+While additional diagrams give us new views on our model and make the structure well seperated, the underlying data model is always the same, meaning that we can access any previously added elements in this diagram as well.
 ====
 
 Now we can fill our *Person* diagram:
@@ -913,13 +913,13 @@ To create a package:
 +
 image::images/tutorial5_package_icon.png[package icon]
 
-. Name it to *Teachers* and resize the package in order to fit some elements:
+. Name it to *Teachers* and resize the package in order to fit some elements later:
 +
 image::images/tutorial5_package_created.png[package created]
 ====
 
 Enable the service layer
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 We want to enable teachers to list their taught courses without giving them any unnecessary access to the domain model.
 
@@ -958,6 +958,8 @@ image::images/tutorial5_mto_course_base.png[mapped transfer course base]
 . Right-click on the `Course` transfer object and select _Add attributes from mapped entity_ 
 +
 image::images/tutorial5_mto_course_add_attributes.png[mapped transfer course add attributes]
++
+_(You can add multiple mapped attributes by choosing *Add all attributes from mapped entity* in the context menu.)_
 
 . In the Selection Wizard, press the btn:[Finish] button
 +
@@ -1109,7 +1111,7 @@ Let's create a transfer object to expose the `Grade` entity the following way:
 ====
 . Drag and drop a new `Unmapped TransferObject` with the name of *Grade* into the `Teachers` package
 
-. Add a new *String*-typed attribute named *letter* and set it to `Required` in it's property window
+. Add a new *String*-typed attribute named *letter* and set it to `Required` in it's Property Window
 
 . Add a new *Text*-typed attribute named *note*
 
@@ -1300,7 +1302,7 @@ image::images/tutorial7_connecting_function.png[tutorial7 connection function]
 +
 image::images/tutorial7_function_connected.png[tutorial7 function connected]
 
-. In it's *Property Window*
+. In the created `get` method's *Property Window*
 
 .. Set the `Modifier` to *STATIC*, since no instances of `MyGradebook` will be created, but we also need to invoke this method
 +
@@ -1331,7 +1333,7 @@ For a more detailed explanation on creating accesspoints and exposed graphs, che
 ====
 
 ====
-. Create a new accesspoint into the `Students` package named `ForStudents`
+. Create a new accesspoint in the `Students` package named `ForStudents`
 
 . Add a new exposed graph to it targeting `MyGradebook`
 
@@ -1347,7 +1349,7 @@ Add operation body to read grades
 Finally, let's add the underlying logic of the previously added `get` `Function`!
 
 ====
-Select the `MyGradebook` abstract entity's `get` function and in the Property Window, *paste* the following body:
+Select the `MyGradebook` abstract entity's `get` function and in the Property Window, set `Custom implementation` to *No*, then *paste* the following body:
 
 [source,]
 ----
@@ -1389,7 +1391,7 @@ image::images/tutorial7_person_result.png[tutorial7 person result]
 Testing the application
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-As previously, *run* the application and *open* the Swagger UI!
+As previously, *save* the model and *run* the application, then *open* the Swagger UI!
 
 ====
 . Select our newly created `ForStudents` accesspoint
