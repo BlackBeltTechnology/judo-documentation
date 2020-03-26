@@ -388,12 +388,12 @@ If you're not sure how to create entities with attributes, check the correspondi
 
 New associations
 ~~~~~~~~~~~~~~~~
-An entity may also contain assocations. An assocation is a relationship between entities showing that instances of entities could be linked to each other in run-time.
+An entity may also contain associations. An association is a relationship between entities showing that instances of entities could be linked to each other in run-time.
 
-Add a new Bidirectional assocation between `Student` and `Course`:
+Add a new Bidirectional association between `Student` and `Course`:
 
 ****
-. Click on the Bidirectional assocation icon in the Palette
+. Click on the Bidirectional association icon in the Palette
 +
 image::images/bidirectional_association_icon.png[bidirectional association icon]
 
@@ -401,11 +401,10 @@ image::images/bidirectional_association_icon.png[bidirectional association icon]
 +
 image::images/bidirectional_association_between_linking.png[bidirectional association between linking]
 
+. Secondly, click on the `Student` entity, linking the two entities together
 +
 image::images/bidirectional_association_before_linking.png[bidirectional association before linking]
-
-. Secondly, click on the `Student` entity, linking the two entities together
-
++
 image::images/bidirectional_association_after_linking.png[bidirectional association after linking]
 
 ****
@@ -417,8 +416,8 @@ Modify associations
 
 Every association end has a property of cardinality, which is an inclusive interval defining the allowed number of instances of target entity instances.
 
-The lower bound must be a positive integer or zero. 
-The upper bound must be greater than or equal to the lower bound. This can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
+The _lower bound_ must be a positive integer or zero. 
+The _upper bound_ must be greater than or equal to the lower bound. This can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
 
 [NOTE]
 ====
@@ -432,19 +431,19 @@ Proceed by modifying the newly created association in its Properties Window.
 +
 image::images/bidirectional_association_select.png[bidirectional association select]
 
-. In the properties of _attendance_, set the `Cardinality` to `0..*`, representing that every `Student` instances can have an _unlimited number_ of `Attendance` instances
+. In the properties of *attendance*, set the `Cardinality` to `0..*`, representing that every `Student` instances can have an _unlimited number_ of `Attendance` instances (if any)
 +
 image::images/bidirectional_association_attendance_cardinality.png[attendance cardinality]
 
 . Also in the Properties Window, *rename* the end point to `attendances`, better showing this multiplicity
 
-. Scroll down and in the properties of _student_, set the `Cardinality` to `1..1`, representing the every `Attendance` instances must have _exactly one_ partaking student
+. Scroll down and in the properties of _student_, set the `Cardinality` to `1..1`, representing that every `Attendance` instances must have _exactly one_ partaking student
 +
 image::images/bidirectional_association_student_cardinality.png[student cardinality]
 +
 [NOTE]
 ====
-Note that after selecting cardinality with a lower bound of 1, the assocation end is highlighted in bold on the Diagram View, implying that it is _required_. In contrast, if lower bound is set to 0, it is considered _optional_.
+Note that after selecting cardinality with a lower bound of 1, the association end is highlighted in bold on the Diagram View, implying that it is *required*. In contrast, if lower bound is set to 0, it is considered _optional_.
 ====
 . The result is the following:
 +
@@ -458,29 +457,29 @@ Add and modify another association
 
 Let's define another bidirectional association between the two newly created entities - `Attendance` and `Course` - as well.
 
-Set the `Cardinality` of association end _course_ to `1..1`, and the `Cardinality` of association end _attendance_ to `0..*`. As previously, *rename* `attendance` to `attendances`.
+Set the `Cardinality` of association end *course* to `1..1`, and the `Cardinality` of association end *attendance* to `0..*`. As previously, *rename* `attendance` to `attendances`.
 
 After doing so, the following is seen in the Diagram View:
 
 image::images/bidirectional_associations_result.png[associations result]
 
-These associations represents that each `Attendance` of a `Student` must be linked to exactly one `Course` instance, but also each `Attendance` of a `Course` must have exactly one `Student` instance.
+These associations represents that each related `Attendance` instance of a `Student` instance must be linked to exactly one `Course` instance, but also each `Attendance` instance of a `Course` instance must have exactly one `Student` instance.
 
 Add initializer for the application
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Before testing our progression so far, we create a new _abstract entity_ with an _operation_ that instantiates our entities with their associations.
+Before testing our progression so far, we create a new _abstract entity_ with an _operation_ that instantiates our entities along with their associations.
 
 An _abstract entity_ is an entity that can not be instantiated.
 
-_Operations_ are behaviors that can be defined by an entity. An operation has a body, which is a piece of code (script) that is executed when the operation is invoked.
+_Operations_ are behaviors that can be defined by an entity. An operation has a _body_, which is a piece of code - a script - that is executed when the operation is invoked.
 [NOTE]
 ====
 For more informations on operations and their properties, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
 ====
 
 ****
-. In order to do so, create a new `Gradebook` entity and set it to abstract in the Property Window
+. In order to do so, create a new `Gradebook` entity and set it to _abstract_ in the Property Window
 +
 image::images/gradebook_abstract_entity.png[abstract gradebook entity]
 
@@ -492,7 +491,7 @@ image::images/action_icon.png[action icon]
 +
 image::images/initgradebook_base.png[initgradebook base]
 
-.. Since our `Gradebook` entity is abstract, it's not possible to instantiate it, so in order to be able to invoke it, switch its `Modifier` to _STATIC_ in the Properties Window
+.. Since our `Gradebook` entity is _abstract_, it's not possible to instantiate it, so in order to be able to invoke it, switch `initGradebook`'s `Modifier` to _STATIC_ in the Properties Window
 +
 image::images/initgradebook_static.png[initgradebook static]
 
@@ -518,6 +517,8 @@ for (course in Gradebook::Course) {
 ----
 +
 image::images/initgradebook_with_body.png[initgradebook with body]
+
+Now, whenever the application starts, our `initGradebook()` script will first instantiate some students and a few courses. It will also make each student attend all available courses.
 ****
 
 The final diagram in this tutorial should look like this:
@@ -526,9 +527,10 @@ image::images/tutorial2_result.png[tutorial2 result]
 
 Test the application
 ~~~~~~~~~~~~~~~~~~~~
-First things first, *save* your model then *validate* it. If everything checks out, *start* your application and *open* `Swagger UI`.
 
-It will show all those new services we have added to the model throughout this tutorial.
+First things first, *save* your model and *start* your application. Now you can *open* the `Swagger UI`.
+
+It will show all those methods we have added to the model throughout this tutorial.
 
 [Note]
 ====
@@ -582,16 +584,17 @@ In this tutorial, we will extend our model to manage grades and learn how to cre
 
 Create entity to represent grades
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-====
+
+****
 . Create a new entity with the name `Grade`.
 .. Add a new *required* attribute `points` with `Integer` type
 .. Add a new *required* attribute `letter` with `String` type
 .. Add a new attribute `note` with `Text` type
-.. Drop a _Unidirectional assocation_ from the Palette pointing from the `Attendance` entity to the new `Grade` entity. Set the association's `Cardinality` to *0..** while renaming it to _grades_
+.. Drop a _Unidirectional association_ from the Palette pointing from the `Attendance` entity to the new `Grade` entity. Set the association's `Cardinality` to `0..*` while renaming it to _grades_
 . The resulting diagram is:
 +
 image::images/tutorial3_grade_result.png[Grade result]
-====
+****
 
 [NOTE]
 ====
@@ -602,6 +605,7 @@ For more information on associations, check Tutorial 2 and the http://download.j
 
 Add derived attributes to the model
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Take a look at our `Student` entity's *firstName* and *lastName* attributes.
 Let's imagine that we want to use our student's last and first name seperated by a comma, but we don't want to set it manually each time a new `Student` instance is created or modified.
 
@@ -616,7 +620,8 @@ Instead, they have a special expression called *getter expression* to return the
 ====
 
 Adding derived attributes to our model is very easy:
-====
+
+****
 . Drop a derived attribute from the Palette to the `Student` entity with _name_ of *fullName* and _type_ of `String`
 +
 image::images/tutorial3_fullName_base.png[todo: derived attribute fullName base]
@@ -630,7 +635,7 @@ self.lastName + ", " + self.firstName
 This refers to the `Student` instances' own *lastName* and *firstName* attribute value, seperated by a comma and a space.
 +
 image::images/tutorial3_fullName_expression.png[fullName expression]
-====
+****
 
 [NOTE]
 ====
@@ -641,7 +646,7 @@ image::images/tutorial3_fullName_to_derived.png[set attribute as derived]
 
 Let's add some more derived attributes to the model to make our application more flexible!
 
-====
+****
 . Just like we did before, add a new `String`-typed derived attribute named *courseName* - marking it *required* this time - to the `Attendance` entity with the following getter expression:
 +
 [source,]
@@ -651,7 +656,7 @@ self.course.name
 +
 image::images/tutorial3_courseName_result.png[courseName result]
 +
-Which is a navigation through the `Attendance` instances' _course_ association end, returning the corresponding `Course` instance's *name* attribute.
+Which is a navigation through the `Attendance` instances' *course* association end, returning the corresponding `Course` instance's *name* attribute.
 
 . Add another *required* `String`-typed derived attribute to `Attendance` with the name of *studentName*, and write the following getter expression:
 +
@@ -670,7 +675,7 @@ self.grades!avg(grade | grade.points)
 ----
 +
 This expression navigates an `Attendance` instance's _all_ associated `Grade` instances and returns the *average* value of all their *points*.
-====
+****
 
 [NOTE]
 ====
@@ -683,6 +688,7 @@ image::images/tutorial3_diagram_result.png[tutorial 3 diagram result]
 
 Update initializer operation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 Now that we've extended our model with new elements, let's get back to our `initGradebook()` initializer script.
 
 Give some grades to Mr. Potter to his Flying course attendances by adding the highlighted lines into the script.
@@ -740,13 +746,13 @@ Create entity to represent teachers
 
 Now that we have made progress on representing students with grades in the previous steps, it's time to add teachers to the application.
 
-====
+****
 . Create a new entity with the name `Teacher`.
-. Drop a _Bidirectional assocation_ from the Palette pointing from the `Teacher` entity to the new `Course` entity. Set the association's _course_ end's `Cardinality` to *0..** while renaming it to _courses_
+. Drop a _Bidirectional association_ from the Palette pointing from the `Teacher` entity to the new `Course` entity. Set the association's *course* end's `Cardinality` to `0..*` while renaming it to *courses*
 . The resulting diagram is:
 +
 image::images/tutorial4_teacher_base.png[Teacher result]
-====
+****
 
 Add abstract supertype
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -755,7 +761,7 @@ As you may have wondered, we didn't create any new attributes to the `Teacher` e
 
 The reason is that a teacher could be represented with _almost_ the same fields as a student: first name, last name and the derived full name - exactly as any other _person_.
 
-We will use _inheritance_ for this by defining an abstract `Person` entity containing the attributes mentioned above and inheriting them by the `Teacher` and `Student` entities.
+We will use _inheritance_ for this by defining an _abstract_ `Person` entity containing the attributes mentioned above and inheriting them by the `Teacher` and `Student` entities.
 
 [NOTE]
 ====
@@ -764,7 +770,7 @@ To read more about inheritance and other object oriented concepts, check the htt
 
 Also, for the sake of better maintainability and readibility, let's add a new diagram to our model for this purpose.
 
-====
+****
 . In the Model Explorer, right-click on our model root and in the drop-down menu, go to `New Representation`, and click `new EntityType Diagram`
 +
 image::images/tutorial4_person_new_diagram.png[new person diagram]
@@ -776,7 +782,7 @@ image::images/tutorial4_person_diagram_name.png[name person diagram]
 . The created diagram is automatically opened, but you can reopen it later in the Model Explorer
 +
 image::images/tutorial4_person_diagram_open.png[name person diagram]
-====
+****
 
 [NOTE]
 ====
@@ -785,7 +791,7 @@ While additional diagrams give us new views on our model and make the structure 
 
 Now we can fill our *Person* diagram:
 
-====
+****
 . From the Model Explorer, drag and drop the `Teacher` entity into the diagram view
 +
 image::images/tutorial4_person_add_teacher.png[add teacher to person diagram]
@@ -797,11 +803,11 @@ image::images/tutorial4_person_add_student.png[add student to person diagram]
 . Create a new entity with the name `Person`. Then - since we won't be instantiating it, only it's subtypes - set it `abstract` in it's Properties. After doing so, your diagram should look like this:
 +
 image::images/tutorial4_person_diagram_entities_base.png[person diagram base with entities]
-====
+****
 
 In the next step, we will add the inheritance mechanism to these entities.
 
-====
+****
 . To draw inheritance between entities,
 
 .. Select `Inheritance` from the Palette
@@ -824,7 +830,7 @@ image::images/tutorial4_inheritance_linking_result.png[linking inheritance resul
 +
 image::images/tutorial4_inheritance_attributes_result.png[inheriting attributes result]
 
-====
+****
 
 As you can see, by moving attributes from subtype (`Student`) to supertype (`Person`), all subtypes of `Person` gets it's elements - like our newly created `Teacher` - also showing the original source of inherited elements.
 
@@ -835,7 +841,7 @@ Updating initializer script
 
 Let's get back to our initializer operation (`initGradebook()`) on our original *Gradebook* diagram and *modify the script body*!
 
-====
+****
 . First, add the necessary `Teacher` instances
 +
 [source,]
@@ -849,12 +855,13 @@ image::images/tutorial4_initialize_teachers.png[initialize teachers]
 . Second, modify the existing `Course` instantiations by adding the teachers to their respective courses:
 +
 image::images/tutorial4_initialize_courses.png[modify course initalization]
-====
+****
 
 Now we are set to go!
 
-Testing the application
-~~~~~~~~~~~~~~~~~~~~~~~
+Test the application
+~~~~~~~~~~~~~~~~~~~~
+
 As always, *save* our model, *start* the application and *open* the Swagger UI.
 
 * Execute the `get` method of `Student`:
@@ -908,7 +915,7 @@ You can read more about packages in the corresponding http://download.judo.codes
 ====
 
 To create a package:
-====
+****
 . Drag and drop the the Package icon from the Palette
 +
 image::images/tutorial5_package_icon.png[package icon]
@@ -916,7 +923,7 @@ image::images/tutorial5_package_icon.png[package icon]
 . Name it to *Teachers* and resize the package in order to fit some elements later:
 +
 image::images/tutorial5_package_created.png[package created]
-====
+****
 
 Enable the service layer
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -942,7 +949,7 @@ Transfer objects with mapping are called *mapped transfer objects*, while withou
 
 Let's create a mapped transfer object with mapping to our previously created `Course` entity!
 
-====
+****
 . Drag and drop a `Mapped TransferObject` from the Palette into our `Teachers` package
 +
 image::images/tutorial5_mapped_transferobject_icon.png[mapped transfer object icon]
@@ -969,11 +976,11 @@ image::images/tutorial5_mto_course_add_name.png[mapped transfer course add name]
 +
 image::images/tutorial5_mto_course_result.png[mapped transfer course result]
 
-====
+****
 
 You can also define `mapped transfer objects` by adding *mapping* to any previously created `unmapped transfer objects`:
 
-====
+****
 . Drag and drop an `Unmapped TransferObject` from the Palette into our `Teachers` package and name it *Attendee*
 +
 image::images/tutorial5_unmapped_transferobject_icon.png[unmapped transfer object icon]
@@ -987,7 +994,7 @@ image::images/tutorial5_mapping_icon.png[mapping icon]
 image::images/tutorial5_attendee_link.png[mapping link]
 
 . Now - like previously with the `Course` transfer object -, add mapped entity's (`Attendance`'s) *studentName* attribute
-====
+****
 
 Add transfer association
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1000,24 +1007,24 @@ Let's add _aggregations_ to our transfer objects.
 
 `Aggregation` is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
 
-====
+****
 . Add a new `Aggregation` by selecting Aggregation in the Palette and link the `Course` transfer object to the `Attendee` transfer object
 +
 image::images/tutorial5_create_aggregation.png[create aggregation]
 
-. In the newly created *attendee* association's Properties Window, set `Cardinality` to *0..**, check `BOUND` and then you can set the bound `Member` to `Gradebook::Course.attendances`. Rename it to *attendees*
+. In the newly created *attendee* association's Properties Window, set `Cardinality` to `0..*`, check `BOUND` and then you can set the bound `Member` to `Gradebook::Course.attendances`. Rename it to *attendees*
 +
 image::images/tutorial5_set_aggregation_properties.png[setup attendees]
-====
+****
 
 [NOTE]
 ====
-By setting *binding* to `Course` transfer object's _attendances_ association, we ensured that the instances in the transfer associations and the instances in the entity's association are always the same at run-time.
+By setting *binding* to `Course` transfer object's *attendances* association, we ensured that the instances in the transfer associations and the instances in the entity's association are always the same at run-time.
 ====
 
 We can also add another new transfer association similarly how we added transfer attributes in the previous step.
 
-====
+****
 . Right-click on our `Attendee` transfer object to open the context menu
 
 . Hover over *Add relations* and click *Add relation from mapped entity*
@@ -1029,7 +1036,7 @@ We can also add another new transfer association similarly how we added transfer
 . The result is:
 +
 image::images/tutorial5_setup_grades_result.png[setup attendees]
-====
+****
 
 Add accesspoint
 ~~~~~~~~~~~~~~~~
@@ -1041,7 +1048,7 @@ An `Accesspoint` is a gate for the external clients to access the services provi
 
 Let's add an accesspoint to our model!
 
-====
+****
 . Drag and drop the `Accesspoint` icon into our `Teachers` package with the name of *ForTeachers*
 +
 image::images/tutorial5_accesspoint_icon.png[accesspoint icon]
@@ -1053,15 +1060,16 @@ image::images/tutorial5_exposedgraph_icon.png[exposedgraph icon]
 . This tutorial's final diagram is this:
 +
 image::images/tutorial5_result_diagram.png[exposedgraph icon]
-====
+****
 
 [NOTE]
 ====
 You can read more about the service layer and it's building blocks in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
 ====
 
-Testing the application
-~~~~~~~~~~~~~~~~~~~~~~~
+Test the application
+~~~~~~~~~~~~~~~~~~~~
+
 As usual, *start* the project and then *open* the Swagger UI!
 
 This time though, we will first select our newly created `ForTeachers` definition schema in the upper right corner:
@@ -1108,7 +1116,7 @@ For this purpose, we will extend our service layer with the necessary transfer o
 
 Let's create a transfer object to expose the `Grade` entity the following way:
 
-====
+****
 . Drag and drop a new `Unmapped TransferObject` with the name of *Grade* into the `Teachers` package
 
 . Add a new *String*-typed attribute named *letter* and set it to `Required` in it's Property Window
@@ -1118,7 +1126,7 @@ Let's create a transfer object to expose the `Grade` entity the following way:
 . The result is:
 +
 image::images/tutorial6_grade_transferobject_result.png[grade transfer object result]
-====
+****
 
 
 Evaluate grades with an operation
@@ -1126,7 +1134,7 @@ Evaluate grades with an operation
 
 To add the necessary logic behind evaluation, we need a new operation which can be called by teachers (and only by them!) to give new grades to student. We also want to simplify it by reducing the number of fields to be given by the users.
 
-====
+****
 . Add a new `Action` to the `Attendance` entity and name it *evaluate*
 
 . Add the `Grade` transfer object as a `New input` parameter of `evaluate` action:
@@ -1172,15 +1180,15 @@ image::images/tutorial6_new_operation_from_mapped_entity.png[new operation from 
 . The resulting diagram is:
 +
 image::images/tutorial6_evaluate_result.png[evaluate result]
-====
+****
 
 
-Testing the application
-~~~~~~~~~~~~~~~~~~~~~~~
+Test the application
+~~~~~~~~~~~~~~~~~~~~
 
 *Save* our model and *start* the application, then select the `ForTeachers` definition schema in the upper right corner.
 
-====
+****
 . First, run the `get` method of `course` through the `ForTeachers` accesspoint:
 +
 image::images/tutorial6_swagger_get_course.png[tutorial6 swagger get course]
@@ -1210,7 +1218,7 @@ image::images/tutorial6_swagger_evaluate_result.png[tutorial6 evaluate result]
 image::images/tutorial6_swagger_get_course_updated.png[tutorial6 get updated course]
 +
 As you can see, we have successfully added a new grade to Harry Potter through our `ForTeacher` accesspoint.
-====
+****
 
 Conclusion
 ~~~~~~~~~~
@@ -1243,7 +1251,7 @@ In Tutorial 5, we created a package containing an accesspoint exposing some tran
 
 In this tutorial, we will create a similar package for those students in order to let them read their own gradebook including their current average points and grades for each course the attend to.
 
-====
+****
 . Create a new package called `Students`
 
 . Drag and drop a new `MyGradebook` entity into this package and set is `abstract`
@@ -1261,7 +1269,7 @@ self.student.studentID
 
 .. Add a *String*-typed *attribute* called `gpa`. This will represent their current averaged out performance in a letter. (e.g. `B`)
 
-.. Add an `Aggregation` targeting `Grade`. Set *Cardinality* to *0..** and rename the association end to _grades_. Set it `BOUND` to `Attendance`'s `grades` associations
+.. Add an `Aggregation` targeting `Grade`. Set *Cardinality* to `0..*` and rename the association end to _grades_. Set it `BOUND` to `Attendance`'s `grades` associations
 
 .. The resulting `MyCourse` transfer object:
 +
@@ -1275,7 +1283,7 @@ image::images/tutorial7_mycourse_result.png[tutorial7 mycourse result]
 +
 image::images/tutorial7_studentid_result.png[tutorial7 studentid result]
 
-====
+****
 
 Add function to the model
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1291,7 +1299,7 @@ You can also add an `Output parameter` to any existing `Action` to get the same 
 To read more about functions, visit the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide].
 ====
 
-====
+****
 . Select `Function` in the Palette
 +
 image::images/tutorial7_function_icon.png[tutorial7 function icon]
@@ -1312,7 +1320,7 @@ image::images/tutorial7_function_static.png[tutorial7 function static]
 +
 image::images/tutorial7_function_input.png[tutorial7 function input]
 
-.. Set the `Output parameter`'s `Cardinality` to *0..**, since we want this function to *return a list of the given student's courses*
+.. Set the `Output parameter`'s `Cardinality` to `0..*`, since we want this function to *return a list of the given student's courses*
 +
 image::images/tutorial7_function_output.png[tutorial7 function output]
 
@@ -1320,7 +1328,7 @@ image::images/tutorial7_function_output.png[tutorial7 function output]
 +
 image::images/tutorial7_function_result.png[tutorial7 function result]
 
-====
+****
 
 Add accesspoint for students
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1332,7 +1340,7 @@ For students to gain access to the feature, we must add their corresponding entr
 For a more detailed explanation on creating accesspoints and exposed graphs, check how we created `ForTeachers` in *Tutorial 5*.
 ====
 
-====
+****
 . Create a new accesspoint in the `Students` package named `ForStudents`
 
 . Add a new exposed graph to it targeting `MyGradebook`
@@ -1341,15 +1349,15 @@ For a more detailed explanation on creating accesspoints and exposed graphs, che
 +
 image::images/tutorial7_forstudents_accesspoint.png[tutorial7 forstudents accesspoint]
 
-====
+****
 
 Add operation body to read grades
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Finally, let's add the underlying logic of the previously added `get` `Function`!
 
-====
-Select the `MyGradebook` abstract entity's `get` function and in the Property Window, set `Custom implementation` to *No*, then *paste* the following body:
+****
+Select the `MyGradebook` _abstract_ entity's `get` function and in the Property Window, set `Custom implementation` to *No*, then *paste* the following body:
 
 [source,]
 ----
@@ -1374,11 +1382,11 @@ return myCourses
 Meaning that this function creates an empty *list of their course attendances* then - for *each course* of the student refered to in the *input parameter* -, returns the their corresponding course names, average grade points and the letter representing their final grade.
 
 image::images/tutorial7_function_body.png[tutorial7 function body]
-====
+****
 
 By doing so, we finished drawing our final model diagram!
 
-====
+****
 . Gradebook diagram:
 +
 image::images/tutorial7_gradebook_result.png[tutorial7 gradebook result]
@@ -1386,14 +1394,14 @@ image::images/tutorial7_gradebook_result.png[tutorial7 gradebook result]
 . Person diagram:
 +
 image::images/tutorial7_person_result.png[tutorial7 person result]
-====
+****
 
-Testing the application
-~~~~~~~~~~~~~~~~~~~~~~~
+Test the application
+~~~~~~~~~~~~~~~~~~~~
 
 As previously, *save* the model and *run* the application, then *open* the Swagger UI!
 
-====
+****
 . Select our newly created `ForStudents` accesspoint
 +
 image::images/tutorial7_swagger_forstudents.png[tutorial7 swagger forstudents]
@@ -1412,7 +1420,7 @@ image::images/tutorial7_swagger_get_mygradebook_input.png[tutorial7 swagger get 
 . Run the query by pressing the btn:[Execute] button. The result is:
 +
 image::images/tutorial7_swagger_get_mygradebook_result.png[tutorial7 swagger get mygradebook result]
-====
+****
 
 Conclusion
 ~~~~~~~~~~
