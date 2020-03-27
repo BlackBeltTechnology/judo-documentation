@@ -473,6 +473,7 @@ Before testing our progression so far, we create a new _abstract entity_ with an
 An _abstract entity_ is an entity that can not be instantiated.
 
 _Operations_ are behaviors that can be defined by an entity. An operation has a _body_, which is a piece of code - a script - that is executed when the operation is invoked.
+
 [NOTE]
 ====
 For more informations on operations and their properties, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
@@ -532,7 +533,7 @@ First things first, *save* your model and *start* your application. Now you can 
 
 It will show all those methods we have added to the model throughout this tutorial.
 
-[Note]
+[NOTE]
 ====
 If you are in doubt on how to start your application or how to open the Swagger UI, you can find a detailed explanation in the previous tutorial.
 ====
@@ -966,7 +967,7 @@ image::images/tutorial5_mto_course_base.png[mapped transfer course base]
 +
 image::images/tutorial5_mto_course_add_attributes.png[mapped transfer course add attributes]
 +
-_(You can add multiple mapped attributes by choosing *Add all attributes from mapped entity* in the context menu.)_
+_You can add multiple mapped attributes by choosing Add all attributes from mapped entity in the context menu._
 
 . In the Selection Wizard, press the btn:[Finish] button
 +

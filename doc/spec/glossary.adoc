@@ -40,5 +40,5 @@ PIM             |                   | JUDO runtime model
                 |
 
 ~~> transformation
---> dependeny
+--> dependency
 ....

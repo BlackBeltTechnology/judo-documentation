@@ -2344,4 +2344,4 @@ minden entity egyben transfer object is
 [TIP]
 ====
 a transfer object property-ben meg lehet adni expression-t
-====*
+====
