@@ -39,7 +39,12 @@
     </style>
 
     <style data-emotion=""></style>
-    <style></style>
+    <style>
+    	.section.full-screen.background-image-side.home {
+	   		 background-image: url(https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5e4d01aed11c743a99417abc_launch-rocket.png),-webkit-gradient(linear,left top,left bottom,color-stop(22%,#fff),color-stop(99%,rgba(160,219,224,.52)));
+		    background-image: url(https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5e4d01aed11c743a99417abc_launch-rocket.png),linear-gradient(180deg,#fff 22%,#ffa790 99%);
+		}
+    </style>
 </head>
 
 <body>
@@ -267,6 +272,7 @@
         </div>
     </div>
     <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.4.1.min.220afd743d.js" type="text/javascript" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+    <script src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/js/judo-blackbelt.9b6cf7c5c.js" type="text/javascript"></script>
 </body>
 
 </html>

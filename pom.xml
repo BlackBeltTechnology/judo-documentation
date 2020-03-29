@@ -188,6 +188,7 @@
                                 <allow-uri-read>true</allow-uri-read>
                                 <data-uri>true</data-uri>
                                 <sourcedir>${project.basedir}/doc</sourcedir>
+                                <stylesheet>${project.basedir}/target/template/judo-theme.css</stylesheet>
                             </attributes>
                         </configuration>
                     </execution>
