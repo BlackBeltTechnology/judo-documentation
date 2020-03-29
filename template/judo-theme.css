@@ -615,15 +615,30 @@ h4, h5, h6 {
     text-align: center;
 }
 
+.videoblock>.content {
+    overflow:hidden;
+    padding-bottom:56.25%;
+    position:relative;
+    height:0;
+}
+.videoblock>.content iframe{
+    left:0;
+    top:0;
+    height:100%;
+    width:100%;
+    position:absolute;
+}
+
 #header { background-color: #3D3D3D;}
 #header>h1:only-child,body.toc2 #header>h1:nth-last-child(2){border-bottom:0px solid #ddddd8;padding-bottom:4px}
-
 
 p {
     text-align: justify;
     padding-left: 10px;
     padding-right: 10px;
 }
+
+
 
 @media all and (max-width: 600px) {
 	table {
