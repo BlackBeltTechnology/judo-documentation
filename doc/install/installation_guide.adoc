@@ -24,7 +24,7 @@ Enable business domain experts and software professionals to work together effic
 Installation
 ------------
 
-JUDO Designer is available in various distributions. Visit our downloads page at https://judo.codes/downloads/ for information about the latest version of JUDO Designer and for downloading instructions.
+JUDO Designer is available in various distributions. Visit our downloads page at https://download.judo.codes/ for information about the latest version of JUDO Designer and for downloading instructions.
 
 We recommend to prefer the self-extracting distribution if available for your operating system. Self-extracting distributions guide you through the installation process. For those who prefer not to use the installer, zip files are still available on our download page.
 
