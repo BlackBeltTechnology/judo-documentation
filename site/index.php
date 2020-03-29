@@ -92,7 +92,7 @@
 			<nav role="navigation" class="nav-menu-2 w-nav-menu">
 				<a href="/?page=download" <?php if ($currentPage == "download") { echo "aria-current=\"page\""; } ?> class="nav-link-2 w-nav-link" style="max-width: 1230px;">Download</a>
 				<a href="/?page=documentation" <?php if ($currentPage == "documentation") { echo "aria-current=\"page\""; } ?>class="nav-link-2 w-nav-link" style="max-width: 1230px;">Documentation</a>
-				<a href="https://issues.judo.technology" class="nav-link-2 w-nav-link" style="max-width: 1230px;">Issues</a> 
+				<a href="https://issues.judo.technology/projects/judo?jump=welcome" class="nav-link-2 w-nav-link" style="max-width: 1230px;">Issues</a> 
 				<a href="https://judo.codes/" aria-current="page" class="nav-link-2 w-nav-link w" style="max-width: 1230px;">Back to Main Site</a>
 			</nav>
 			<div class="menu-button-2 w-nav-button">
