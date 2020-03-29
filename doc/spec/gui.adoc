@@ -1,0 +1,418 @@
+:TBD: yellow-background
+:REMOVE: line-through
+:ADD: lime-background
+
+:sectnums:
+:sectnumlevels: 5
+
+:toc:
+:toc-placement: left
+:toclevels: 3
+
+////
+Glossary
+--------
+
+--
+[horizontal]
+Abstract element;; Abstract elements are not allowed to be instantiated directly.
+--
+////
+
+JUDO2 GUI Specification
+=======================
+
+Field
+-----
+
+In this document all type of fields (e.g. boolean, date, enumeration etc.) are represented by text edit fields.
+
+.Non-editbale field
+[plantuml]
+----
+@startsalt
+{
+    **First name** | John
+}
+@endsalt
+----
+
+.Editable field
+[plantuml]
+----
+@startsalt
+{
+    **First name** | "John     "
+}
+@endsalt
+----
+
+Alignment
+---------
+
+.Vertical alignment
+[plantuml]
+----
+@startsalt
+{
+    **Student ID** | "AB12345  "
+    **First name** | "John     "
+    **Last name**  | "Doe      "
+}
+@endsalt
+----
+
+.Horizontal alignment
+[plantuml]
+----
+@startsalt
+{
+    **Student ID** | "AB12345  " |
+    **First name** | "John     " |
+    **Last name**  | "Doe      "
+}
+@endsalt
+----
+
+.Grouping
+[plantuml]
+----
+@startsalt
+{
+    {
+        **Student ID** | "AB12345  "
+    } |
+    {^"Name"
+        **First name** | "John     "
+        **Last name**  | "Doe      "
+    }
+}
+@endsalt
+----
+
+Form
+----
+
+.View Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Back ] | [ Edit ] | [ Delete ] | [ Operation ]
+    }
+    ----
+    { **Student** | John Doe (AB12345) }
+    ----
+    {
+        **Student ID** | AB12345
+        **First name** | John
+        **Last name**  | Doe
+    }
+}
+@endsalt
+----
+
+.Edit Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Ok ] | [ Cancel ]
+    }
+    ----
+    { **Student** | John Doe (AB12345) }
+    ----
+    {
+        **Student ID** | "AB12345                 "
+        **First name** | "John                    "
+        **Last name**  | "Doe                     "
+    }
+}
+@endsalt
+----
+
+.Empty Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Ok ] | [ Cancel ]
+    }
+    ----
+    { **Student** }
+    ----
+    {
+        **Student ID** | "                        "
+        **First name** | "                        "
+        **Last name**  | "                        "
+    }
+}
+@endsalt
+----
+
+Table
+-----
+
+.Table View
+[plantuml]
+----
+@startsalt
+{
+    {
+        [ New ] | [ Delete ] | [ Static ]
+    }
+    {SI
+        {#
+            .   | **Course**  | **GPA**
+            .   | .           | .
+            []. | Maths       | D       | [ View ]
+            []. | Physics     | C       | [ View ]
+        }
+    }
+}
+@endsalt
+----
+
+.Embedded Table View
+[plantuml]
+----
+@startsalt
+{
+    {
+        [ New ] | [ Delete ] | [ Static ]
+    }
+    {SI
+        {#
+            .   | **Course**  | **GPA**
+            .   | .           | .
+            []. | Maths       | D       | [ View ]
+            []. | Physics     | C       | [ View ]
+        }
+    }
+}
+@endsalt
+----
+
+Table is infinite scroll
+
+Navigation
+----------
+
+Confirmation dialogs are not represented here.
+
+.Editing pageflow
+[plantuml]
+----
+@startuml
+hide empty description
+
+state "Table View" as TableView
+state "View Form" as ViewForm
+state "Edit Form" as EditForm
+state "Empty Form" as EmptyForm
+
+[*] -down-> TableView
+TableView -right-> ViewForm : View
+ViewForm -left-> TableView : Delete/Back
+ViewForm -right-> EditForm : Edit
+EditForm -left-> ViewForm : Cancel/Ok
+TableView -down-> EmptyForm : New
+EmptyForm -up-> TableView : Cancel
+EmptyForm -> ViewForm : Ok
+
+@enduml
+----
+
+.Static operation pageflow
+[plantuml]
+----
+@startuml
+hide empty description
+
+state "Table View" as TableView
+state "Empty Form" as EmptyForm
+
+[*] -down-> TableView
+TableView -down-> EmptyForm : Static
+
+@enduml
+----
+
+Single Relation
+---------------
+
+.View Form with single relation
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Back ] | [ Edit ] | [ Delete ] | [ Operation ]
+    }
+    ----
+    { **Course** | Maths by John Doe }
+    ----
+    {
+        {
+            **Course name** | Maths
+            **Room **       | 32B
+            **Teacher**     | { John Doe | [<&eye>] }
+        }
+    }
+}
+@endsalt
+----
+
+.Edit Form with single relation
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Ok ] | [ Cancel ]
+    }
+    ----
+    { **Course** | Maths by John Doe }
+    ----
+    {
+        {
+            **Course name** | "Maths                  "
+            **Room **       | "32B                    "
+            **Teacher**     | { ^John Doe^ | [<&brush>] | [<&minus>] | [<&x>] | [<&plus>] }
+        }
+    }
+}
+@endsalt
+----
+
+.Editing single relation pageflow
+[plantuml]
+----
+@startuml
+hide empty description
+
+state "View Form" as ViewForm
+state "Edit Form" as EditForm
+state "View (Sub)Form" as ViewSubForm
+state "Edit (Sub)Form" as EditSubForm
+state "Empty (Sub)Form" as EmptySubForm
+
+[*] -down-> ViewForm
+ViewForm -right-> EditForm : Edit
+ViewForm -down-> ViewSubForm : [<&eye>]
+ViewSubForm -right-> EditSubForm : Edit
+
+EditForm -left-> ViewForm : Cancel/Ok
+EditForm -down-> EditSubForm : [<&brush>]
+EditSubForm -up-> EditForm : Cancel/Ok
+EditForm -right-> EmptySubForm : [<&plus>]
+EmptySubForm -left-> EditForm : Cancel/Ok
+
+@enduml
+----
+
+Master-detail
+-------------
+
+.Master-detail
+[plantuml]
+----
+@startsalt
+{+
+    {
+        {
+            [ New ] | [ Delete ] | [ Static ]
+        }
+        {SI
+            {#
+                .   | **Course**              | **GPA**
+                .   | .                       | .
+                []. | Maths                 . | D       | [<&eye>]
+                []. | Physics                 | C       | [<&eye>]
+            }
+        }
+    }
+    --
+    {+
+        {
+            [ Edit ] | [ Delete ] | [ Operation ]
+        }
+        ----
+        { **Course** | Maths by John Doe }
+        ----
+        {
+            **Course**  | Maths
+            **Teacher** | John Doe
+            **GPA**     | D
+        }
+    }
+}
+@endsalt
+----
+
+
+
+
+Embedded Form View
+------------------
+
+.Embedded View Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Back ] | [ Edit ] | [ Delete ] | [ Operation ]
+    }
+    ----
+    { **Course** | Maths by John Doe }
+    ----
+    {
+        {
+            **Course name** | Maths
+            **Room **       | 32B
+        }
+        {+
+            { **Teacher** | John Doe }
+            ----
+            {
+                **First name** | John                                             .
+                **Last name**  | Doe
+            }
+        }
+    }
+}
+@endsalt
+----
+
+.Embedded Edit Form
+[plantuml]
+----
+@startsalt
+{+
+    {
+        [ Ok ] | [ Cancel ]
+    }
+    ----
+    { **Course** | Maths by John Doe }
+    ----
+    {
+        {
+            **Course name** | "Maths                "
+            **Room**        | "32B                  "
+        }
+        {+
+            { **Teacher** | ^John Doe^ | [<&brush>] | [<&minus>] | [<&x>] | [<&plus>] }
+            --
+            {
+                **First name** | John                                             .
+                **Last nema**  | Doe
+            }
+        }
+    }
+}
+@endsalt
+----
