@@ -64,7 +64,7 @@ Tutorial 1
 
 You can see the video version of this tutorial here:
 
-video::Ec-lBuqvjII[youtube, height=720, width=1280]
+video::Ec-lBuqvjII[youtube]
 
 An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model and we will test our application.
 
@@ -333,7 +333,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_1
 
 You can see the video version of this tutorial here:
 
-video::duxO86XzpYQ[youtube, height=720, width=1280]
+video::duxO86XzpYQ[youtube]
 
 Optionally you can download and import the result of the previous tutorial as follows:
 
@@ -576,7 +576,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_2
 
 You can see the video version of this tutorial here:
 
-video::oI1dv8d62E0[youtube, height=720, width=1280]
+video::oI1dv8d62E0[youtube]
 
 Content
 ~~~~~~~
@@ -740,7 +740,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_3
 
 You can see the video version of this tutorial here:
 
-video::UsG-J-aav1A[youtube, height=720, width=1280]
+video::UsG-J-aav1A[youtube]
 
 Create entity to represent teachers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -758,7 +758,7 @@ image::images/tutorial4_teacher_base.png[Teacher result]
 Add abstract supertype
 ~~~~~~~~~~~~~~~~~~~~~~
 
-As you may have wondered, we didn't create any new attributes to the `Teacher` entity like we did with the `Student` entity in Tutorial 1.
+As you may have wondered, we didn't create any new attributes to the `Teacher` entity like we did with the `Student` entity in Tutorial 1 and 2.
 
 The reason is that a teacher could be represented with _almost_ the same fields as a student: first name, last name and the derived full name - exactly as any other _person_.
 
@@ -776,7 +776,7 @@ Also, for the sake of better maintainability and readibility, let's add a new di
 +
 image::images/tutorial4_person_new_diagram.png[new person diagram]
 
-. Name the new diagram *Person* and click the [btn:OK] button
+. Name the new diagram *Person* and click the btn:[OK] button
 +
 image::images/tutorial4_person_diagram_name.png[name person diagram]
 
@@ -899,7 +899,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_4
 
 You can see the video version of this tutorial here:
 
-video::_m95gOSdVXI[youtube, height=720, width=1280]
+video::_m95gOSdVXI[youtube]
 
 Add new package
 ~~~~~~~~~~~~~~~
@@ -1106,7 +1106,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_5
 
 You can see the video version of this tutorial here:
 
-video::oAPRNl35Oio[youtube, height=720, width=1280]
+video::oAPRNl35Oio[youtube]
 
 Add new transfer object for grades
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1243,7 +1243,7 @@ https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_6
 
 You can see the video version of this tutorial here:
 
-video::3alUtTrVN1w[youtube, height=720, width=1280]
+video::3alUtTrVN1w[youtube]
 
 Add package for students
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1259,7 +1259,7 @@ In this tutorial, we will create a similar package for those students in order t
 
 . Drag and drop a new *Mapped TransferObject* into this package mapping the `Attendance` entity. Set it's name to `MyCourse`.
 
-.. Add a *String*-typed *derived attribute* to `MyCourse` called `studentID` with the *getter expression*:
+.. Add a new *String*-typed *derived attribute* to `MyCourse` called `studentID` as *required* with the *getter expression*:
 +
 [source,]
 ----

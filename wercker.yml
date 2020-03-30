@@ -236,4 +236,4 @@ upload:
       name: Upload documentations
       code: |-
              scp -v -i $HOME/.ssh/id_rsa -r $WERCKER_SOURCE_DIR/target/* $DOWNLOAD_SITE_USER@$DOWNLOAD_SITE_HOST:~/public_html/documentation/$RELEASE_CHANEL/
-             scp -v -i $HOME/.ssh/id_rsa -r $WERCKER_SOURCE_DIR/site/* $DOWNLOAD_SITE_USER@$DOWNLOAD_SITE_HOST:~/public_html/documentation/$RELEASE_CHANEL/
+             scp -v -i $HOME/.ssh/id_rsa -r $WERCKER_SOURCE_DIR/site/* $DOWNLOAD_SITE_USER@$DOWNLOAD_SITE_HOST:~/public_html/
