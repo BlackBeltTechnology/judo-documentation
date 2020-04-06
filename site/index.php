@@ -1,4 +1,77 @@
 <!doctype html>
+<?php
+require 'vendor/autoload.php';
+
+session_start();
+
+include 'provider.php';
+
+// If access_token set in the session, we get it.
+if (isset($_SESSION['access_token'])) {
+	$token = $_SESSION['access_token'];
+	
+	if ($token->hasExpired()) {
+		try {
+			$newAccessToken = $provider->getAccessToken('refresh_token', [
+				'refresh_token' => $token->getRefreshToken()
+			]);
+			$_SESSION['access_token'] = $newAccessToken;
+		} catch (Exception $e) {
+			unset($_SESSION['oauth2state']);
+			unset($_SESSION['access_token']);
+			$authUrl = $provider->getAuthorizationUrl();
+			$_SESSION['oauth2state'] = $provider->getState();
+			header('Location: '.$authUrl);
+			// exit('Failed to get refresh token: '.$e->getMessage());
+		} 
+	}
+}
+
+// Check the toke is in the session or not
+// There is no session token, get one
+if (!isset($_SESSION['access_token'])) {
+
+    // If URL has code prameter it means 
+	if (!isset($_GET['code'])) {
+		// If we don't have an authorization code then get one
+		$authUrl = $provider->getAuthorizationUrl();
+		$_SESSION['oauth2state'] = $provider->getState();
+		header('Location: '.$authUrl);
+		exit;
+	// Check given state against previously stored one to mitigate CSRF attack
+	} elseif (empty($_GET['state']) || ($_GET['state'] !== $_SESSION['oauth2state'])) {
+		unset($_SESSION['oauth2state']);
+		exit('Invalid state, make sure HTTP sessions are enabled.');
+	} else {
+		// Try to get an access token (using the authorization coe grant)
+		try {
+			$token = $provider->getAccessToken('authorization_code', [
+				'code' => $_GET['code']
+			]);
+		} catch (Exception $e) {
+			exit('Failed to get access token: '.$e->getMessage());
+		}
+		try {
+			// We got an access token, let's now get the user's details
+			$user = $provider->getResourceOwner($token);
+			$_SESSION['user'] = $user;                                                 
+
+		} catch (Exception $e) {
+			exit('Failed to get resource owner: '.$e->getMessage());
+		} 
+		// Store token to session        
+		 $_SESSION['access_token'] = $token;                                                 
+		 header('Location: https://download.judo.codes/');
+		 exit;
+	}
+}
+
+// Prepare user data
+if (isset($_SESSION['user'])) {
+	$user = $_SESSION['user'];
+}
+
+?>
 <html data-wf-domain="www.judo.codes" data-wf-page="5e68ca72e3a01a736b79102a" data-wf-site="5bf57043705ca1791ce2ac4c" class="w-mod-js w-mod-ix wf-sourcesanspro-n4-active wf-sourcesanspro-n2-active wf-sourcesanspro-n9-active wf-sourcesanspro-n3-active wf-sourcesanspro-i2-active wf-sourcesanspro-i3-active wf-active" data-whatinput="mouse" data-whatintent="mouse">
 <head>
 	<meta charset="utf-8"> 
@@ -95,6 +168,10 @@
 				<a href="https://issues.judo.technology/projects/judo?jump=welcome" class="nav-link-2 w-nav-link" style="max-width: 1230px;">Issues</a> 
 				<a href="https://judo.codes/" aria-current="page" class="nav-link-2 w-nav-link w" style="max-width: 1230px;">Back to Main Site</a>
 			</nav>
+			<div class="w-nav-menu"><?php printf('Welcome <b>%s!</b>', $user->getName()); ?></div>
+
+			<div class="nav-cta-button-container"><a href="/logout" class="nav-link-2 border w-nav-link" style="max-width: 1230px;">Logout</a></div>
+
 			<div class="menu-button-2 w-nav-button">
 				<div class="burger-icon w-icon-nav-menu">
 				</div>
@@ -608,5 +685,8 @@
 </div>
 <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.4.1.min.220afd743d.js" type="text/javascript" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
 <script src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/js/judo-blackbelt.9b6cf7c5c.js" type="text/javascript"></script>
+<!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/5025443.js"></script>
+<!-- End of HubSpot Embed Code -->
 </body>
 </html>
