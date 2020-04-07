@@ -380,42 +380,40 @@ so all references to that entity becomes invalid, so they no longer appear.
 === Scope of modifications
 
 When a script is called a new transaction is started. When a running script invokes an other script, the existing transaction is used.
-Transaction isolation level depends on the underlying database setting.
+Transaction isolation level depends on the underlying database setting, however the Judo framework provides the _read committed_ isolation level by default.
 
 During the execution of a script (and the scripts invoked from it), when a script deletes or updates an entity, all references to that entity during the execution of the script (in transfer objects, local variables, lists etc.) will reflect those changes. However, scripts running in parallel will not affect each other this way.
 
 == Immutable copies in scripts
-In the previous sections we've shown that due to the shared identity of transfer objects and entities, any change on bound attributes and relations will be visible in all transfer objects mapped to the same entity. This can have a negative effect on performance as the value of these attributes and relations might need to be reloaded from the database.
-Look at the following script:
+In the previous sections we've shown that due to the shared identity of transfer objects and entities, any change on bound attributes and relations will be visible in all transfer objects mapped to the same entity. This can have a negative effect on performance as the value of these attributes and relations might need to be reloaded from the database. Also in some cases we might have requirements that would be hard to implement with such reloads.
+
+Consider the following script:
 
 [source, javascript]
 ----
-var entities::Student[] students
-for (student in entities::Student) {
-    this.otherOperation();
-    if (student.firstName == 'John') {
-        students += student
+var entities::Student[] allStudents = entities::Student
+for (student in allStudents) {
+    if (student.points < student.groupAverage - 10) { // groupAverage is a derived attribute calculated from the points of all students
+        student.points = student.points + 0.5
     }
 }
 ----
 
-This script collects all Students called John to a list. However, as `this.otherOperation()` call might affect the instances of the student entities, the script will reload the entity represented by the loop variable `student`, before accessing its `firstName` attribute. This might be the expected behavior, but depending on the requirements the reloading of `student` could be an unnecessary extra query, either because we know that `this.otherOperation()` would not affect the instances we work with, or we don't want or need the changes performed there.
+Changing the `points` attribute of one student will change the value of the derived attribute `groupAverage`. However, our intention was to add 0.5 points to the students who had points much less than the average. If we reload the value of groupAverage, the average will continuously change.
 
 To help with these situations the script language provides the `immutable` keyword to create copies of transfer objects, which are no longer reloaded when the entities are changed, neither can they be used to change the underlying the entity. Look at the usage of `immutable` keyword in the previous script:
 
 [source, javascript]
 ----
-var entities::Student[] students
-for (immutable student in entities::Student) {
-    this.otherOperation();
-    if (student.firstName == 'John') {
-        students += student
+var immutable entities::Student[] allStudents = immutable entities::Student
+for (student in allStudents) {
+    if (student.points < student.groupAverage - 10) { // groupAverage is a derived attribute calculated from the points of all students
+        (mutable student).points = student.points + 0.5
     }
 }
 ----
 
-As `student` is now annotated with the `immutable` keyword, its content will not be reloaded after the `this.otherOperation()` call, so even if `this.otherOperation()` changed its `firstName` attribute, the script will ignore that.
-As the name of the `immutable` keyword implies, contents of these immutable copies can not be changed. So as an example it is not allowed to update `firstName` attribute as `student.firstName = '_' + student.firstName`.
+As `allStudents` is now annotated with the `immutable` keyword, its elements will not be reloaded after writing to the corresponding entities. As the name of the `immutable` keyword implies, contents of these immutable copies can not be changed. So we could not have had modified the `points` attribute without the `mutable` keyword. This keyword takes an immutable value and looks up its entity, which then can be modified.
 
 To create a copy of a transfer object, use the the `immutable` keyword. If you assign an immutable copy to a variable, you must add the `immutable` keyword to the type declaration:
 
@@ -483,15 +481,31 @@ for (student in entities::Student) {
 }
 ----
 
-=== Make an immutable object to mutable
+==== Adding immutable objects to collections
+An immutable object can act as a reference to the underlying entity, so the following is valid.
+
+[source, javascript]
+----
+var demo::entities::E e = new demo::entities::E()
+var immutable demo::entities::F f = new immutable demo::entities::F()
+e.fs += f
+----
+
+In this case the persistent `e` entity's `fs` collection will contain the persisted entity that was used to create the immutable `f` object.
+
+=== Get a mutable object from an immutable one
 You can have the script reload the entity represented by the immutable object  using the `mutable` keyword, this way getting an instance that you also can modify:
 
 [source, javascript]
 ----
-for (immutable student in entities::Student) {
+for (student in (immutable entities::Student)) {
     this.otherOperation()
     if (student.firstName == 'John') {
-        var entities::Student persistentStudent = mutable student
+        var entities::Student persistentStudent = mutable student // here the entity is reloaded from the database
         persistentStudent.firstName = 'Joe'
     }
 ----
+
+== Optimistic locking
+JUDO provides optimistic locking when storing entities in the database, ie. a version field is updated upon every write to the entity.
+When there is an entity to be saved, first the version is checked. If the entity's version field differs from what is in the request, the save is declined and must be repeated with data refreshed from the database.
