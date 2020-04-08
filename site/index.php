@@ -385,30 +385,19 @@ if (isset($_SESSION['user'])) {
 	</div>
 
 
-	<div class="section">
-		<div class="wrapper">
-			<div class="section">
-				<div class="wrapper video download">
+	<div class="section foreword">
+		<div class="wrapper prologue">
+			<div class="col lg-4 sm-2 lg-vertical-align home">
+				<div class="sm-align-centre">
 					<h1 class="heading-2">Download documentation for Judo Designer latest beta<br></h1>
-					<div class="row margin-top">
-						<div class="col lg-5 video">
-							<div class="div-block-73">
-								<div style="padding-top:56.17021276595745%" class="video w-video w-embed"><iframe class="embedly-embed" src="//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FEc-lBuqvjII%3Ffeature%3Doembed&amp;display_name=YouTube&amp;url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEc-lBuqvjII&amp;image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FEc-lBuqvjII%2Fhqdefault.jpg&amp;key=96f1f04c5f4143bcb0f2e68c87d65feb&amp;type=text%2Fhtml&amp;schema=youtube" scrolling="no" title="YouTube embed" frameborder="0" allow="autoplay; fullscreen" allowfullscreen="true"></iframe></div>
-							</div>
-							<a href="https://www.youtube.com/playlist?list=PLVWX4K-3x7MinDnrm4wfHtNJ_ApFYt2cg" class="button feature tutorial w-button">Watch more tutorials</a>
-						</div>
-						<div class="col lg-1"></div>
-						<div class="col lg-5">
-							<div class="row pdf">
-								<div class="col" style="align-items: center; width: 100%"> 
-									<img class="column-image" width="248px" src="documentation.svg" title="Go to documentation" alt="Go to documentation">
-									<div style="" class="button-holder-1">
-										<a class="button w-button feature" style="" href="https://download.judo.codes/?page=documentation">Go to documentation</a>
-									</div> 
-								</div>
+						<div class="row pdf">
+							<div class="col" style="align-items: center; width: 100%"> 
+								<img class="column-image" width="248px" src="documentation.svg" title="Go to documentation" alt="Go to documentation">
+								<div style="" class="button-holder-1">
+									<a class="button w-button feature" style="" href="https://download.judo.codes/?page=documentation">Go to documentation</a>
+								</div> 
 							</div>
 						</div>
-					</div>
 				</div>
 			</div>
 		</div>
