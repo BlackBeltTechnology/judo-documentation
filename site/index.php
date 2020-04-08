@@ -142,7 +142,66 @@ if (isset($_SESSION['user'])) {
 		pre {
 			font-size: 0.8em;
 		}
+		
+		.dropbtn {
+			color: white;
+			padding: 16px;
+			font-size: 16px;
+			border: none;
+		}
+
+		.dropdown {
+			position: relative;
+			display: inline-block;
+		}
+
+		.dropdown-content {
+			text-align: center;
+			display: none;
+			position: absolute;
+			background-color: #f1f1f1;
+			min-width: 200px;
+			box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+			z-index: 1;
+		}
+
+		.dropdown-content div {
+			color: black;
+			padding: 12px 16px;
+			text-decoration: none;
+			display: block;
+		}
+
+		.dropdown-content a:hover {background-color: #ddd;}
+
+/*		.dropdown:hover .dropdown-content {display: block;} */
+
+		.show {display:block;}
     </style>
+    
+    <script type="text/javascript">
+
+    	/* When the user clicks on the button,
+		toggle between hiding and showing the dropdown content */
+		function myUserClick() {
+  			document.getElementById("myUser").classList.toggle("show");
+		}
+
+		// Close the dropdown menu if the user clicks outside of it
+		window.onclick = function(event) {
+			if (!event.target.matches('.dropbtn')) {
+				var dropdowns = document.getElementsByClassName("dropdown-content");
+				var i;
+				for (i = 0; i < dropdowns.length; i++) {
+					var openDropdown = dropdowns[i];
+					if (openDropdown.classList.contains('show')) {
+						openDropdown.classList.remove('show');
+					}
+				}
+			}
+		}
+	</script>
+
 	<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
 </head>
 <?php
@@ -168,9 +227,14 @@ if (isset($_SESSION['user'])) {
 				<a href="https://issues.judo.technology/projects/judo?jump=welcome" class="nav-link-2 w-nav-link" style="max-width: 1230px;">Issues</a> 
 				<a href="https://judo.codes/" aria-current="page" class="nav-link-2 w-nav-link w" style="max-width: 1230px;">Back to Main Site</a>
 			</nav>
-			<div class="w-nav-menu"><?php printf('Welcome <b>%s!</b>', $user->getName()); ?></div>
-
-			<div class="nav-cta-button-container"><a href="/logout" class="nav-link-2 border w-nav-link" style="max-width: 1230px;">Logout</a></div>
+			
+			<div class="dropdown">
+  				<button onclick="myUserClick()" class="dropbtn" style="width: 32px; height: 32px;background-image: url('user.svg'); background-size: cover;"></button>
+				<div id="myUser" class="dropdown-content" style="right: 0">
+					<div><?php printf('Welcome <b>%s!</b>', $user->getName()); ?></div>
+					<div class="nav-cta-button-container"><a href="/logout" class="nav-link-2 border w-nav-link" style="max-width: 1230px;">Logout</a></div>
+				</div>
+			</div>
 
 			<div class="menu-button-2 w-nav-button">
 				<div class="burger-icon w-icon-nav-menu">
