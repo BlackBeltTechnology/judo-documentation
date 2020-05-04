@@ -75,14 +75,15 @@ if (isset($_SESSION['user'])) {
 <html data-wf-domain="www.judo.codes" data-wf-page="5e68ca72e3a01a736b79102a" data-wf-site="5bf57043705ca1791ce2ac4c" class="w-mod-js w-mod-ix wf-sourcesanspro-n4-active wf-sourcesanspro-n2-active wf-sourcesanspro-n9-active wf-sourcesanspro-n3-active wf-sourcesanspro-i2-active wf-sourcesanspro-i3-active wf-active" data-whatinput="mouse" data-whatintent="mouse">
 <head>
 	<meta charset="utf-8"> 
-	<title>Download - Judo Java Low-code Platform</title>
-	<meta content="Judo is a new generation low-code platform for desktop, cloud, and mobile Java projects. It is optimized for creating and operating enterprise automation applications agilely." name="description"> 
-	<meta content="Homepage - Judo Java Low-code Platform" property="og:title"> 
-	<meta content="Judo is a new generation low-code platform for desktop, cloud, and mobile Java projects. It is optimized for creating and operating enterprise automation applications agilely." property="og:description"> 
+	<title>Download - JUDO Java Low-code Platform</title>
+	<meta content="JUDO is a new generation low-code platform for desktop, cloud, and mobile Java projects. It is optimized for creating and operating enterprise automation applications agilely." name="description"> 
+	<meta content="Homepage - JUDO Java Low-code Platform" property="og:title"> 
+	<meta content="JUDO is a new generation low-code platform for desktop, cloud, and mobile Java projects. It is optimized for creating and operating enterprise automation applications agilely." property="og:description"> 
 	<meta content="summary" name="twitter:card"> 
 	<meta content="width=device-width, initial-scale=1" name="viewport"> 
 <!--	<link href="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/css/judo-blackbelt.762b8adf1.min.css" rel="stylesheet" type="text/css"> -->
-	<link href="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/css/judo-blackbelt.762b8adf1.min.css" rel="stylesheet" type="text/css">
+<!--	<link href="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/css/judo-blackbelt.762b8adf1.min.css" rel="stylesheet" type="text/css"> -->
+	<link href="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/css/judo-blackbelt.09df83c94.min.css" rel="stylesheet" type="text/css">
 	<!-- <link href="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/css/judo-blackbelt.995ce4d03.min.css" rel="stylesheet" type="text/css"> -->
 <!--	<script type="text/javascript" async="" src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js">
 	</script> -->
@@ -144,6 +145,7 @@ if (isset($_SESSION['user'])) {
 		}
 		
 		.dropbtn {
+			background: transparent;
 			color: white;
 			padding: 16px;
 			font-size: 16px;
@@ -153,6 +155,7 @@ if (isset($_SESSION['user'])) {
 		.dropdown {
 			position: relative;
 			display: inline-block;
+			background: transparent;
 		}
 
 		.dropdown-content {
@@ -160,6 +163,7 @@ if (isset($_SESSION['user'])) {
 			display: none;
 			position: absolute;
 			background-color: #f1f1f1;
+			border-radius: 10px;
 			min-width: 200px;
 			box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
 			z-index: 1;
@@ -224,12 +228,13 @@ if (isset($_SESSION['user'])) {
 			<nav role="navigation" class="nav-menu-2 w-nav-menu">
 				<a href="/?page=download" <?php if ($currentPage == "download") { echo "aria-current=\"page\""; } ?> class="nav-link-2 w-nav-link" style="max-width: 1230px;">Download</a>
 				<a href="/?page=documentation" <?php if ($currentPage == "documentation") { echo "aria-current=\"page\""; } ?>class="nav-link-2 w-nav-link" style="max-width: 1230px;">Documentation</a>
-				<a href="https://issues.judo.technology/projects/judo?jump=welcome" class="nav-link-2 w-nav-link" style="max-width: 1230px;">Issues</a> 
+				<a href="https://issues.judo.technology/projects/judo?jump=welcome" class="nav-link-2 w-nav-link" style="max-width: 1230px;" target="_blank">Issues</a> 
+				<a href="https://riot.judo.technology/index.html#/login" class="nav-link-2 w-nav-link" style="max-width: 1230px;" target="_blank">Chat</a> 
 				<a href="https://judo.codes/" aria-current="page" class="nav-link-2 w-nav-link w" style="max-width: 1230px;">Back to Main Site</a>
 			</nav>
 			
 			<div class="dropdown">
-  				<button onclick="myUserClick()" class="dropbtn" style="width: 32px; height: 32px;background-image: url('user.svg'); background-size: cover;"></button>
+  				<button onclick="myUserClick()" class="dropbtn" style="width: 32px; height: 32px;background-image: url('account.svg'); background-size: cover;"></button>
 				<div id="myUser" class="dropdown-content" style="right: 0">
 					<div><?php printf('Welcome <b>%s!</b>', $user->getName()); ?></div>
 					<div class="nav-cta-button-container"><a href="/logout" class="nav-link-2 border w-nav-link" style="max-width: 1230px;">Logout</a></div>
@@ -256,7 +261,7 @@ if (isset($_SESSION['user'])) {
 							<strong class="bold-text">This is our download area</strong><br>
 						</h1>
 						<p class="short-paragraph">
-							You can download Judo product to your platform. Windows, MacOS and Linux are supported.
+							You can download JUDO product to your platform. Windows, MacOS and Linux are supported.
 						</p>
 					</div>
 				</div>
@@ -266,13 +271,13 @@ if (isset($_SESSION['user'])) {
 	<div class="section foreword">
 		<div class="wrapper prologue download">
 			<h1 class="heading-2 download">
-				Download Judo Designer latest beta
+				Download JUDO Designer latest beta
 			</h1>
 			<div class="row">
 				<div class="col lg-4">
 					<div data-w-id="3fcc87c3-b444-e5df-b5e3-2bd98c30e988" style="opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;" class="margin-bottom">
-						<img src="windows.svg" width="128" alt="" class="column-image">
-						<h4 class="heading-21">
+						<img src="windows.svg" width="128" alt="" class="column-image" style="align-self: center">
+						<h4 class="heading-21" style="align-self: center">
 							Windows
 						</h4>
 					</div>
@@ -285,8 +290,8 @@ if (isset($_SESSION['user'])) {
 				</div>
 				<div class="col lg-4">
 					<div data-w-id="3fcc87c3-b444-e5df-b5e3-2bd98c30e98f" style="opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;" class="margin-bottom">
-						<img src="apple-logo.svg" width="128" alt="" class="column-image">
-						<h4 class="heading-21">
+						<img src="apple-logo.svg" width="128" alt="" class="column-image" style="align-self: center">
+						<h4 class="heading-21" style="align-self: center">
 							Mac
 						</h4>
 					</div>
@@ -299,8 +304,8 @@ if (isset($_SESSION['user'])) {
 				</div>
 				<div class="col lg-4">
 					<div data-w-id="3fcc87c3-b444-e5df-b5e3-2bd98c30e996" style="opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;" class="margin-bottom">
-						<img src="linux.svg" width="128" alt="" class="column-image">
-						<h4 class="heading-21">
+						<img src="linux.svg" width="128" alt="" class="column-image" style="align-self: center">
+						<h4 class="heading-21" style="align-self: center">
 							Linux
 						</h4>
 					</div>
@@ -393,7 +398,7 @@ if (isset($_SESSION['user'])) {
 											</ol>
 											<img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5e68aed77c7882b6ca13e35e_mac-troubleshoot.png" alt="">
 											<ol class="w-list-unstyled">
-												<li class="list-item unordered">To repair it, open Terminal and execute the following commands:<br><br><pre>xattr -d com.apple.quarantine /Applications/JudoDesigner.app</pre></li>
+												<li class="list-item unordered">To repair it, open Terminal and execute the following commands:<br><br><pre>xattr -d com.apple.quarantine /Applications/JUDODesigner.app</pre></li>
 											</ol>
 										</div>
 									</div>
@@ -453,7 +458,7 @@ if (isset($_SESSION['user'])) {
 		<div class="wrapper prologue">
 			<div class="col lg-4 sm-2 lg-vertical-align home">
 				<div class="sm-align-centre">
-					<h1 class="heading-2">Download documentation for Judo Designer latest beta<br></h1>
+					<h1 class="heading-2">Download documentation for JUDO Designer latest beta<br></h1>
 						<div class="row pdf">
 							<div class="col" style="align-items: center; width: 100%"> 
 								<img class="column-image" width="248px" src="documentation.svg" title="Go to documentation" alt="Go to documentation">
@@ -518,7 +523,7 @@ if (isset($_SESSION['user'])) {
 				<div class="col lg-4 sm-2 lg-vertical-align home">
 					<div class="sm-align-centre">
 						<h2 class="heading-2">
-							Judo Introduction
+							JUDO Introduction
 						</h2>
 						<p class="margin-bottom">
 							This document will help you to understand JUDO&#8217;s motivation. 
@@ -666,25 +671,49 @@ if (isset($_SESSION['user'])) {
 					</div>
 					<div class="wrapper prologue">
 						<div class="row">
-							<div class="col" style="align-items: center; width: 50%"> 
-								<img class="column-image" src="pdf.svg" style="width:80px; height:80px;" title="Download PDF" alt="Download PDF">
+							<div class="col" style="align-items: center; width: 100%"> 
+								<img class="column-image" src="issuetracker.svg" style="width:80px; height:80px;" title="Go to issue tracker" alt="Go to issue tracker">
 								<div style="" class="button-holder-1">
-									<a class="button w-button feature" style="" href="https://download.judo.codes/documentation/1.0-beta1/issues/knownissues.pdf">Download PDF</a>
+									<a class="button w-button feature" style="" href="https://issues.judo.technology/projects/judo" target="_blank">Go to issue tracker</a>
 								</div> 
 							</div>
-							<div class="col" style="align-items: center; width: 50%"> 
-								<img class="column-image" src="html.svg" style="width:80px; height:80px;" title="Browse HTML" alt="Browse HTML">
-								<div style="" class="button-holder-1">
-									<a class="button w-button feature" style="" href="https://download.judo.codes/documentation/1.0-beta1/issues/knownissues.html">Browse HTML</a> 
-								</div>
-							</div> 
 						</div>
 					</div>
-
 				</div>
 			</div>
 		</div>
 	</div>
+	<div class="section">
+		<div class="wrapper">
+			<div class="row sm-reverse">
+				<div class="col lg-4 sm-2 lg-vertical-align home">
+					<div class="sm-align-centre">
+						<h2 class="heading-2">
+							Chat
+						</h2>
+						<p class="margin-bottom">
+							With our online support, you can chat with us, send and receive screenshots, and effectively fix problems.  
+						</p>
+					</div>
+					<div class="wrapper prologue">
+						<div class="row">
+							<div class="col" style="align-items: center; width: 100%"> 
+								<img class="column-image" src="riot.svg" style="width:80px; height:80px;" title="Chat" alt="Chat">
+								<div style="" class="button-holder-1">
+									<a class="button w-button feature" style="" href="https://riot.judo.technology/index.html#/login" target="_blank">Let's talk</a> 
+								</div>
+							</div> 
+						</div>
+					</div>
+				</div>
+				<div class="col lg-6 home">
+					<img src="group.svg" width="625" data-w-id="70ae44ad-5e7a-77cd-2685-4727cb83cf31" style="opacity: 0;" alt="" class="side-image">
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- Slack invite -->
 	<div class="section foreword">
 		<div class="wrapper prologue">
 			<div class="col lg-4 sm-2 lg-vertical-align home">
@@ -697,43 +726,52 @@ if (isset($_SESSION['user'])) {
 		</div>
 	</div>
 <?php endif; ?>
+
 	<div class="footer-blacked">
-		<div class="wrapper">
-			<div class="row">
-				<div class="col lg-3 md-4">
-					<a href="#" data-ix="logo" class="footer-logo w-nav-brand"><img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5c4e0afd7c1ca4dc7705db92_judo-white-logo.svg" width="100" alt="" class="footer-logo-2"></a> 
+	   <div class="wrapper">
+		  <div class="row">
+			 <div class="col lg-3 md-4"><a href="#" data-ix="logo" class="footer-logo w-nav-brand"><img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5c4e0afd7c1ca4dc7705db92_judo-white-logo.svg" width="100" alt="" class="footer-logo-2"></a></div>
+			 <div class="col lg-2 md-2 xs-1">
+				<div class="footer-links-container">
+				   <h5 class="footer-heading">Content</h5>
+				   <a href="https://www.judo.codes/features" class="footer-link">Features</a><a href="https://www.judo.codes/about" class="footer-link">About</a><a href="https://www.blackbelt.hu/" target="_blank" class="footer-link">Corporate site</a>
 				</div>
-				<div class="col lg-2 md-2 xs-1">
-					<div class="footer-links-container">
-						<h5 class="footer-heading">
-							Content
-						</h5>
-						<a href="https://judo.codes/features" class="footer-link">Features</a> <a href="https://judo.codes/community" class="footer-link">Community</a> <a href="https://judo.codes/about" class="footer-link">About</a> <a href="https://www.blackbelt.hu/" target="_blank" class="footer-link">Corporate site</a> 
-					</div>
+			 </div>
+			 <div class="col lg-3 md-2 xs-1">
+				<div class="footer-links-container">
+				   <h5 class="footer-heading">Contact</h5>
+				   <p class="footer-link">+36 1 611 0462</p>
+				   <a href="mailto:info@judo.technology" class="w-inline-block">
+					  <p class="footer-link">info@judo.technology</p>
+				   </a>
+				   <p class="footer-link">Canada Square<br>4 Kiralyfurdo street<br>H-1027 Budapest</p>
 				</div>
-				<div class="col lg-3 md-2 xs-1">
-					<div class="footer-links-container">
-						<h5 class="footer-heading">
-							Contact
-						</h5>
-						<p class="footer-link">
-							+36 1 611 0462
-						</p>
-						<a href="mailto:info@blackbelt.hu" class="w-inline-block"> 
-						<p class="footer-link">
-							info@blackbelt.hu
-						</p>
-						</a> 
-						<p class="footer-link">
-							Canada Square <br>4 Kiralyfurdo street <br>H-1027 Budapest
-						</p>
-						<div class="negative-margin">
-							<a target="_blank" href="https://www.instagram.com/blackbelttechnology/" class="footer-link w-inline-block"><img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5bfe9fea1791710c7b93aee4_icon-insta-w.svg" alt="" class="social-media-icon"></a> <a target="_blank" href="https://www.facebook.com/BlackBeltTechnology/" class="footer-link w-inline-block"><img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5bfe9ff91c79459e4cbe8404_icon-facebook-w.svg" alt="" class="social-media-icon"></a> <a target="_blank" href="https://twitter.com/blackbelttech" class="footer-link w-inline-block"><img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5bfea00c9464455c333370ec_icon-twitter-w.svg" alt="" class="social-media-icon"></a> <a target="_blank" href="https://www.linkedin.com/company/blackbelt-technology-kft/" class="footer-link w-inline-block"><img src="https://assets.website-files.com/5bf57043705ca1791ce2ac4c/5bfea043ecaab41eacc7d19e_icon-linkedin-w.svg" alt="" class="social-media-icon linkedin"></a> 
-						</div>
-					</div>
+			 </div>
+			 <div class="col lg-4 md-2 sm-2">
+				<h5 class="footer-heading">Newsletter</h5>
+				<div class="form w-form">
+				   <form id="email-form" name="email-form" data-name="Email Form" class="form-with-button horizontal"><input type="text" class="form-field no-bottom-margins inv w-input" maxlength="256" name="email-2" data-name="Email 2" placeholder="Email" id="email-2" required=""><input type="submit" value="Subscribe" data-wait="Please wait..." class="button form-button inv w-button"></form>
+				   <div class="w-form-done">
+					  <div>Thank you! Your submission has been received!</div>
+				   </div>
+				   <div class="w-form-fail">
+					  <div>Oops! Something went wrong while submitting the form.</div>
+				   </div>
 				</div>
-			</div>
-		</div>
+			 </div>
+		  </div>
+	   </div>
+	   <div class="container-20 w-container">
+		  <div class="w-layout-grid grid-6">
+			 <div id="w-node-09a4f294bf44-c4aed9c6" class="text-block-14"><em class="italic-text">2020 BlackBelt Holding Zrt.</em></div>
+			 <a href="https://www.judo.codes/impresszum" class="link-block-2 w-inline-block">
+				<div class="footer-2-link"> Impressum</div>
+			 </a>
+			 <a id="w-node-09a4f294bf4a-c4aed9c6" href="https://www.judo.codes/privacy-policy" class="w-inline-block">
+				<div class="footer-2-link"> Privacy Policy</div>
+			 </a>
+		  </div>
+	   </div>
 	</div>
 </div>
 <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.4.1.min.220afd743d.js" type="text/javascript" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
