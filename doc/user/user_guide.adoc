@@ -1962,6 +1962,25 @@ unset <reference list>
 
 ====
 
+=== Expression functions in JCL
+
+JCL supports a subset of the built-in functions provided by the expression language. For detailed description, see <<List of Data Types>>
+
+==== Functions of collection references
+
+* any()
+* sort()
+* head()
+
+==== Functions of string attributes
+
+* upperCase()
+* lowerCase()
+* length()
+
+==== Functions of numeric attributes
+
+* round()
 
 List of Data Types
 ------------------
