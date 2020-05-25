@@ -1903,6 +1903,12 @@ person.name = "John Doe"
 person.children = children
 ----
 
+Instance members, which are not mandatory can be unset with the syntax:
+
+----
+unset <reference>.<member>
+----
+
 Reference set manipulations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1944,6 +1950,14 @@ A reference set can also be added to a reference set:
 
 ----
 person.cars += newCars
+----
+
+===== Unset references
+
+References, which are not mandatory can be removed from the referring object using the `unset` keyword, with the syntax
+
+----
+unset <reference list>
 ----
 
 ====
