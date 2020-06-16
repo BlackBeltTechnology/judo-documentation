@@ -481,6 +481,8 @@ for (student in entities::Student) {
 }
 ----
 
+If you want to navigate from an immutable objects through an assocation (which is not aggregation or composition), you must create a mutable object from it using the `mutable` keyword (as described in the section <<mutable>>).
+
 ==== Adding immutable objects to collections
 An immutable object can act as a reference to the underlying entity, so the following is valid.
 
@@ -493,6 +495,12 @@ e.fs += f
 
 In this case the persistent `e` entity's `fs` collection will contain the persisted entity that was used to create the immutable `f` object.
 
+==== Immutable objects and delete
+Persistent data can be removed from the database using the `delete` keyword.
+As immutable objects (and their relations) are detached from persistent data, i.e. they are only copies of the persistent data, `delete` is not applicable for immutable objects and their relations.
+To delete a persistent object via an immutable copy, first get a mutable object from the copy.
+
+[#mutable]
 === Get a mutable object from an immutable one
 You can have the script reload the entity represented by the immutable object  using the `mutable` keyword, this way getting an instance that you also can modify:
 
@@ -504,7 +512,10 @@ for (student in (immutable entities::Student)) {
         var entities::Student persistentStudent = mutable student // here the entity is reloaded from the database
         persistentStudent.firstName = 'Joe'
     }
+}
 ----
+
+Note that the `mutable` keyword loads the data from the database, and it only uses the identifier of the immutable object. The immutable object's attributes, relations etc. will be not written to the mutable object.
 
 == Optimistic locking
 JUDO provides optimistic locking when storing entities in the database, ie. a version field is updated upon every write to the entity.
