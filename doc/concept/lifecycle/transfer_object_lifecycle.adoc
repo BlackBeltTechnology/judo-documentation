@@ -384,6 +384,7 @@ Transaction isolation level depends on the underlying database setting, however 
 
 During the execution of a script (and the scripts invoked from it), when a script deletes or updates an entity, all references to that entity during the execution of the script (in transfer objects, local variables, lists etc.) will reflect those changes. However, scripts running in parallel will not affect each other this way.
 
+[#immutable]
 == Immutable copies in scripts
 In the previous sections we've shown that due to the shared identity of transfer objects and entities, any change on bound attributes and relations will be visible in all transfer objects mapped to the same entity. This can have a negative effect on performance as the value of these attributes and relations might need to be reloaded from the database. Also in some cases we might have requirements that would be hard to implement with such reloads.
 

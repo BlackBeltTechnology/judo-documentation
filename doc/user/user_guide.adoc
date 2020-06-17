@@ -2,7 +2,7 @@
 :REMOVE: line-through
 :ADD: lime-background
 
-:experimental:
+:sexperimental:
 
 :sectnums:
 :sectnumlevels: 5
@@ -23,8 +23,8 @@ Abstract element;; Abstract elements are not allowed to be instantiated directly
 --
 ////
 
-JUDO User Guide
-===============
+
+= JUDO User Guide
 
 Preface
 -------
@@ -1493,7 +1493,7 @@ Any instances of a Data Type with the same value are considered to be equal inst
 
 *Reference expressions* represent an instance or collection of instances. Reference expressions are created via
 
-* immutable collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* Collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
 * navigations, detailed in the following section.
 
 [#nav]
@@ -1603,7 +1603,6 @@ Rendezéskor a NULL +végtelen???
 a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
 ////
 
-
 JCL
 ~~~
 
@@ -1620,6 +1619,13 @@ Statements are optionally terminated by a semicolon.
 ====
 When JCL is used to define instance based operations within the JUDO Designer, a special predefined variable `this` holds a reference to the current instance. Please review <<operation-modifier,modifiers of operation properties of the domain model>>.
 ====
+
+==== Working with input and output parameters
+Operations in JCL might be defined with input and/or output parameters. 
+
+The output parameter can not be used explitly, it will get its value via the `return` statement.
+
+The input parameter can be used as a variable. However this object or collection of objects will be immutable, its content cannot be changed, neither its attributes or relations. To change the object or objects you must make it mutable. Detailed description of immutable and mutable objects can be found in the <<../concept/lifecycle/transfer_object_lifecycle#immutable,Transfer Object Lifecycle>> document. 
 
 Blocks
 ^^^^^^
