@@ -2,7 +2,7 @@
 :REMOVE: line-through
 :ADD: lime-background
 
-:sexperimental:
+:experimental:
 
 :sectnums:
 :sectnumlevels: 5
