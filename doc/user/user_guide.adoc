@@ -2232,3 +2232,154 @@ The supported operations of timestamp are the following:
 * `max(<variable name> | <selector>)`
 * `avg(<variable name> | <selector>)`
 * `sum(<variable name> | <selector>)`
+
+== Developing custom operation implementations
+
+To make it simpler to implement operations in Java, we provide some templates that can easily be used with common developer tools.
+
+https://maven.apache.org[Apache Maven] is needed to use these templates.
+
+=== Create and build a maven project from the model
+When creating a new Judo project in Judo Designer, make sure you enable "Generate pom.xml". This way the model will be installed as a standard Maven project, using the given `groupId`, the model name as `artifactId` and `1.0.0-SNAPSHOT` as `version`.
+
+Alongside the model files a `pom.xml` is created. Open a command line in the folder you created your project and run the
+
+----
+mvn clean install
+----
+
+command to generate the artifacts that will be used by the custom implementations.
+
+=== Generate the custom implementation Java project
+The custom implementations will be placed in a separate maven project. As most custom implementations will need configuration parameters, settings, third-party dependencies etc., the generated project itself is a runnable application.
+
+To create this application project, run the following maven command:
+
+----
+mvn archetype:generate -DarchetypeGroupId=hu.blackbelt.judo -DarchetypeArtifactId=judo-sdk-archetype -DarchetypeVersion=1.0.0 -DmodelGroupId=com.example -DmodelArtifactId=Judo_Default_Project -DmodelVersion=1.0.0-SNAPSHOT -DgroupId=com.example.app -DartifactId=my-judo-app  -Dversion=1.0.0-SNAPSHOT
+----
+
+The following system properties are set for this command:
+
+|===
+| `modelGroupId` | Group ID of the model
+| `modelArtifactId` | Artifact ID of the model
+| `modelVersion` | Version of the model
+| `groupId` | Group ID of the generated application
+| `artifactId` | Artifact ID of the generated application
+| `version` | Version of the generated application
+|===
+
+When runnning this command a new folder is created with the `artifactId` as its name, which contains a Maven project with several modules.
+
+=== Implement the operations
+Import the `app` module as Maven project in your preferred IDE. There you can create a class implementing the operation. Assuming you have a static operation on a transfer object called `TransferObjectType`, with no input or output, called `action()`, you could create the implementation below:
+
+[source, java]
+----
+
+package com.example.app;
+
+@org.ops4j.pax.cdi.api.Component
+@org.ops4j.pax.cdi.api.Service
+public class MyAction implements sdk.judo_default_project.transferobjecttypeoperation.Action {
+
+    @Override
+    public void run() {
+        System.out.println("Hello from custom action");
+    }
+}
+
+----
+
+Based on the type of operation you're implementing (modifiers, input/output etc.), a different interface is to be implemented. See details in the sections below.
+
+=== Build and run the application
+In the project's root directory you can now run the 
+
+----
+mvn clean install
+----
+
+command to build the application. When the build has succeeded, you can start the application using the `run-offline.sh` on Linux or `Run-Offline.ps1` script on Windows. This will start the Karaf applicaiton server.
+
+If you make changes to the operation implementation, or add more implementations, you just need to run `mvn install` inside the `app` project, without restarting the application server - Karaf will automatically reload the code.
+
+=== Implementing operations
+For every operation you can create a Java class where you implement the operation. This Java class must implement an interface based on where and what kind of operation is implemented.
+
+For instance operations, the interface to be implemented will be sdk.<modelName>.<package>.entitytypename>operation.custom.<OperationName>, for example if you have a model called `demo`, an instance operation called `instanceAction()` in an entity type called `Product` in the `entities` package, the interface to implement will be:
+`sdk.demo.entities.productoperation.custom.InstanceAction`.
+
+For static operations, the interface to be implemented will be
+sdk.<modelName>.<package>.<transferobjecttypename>operation.<OperationName>. For example if you have a static operation `staticAction` in ProductInfo, you might have the following interface to implement:
+`sdk.demo.services.productinfooperation.StaticAction`. 
+
+IMPORTANT: In the previous example you would have two InstanceAction interfaces generated, one for an entity, an other for the default transfer object. You must implement the one generated for the entity, in the *custom package. The other will be used if you want to call this operation from an other custom implementation.
+
+==== Calling other operations
+You can call other operations from custom Java code, regardless whether they are implemented in Java or in JCL - you always call the other operation via a generated interface, and the implementation will be set via dependency injection.
+For example if you have an instance operation in Product and want to implement StaticAction using this, you'll have something like the following
+
+[source, java]
+----
+package com.example.application;
+
+import org.ops4j.pax.cdi.api.Component;
+import org.ops4j.pax.cdi.api.Dynamic;
+import org.ops4j.pax.cdi.api.Greedy;
+import org.ops4j.pax.cdi.api.Service;
+
+import javax.inject.Inject;
+
+@Component
+@Service
+public class MyAction implements sdk.demo.productinfooperation.Action {
+
+    @Inject
+    @Service @Dynamic @Greedy
+    private sdk.demo._default_transferobjecttypes.productoperation.InstanceAction instanceAction;
+
+    @Override
+    public void run() {
+        instanceAction(/* entity instance goes here */);
+    }
+}
+
+----
+
+Note that the injected `instanceAction` is not a custom implementation, nor it is the interface which can be implemented with custom code. This is because instance actions are implemented for entities, but called for transfer objects.
+
+==== Accessing and manipulating data from custom implementations
+Besides actions, you can call CRUD operations as well from custom Java code. For every mapped transfer object there will be several interfaces generated in the SDK. Those can be injected using the same annotations as above. For example if you have an action where you would like to create a Product, you could write the following:
+
+[source, java]
+----
+package com.example.application;
+
+import org.ops4j.pax.cdi.api.Component;
+import org.ops4j.pax.cdi.api.Dynamic;
+import org.ops4j.pax.cdi.api.Greedy;
+import org.ops4j.pax.cdi.api.Service;
+
+import javax.inject.Inject;
+
+import sdk.demo.default_transferobjecttypes.Product;
+import sdk.demo._default_transferobjecttypes.productdao.ProductCreate;
+
+@Component
+@Service
+public class MyAction implements sdk.demo.productinfooperation.Action {
+
+    @Inject
+    @Service @Dynamic @Greedy
+    private ProductCreate productCreate;
+
+    @Override
+    public void run() {
+        productCreate.apply(Product.builder().withName("P123").build());
+    }
+}
+
+----
+
