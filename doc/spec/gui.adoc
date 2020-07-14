@@ -209,6 +209,30 @@ Confirmation dialogs are not represented here.
 @startuml
 hide empty description
 
+state CourseTableView
+state CourseViewForm
+state CourseEditForm
+state CourseEmptyForm
+
+[*] -down-> CourseTableView
+CourseTableView -right-> CourseViewForm : View
+CourseViewForm -left-> CourseTableView : Delete/Back
+CourseViewForm -right-> CourseEditForm : Edit
+CourseEditForm -left-> CourseViewForm : Cancel/Ok
+CourseTableView -down-> CourseEmptyForm : New
+CourseEmptyForm -up-> CourseTableView : Cancel
+CourseEmptyForm -> CourseViewForm : Ok
+
+@enduml
+----
+
+
+.Editing pageflow
+[plantuml]
+----
+@startuml
+hide empty description
+
 state "Table View" as TableView
 state "View Form" as ViewForm
 state "Edit Form" as EditForm
@@ -225,6 +249,7 @@ EmptyForm -> ViewForm : Ok
 
 @enduml
 ----
+
 
 .Static operation pageflow
 [plantuml]
@@ -281,7 +306,7 @@ Single Relation
         {
             **Course name** | "Maths                  "
             **Room **       | "32B                    "
-            **Teacher**     | { ^John Doe^ | [<&brush>] | [<&minus>] | [<&x>] | [<&plus>] }
+            **Teacher**     | { ^John Doe^ | [<&minus>] | [<&x>] | [<&plus>] }
         }
     }
 }
@@ -416,3 +441,24 @@ Embedded Form View
 }
 @endsalt
 ----
+
+Transitions
+-----------
+
+. (static, no input, no output)
+. (static, no input, output)
+. static, input, no output
+. static, input, output (create)
+
+. (object, no input, no output (delete))
+. (object, no input, output (get))
+. object, input, no output 
+. object, input, output (update)
+
+
+
+Többféle view rendering
+
+Placeholder block-ok
+
+Lehessen felvenni edit mode képernyőket
