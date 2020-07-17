@@ -2308,11 +2308,11 @@ If you make changes to the operation implementation, or add more implementations
 === Implementing operations
 For every operation you can create a Java class where you implement the operation. This Java class must implement an interface based on where and what kind of operation is implemented.
 
-The interface to be implemented will be sdk.<modelName>.<package>.<entitytypename>operation.custom.<OperationName>, for example if you have a model called `demo`, an instance operation called `instanceAction()` in an entity type called `Product` in the `entities` package, the interface to implement will be:
-`sdk.demo.entities.productoperation.custom.InstanceAction`.
+The interface to be implemented will be a nested interface in sdk.<modelName>.<package>.<entitytypename>.<OperationName>, for example if you have a model called `demo`, an instance operation called `instanceAction()` in an entity type called `Product` in the `entities` package, the interface to implement will be:
+`sdk.demo.entities.Product.InstanceAction`.
 
 ==== Calling other operations
-You can call other operations from custom Java code, regardless whether they are implemented in Java or in JCL - you always call the other operation via a generated interface, and the implementation will be set via dependency injection. For all transfer object types an interface called <TransferObjectName>Operations is generated, which contains the operations as Java methods.
+You can call other operations from custom Java code, regardless whether they are implemented in Java or in JCL - you always call the other operation via a generated interface, and the implementation will be set via dependency injection. For all transfer object types an interface called <TransferObjectName>Operations is generated, which contains the operations as Java methods. This interface is accessible as a nested interface in the interface representing the transfer object.
 For example if you have an instance operation in Product and want to implement StaticAction, which calls that operation, you'll have something like the following
 
 [source, java]
@@ -2328,15 +2328,15 @@ import javax.inject.Inject;
 
 @Component
 @Service
-public class MyAction implements sdk.demo.productinfooperation.custom.StaticAction {
+public class MyAction implements operation.demo.ProductInfo.StaticAction {
 
     @Inject
     @Service @Dynamic @Greedy
-    private sdk.demo._default_transferobjecttypes.productoperation.ProductOperations productOperations;
+    private sdk.demo._default_transferobjecttypes.Product.ProductOperations productOperations;
 
     @Override
     public void run() {
-        productOperations.instanceAction(<instance goes here>;
+        productOperations.instanceAction(<instance goes here>);
     }
 }
 
@@ -2357,11 +2357,12 @@ import org.ops4j.pax.cdi.api.Service;
 import javax.inject.Inject;
 
 import sdk.demo._default_transferobjecttypes.Product;
-import sdk.demo._default_transferobjecttypes.productdao.ProductDao;
+import sdk.demo._default_transferobjecttypes.Product.ProductDao;
+import sdk.demo._default_transferobjecttypes.Product.ProductOperations;
 
 @Component
 @Service
-public class MyAction implements sdk.demo.productinfooperation.custom.Action {
+public class MyAction implements operation.demo.ProductInfo.Action {
 
     @Inject
     @Service @Dynamic @Greedy
