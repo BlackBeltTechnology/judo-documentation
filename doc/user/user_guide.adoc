@@ -1972,21 +1972,33 @@ unset <reference list>
 
 JCL supports a subset of the built-in functions provided by the expression language. For detailed description, see <<List of Data Types>>
 
+==== Functions of instances
+* isDefined(), isUndefined()
+* memberOf()
+
 ==== Functions of collection references
 
-* any()
-* sort()
-* head()
+* any(), head() - these don't take sorting parameters as for derived expressions, use sort() for sorting, e.g. `collection!sort()!head()`
+* sort() - sorting is possible only based on the attributes of the collection elements (e.g. navigation and other operations are not supported)
+* filter() - filtering is possible based on comparison of attribute selectors and constants. Besides common comparisons (<, >, ==, etc.) the matches is supported for strings.
+* count()
+* min(), max(), sum(), avg()
+* empty()
+* contains()
 
-==== Functions of string attributes
+==== Functions of string types
 
-* upperCase()
-* lowerCase()
+* upperCase(), lowerCase()
 * length()
+* trim()
+* first(), last(), substring()
+* replace()
+* matches()
 
-==== Functions of numeric attributes
+==== Functions of numeric types
 
 * round()
+
 
 List of Data Types
 ------------------
@@ -2016,12 +2028,13 @@ The supported operations of string are the following:
 |last      |String  |Returns the last n characters of the original string, or the original string if its size is less than n. |
 `'apple'!last(1)'` is `'e'`
 |position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
-`'apple'!position('p')` is `1`
+`'apple'!position('p')` is `2`
+|substring | String | Returns the substring starting from position in the given length. The position of the first character is 1. | `apple'!substring(2,3)` is `ppl`
 |lowerCase |String  |Returns the original string with all alphabetic characters in lowercase. |
 `'ApPlE'!lowerCase()` is `'apple'`
 |upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
 `'ApPlE'!upperCase()` is `'APPLE'`
-|matches   |Boolean |Returns `true` if the string matches a given pattern (SQL LIKE) expression pattern, `false` otherwise. |
+|matches   |Boolean |Returns `true` if the string matches a given pattern regular expression pattern, `false` otherwise. |
 `'apple'!matches('%pl%')` is `true`
 |replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
 `'apple'!replace('le', 'endix')` is `'appendix'`
@@ -2217,17 +2230,25 @@ The supported operations of timestamp are the following:
 * `kindof(type)`, evaluates to `true` if the given instance is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
 * `typeof(type)` evaluates to `true` if the given instance is of type
 * `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
+* `isDefined()` - evaluates to true if the object is not UNDEFINED
+* `isUndefined()` - evaluates to true if the object is UNDEFINED
+* `memberOf(<collection>)`
 
 === Collection functions
-* `head(n)`
-* `tail(n)`
-* `limit(count, offset)`
-* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
+* `head(<variable name> | <selector>)`
+* `tail(<variable name> | <selector>)`
+* `any(<variable name> | <selector>)`
+// JNG-1596 * `limit(count, offset)`
+// JNG-* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
 `self=>products!join(p | p.productName, ', ')`
 * `count()`
 * `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
 * `asCollection(type)`
+* `contains(<object>)`
 * `filter(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
+* `exists(<variable name> | <logical expression>)` e.g. `self.orderDetails!exists(od | od.price < 10)`
+* `forAll(<variable name> | <logical expression>)` e.g. `self.orderDetails!forAll(od | od.price < 10)`
+* `empty()`
 * `min(<variable name> | <selector>)`
 * `max(<variable name> | <selector>)`
 * `avg(<variable name> | <selector>)`
