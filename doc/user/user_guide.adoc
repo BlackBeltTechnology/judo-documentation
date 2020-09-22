@@ -2303,7 +2303,7 @@ package com.example.app;
 
 @org.ops4j.pax.cdi.api.Component
 @org.ops4j.pax.cdi.api.Service
-public class MyAction implements sdk.judo_default_project.transferobjecttypeoperation.custom.Action {
+public class MyAction implements operation.judo_default_project.TransferObjectType.Action {
 
     @Override
     public void run() {
