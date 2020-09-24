@@ -2364,6 +2364,9 @@ public class MyAction implements operation.demo.ProductInfo.StaticAction {
 ----
 
 ==== Accessing and manipulating data from custom implementations
+
+===== CRUD operations
+
 Besides actions, you can call CRUD operations as well from custom Java code. For every mapped transfer object there will be a DAO interface in the SDK. It can be injected using the same annotations as above. For example if you have an action where you would like to create a Product, you could write the following:
 
 [source, java]
@@ -2401,6 +2404,38 @@ public class MyAction implements operation.demo.ProductInfo.Action {
 }
 
 ----
+
+===== Static attributes and relations of unmapped transfer objects
+For unmapped transfer objects one can define derived attributes and relations that do not depend on an instance, but still contain expressions for querying persistent data. To access this data from the SDK you must create the unmapped transfer object instance via a dedicated interface, more specifically the builder object must be initialized. Then, you can continue building the object, even overriding the static values queried from the database. The initializer interface has the name <TransferObjectType>StaticInitializer (and is a static inner interface inside the TransferObjectType's interface). For example:
+
+[source, java]
+----
+....
+import MyUnmappedTransferObject.MyUnmappedTransferObjectStaticInitializer;
+import MyUnmappedTransferObject.MyUnmappedTransferObjectBuilder;
+....
+@Component
+@Service
+public class MyOperation implements Entity.Operation {
+
+    @Inject
+    @Service @Dynamic
+    @Greedy
+    private MyUnmappedTransferObjectStaticInitializer myUnmappedInitializer;
+
+    @Override
+    public MyUnmappedTransferObject get() {
+        MyUnmappedTransferObjectBuilder builder = myUnmappedInitializer.initBuilder();
+        builder
+            .withOtherAttribute("value")
+            .withStaticAttribute("override");
+        return builder.build();
+    }
+
+}
+
+----
+
 
 [appendix]
 
