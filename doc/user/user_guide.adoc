@@ -76,7 +76,7 @@ An operation is a sequence of instructions that performs a specific task. Any gi
 A class is represented by a rectangular box divided into compartments. A compartment is an area in the box to write information. The first compartment holds the name (e.g. Pencil), the second holds the attributes (e.g. color) and the types (e.g. text) of the attributes. We will get to know the other compartments later.
 
 .Example class
-[plantuml]
+[plantuml, Name, png]
 ----
 @startuml
 hide circle
@@ -1967,6 +1967,23 @@ unset <reference list>
 ----
 
 ====
+
+==== Spawn transfer objects
+In certain cases you need to return or assign a transfer object as a different transfer object type, but still referring to the same entity. This is possible by _spawning_, which is similar to type casts in other programming languages.
+
+As an example let's assume we have a Fruit entity type, Apple and Pear as its children. Look at the following code, the comments will explain how spawning works.:
+[source]
+----
+var entities::Apple apple = new entities::Apple()
+var entities::Pear pear = new entities::Pear();
+var entities::Fruit fruit1 = new entities::Apple();
+var entities::Fruit fruit2 = new entities::Pear();
+
+var entities::Fruit appleAsFruit = apple; // implicit spawning
+var entities::Apple appleFromFruit1 = fruit1 as entities::Apple // explicit spawning using the 'as' keyword
+var entities::Pear pearFromFruit2 = fruit2 // will result in compile-time error
+var entities::Pear pearFromFruit1 = fruit1 as entities::Pear // will result in runtime error, as fruit1 contains an apple
+----
 
 === Expression functions in JCL
 
