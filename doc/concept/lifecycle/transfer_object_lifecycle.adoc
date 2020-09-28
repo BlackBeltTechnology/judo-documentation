@@ -1,5 +1,4 @@
 :icons: font
-:source-highlighter: rouge
 
 = Judo objects lifecycle
 
@@ -517,6 +516,14 @@ for (student in (immutable entities::Student)) {
 ----
 
 Note that the `mutable` keyword loads the data from the database, and it only uses the identifier of the immutable object. The immutable object's attributes, relations etc. will be not written to the mutable object.
+
+[NOTE]
+====
+There are limitations in using immutable object:
+
+* Immutable objects cannot be returned from operations.
+* Operations cannot be called on immutable objects.
+====
 
 == Optimistic locking
 JUDO provides optimistic locking when storing entities in the database, ie. a version field is updated upon every write to the entity.
