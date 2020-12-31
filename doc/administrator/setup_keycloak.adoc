@@ -1,0 +1,55 @@
+= Setup keycloak
+
+JUDO using keylcloak for authentication by default. To develop it's mandatory to set it up.
+
+## Run keycloak in docker
+
+`docker run -p 8080:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=admin quay.io/keycloak/keycloak:12.0.1`
+
+## Run keycloak as OS process
+
+### Installing the Server
+You can install the server on Linux or Windows. The server download ZIP file contains the scripts and binaries to run the Keycloak server.
+
+.Procedure
+
+. Download *keycloak-12.0.1.[zip|tar.gz]* from  https://www.keycloak.org/downloads.html[Keycloak downloads].
+
+. Place the file in a directory you choose.
+
+. Unpack the ZIP file using the appropriate `unzip` utility, such as unzip, tar, or Expand-Archive.
+
++
+.Linux/Unix
+[source,bash,subs=+attributes]
+----
+$ unzip keycloak-{project_version}.zip
+----
++
+or
++
+[source,bash,subs=+attributes]
+----
+$ tar -xvzf keycloak-{project_version}.tar.gz
+----
+
++
+.Windows
+[source,bash,subs=+attributes]
+----
+> Expand-Archive -Path 'C:Downloads\keycloak-{project_version}.zip` -DestinationPath 'C:\Downloads'
+----
+
+
+IMPORTANT: To work the defined port (8080), admin user (admin) and password (admin) have to be set as environment variable (or configset entry).
+
+
+### Set keycloak server parameters:
+
+
+```
+export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080/auth
+export JUDO_PLATFORM_KEYCLOAK_SERVER_URL=http://localhost:8080
+export JUDO_PLATFORM_KEYCLOAK_USER=admin
+export JUDO_PLATFORM_KEYCLOAK_PASSWORD=admin
+```

@@ -1,0 +1,55 @@
+## Custom application runtime parameters
+
+For custom application its recommended to use own configset with own config parameters. It can be done with the creation of a `.cfg` file in `karaf/etc` or `karaf/deploy` directory.
+
+For configuration we are using: https://github.com/BlackBeltTechnology/osgi-configuration-mapper[OSGi configuration mapper]
+
+#### Example
+
+
+Create a new configset called custom. Pu a file with name `configset-custom.cfg` with content:
+```
+templatePath=/custom-config-templates
+envPrefix=CUSTOM_
+variableScopePreference=osgi,environment,system
+globalParamName=defaultValue
+...
+```
+
+templatePath means when a bundle (jar with extra MANIFEST.MF entries) deployed, the configuration mappers search for `.template` and `.xml` files.
+
+
+```
+package com.example 
+
+@OsgiServiceProvider
+@Properties({
+    @Property(name = "paramName1", value = "defaultValue"),
+    @Property(name = "paramName2", value = "false")
+})
+public class CustomServiceImpl implements CustomService {
+    @Inject
+    @OsgiService
+    org.osgi.service.cm.ConfigurationAdmin configAdmin;
+
+    String getParamValue() {
+        org.osgi.service.cm.Configuration config = configAdmin.getConfiguration(this.getClass().getName());
+        String value = (String) config.getProperties().get("paramName");
+    }
+    ...
+}
+```
+
+In the service bundle or any other bundle `com.example.CustomServiceImpl.template` this to `src/main/resources/custom-config-templates` directory and it will deployed:
+```
+paramName1=${globalParamName!"valueIfNotSet"}
+paramNane2=${nameIsNotUsedInConfigset!"hey"}
+```
+
+It is standard freemarker templates. The parameters can be used for service templating which
+is defined by the config-set. Every name can be used, not neccessary to define names in configset,
+so when an environment variable is defined as `CUSTOM_NAME_IS_NOT_USED_IN_CONFIGSET`, the parameter
+can be accessed in paramer as nameIsNotUsedInConfigset.
+
+
+

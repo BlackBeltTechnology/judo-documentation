@@ -271,6 +271,26 @@
 									<type>adoc</type>
 									<classifier>knownissues</classifier>
 								</artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/developer/custom_application_runtime_parameters.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>custom_application_runtime_parameters</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/administrator/setup_keycloak.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>setup_keycloak</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/administrator/setup_environment_variables.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>setup_environment_variables</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/administrator/judo_platform_parameters.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>judo_platform_parameters</classifier>
+                                </artifact>
 
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.pdf</file>
@@ -316,6 +336,26 @@
                                     <file>${project.basedir}/target/issues/knownissues.pdf</file>
                                     <type>pdf</type>
                                     <classifier>knownissues</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/developer/custom_application_runtime_parameters.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>custom_application_runtime_parameters</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/setup_keycloak.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>setup_keycloak</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/setup_environment_variables.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>setup_environment_variables</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/judo_platform_parameters.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>judo_platform_parameters</classifier>
                                 </artifact>
 
                                 <artifact>
@@ -363,7 +403,26 @@
                                     <type>html</type>
                                     <classifier>knownissues</classifier>
                                 </artifact>
-
+                                <artifact>
+                                    <file>${project.basedir}/target/developer/custom_application_runtime_parameters.html</file>
+                                    <type>html</type>
+                                    <classifier>custom_application_runtime_parameters</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/setup_keycloak.html</file>
+                                    <type>html</type>
+                                    <classifier>setup_keycloak</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/setup_environment_variables.html</file>
+                                    <type>html</type>
+                                    <classifier>setup_environment_variables</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/judo_platform_parameters.html</file>
+                                    <type>html</type>
+                                    <classifier>judo_platform_parameters</classifier>
+                                </artifact>
 
 							</artifacts>
 						</configuration>

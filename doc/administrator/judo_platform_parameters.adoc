@@ -1,0 +1,1077 @@
+JUDO Runtime parameters
+=======================
+
+Judo parameters can be set via 
+
+ 1. Environment variable with `JUDO_PLATFORM` prefix.
+ 2. Java system property (for example JAVA_EXTRA_OPTS env variable with `-D` parameter)
+ 3. As OSGi parameters. (ConfigAdmin service or .cfg files inside karaf)
+
+For configuration we are using: https://github.com/BlackBeltTechnology/osgi-configuration-mapper[OSGi configuration mapper]
+
+The default precedence (the last have the highest priority): osgi, system, environment
+
+# Configset
+
+Configset is a context which collect group of parameters,
+for example judo platform configset is used by judo services, the parameters can be used
+config templates which is defined in /judo-platform-templates.
+
+# The name susbstitution
+
+The parameter name is camel case by default. OSGi and System parameters using parameter name, so
+in a .cfg file a parameter value can be set with:
+```
+paramName=paramValue
+```
+form. The parameter handled as string, the service which consumes configuration handling the parameter type.
+
+When environment variable is used prefix is used for set and the parameter name are snake cased.
+For example, when parameter name is `paramaterName` it can be set in environment as `JUDO_PLATFORM_PARAMATER_NAME`.
+
+# Checking log for parameter values
+
+When karaf is starting all the config parameters are printed (except parameters contains `Password` or
+`Secret` in the name.
+
+```
+12:34:03.209 INFO  [features-4-thread-1] Activating config set: configset.45ae6932-61ca-41cf-b961-7ca6ce4fba0d
+12:34:03.275 INFO  [features-4-thread-1] Properties used for configuration template: 
+
+	accessManager (osgi) = default
+	awt_toolkit (system) = sun.lwawt.macosx.LWCToolkit
+	bundleWatcher (osgi) = true
+	checkMappedActors (osgi) = true
+	coercerFactory (osgi) = default
+	com_sun_management_jmxremote (system) = 
+	component_id (osgi) = 281
+	component_name (osgi) = configset
+	cxfLoggingEnabled (osgi) = true
+	cxfMetricsEnabled (osgi) = false
+	cxfSkipDefaultJsonProviderRegistration (osgi) = true
+	cxfWadlServiceDescriptionAvailable (osgi) = true
+	dao (osgi) = rdbms-dao-datasource-tracked
+	dataTypeManager (osgi) = default
+	dispatcher (osgi) = default
+	envPrefix (osgi) = JUDO_PLATFORM_
+	felix_fileinstall_filename (osgi) = file:/Users/robson/Project/kozut-eugyfel-services/.karaf/etc/configset-judo-platform-sdk.cfg
+	file_encoding (system) = UTF-8
+	file_encoding_pkg (system) = sun.io
+	file_separator (system) = /
+	ftp_nonProxyHosts (system) = local|*.local|169.254/16|*.169.254/16
+	gopherProxySet (system) = false
+	http_nonProxyHosts (system) = local|*.local|169.254/16|*.169.254/16
+	identifierProvider (osgi) = UUID
+	identifierSignerAlgorithm (osgi) = HS512
+	java_awt_graphicsenv (system) = sun.awt.CGraphicsEnvironment
+	java_awt_printerjob (system) = sun.lwawt.macosx.CPrinterJob
+	keycloakAuthServerUrl (environment) = http://localhost:8080/auth
+	keycloakClientSecret (environment) = **************
+	keycloakDefaultPasswordPolicy (environment) = **************
+	keycloakHumanActorAccessType (environment) = CONFIDENTIAL
+	keycloakManagementEnabled (environment) = true
+	keycloakPassword (environment) = **************
+	keycloakRequiredActionsOnUserCreate (environment) =  
+	keycloakServerUrl (environment) = http://localhost:8080
+	keycloakSupportLoginByEmail (environment) = true
+	keycloakSystemActorAccessType (environment) = BEARER_ONLY
+	keycloakUpdateExistingUsers (environment) = true
+	keycloakUser (environment) = admin
+	modelPipeline (osgi) = all-in-bundle
+	modelPipelinePsmWorkflowIgnoreAsm2Sdk (osgi) = true
+	modelPipelinePsmWorkflowOutputDirectory (osgi) = /Users/robson/Project/kozut-eugyfel-services/.karaf/data/judo-models
+	modelPipelinePsmWorkflowSaveCompletedModels (osgi) = true
+	modelPipelinePsmWorkflowSaveFailedModels (osgi) = true
+	modelPipelinePsmWorkflowValidateModels (osgi) = true
+	rdbmsDbPool (osgi) = hikari
+	rdbmsDbXa (osgi) = false
+	rdbmsDialect (osgi) = hsqldb
+	restApiRoot (osgi) = /api
+	securityProvider (osgi) = keycloak
+	swaggerUi (osgi) = true
+	templatePath (osgi) = /judo-platform-config-templates
+	userManagerEnabled (environment) = true
+	user_country (system) = HU
+	user_dir (system) = /Users/robson/Project/kozut-eugyfel-services/.karaf
+	user_home (system) = /Users/robson
+	user_language (system) = en
+	user_name (system) = robson
+	user_timezone (system) = Europe/Budapest
+	variableScopePrecedence (osgi) = osgi,environment,system
+	variableScopePreference (osgi) = osgi,environment,system
+	xml_catalog_files (system) = 
+
+```
+
+# RDBMS Parameters
+
+## Base parameters
+
+### rdbmsDialect
+
+*Description*:: RDBMS SQL Dialect
+
+*Options*::
+
+- `hsqldb`
+- `postgresql`
+
+*Value type*:: string
+
+*Default*:: `hsqldb`
+
+
+### rdbmsDbHost
+
+*Description*:: RDBMS Db Host.
+
+*Value type*:: string
+
+*Default*:: Depends on dialect
+
+
+### rdbmsDbPort
+
+*Description*:: RDBMS Db Port
+
+*Value type*:: integer
+
+*Default*:: Depends on dialect
+
+
+### rdbmsDbDatabase
+
+*Description*:: RDBMS Database name
+
+*Value type*:: string
+
+*Default*:: Depends on dialect
+
+
+### rdbmsDbXa
+
+*Description*:: RDBMS XA supported
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+### rdbmsDbPool
+
+*Description*:: RDBMS Connection pooler
+
+*Options*::
+
+- `hikari`
+- `dbcp2`
+- `transx`
+
+*Value type*:: string
+
+*Default*:: `hikari`
+
+
+# Model transformation pipeline configurations
+
+## Base parameters
+
+### modelPipeline
+
+*Description*:: Model transformation pipeline
+
+*Options*::
+
+- `model-tracked-separately` (Tracked by model basis, all model separated)
+- `psm-workflow`             (Tracked PSM model and model workflow called)
+- `all-in-bundle`            (precompiled PSM bundle deployed all in one JAR - usually all customized                                project with SDK uses that pipeline)
+
+*Value type*:: string
+
+*Default*:: `psm-workflow`
+
+
+## PSM Workflow Model pipeline parameters (`modelPipeline = psm-workflow`) 
+
+### modelPipelinePsmWorkflowIgnoreAsm2Sdk
+
+*Description*:: Ignore SDK generation on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### modelPipelinePsmWorkflowValidateModels
+
+*Description*:: Validate models on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### modelPipelinePsmWorkflowSaveCompletedModels
+
+*Description*:: Save success models on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### modelPipelinePsmWorkflowSaveFailedModels
+
+*Description*:: Save failed models on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### modelPipelinePsmWorkflowOutputDirectory
+
+*Description*:: Output directory of saved models on PSM Workflow Pipeline execution
+
+*Value type*:: string
+
+*Default*:: `${karaf.data}/judo-models`
+
+
+# REST API configurations
+
+## Base parameters
+
+### jaxrs
+
+*Description*:: JAX-RS provider implementation
+
+*Options*::
+
+- `cxf`
+
+*Value type*:: string
+
+*Default*:: `cxf`
+
+
+### restApiRoot
+
+*Description*:: Set Rest API root
+
+*Value type*:: string
+
+*Default*:: `/api`
+
+
+### swaggerUi
+
+*Description*:: Swagger model based UI enabled
+
+*Value type*:: string
+
+*Default*:: `true`
+
+
+
+# Security configurations
+
+## Base parameters
+
+### userManagerEnabled
+
+*Description*:: Enable user manager.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+### securityProvider
+
+*Description*:: Only Keycloak security provider supported now
+
+*Options*::
+
+- `keycloak`
+
+*Value type*:: string
+
+*Default*:: `keycloak`
+
+### identifierSignerAlgorithm
+
+*Description*:: Identifier Signer (JWT) signature algorithm
+
+*Options*::
+
+- `HS256` (HMAC SHA-256)
+- `HS384` (HMAC SHA-384)
+- `HS512` (HMAC SHA-512)
+- `RS256` (RSA using SHA-256)
+- `RS384` (RSA using SHA-384)
+- `RS512` (RSA using SHA-512)
+- `ES256` (ECDSA using P256 curve and SHA256)
+- `ES384` (ECDSA using P384 curve and SHA384)
+- `ES512` (ECDSA using P512 curve and SHA5122)
+- `PS256` (RSA PSS using SHA256)
+- `PS384` (RSA PSS using SHA384)
+- `PS512` (RSA PSS using SHA512)
+
+*Value type*:: string
+
+*Defailt:* `HS512`
+
+### identifierSignerSecret
+
+*Description*:: BASE64 coded secret for HMAC key - related to algorithm
+               It used when HMAC algorithm is selected
+               If not set, automatically generated. Example: c85830cff937442bf5993cb8f6279122cf619685802557db881
+               c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec
+               01c17e218c93625a456997ce4c
+
+*Value type*:: string
+
+*Default*:: ``
+
+### identifierSignerKeys
+
+*Description*:: BASE64 coded JSON of private and public RSA/EC key pair when algorithm are RSA / RSA.
+
+## Keycloak parameters
+
+### keycloakAuthServerUrl
+
+*Description*:: Keycloak server URL for authentication
+
+*Default*:: http://localhost:8080/auth
+
+
+### keycloakUser
+
+*Description*:: Keycloak admin user (for realm/user management).
+
+*Value type*:: string
+
+*Default*:: `admin`
+
+
+### keycloakPassword
+
+*Description*:: Keycloak admin password (for realm/user management).
+
+*Value type*:: string
+
+*Defaul*: `judo`
+
+
+### keycloakClientSecret
+
+*Description*:: Keycloak client secret for admin API, confidential clients only (for realm/user management)
+
+*Value type*:: string
+
+*Default*:: ``
+
+
+### keycloakManagementEnabled
+
+*Description*:: Keycloak (realm/client) management enabled.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+### keycloakDefaultPasswordPolicy
+
+*Description*:: Default password policy.
+
+*Options*::
+
+- `NO_PASSWORD`
+- `SAME_EMAIL`
+
+*Value type*:: string
+
+*Default*:: `NO_PASSWORD`
+
+
+### keycloakUpdateExistingUsers
+
+*Description*:: Set Update existing users on create by default.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### keycloakHumanActorAccessType
+
+*Description*:: Set Default Keycloak client access type of system actors.
+Used as default when in Keycloak model is not set by tatami!
+
+*Options*::
+
+- `PUBLIC`
+- `CONFIDENTIAL`
+- `BEARER_ONLY`
+
+*Value type*:: string
+
+*Default*:: `CONFIDENTIAL`
+
+
+### keycloakSystemActorAccessType
+
+*Description*:: Set Default Keycloak client access type of system actors.
+Used as default when in Keycloak model is not set by tatami!
+
+*Options*::
+
+- `PUBLIC`
+- `CONFIDENTIAL`
+- `BEARER_ONLY`
+
+*Value type*:: string
+
+*Default*:: `BEARER_ONLY`
+
+
+### keycloakSupportLoginByEmail
+
+*Description*:: Keycloak realm support to login with email by default (in realms created on-the-fly).
+               (Used as default when in Keycloak model is not set by tatami!_
+
+*Default*:: `true`
+
+*Value type*:: boolean
+
+
+### keycloakRequiredActionsOnUserCreate
+
+*Description*:: Keycloak required actions on user creation (comma-separated list).
+
+*Options*::
+
+- `update_user_locale`
+- `CONFIGURE_TOTP`
+- `VERIFY_EMAIL`
+- `UPDATE_PASSWORD`
+- `UPDATE_PROFILE`
+
+*Value type*:: string
+
+*Default*:: ``
+
+
+# Other system configurations
+
+This parameters usaually haven't been changed. Change when the project need some customizations in thuse base services only.
+
+## Base parameters
+
+### checkMappedActors
+
+*Description*:: Check mapped actors are exist in database (on service calls).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### defaultZoneId
+
+*Description*:: Set Default zone ID used by current timestamp/current date
+
+*Value type*:: string
+
+*Default:* `UTC`
+
+## Developer parameters
+
+### bundleWatcher
+
+*Description*:: Bundle update watcher
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+### skipMissingSdkOperationsCheck
+
+*Description*:: In the model can be defined operations which have to be implemented. The healthcheck
+will fail when any of them are missing. Some cases - for example smoke tests or just some model tests have to be run. For that case the healtchek will be not performed. 
+
+IMPORTANT: Do not use on production envirionment.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+## Service implementations
+
+### dispatcher
+
+*Description*:: Dispatcher implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+### dataTypeManager
+
+*Description*:: Data type manager implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+### accessManager
+
+*Description*:: Access manager implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+### thread
+
+*Description*:: Context implementation. 
+
+*Options:*
+
+- `thread`
+
+*Value type*:: string
+
+*Default*:: `thread`
+
+
+### variableProvider
+
+*Description*:: Variable provider implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+### identifierProvider
+
+*Description*:: Identifier provider implementation
+
+*Options*::
+
+- `UUID`
+
+*Value type*:: string
+
+*Default*:: `UUID`
+
+
+### coercerFactory
+
+*Description*:: Coercer factory implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+### dao
+
+*Description*:: Rdbms dao implemetation
+
+*Options*::
+
+- `rdbms-dao-datasource-tracked`
+
+*Value type*:: string
+
+*Default*:: `rdbms-dao-datasource-tracked`
+
+
+# CXF configurations
+
+## Base parameters
+
+### cxfLoggingEnabled
+
+*Description*:: CXF logging enabled.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+### cxfMetricsEnabled
+
+*Description*:: CXF metrics enabled.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+### cxfSkipDefaultJsonProviderRegistration
+
+*Description*:: Skip default JAX-RS JSON provider registration (CXF)
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+### cxfWadlServiceDescriptionAvailable
+
+*Description*:: Enable WADL descriptor (CXF).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+# Mail configurations
+
+There Java mail smtp api parameters can be configured also.
+
+## SMTP configurations
+
+### logSmtpServer
+
+*Description*:: Local log SMTP server which logging only the sent mails.
+
+*Value type*:: boolean
+
+*Defailt*: `true`
+
+IMPORTANT: Do not use on production envirionment.
+
+
+### logSmtpServerHost
+
+*Description*:: Host of log SMTP. (or bind IP)
+
+*Value type*:: string
+
+*Defailt*: `localhost`
+
+
+### logSmtpServerPort
+
+*Description*:: LocalPorts to listen incoming SMTP requests.
+
+*Value type*:: integer
+
+*Defailt*: `1025`
+
+
+### mailSmtpUser
+
+*Description*:: Default user name for SMTP.
+
+*Value type*:: string
+
+*Default*:: `user`
+
+
+### mailSmtpPassword
+
+*Description*:: Default password for SMTP.
+
+*Value type*:: string
+
+*Default*:: password
+
+
+### mailSmtpHost
+
+*Description*:: The SMTP server to connect to.
+
+*Value type*:: string
+
+*Default*:: `localhost`
+
+
+### mailSmtpPort
+
+*Description*:: The SMTP server port to connect to. When logSmtpServer true,
+
+*Value type*:: integer
+
+*Default*:: `25` (`10025` - When logSmtpServer true).
+
+
+### mailSmtpConnectiontimeout
+
+*Description*:: Socket connection timeout value in milliseconds. This timeout is implemented by java.net.Socket. Default is infinite timeout.
+
+*Value type*:: integer
+
+
+### mailSmtpTimeout
+
+*Description*:: Socket read timeout value in milliseconds. This timeout is implemented by java.net.Socket. Default is infinite timeout.
+
+*Value type*:: integer
+
+
+### mailSmtpWritetimeout
+
+*Description*:: Socket write timeout value in milliseconds. This timeout is implemented by using a java.util.concurrent.ScheduledExecutorService per connection that schedules a thread to close the socket if the timeout expires. Thus, the overhead of using this timeout is one thread per connection. Default is infinite timeout.
+
+*Value type*:: integer
+
+
+### mailSmtpFrom
+
+*Description*:: Email address to use for SMTP MAIL command. This sets the envelope return address. Defaults to msg.getFrom() or InternetAddress.getLocalAddress(). NOTE: mail.smtp.user was previously used for this.
+
+*Value type*:: string
+
+
+### mailSmtpLocalhost
+
+*Description*:: Local host name used in the SMTP HELO or EHLO command. Defaults to InetAddress.getLocalHost().getHostName(). Should not normally need to be set if your JDK and your name service are configured properly.
+
+*Value type*:: string
+
+
+### mailSmtpLocaladdress
+
+*Description*:: Local address (host name) to bind to when creating the SMTP socket. Defaults to the address picked by the Socket class. Should not normally need to be set, but useful with multi-homed hosts where it's important to pick a particular local address to bind to.
+
+*Value type*:: string
+
+
+### mailSmtpLocalport
+
+*Description*:: Local port number to bind to when creating the SMTP socket. Defaults to the port number picked by the Socket class.
+
+*Value type*:: integer
+
+
+### mailSmtpEhlo
+
+*Description*:: If false, do not attempt to sign on with the EHLO command. Defaults to true. Normally failure of the EHLO command will fallback to the HELO command; this property exists only for servers that don't fail EHLO properly or don't implement EHLO properly.
+
+*Value type*:: boolean
+
+
+### mailSmtpAuth
+
+*Description*:: If true, attempt to authenticate the user using the AUTH command. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpAuthMechanisms
+
+*Description*:: If set, lists the authentication mechanisms to consider, and the order in which to consider them. Only mechanisms supported by the server and supported by the current implementation will be used. The default is "LOGIN PLAIN DIGEST-MD5 NTLM", which includes all the authentication mechanisms supported by the current implementation except XOAUTH2.
+
+*Value type*:: string
+
+
+### mailSmtpAuthLoginDisable
+
+*Description*:: If true, prevents use of the AUTH LOGIN command. Default is false.
+
+*Value type*:: boolean
+
+
+### mailSmtpAuthPlainDisable
+
+*Description*:: If true, prevents use of the AUTH PLAIN command. Default is false.
+
+*Value type*:: boolean
+
+
+### mailSmtpAuthDigestMd5Disable
+
+*Description*:: If true, prevents use of the AUTH DIGEST-MD5 command. Default is false.
+
+*Value type*:: boolean
+
+
+### mailSmtpAuthNtlmDisable
+
+*Description*:: If true, prevents use of the AUTH NTLM command. Default is false.
+
+*Value type*:: boolean
+
+
+### mailSmtpAuthNtlmDomain
+
+*Description*:: The NTLM authentication domain.
+
+*Value type*:: string
+
+
+### mailSmtpAuthNtlmFlags
+
+*Description*:: NTLM protocol-specific flags. See http://curl.haxx.se/rfc/ntlm.html#theNtlmFlags for details.
+
+*Value type*:: integer
+
+
+### mailSmtpAuthXoauth2Disable
+
+*Description*:: If true, prevents use of the AUTHENTICATE XOAUTH2 command. Because the OAuth 2.0 protocol requires a special access token instead of a password, this mechanism is disabled by default. Enable it by explicitly setting this property to "false" or by setting the "mail.smtp.auth.mechanisms" property to "XOAUTH2".
+
+*Value type*:: boolean
+
+
+### mailSmtpSubmitter
+
+*Description*:: The submitter to use in the AUTH tag in the MAIL FROM command. Typically used by a mail relay to pass along information about the original submitter of the message. See also the setSubmitter method of SMTPMessage. Mail clients typically do not use this.
+
+*Value type*:: string
+
+
+### mailSmtpDsnNotify
+
+*Description*:: The NOTIFY option to the RCPT command. Either NEVER, or some combination of SUCCESS, FAILURE, and DELAY (separated by commas).
+
+*Value type*:: string
+
+
+### mailSmtpDsnRet
+
+*Description*:: The RET option to the MAIL command. Either FULL or HDRS.
+
+*Value type*:: string
+
+
+### mailSmtpAllow8bitmime
+
+*Description*:: If set to true, and the server supports the 8BITMIME extension, text parts of messages that use the "quoted-printable" or "base64" encodings are converted to use "8bit" encoding if they follow the RFC2045 rules for 8bit text.
+
+*Value type*:: boolean
+
+
+### mailSmtpSendpartial
+
+*Description*:: If set to true, and a message has some valid and some invalid addresses, send the message anyway, reporting the partial failure with a SendFailedException. If set to false (the default), the message is not sent to any of the recipients if there is an invalid recipient address.
+
+*Value type*:: boolean
+
+
+### mailSmtpSaslEnable
+
+*Description*:: If set to true, attempt to use the javax.security.sasl package to choose an authentication mechanism for login. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpSaslMechanisms
+
+*Description*:: A space or comma separated list of SASL mechanism names to try to use.
+
+*Value type*:: string
+
+
+### mailSmtpSaslAuthorizationid
+
+*Description*:: The authorization ID to use in the SASL authentication. If not set, the authentication ID (user name) is used.
+
+*Value type*:: string
+
+
+### mailSmtpSaslRealm
+
+*Description*:: The realm to use with DIGEST-MD5 authentication.
+
+*Value type*:: string
+
+
+### mailSmtpSaslUsecanonicalhostname
+
+*Description*:: If set to true, the canonical host name returned by InetAddress.getCanonicalHostName is passed to the SASL mechanism, instead of the host name used to connect. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpQuitwait
+
+*Description*:: If set to false, the QUIT command is sent and the connection is immediately closed. If set to true (the default), causes the transport to wait for the response to the QUIT command.
+
+*Value type*:: boolean
+
+
+### mailSmtpReportsuccess
+
+*Description*:: If set to true, causes the transport to include an SMTPAddressSucceededException for each address that is successful. Note also that this will cause a SendFailedException to be thrown from the sendMessage method of SMTPTransport even if all addresses were correct and the message was sent successfully.
+
+*Value type*:: boolean
+
+
+### mailSmtpSocketFactoryClass
+
+*Description*:: If set, specifies the name of a class that implements the javax.net.SocketFactory interface. This class will be used to create SMTP sockets.
+
+*Value type*:: string
+
+
+### mailSmtpSocketFactoryFallback
+
+*Description*:: If set to true, failure to create a socket using the specified socket factory class will cause the socket to be created using the java.net.Socket class. Defaults to true.
+
+*Value type*:: boolean
+
+
+### mailSmtpSocketFactoryPort
+
+*Description*:: Specifies the port to connect to when using the specified socket factory. If not set, the default port will be used.
+
+*Value type*:: integer
+
+
+### mailSmtpSslEnable
+
+*Description*:: If set to true, use SSL to connect and use the SSL port by default. Defaults to false for the "smtp" protocol and true for the "smtps" protocol.
+
+*Value type*:: boolean
+
+
+### mailSmtpSslCheckserveridentity
+
+*Description*:: If set to true, check the server identity as specified by RFC 2595. These additional checks based on the content of the server's certificate are intended to prevent man-in-the-middle attacks. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpSslTrust
+
+*Description*:: If set, and a socket factory hasn't been specified, enables use of a MailSSLSocketFactory. If set to "*", all hosts are trusted. If set to a whitespace separated list of hosts, those hosts are trusted. Otherwise, trust depends on the certificate the server presents.
+
+*Value type*:: string
+
+
+### mailSmtpSslSocketFactoryClass
+
+*Description*:: If set, specifies the name of a class that extends the javax.net.ssl.SSLSocketFactory class. This class will be used to create SMTP SSL sockets.
+
+*Value type*:: string
+
+
+### mailSmtpSslSocketFactoryPort
+
+*Description*:: Specifies the port to connect to when using the specified socket factory. If not set, the default port will be used.
+
+*Value type*:: integer
+
+
+### mailSmtpSslProtocols
+
+*Description*:: Specifies the SSL protocols that will be enabled for SSL connections. The property value is a whitespace separated list of tokens acceptable to the javax.net.ssl.SSLSocket.setEnabledProtocols method.
+
+*Value type*:: string
+
+
+### mailSmtpSslCiphersuites
+
+*Description*:: Specifies the SSL cipher suites that will be enabled for SSL connections. The property value is a whitespace separated list of tokens acceptable to the javax.net.ssl.SSLSocket.setEnabledCipherSuites method.
+
+*Value type*:: string
+
+
+### mailSmtpStarttlsEnable
+
+*Description*:: If true, enables the use of the STARTTLS command (if supported by the server) to switch the connection to a TLS-protected connection before issuing any login commands. If the server does not support STARTTLS, the connection continues without the use of TLS; see the mail.smtp.starttls.required property to fail if STARTTLS isn't supported. Note that an appropriate trust store must configured so that the client will trust the server's certificate. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpStarttlsRequired
+
+*Description*:: If true, requires the use of the STARTTLS command. If the server doesn't support the STARTTLS command, or the command fails, the connect method will fail. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpProxyHost
+
+*Description*:: Specifies the host name of an HTTP web proxy server that will be used for connections to the mail server.
+
+*Value type*:: string
+
+
+### mailSmtpProxyPort
+
+*Description*:: Specifies the port number for the HTTP web proxy server. Defaults to port 80.
+
+*Value type*:: string
+
+
+### mailSmtpProxyUser
+
+*Description*:: Specifies the user name to use to authenticate with the HTTP web proxy server. By default, no authentication is done.
+
+*Value type*:: string
+
+
+### mailSmtpProxyPassword
+
+*Description*:: Specifies the password to use to authenticate with the HTTP web proxy server. By default, no authentication is done.
+
+*Value type*:: string
+
+
+### mailSmtpSocksHost
+
+*Description*:: Specifies the host name of a SOCKS5 proxy server that will be used for connections to the mail server.
+
+*Value type*:: string
+
+
+### mailSmtpSocksPort
+
+*Description*:: Specifies the port number for the SOCKS5 proxy server. This should only need to be used if the proxy server is not using the standard port number of 1080.
+
+*Value type*:: string
+
+
+### mailSmtpMailextension
+
+*Description*:: Extension string to append to the MAIL command. The extension string can be used to specify standard SMTP service extensions as well as vendor-specific extensions. Typically the application should use the SMTPTransport method supportsExtension to verify that the server supports the desired service extension. See RFC 1869 and other RFCs that define specific extensions.
+
+*Value type*:: string
+
+
+### mailSmtpUserset
+
+*Description*:: If set to true, use the RSET command instead of the NOOP command in the isConnected method. In some cases sendmail will respond slowly after many NOOP commands; use of RSET avoids this sendmail issue. Defaults to false.
+
+*Value type*:: boolean
+
+
+### mailSmtpNoopStrict
+
+*Description*:: If set to true (the default), insist on a 250 response code from the NOOP command to indicate success. The NOOP command is used by the isConnected method to determine if the connection is still alive. Some older servers return the wrong response code on success, some servers don't implement the NOOP command at all and so always return a failure code. Set this property to false to handle servers that are broken in this way. Normally, when a server times out a connection, it will send a 421 response code, which the client will see as the response to the next command it issues. Some servers send the wrong failure response code when timing out a connection. Do not set this property to false when dealing with servers that are broken in this way.
+
+*Value type*:: boolean
+
+
