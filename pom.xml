@@ -363,7 +363,7 @@
                                     <classifier>judo_platform_parameters</classifier>
                                 </artifact>
                                 <artifact>
-                                    <file>${project.basedir}/target/administrator/compile_flutter_frontend.pdf</file>
+                                    <file>${project.basedir}/target/developer/compile_flutter_frontend.pdf</file>
                                     <type>pdf</type>
                                     <classifier>compile_flutter_frontend</classifier>
                                 </artifact>
@@ -434,7 +434,7 @@
                                     <classifier>judo_platform_parameters</classifier>
                                 </artifact>
                                 <artifact>
-                                    <file>${project.basedir}/target/administrator/compile_flutter_frontend.html</file>
+                                    <file>${project.basedir}/target/developer/compile_flutter_frontend.html</file>
                                     <type>html</type>
                                     <classifier>compile_flutter_frontend</classifier>
                                 </artifact>
