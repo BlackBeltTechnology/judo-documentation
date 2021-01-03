@@ -291,7 +291,12 @@
                                     <type>adoc</type>
                                     <classifier>judo_platform_parameters</classifier>
                                 </artifact>
-
+                                <artifact>
+                                    <file>${project.basedir}/doc/developer/compile_flutter_frontend.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>compile_flutter_frontend</classifier>
+                                </artifact>
+                                
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.pdf</file>
                                     <type>pdf</type>
@@ -356,6 +361,11 @@
                                     <file>${project.basedir}/target/administrator/judo_platform_parameters.pdf</file>
                                     <type>pdf</type>
                                     <classifier>judo_platform_parameters</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/compile_flutter_frontend.pdf</file>
+                                    <type>pdf</type>
+                                    <classifier>compile_flutter_frontend</classifier>
                                 </artifact>
 
                                 <artifact>
@@ -423,7 +433,11 @@
                                     <type>html</type>
                                     <classifier>judo_platform_parameters</classifier>
                                 </artifact>
-
+                                <artifact>
+                                    <file>${project.basedir}/target/administrator/compile_flutter_frontend.html</file>
+                                    <type>html</type>
+                                    <classifier>compile_flutter_frontend</classifier>
+                                </artifact>
 							</artifacts>
 						</configuration>
 					</execution>
