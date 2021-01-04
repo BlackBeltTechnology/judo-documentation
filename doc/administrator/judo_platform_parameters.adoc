@@ -653,6 +653,73 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `true`
 
+## CORS parameters
+
+Configuration parameters for CORS support (https://www.moesif.com/blog/technical/cors/Authoritative-Guide-to-CORS-Cross-Origin-Resource-Sharing-for-REST-APIs/).
+
+### corsAllowOrigin
+
+*Description*:: The origin strings to allow. Value `*` has special meaning, it accepts all origins.
+
+*Value type*:: (comma-separated) string
+
+*Default*:: `*`
+
+### allowCredentials
+
+*Description*:: The value for the Access-Control-Allow-Credentials header. If `false`, no header is added. If `true`, the header is added with the value `true`.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+### allowHeaders
+
+*Description*:: The list of allowed headers for preflight checks. Section 5.2.6.
+
+*Value type*:: (comma-separated) string
+
+*Default*:: `Content-Type,Origin,Accept,Authorization,__signedIdentifier`
+
+### exposeHeaders
+
+*Description*:: A list of non-simple headers to be exposed via Access-Control-Expose-Headers.
+
+*Value type*:: (comma-separated) string
+
+*Default*:: `X-Exchange-Id`
+
+### maxAge
+
+*Description*:: The value for Access-Control-Max-Age.
+
+*Value type*:: integer
+
+*Default*:: `-1`
+
+### prefligthErrorStatus
+
+*Description*:: Preflight error response status.
+
+*Value type*:: integer
+
+*Default*:: `400`
+
+### blockIfUnauthorized
+
+*Description*:: Skip CORS from Unauthorized (401) HTTP responses.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+### defaultOptionsMethodsHandlePreflight
+
+*Description*:: What to do when a preflight request comes along for a resource that has a handler method for `OPTIONS` and there is no @CrossResourceSharing(localPreflight = val) annotation on the method. If this is `true`, then the filter defers to the resource class method. If this is `false`, then this filter performs preflight processing.
+
+*Value type*:: boolean
+
+*Default*:: `false`
 
 # Mail configurations
 
