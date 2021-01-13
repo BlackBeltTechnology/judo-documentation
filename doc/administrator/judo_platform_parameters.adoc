@@ -509,6 +509,15 @@ IMPORTANT: Do not use on production envirionment.
 *Default*:: `false`
 
 
+### enableDefaultValidation
+
+*Description*:: Enable default (request) validations defined by (primitive) data types, i.e. MaxLength, Precision/Scale, Pattern. Application can be extended with custom validation rules (registering OSGi components). Disable default validation rules and register/replace them manually to override them.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
 ## Service implementations
 
 ### dispatcher
