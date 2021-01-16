@@ -42,13 +42,13 @@ build:
       goals: clean deploy
       profiles: ${BUILD_PROFILES}
       settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -DdeployOnly -DskipTests=true -Dgithub_release=true -Dbuildtime.output.log
+      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -Dbuildtime.output.log -Dgithub_release=true 
       cache_repo: true
 
 #    - wercker/maven:
 #      goals: deploy
 #      settings: .maven.xml
-#      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
+#      maven_opts: -DdeployOnly -DskipTests=true -Dgithub_release=true 
 #      profiles: ${DEPLOY_PROFILES}
 #      cache_repo: true
 
@@ -161,13 +161,13 @@ release:
       goals: clean deploy
       profiles: ${RELEASE_PROFILES}
       settings: .maven.xml
-      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -DdeployOnly -DskipTests=true -Dgithub_release=true -Dbuildtime.output.log
+      maven_opts: -Dorg.ops4j.pax.url.mvn.settings=${WERCKER_ROOT}/.maven.xml -DuseCustomSettings=true -Dbuildtime.output.log -Dgithub_release=true
       cache_repo: true
 
 #    - wercker/maven:
 #      goals: deploy
 #      settings: .maven.xml
-#      maven_opts: -DdeployOnly -Dgithub_release=true -Dgithub.prerelease=true -Dgithub.commitish=${WERCKER_GIT_COMMIT}
+#      maven_opts: -DdeployOnly -DskipTests=true -Dgithub_release=true
 #      profiles: ${DEPLOY_PROFILES}
 #      cache_repo: true
 
