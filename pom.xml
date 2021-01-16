@@ -69,7 +69,7 @@
               <executions>
                 <execution>
                   <id>copy-template-resources</id>
-                  <phase>validate</phase>
+                  <phase>process-resources</phase>
                   <goals>
                     <goal>copy-resources</goal>
                   </goals>
@@ -81,6 +81,14 @@
                         <filtering>true</filtering>
                       </resource>
                     </resources>
+                    <nonFilteredFileExtensions>
+                      <nonFilteredFileExtension>pdf</nonFilteredFileExtension>
+                      <nonFilteredFileExtension>png</nonFilteredFileExtension>
+                      <nonFilteredFileExtension>jpg</nonFilteredFileExtension>
+                      <nonFilteredFileExtension>zip</nonFilteredFileExtension>
+                      <nonFilteredFileExtension>xcf</nonFilteredFileExtension>
+                      <nonFilteredFileExtension>ttf</nonFilteredFileExtension>
+                    </nonFilteredFileExtensions>
                   </configuration>
                 </execution>
               </executions>
