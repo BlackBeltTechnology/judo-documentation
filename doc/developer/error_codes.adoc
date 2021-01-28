@@ -1,0 +1,134 @@
+= List of error codes
+
+[options="header",cols="1,3a,3a,4a,4a" orientation=landscape]
+|====================================================
+| HTTP status | Error code | Parameters | Message | Description
+| 400
+  | MISSING_IDENTIFIER_OF_BOUND_OPERATION
+  |
+  | Missing object ID of operation.
+  | Missing signed identifier (HTTP header) of bound operation.
+| 400
+  | TOO_FEW_PARAMETERS
+  |
+* size: size of a given parameter list
+  | Too few items in parameter.
+  | Parameter (name is returned in `location` field) needs a collection, request contains too few items.
+| 400
+  | TOO_MANY_PARAMETERS
+  |
+* size: size of a given parameter list
+  | Too many items in parameter.
+  | Parameter (name is returned in `location` field) needs a collection, request container too many items.
+| 400
+  | NULL_PARAMETER_ITEM_IS_NOT_SUPPORTED
+  |
+  | Null item is not supported.
+  | Null item is not accepted as collection parameter item.
+| 400
+  | MISSING_REQUIRED_PARAMETER
+  |
+  | Missing requered parameter.
+  | A required single parameter (name is returned in `location` field) is missing from request.
+| 400
+  | CONVERSION_FAILED
+  |
+* feature: fully qualified name of attribute
+* value: attribute value
+  | Conversion failed.
+  | Failed to convert attribute value to the expected type. Path expression is returned in `location` field.
+| 400
+  | TOO_FEW_ITEMS
+  |
+* size: number of items of a given relation
+  | Too few items in relation.
+  | Relation (path expression is returned in `location` field) needs a collection, request contains too few items.
+| 400
+  | TOO_MANY_ITEMS
+  |
+* size: number of items of a given relation
+  | Too many items in relation.
+  | Relation (path expression is returned in `location` field) needs a collection, request container too many items.
+| 400
+  | NULL_ITEM_IS_NOT_SUPPORTED
+  |
+  | Null item is not supported.
+  | Null item is not accepted as collection relation item.
+| 400
+  | INVALID_CONTENT
+  |
+  | Invalid content.
+  | Content is invalid (collection instead of single value or unknown collection).
+| 400
+  | MISSING_REQUIRED_RELATION
+  |
+  | Missing requered relation.
+  | A required single relation (path expression is returned in `location` field) is missing from request.
+| 400
+  | MISSING_REQUIRED_ATTRIBUTE
+  |
+  | Missing requered attribute.
+  | A required attribute (path expression is returned in `location` field) is missing from request.
+| 400
+  | MAX_LENGTH_VALIDATION_FAILED
+  |
+  | Value is too long.
+  | Length of value is greater than allowed by model.
+| 400
+  | PATTERN_VALIDATION_FAILED
+  |
+  | Value does not match pattern.
+  | Value must match a regular expression defined by model.
+| 401
+  | AUTHENTICATION_REQUIRED
+  |
+  | Authentication required.
+  | OAuth 2.0 access token to call an operation is not sent or incorrect. The same services are exposed to all actors so token data (Client ID) is used to detect the client application so invalid access tokens (missing "Bearer " prefix, invalid content) are ignored (causing this fault).
+| 401
+  | ACCESS_TOKEN_EXPIRED
+  |
+  | Token expired.
+  | OAuth 2.0 access token expired, need to refresh it.
+| 403
+  | ACCESS_DENIED
+  |
+  | Access denied.
+  | Operation is not exposed to the given actor.
+| 403
+  | *AUTHENTICATED_ENTITY_NOT_FOUND*
+  |
+* ACTOR: fully qualified name of actor type
+  | User not exists or disabled.
+  | No user found in database by claims returned in access token. User may deleted/disabled or application has been changed.
+| 403
+  | ACCESS_DENIED_FOR_INSTANCE_OF_BOUND_OPERATION
+  |
+  | Access denied.
+  | Instance of bound operation has type that is not exposed to the given actor. (Actor is resolved by access token that will be changed later to be defined by base path of JAX-RS application.)
+| 403
+  | PERMISSION_DENIED
+  |
+* MISSING_PRIVILEGES: list of privileges (C,U,D flags) that are missing from relation
+* MODEL_ELEMENT: name of model element with missing privileges
+  | Permission denied.
+  | Some privileges (CREATE/UPDATE/DELETE) are missing from model element related to the given operation.
+| 403
+  | ACCESS_DENIED_INVALID_TYPE
+  |
+  | Access denied.
+  | Mapped transfer object type of bound operation does not match type of signed identifier. User might call an operation by identifier of different representation (transfer object type) of the requested instance.
+| 404
+  | *BOUND_OPERATION_INSTANCE_NOT_FOUND*
+  |
+  | Not found.
+  | Instance of bound operation not found in database. It might be deleted.
+|====================================================
+
+Error codes in bold must be handled by clients (fault caused by backend, i.e. referenced instance might be deleted).
+
+_Path expression_ in location contains optional parameter name and navigation to an attribute or relation, for example:
+
+* `items[0].productName`.
+* `email`.
+* `mother.name`.
+* `inputParameter[4]/singleRelation.collectionRelation[2].attribute`
