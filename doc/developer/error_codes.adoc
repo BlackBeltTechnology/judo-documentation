@@ -11,23 +11,27 @@
 | 400
   | TOO_FEW_PARAMETERS
   |
+* feature: parameter name
 * size: size of a given parameter list
   | Too few items in parameter.
   | Parameter (name is returned in `location` field) needs a collection, request contains too few items.
 | 400
   | TOO_MANY_PARAMETERS
   |
+* feature: parameter name
 * size: size of a given parameter list
   | Too many items in parameter.
   | Parameter (name is returned in `location` field) needs a collection, request container too many items.
 | 400
   | NULL_PARAMETER_ITEM_IS_NOT_SUPPORTED
   |
+* feature: parameter name
   | Null item is not supported.
   | Null item is not accepted as collection parameter item.
 | 400
   | MISSING_REQUIRED_PARAMETER
   |
+* feature: parameter name
   | Missing requered parameter.
   | A required single parameter (name is returned in `location` field) is missing from request.
 | 400
@@ -40,45 +44,74 @@
 | 400
   | TOO_FEW_ITEMS
   |
+* feature: fully qualified name of relation
 * size: number of items of a given relation
   | Too few items in relation.
   | Relation (path expression is returned in `location` field) needs a collection, request contains too few items.
 | 400
   | TOO_MANY_ITEMS
   |
+* feature: fully qualified name of relation
 * size: number of items of a given relation
   | Too many items in relation.
   | Relation (path expression is returned in `location` field) needs a collection, request container too many items.
 | 400
   | NULL_ITEM_IS_NOT_SUPPORTED
   |
+* feature: fully qualified name of relation
   | Null item is not supported.
   | Null item is not accepted as collection relation item.
 | 400
   | INVALID_CONTENT
   |
+* feature: fully qualified name of relation
   | Invalid content.
   | Content is invalid (collection instead of single value or unknown collection).
 | 400
   | MISSING_REQUIRED_RELATION
   |
+* feature: fully qualified name of relation
   | Missing requered relation.
   | A required single relation (path expression is returned in `location` field) is missing from request.
 | 400
   | MISSING_REQUIRED_ATTRIBUTE
   |
+* feature: fully qualified name of attribute
   | Missing requered attribute.
   | A required attribute (path expression is returned in `location` field) is missing from request.
 | 400
   | MAX_LENGTH_VALIDATION_FAILED
   |
+* feature: fully qualified name of attribute
+* maxLength: maximum number of bytes
+* value: attribute value
   | Value is too long.
   | Length of value is greater than allowed by model.
 | 400
   | PATTERN_VALIDATION_FAILED
   |
+* feature: fully qualified name of attribute
+* pattern: pattern (regular expression)
+* value: attribute value
   | Value does not match pattern.
   | Value must match a regular expression defined by model.
+| 400
+  | PRECISION_VALIDATION_FAILED
+  |
+* feature: fully qualified name of attribute
+* precision: maximum number of digits
+* value: attribute value
+  | Too many digits.
+  | Number of digits of value is greater than defined by model.
+| 400
+  | SCALE_VALIDATION_FAILED
+  |
+* feature: fully qualified name of attribute
+* precision: maximum number of digits
+* scale: maximum number of fraction digits
+* value: attribute value
+  | Invalid scale.
+  | Scale of decimal value is not supported.
 | 401
   | AUTHENTICATION_REQUIRED
   |
