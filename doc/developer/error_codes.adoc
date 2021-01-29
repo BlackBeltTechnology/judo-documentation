@@ -155,6 +155,12 @@
   |
   | Not found.
   | Instance of bound operation not found in database. It might be deleted.
+| 500
+  | INTERNAL_SERVER_ERROR
+  |
+* exception: runtime exception (if enabled on server, see cxfReturnRuntimeExceptions configuration parameter)
+  | Internal server error.
+  | Internat server error that could not fix by user or client, need to analyze by JUDO developers.
 |====================================================
 
 Error codes in bold must be handled by clients (fault caused by backend, i.e. referenced instance might be deleted).
@@ -165,3 +171,5 @@ _Path expression_ in location contains optional parameter name and navigation to
 * `email`.
 * `mother.name`.
 * `inputParameter[4]/singleRelation.collectionRelation[2].attribute`
+
+`__referenceId` is also returned (as details entry) if it is present is request.
