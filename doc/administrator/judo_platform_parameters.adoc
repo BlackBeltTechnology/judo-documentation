@@ -319,7 +319,7 @@ When karaf is starting all the config parameters are printed (except parameters 
 
 *Value type*:: string
 
-*Defailt:* `HS512`
+*Default:* `HS512`
 
 ### identifierSignerSecret
 
@@ -742,7 +742,7 @@ There Java mail smtp api parameters can be configured also.
 
 *Value type*:: boolean
 
-*Defailt*: `true`
+*Default*: `true`
 
 IMPORTANT: Do not use on production envirionment.
 
@@ -753,7 +753,7 @@ IMPORTANT: Do not use on production envirionment.
 
 *Value type*:: string
 
-*Defailt*: `localhost`
+*Default*: `localhost`
 
 
 ### logSmtpServerPort
@@ -762,7 +762,7 @@ IMPORTANT: Do not use on production envirionment.
 
 *Value type*:: integer
 
-*Defailt*: `1025`
+*Default*: `1025`
 
 
 ### mailSmtpUser
