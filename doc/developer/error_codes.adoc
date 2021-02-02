@@ -112,6 +112,18 @@
 * value: attribute value
   | Invalid scale.
   | Scale of decimal value is not supported.
+| 400
+  | INVALID_IDENTIFIER
+  |
+  | Invalid identifier.
+  | Signed identifier (signature) is invalid.
+| 400
+  | NOT_ACCEPTED_BY_RANGE
+  |
+* __identifier: decoded identifier of decoded element
+* __signedIdentifier: signed identifier of referenced element
+  | Invalid reference.
+  | Reference is not accepted because of range expression defined for the given relation.
 | 401
   | AUTHENTICATION_REQUIRED
   |
