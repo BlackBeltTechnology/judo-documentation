@@ -56,7 +56,7 @@
 
         <project-shortname>judo-documentation</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-documentation</project-repositoryId>
-        <judo-epp-designer-version>1.0.0.20210129_210859_80bfedf_develop</judo-epp-designer-version>
+        <judo-epp-designer-version>1.0.0.20210203_101010_3b5c6e4_develop</judo-epp-designer-version>
 	</properties>
 
 
