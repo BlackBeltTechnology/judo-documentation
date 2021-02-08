@@ -32,7 +32,7 @@
   | MISSING_REQUIRED_PARAMETER
   |
 * feature: parameter name
-  | Missing requered parameter.
+  | Missing required parameter.
   | A required single parameter (name is returned in `location` field) is missing from request.
 | 400
   | CONVERSION_FAILED
