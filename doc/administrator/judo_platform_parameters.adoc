@@ -517,6 +517,29 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `true`
 
+### metricsEnabled
+
+*Description*:: Enable collecting metrics of runtime environment (i.e. dispatcher, DAO and SQL execution times).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+### metricsVerboseLog
+
+*Description*:: Verbose log runtime metrics. Extra metrics logged is enabled, i.e. execution time of scripts.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+### metricsReturned
+
+*Description*:: Return request processing metrics in response (i.e. as custom HTTP header of REST services)
+
+*Value type*:: boolean
+
+*Default*:: `false`
 
 ## Service implementations
 
