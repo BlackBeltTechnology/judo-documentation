@@ -2030,9 +2030,9 @@ The supported operations of string are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation |Result  |Meaning |Example
-|`=`       |Boolean |Case-sensitive comparison. |
-* `"apple" = "apple"` is `true`
-* `"Apple" = "apple"` is `false`
+|`==`       |Boolean |Case-sensitive comparison. |
+* `"apple" == "apple"` is `true`
+* `"Apple" == "apple"` is `false`
 |`<`, `>`  |Boolean |Case-insensitive ordering. |
 * `"apple" < "pear"` is `true`
 * `"Apple" > "plum"` is `false`
@@ -2254,10 +2254,10 @@ The supported operations of timestamp are the following:
 === Collection functions
 * `head(<variable name> | <selector>)`
 * `tail(<variable name> | <selector>)`
-* `any(<variable name> | <selector>)`
+* `any()`
 // JNG-1596 * `limit(count, offset)`
 // JNG-* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
-`self=>products!join(p | p.productName, ', ')`
+//`self=>products!join(p | p.productName, ', ')`
 * `count()`
 * `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
 * `asCollection(type)`
