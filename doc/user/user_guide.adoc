@@ -1481,7 +1481,7 @@ Expressions use a predefined variable called `self`. The `self` variable holds a
 * an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
 * an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
 
-There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<_list_of_data_types>> section.
+There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<list-of-data-types>> section.
 
 [NOTE]
 ====
@@ -1540,7 +1540,7 @@ One can use `.` for all navigation parts or use different syntax depending on re
 ==== Functions
 
 There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
-and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<_list_of_data_types>>.
+and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
 
 Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
 `self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
@@ -1562,7 +1562,7 @@ Attribute selectors and instance references can evaluate to `undefined`.
 Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
 
 All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
-In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<_boolean>>.
+In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<list-of-data-types,Boolean>>.
 
 Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self=>instances!count()`
 will evaluate to `undefined` instead of 0, when `self=>instances` is `undefined`.
@@ -2016,7 +2016,7 @@ JCL supports a subset of the built-in functions provided by the expression langu
 
 * round()
 
-
+[#list-of-data-types]
 List of Data Types
 ------------------
 
