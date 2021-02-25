@@ -2011,6 +2011,7 @@ JCL supports a subset of the built-in functions provided by the expression langu
 * first(), last(), substring()
 * replace()
 * matches()
+* like()
 
 ==== Functions of numeric types
 
@@ -2051,8 +2052,10 @@ The supported operations of string are the following:
 `'ApPlE'!lowerCase()` is `'apple'`
 |upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
 `'ApPlE'!upperCase()` is `'APPLE'`
-|matches   |Boolean |Returns `true` if the string matches a given pattern regular expression pattern, `false` otherwise. |
-`'apple'!matches('%pl%')` is `true`
+|matches   |Boolean |Returns `true` if the string matches a given regular expression pattern, `false` otherwise. |
+`'apple'!matches('.*pl.')` is `true`
+|like   |Boolean |Returns `true` if the string matches a given pattern (according to SQL LIKE syntax), `false` otherwise. |
+`'apple'!like('%pl_')` is `true`
 |replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
 `'apple'!replace('le', 'endix')` is `'appendix'`
 |trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
