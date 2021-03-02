@@ -2105,6 +2105,8 @@ The supported operations of numeric are the following:
 * `5!round()` is not valid
 |`-`                   |Numeric |Opposite of a given value.|
 `5 + -5` is `0`
+|`asString`            |String |Numeric value as string.|
+`123456.789!asString()` is `123456.789`
 |======================================================================
 
 Measured numeric
@@ -2140,6 +2142,7 @@ The supported operations of Boolean are the following:
 |`implies` |logical material implication
 |========================================
 
+`asString()` operation returns logical value as String: `true` or `false`.
 // ? operator should be in expression
 
 // IN operator should be in expression
@@ -2184,11 +2187,13 @@ The supported operations of enumeration are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation              |Result  |Meaning |Example
-|`==`, `!=`              |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
+|`==`, `!=`             |Boolean |Comparison. Enumeration members of two different enumerations are not comparable. Enumeration members are unordered.|
 
 * `example::Title#MRS == example::Title#MS` is `false`
 * `example::Title#MR != `example::Title#MRS` is `true`
 * `example::Title#MR == example::Color#RED` is not valid
+|`asString`             |String |Enumeration value as string.|
+`example::Title#MRS!asString()` is `MRS`
 |======================================================================
 
 [NOTE]
@@ -2211,10 +2216,12 @@ The supported operations of date are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation                          |Result  |Meaning |Example
-|`<`, `>`, `==`, `!=`, `<=`, `>=`    |Boolean |Comparison. | `pass:[`2020-02-18` > `2020-01-01`] is `true`
-//|`+`                                |Date    |Adds n days to the original date where n must be a day architecture unit. |
-//|`-`                                |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
-//|`Difference`                       |Measured|Returns the difference (time) between a date and another date. |
+|`<`, `>`, `==`, `!=`, `<=`, `>=`   |Boolean |Comparison. | `pass:[`2020-02-18` > `2020-01-01`] is `true`
+//|`+`                              |Date    |Adds n days to the original date where n must be a day architecture unit. |
+//|`-`                              |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
+//|`Difference`                     |Measured|Returns the difference (time) between a date and another date. |
+|`asString`                         |String  |Date value as string.|
+`example::Date!now()!asString()` is `2021-03-02`
 |======================================================================
 
 Timestamp
