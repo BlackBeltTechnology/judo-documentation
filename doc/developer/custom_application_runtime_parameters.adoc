@@ -7,7 +7,7 @@ For configuration we are using: https://github.com/BlackBeltTechnology/osgi-conf
 #### Example
 
 
-Create a new configset called custom. Pu a file with name `configset-custom.cfg` with content:
+Create a new configset called custom. Put a file with name `configset-custom.cfg` with content:
 ```
 templatePath=/custom-config-templates
 envPrefix=CUSTOM_

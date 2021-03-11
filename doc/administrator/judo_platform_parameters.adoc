@@ -171,6 +171,15 @@ When karaf is starting all the config parameters are printed (except parameters 
 
 *Default*:: `hikari`
 
+### rdbmsIgnoreVersionCheck
+
+*Description*:: It ignores the checks and track RDBMS and Liquibase models. When the check is active (means not ignored) when model 
+does not match the system cannot start to avoid data corruption.
+
+*Value type*:: boolean
+
+*Default*:: With in memory database it is `true`, with persistent database it is `false` by default
+
 ## Narayana transaction manager settings
 
 Narayana transaction manager is used by default.
