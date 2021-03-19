@@ -1242,6 +1242,8 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `true`
 
+## Metrics
+
 ### metricsEnabled
 
 *Description*:: Enable collecting metrics of runtime environment (i.e. dispatcher, DAO and SQL execution times).
@@ -1265,6 +1267,38 @@ IMPORTANT: Do not use on production envirionment.
 *Value type*:: boolean
 
 *Default*:: `false`
+
+### metricsInfluxdb
+
+*Description*:: Write metrics to InfluxDB (via Decanter).
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+### influxUrl
+
+*Description*:: InfluxDB URL for metrics, i.e. `http://localhost:8086`. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+### influxUsername
+
+*Description*:: InfluxDB username for metrics. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+### influxPassword
+
+*Description*:: InfluxDB password for metrics. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+### influxDatabase
+
+*Description*:: InfluxDB database name for metrics. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
 
 ## Service implementations
 
