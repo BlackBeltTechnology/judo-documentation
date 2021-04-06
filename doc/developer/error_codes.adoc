@@ -124,6 +124,12 @@
 * __signedIdentifier: signed identifier of referenced element
   | Invalid reference.
   | Reference is not accepted because of range expression defined for the given relation.
+| 400
+  | INVALID_QUERY_MASK
+  |
+* message: parser error message
+  | Invalid query mask.
+  | Query mask parameter is invalid (syntax error or not matching model structure).
 | 401
   | AUTHENTICATION_REQUIRED
   |
