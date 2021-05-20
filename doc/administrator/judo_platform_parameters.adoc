@@ -1113,6 +1113,14 @@ False means that the pool behaves as a FIFO queue - connections are taken from t
 
 *Default*:: `true`
 
+### optimisticLockEnabled
+
+*Description*:: Enable optimistic lock (checking version on updates).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
 ### securityProvider
 
 *Description*:: Only Keycloak security provider supported now
