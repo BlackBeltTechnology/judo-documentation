@@ -1121,6 +1121,14 @@ False means that the pool behaves as a FIFO queue - connections are taken from t
 
 *Default*:: `true`
 
+### daoChunkSize
+
+*Description*:: Chunk size used by DAO to split large IN parameter sets for filtering by parent/instance IDs.
+
+*Value type*:: integer
+
+*Default*:: `1000`
+
 ### securityProvider
 
 *Description*:: Only Keycloak security provider supported now
