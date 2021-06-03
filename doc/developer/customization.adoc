@@ -1,0 +1,11 @@
+# Customization
+
+## Flutter Client
+
+### Exclude generation of sources
+
+Whenever we run the client-generation process, by default all sources will be overwritten / created.
+If we would like to tell the code generator to skip certain files / folders, we can do the following:
+
+- Create a `.generator-ignore` file at the root of the client project
+- Define any number of exclusions, similarly how `.gitignore` works (https://docs.oracle.com/javase/7/docs/api/java/nio/file/FileSystem.html#getPathMatcher(java.lang.String)[glob pattern])
