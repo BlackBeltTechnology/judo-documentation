@@ -1386,6 +1386,26 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `false`
 
+### trimString
+
+*Description*:: String attributes are trimmed automatically by exposing services.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+### requiredStringValidatorOption
+
+*Description*:: Set configuration option how required string attributes are validated. This option can be combined with `trimString` to reject string values containing only white spaces.
+
+*Value type*:: String
+
+*Options*::
+- `ACCEPT_NON_EMPTY`: accept non-empty string values only
+- `ACCEPT_EMPTY`: accept empty string value
+
+*Default*:: `ACCEPT_NON_EMPTY`
+
 ### metricsInfluxdb
 
 *Description*:: Write metrics to InfluxDB (via Decanter).

@@ -88,6 +88,14 @@
   | Value is too long.
   | Length of value is greater than allowed by model.
 | 400
+  | MIN_LENGTH_VALIDATION_FAILED
+  |
+* feature: fully qualified name of attribute
+* maxLength: minimum number of bytes
+* value: attribute value
+  | Value is too short.
+  | Length of value is less than allowed by model.
+| 400
   | PATTERN_VALIDATION_FAILED
   |
 * feature: fully qualified name of attribute
