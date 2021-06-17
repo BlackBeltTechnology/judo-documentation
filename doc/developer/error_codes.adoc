@@ -128,7 +128,7 @@
 | 400
   | NOT_ACCEPTED_BY_RANGE
   |
-* __identifier: decoded identifier of decoded element
+* __identifier: decoded identifier of referenced element
 * __signedIdentifier: signed identifier of referenced element
   | Invalid reference.
   | Reference is not accepted because of range expression defined for the given relation.
@@ -138,6 +138,13 @@
 * message: parser error message
   | Invalid query mask.
   | Query mask parameter is invalid (syntax error or not matching model structure).
+| 400
+  | ENTITY_NOT_FOUND
+  |
+* __identifier: decoded identifier
+* __entityType: entity type
+  | Entity not found.
+  | Referenced entity not found, it may be deleted.
 | 401
   | AUTHENTICATION_REQUIRED
   |
