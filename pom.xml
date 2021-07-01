@@ -1,43 +1,44 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<groupId>hu.blackbelt.judo.documentation</groupId>
-	<artifactId>documentation</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>hu.blackbelt.judo.documentation</groupId>
+    <artifactId>documentation</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
 
-	<packaging>jar</packaging>
-	<name>Judo Documentation</name>
-	
-	<description>Judo Documentation</description>
-	<url>http://github.com/${project-repositoryId}</url>
-	<issueManagement>
-		<url>https://github.com/${project-repositoryId}/issues</url>
-		<system>GitHub Issues</system>
-	</issueManagement>
+    <packaging>jar</packaging>
+    <name>Judo Documentation</name>
 
-	<scm>
-		<connection>scm:git:git@github.com:${project-repositoryId}.git</connection>
-		<developerConnection>scm:git:ssh://${git.username}@github.com:${project-repositoryId}.git
+    <description>Judo Documentation</description>
+    <url>http://github.com/${project-repositoryId}</url>
+    <issueManagement>
+        <url>https://github.com/${project-repositoryId}/issues</url>
+        <system>GitHub Issues</system>
+    </issueManagement>
+
+    <scm>
+        <connection>scm:git:git@github.com:${project-repositoryId}.git</connection>
+        <!--suppress UnresolvedMavenProperty -->
+        <developerConnection>scm:git:ssh://${git.username}@github.com:${project-repositoryId}.git
         </developerConnection>
-		<url>http://github.com/${project-repositoryId}</url>
-	</scm>
+        <url>http://github.com/${project-repositoryId}</url>
+    </scm>
 
-	<developers>
-		<developer>
-			<id>borcsokj</id>
-			<name>Börcsök József</name>
-			<email>jozsef.borcsok@blackbelt.hu</email>
-			<url>https://github.com/borcsokj</url>
-			<organization>BlackBelt Technology</organization>
-			<organizationUrl>http://www.blackbelt.hu</organizationUrl>
-		</developer>
-		<developer>
-			<id>robson</id>
-			<name>Róbert Csákány</name>
-			<email>robert.csakany@blackbelt.hu</email>
-			<url>https://github.com/robertcsakany</url>
-			<organization>BlackBelt Technology</organization>
-			<organizationUrl>http://www.blackbelt.hu</organizationUrl>
-		</developer>
+    <developers>
+        <developer>
+            <id>borcsokj</id>
+            <name>Börcsök József</name>
+            <email>jozsef.borcsok@blackbelt.hu</email>
+            <url>https://github.com/borcsokj</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
+        <developer>
+            <id>robson</id>
+            <name>Róbert Csákány</name>
+            <email>robert.csakany@blackbelt.hu</email>
+            <url>https://github.com/robertcsakany</url>
+            <organization>BlackBelt Technology</organization>
+            <organizationUrl>http://www.blackbelt.hu</organizationUrl>
+        </developer>
         <developer>
             <id>gprivi</id>
             <name>Privitzky Gábor</name>
@@ -46,89 +47,88 @@
             <organization>BlackBelt Technology</organization>
             <organizationUrl>http://www.blackbelt.hu</organizationUrl>
         </developer>
-	</developers>
-	
+    </developers>
 
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.source>1.8</maven.compiler.source>
-		<maven.compiler.target>1.8</maven.compiler.target>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
 
         <project-shortname>judo-documentation</project-shortname>
         <project-repositoryId>BlackBeltTechnology/judo-documentation</project-repositoryId>
         <judo-epp-designer-version>1.0.0.20210601_233737_4f04b3a_develop</judo-epp-designer-version>
-	</properties>
+    </properties>
 
-
-    
-	<build>
+    <build>
         <plugins>
             <plugin>
-              <artifactId>maven-resources-plugin</artifactId>
-              <version>3.2.0</version>
-              <executions>
-                <execution>
-                  <id>copy-template-resources</id>
-                  <phase>process-resources</phase>
-                  <goals>
-                    <goal>copy-resources</goal>
-                  </goals>
-                  <configuration>
-                    <outputDirectory>${basedir}/target/template</outputDirectory>
-                    <resources>
-                      <resource>
-                        <directory>template</directory>
-                        <filtering>true</filtering>
-                      </resource>
-                    </resources>
-                    <nonFilteredFileExtensions>
-                      <nonFilteredFileExtension>pdf</nonFilteredFileExtension>
-                      <nonFilteredFileExtension>png</nonFilteredFileExtension>
-                      <nonFilteredFileExtension>jpg</nonFilteredFileExtension>
-                      <nonFilteredFileExtension>zip</nonFilteredFileExtension>
-                      <nonFilteredFileExtension>xcf</nonFilteredFileExtension>
-                      <nonFilteredFileExtension>ttf</nonFilteredFileExtension>
-                    </nonFilteredFileExtensions>
-                  </configuration>
-                </execution>
-              </executions>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-template-resources</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${basedir}/target/template</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>template</directory>
+                                    <filtering>true</filtering>
+                                </resource>
+                            </resources>
+                            <nonFilteredFileExtensions>
+                                <nonFilteredFileExtension>pdf</nonFilteredFileExtension>
+                                <nonFilteredFileExtension>png</nonFilteredFileExtension>
+                                <nonFilteredFileExtension>jpg</nonFilteredFileExtension>
+                                <nonFilteredFileExtension>zip</nonFilteredFileExtension>
+                                <nonFilteredFileExtension>xcf</nonFilteredFileExtension>
+                                <nonFilteredFileExtension>ttf</nonFilteredFileExtension>
+                            </nonFilteredFileExtensions>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
-            
-            <plugin>
-				<groupId>org.asciidoctor</groupId>
-				<artifactId>asciidoctor-maven-plugin</artifactId>
-				<version>2.0.0-RC.1</version>
-				<dependencies>
-					<dependency>
-						<groupId>org.asciidoctor</groupId>
-						<artifactId>asciidoctorj-pdf</artifactId>
-						<version>1.5.2</version>
-					</dependency>
-					<dependency>
-						<groupId>org.jruby</groupId>
-						<artifactId>jruby-complete</artifactId>
-						<version>9.2.7.0</version>
-					</dependency>
-					<dependency>
-						<groupId>org.asciidoctor</groupId>
-						<artifactId>asciidoctorj</artifactId>
-						<version>2.2.0</version>
-					</dependency>
-					<dependency>
-						<groupId>org.asciidoctor</groupId>
-						<artifactId>asciidoctorj-diagram</artifactId>
-						<version>2.0.1</version>
-					</dependency>
-				</dependencies>
-				<configuration>
 
-					<outputDirectory>${project.basedir}/target</outputDirectory>
-					<sourceDirectory>${project.basedir}/doc</sourceDirectory>
+            <plugin>
+                <groupId>org.asciidoctor</groupId>
+                <artifactId>asciidoctor-maven-plugin</artifactId>
+                <version>2.0.0-RC.1</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.asciidoctor</groupId>
+                        <artifactId>asciidoctorj-pdf</artifactId>
+                        <version>1.5.2</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.jruby</groupId>
+                        <artifactId>jruby-complete</artifactId>
+                        <version>9.2.7.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.asciidoctor</groupId>
+                        <artifactId>asciidoctorj</artifactId>
+                        <version>2.2.0</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.asciidoctor</groupId>
+                        <artifactId>asciidoctorj-diagram</artifactId>
+                        <version>2.0.1</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+
+                    <outputDirectory>${project.basedir}/target</outputDirectory>
+                    <sourceDirectory>${project.basedir}/doc</sourceDirectory>
                     <preserveDirectories>true</preserveDirectories>
                     <relativeBaseDir>true</relativeBaseDir>
-					<requires>
-					   <require>asciidoctor-diagram</require>
-					</requires>
+                    <requires>
+                        <require>asciidoctor-diagram</require>
+                    </requires>
                     <attributes>
                         <experimental>true</experimental>
                         <sectnums>true</sectnums>
@@ -139,48 +139,48 @@
                         <icons>font</icons>
                     </attributes>
 
-					<resources>
-					    <resource>
-					        <!-- (Mandatory) Directory to copy from. Paths are relative to maven's ${baseDir} -->
-					        <directory>doc</directory>
-					        <!-- (Optional) Directory to copy to. By default uses the option `outputDirectory` -->
-					        <!--<targetPath>rendered</targetPath> -->
-					        <!-- (Optional) NOTE: SVN, GIT and other version control files are excluded by default, there's no need to add them -->
-					        <excludes>
-					            <exclude>**/.txt</exclude>
-					        </excludes>
-					        <!-- (Optional) If not set, includes all files but default exceptions mentioned -->
-					        <includes>
-					            <include>**/*.jpg</include>
-					            <include>**/*.gif</include>
-					            <include>**/*.png</include>
-					        </includes>
-					    </resource>
-					</resources>
+                    <resources>
+                        <resource>
+                            <!-- (Mandatory) Directory to copy from. Paths are relative to maven's ${baseDir} -->
+                            <directory>doc</directory>
+                            <!-- (Optional) Directory to copy to. By default uses the option `outputDirectory` -->
+                            <!--<targetPath>rendered</targetPath> -->
+                            <!-- (Optional) NOTE: SVN, GIT and other version control files are excluded by default, there's no need to add them -->
+                            <excludes>
+                                <exclude>**/.txt</exclude>
+                            </excludes>
+                            <!-- (Optional) If not set, includes all files but default exceptions mentioned -->
+                            <includes>
+                                <include>**/*.jpg</include>
+                                <include>**/*.gif</include>
+                                <include>**/*.png</include>
+                            </includes>
+                        </resource>
+                    </resources>
 
-					<imagesDir>./</imagesDir>
+                    <imagesDir>./</imagesDir>
 
-				</configuration>
-				<executions>
-					<execution>
-						<id>generate-pdf-doc-judo-theme</id>
-						<phase>compile</phase>
-						<goals>
-							<goal>process-asciidoc</goal>
-						</goals>
-						<configuration>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>generate-pdf-doc-judo-theme</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>process-asciidoc</goal>
+                        </goals>
+                        <configuration>
                             <backend>pdf</backend>
                             <doctype>book</doctype>
                             <attributes>
-<!--                                <sourcedir>${project.basedir}/doc</sourcedir> -->
+                                <!--                                <sourcedir>${project.basedir}/doc</sourcedir> -->
                                 <allow-uri-read>true</allow-uri-read>
                                 <pdf-stylesdir>${project.basedir}/target/template</pdf-stylesdir>
                                 <pdf-style>judo</pdf-style>
                                 <pdf-fontsdir>${project.basedir}/fonts</pdf-fontsdir>
                                 <pdf-themesdir>${project.basedir}/target/template</pdf-themesdir>
                             </attributes>
-						</configuration>
-					</execution>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>generate-html-doc-judo-theme</id>
                         <phase>compile</phase>
@@ -219,65 +219,65 @@
                     </execution>
 
                 </executions>
-			</plugin>
-			<plugin>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>build-helper-maven-plugin</artifactId>
-				<version>3.0.0</version>
-				<executions>
-					<execution>
-						<id>attach-artifacts</id>
-						<phase>package</phase>
-						<goals>
-							<goal>attach-artifact</goal>
-						</goals>
-						<configuration>
-							<artifacts>
-								<artifact>
-									<file>${project.basedir}/doc/spec/glossary.adoc</file>
-									<type>adoc</type>
-									<classifier>glossary</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/spec/JUDO2_specification.adoc</file>
-									<type>adoc</type>
-									<classifier>JUDO2_specification</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/spec/gui.adoc</file>
-									<type>adoc</type>
-									<classifier>gui</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/user/user_guide.adoc</file>
-									<type>adoc</type>
-									<classifier>user_guide</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/install/installation_guide.adoc</file>
-									<type>adoc</type>
-									<classifier>installation_guide</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/intro/introduction.adoc</file>
-									<type>adoc</type>
-									<classifier>introduction</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/tutorial/tutorial.adoc</file>
-									<type>adoc</type>
-									<classifier>tutorial</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/howtoread/howtoread.adoc</file>
-									<type>adoc</type>
-									<classifier>howtoread</classifier>
-								</artifact>
-								<artifact>
-									<file>${project.basedir}/doc/issues/knownissues.adoc</file>
-									<type>adoc</type>
-									<classifier>knownissues</classifier>
-								</artifact>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.0.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-artifacts</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>attach-artifact</goal>
+                        </goals>
+                        <configuration>
+                            <artifacts>
+                                <artifact>
+                                    <file>${project.basedir}/doc/spec/glossary.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>glossary</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/spec/JUDO2_specification.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>JUDO2_specification</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/spec/gui.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>gui</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/user/user_guide.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>user_guide</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/install/installation_guide.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>installation_guide</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/intro/introduction.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>introduction</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/tutorial/tutorial.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>tutorial</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/howtoread/howtoread.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>howtoread</classifier>
+                                </artifact>
+                                <artifact>
+                                    <file>${project.basedir}/doc/issues/knownissues.adoc</file>
+                                    <type>adoc</type>
+                                    <classifier>knownissues</classifier>
+                                </artifact>
                                 <artifact>
                                     <file>${project.basedir}/doc/developer/custom_application_runtime_parameters.adoc</file>
                                     <type>adoc</type>
@@ -303,7 +303,7 @@
                                     <type>adoc</type>
                                     <classifier>compile_flutter_frontend</classifier>
                                 </artifact>
-                                
+
                                 <artifact>
                                     <file>${project.basedir}/target/spec/glossary.pdf</file>
                                     <type>pdf</type>
@@ -445,49 +445,54 @@
                                     <type>html</type>
                                     <classifier>compile_flutter_frontend</classifier>
                                 </artifact>
-							</artifacts>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-		<pluginManagement>
-			<plugins>
-				<!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
-				<plugin>
-					<groupId>org.eclipse.m2e</groupId>
-					<artifactId>lifecycle-mapping</artifactId>
-					<version>1.0.0</version>
-					<configuration>
-						<lifecycleMappingMetadata>
-							<pluginExecutions>
-								<pluginExecution>
-									<pluginExecutionFilter>
-										<groupId>
-											org.asciidoctor
-										</groupId>
-										<artifactId>
-											asciidoctor-maven-plugin
-										</artifactId>
-										<versionRange>[2.0.0-RC.1,)</versionRange>
-										<goals>
-											<goal>process-asciidoc</goal>
-										</goals>
-									</pluginExecutionFilter>
-									<action>
-										<ignore />
-									</action>
-								</pluginExecution>
-							</pluginExecutions>
-						</lifecycleMappingMetadata>
-					</configuration>
-				</plugin>
-			</plugins>
-		</pluginManagement>
-	</build>
+                            </artifacts>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>wagon-maven-plugin</artifactId>
+                    <version>2.0.3</version>
+                </plugin>
+                <!--This plugin's configuration is used to store Eclipse m2e settings only. It has no influence on the Maven build itself.-->
+                <plugin>
+                    <groupId>org.eclipse.m2e</groupId>
+                    <artifactId>lifecycle-mapping</artifactId>
+                    <version>1.0.0</version>
+                    <configuration>
+                        <lifecycleMappingMetadata>
+                            <pluginExecutions>
+                                <pluginExecution>
+                                    <pluginExecutionFilter>
+                                        <groupId>
+                                            org.asciidoctor
+                                        </groupId>
+                                        <artifactId>
+                                            asciidoctor-maven-plugin
+                                        </artifactId>
+                                        <versionRange>[2.0.0-RC.1,)</versionRange>
+                                        <goals>
+                                            <goal>process-asciidoc</goal>
+                                        </goals>
+                                    </pluginExecutionFilter>
+                                    <action>
+                                        <ignore />
+                                    </action>
+                                </pluginExecution>
+                            </pluginExecutions>
+                        </lifecycleMappingMetadata>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
 
-	<profiles>
+    <profiles>
         <profile>
             <id>sign-artifacts</id>
             <build>
@@ -520,73 +525,75 @@
         </profile>
 
         <profile>
-			<id>release-dummy</id>
-			<distributionManagement>
-				<snapshotRepository>
-					<id>dummy-distribution</id>
-					<url>file:///tmp/maven-snapshot/</url>
-				</snapshotRepository>
-				<repository>
-					<id>dummy-distribution</id>
-					<url>file:///tmp/maven-release/</url>
-				</repository>
-			</distributionManagement>
-		</profile>
+            <id>release-dummy</id>
+            <distributionManagement>
+                <snapshotRepository>
+                    <id>dummy-distribution</id>
+                    <url>file:///tmp/maven-snapshot/</url>
+                </snapshotRepository>
+                <repository>
+                    <id>dummy-distribution</id>
+                    <url>file:///tmp/maven-release/</url>
+                </repository>
+            </distributionManagement>
+        </profile>
 
-		<profile>
+        <profile>
             <id>release-judong</id>
             <distributionManagement>
                 <snapshotRepository>
                     <id>judong-nexus-distribution</id>
+                    <!--suppress UnresolvedMavenProperty -->
                     <url>${env.JUDONG_MAVEN_UPSTREAM_SNAPSHOT}</url>
                 </snapshotRepository>
                 <repository>
                     <id>judong-nexus-distribution</id>
+                    <!--suppress UnresolvedMavenProperty -->
                     <url>${env.JUDONG_MAVEN_UPSTREAM_RELEASE}</url>
                 </repository>
             </distributionManagement>
         </profile>
 
-		<profile>
+        <profile>
             <id>release-central</id>
-			<build>
-				<plugins>
-					<plugin>
-						<groupId>org.sonatype.plugins</groupId>
-						<artifactId>nexus-staging-maven-plugin</artifactId>
-						<extensions>true</extensions>
-						<configuration>
-							<serverId>ossrh</serverId>
-							<nexusUrl>https://oss.sonatype.org/</nexusUrl>
-							<autoReleaseAfterClose>true</autoReleaseAfterClose>
-						</configuration>
-					</plugin>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.plugins</groupId>
+                        <artifactId>nexus-staging-maven-plugin</artifactId>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <serverId>ossrh</serverId>
+                            <nexusUrl>https://oss.sonatype.org/</nexusUrl>
+                            <autoReleaseAfterClose>true</autoReleaseAfterClose>
+                        </configuration>
+                    </plugin>
 
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-source-plugin</artifactId>
-						<executions>
-							<execution>
-								<id>attach-sources</id>
-								<goals>
-									<goal>jar-no-fork</goal>
-								</goals>
-							</execution>
-						</executions>
-					</plugin>
-				</plugins>
-			</build>
-			<distributionManagement>
-				<snapshotRepository>
-					<id>ossrh</id>
-					<url>https://oss.sonatype.org/content/repositories/snapshots</url>
-				</snapshotRepository>
-				<repository>
-					<id>ossrh</id>
-					<url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-				</repository>
-			</distributionManagement>
-		</profile>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+            <distributionManagement>
+                <snapshotRepository>
+                    <id>ossrh</id>
+                    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+                </snapshotRepository>
+                <repository>
+                    <id>ossrh</id>
+                    <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+                </repository>
+            </distributionManagement>
+        </profile>
 
         <profile>
             <id>generate-github-release-body</id>
@@ -635,7 +642,6 @@
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>wagon-maven-plugin</artifactId>
-                        <version>2.0.0</version>
                         <executions>
                             <execution>
                                 <id>upload-to-download-site</id>
@@ -647,6 +653,7 @@
                                     <serverId>judong-nexus-distribution</serverId>
                                     <fromDir>${basedir}/target/repository</fromDir>
                                     <includes>*/**</includes>
+                                    <!--suppress UnresolvedMavenProperty -->
                                     <url>${env.DOWNLOAD_SITE_HOST}</url>
                                     <toDir>documentation/latest</toDir>
                                 </configuration>
