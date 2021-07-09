@@ -1542,6 +1542,45 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `rdbms-dao-datasource-tracked`
 
+## Sequences
+
+### sequenceType
+
+*Description*:: Sequence type
+
+*Options*::
+
+- `rdbms`: RDBMS sequence
+- `transient`: non-persistent, in memory sequence; multi-node environments are not supported
+
+*Value type*:: string
+
+*Default*:: `rdbms`
+
+### sequenceStart
+
+*Description*:: Initial value of sequence
+
+*Value type*:: long
+
+*Default*:: `1`
+
+### sequenceIncrement
+
+*Description*:: Increment value of sequence
+
+*Value type*:: long
+
+*Default*:: `1`
+
+### sequenceCreateIfNotExists
+
+
+*Description*:: Create sequence if not exists (supported by some kind of sequences only including RDBMS)
+
+*Value type*:: boolean
+
+*Default*:: `true`
 
 # CXF configurations
 
