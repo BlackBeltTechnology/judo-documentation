@@ -6,6 +6,26 @@ JUDO using keylcloak for authentication by default. To develop it's mandatory to
 
 `docker run -p 8080:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=judo quay.io/keycloak/keycloak:12.0.1`
 
+## Run keycloak-x in docker
+
+Keycloak-X is a cloud-native version of keycloak. It have better startup time and memory footprint.
+
+To use with JUDO, the configured JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL can be set, because Keycloak-X does not use /auth context path at means have to change JUDO auth server URL parameter. To work default locally executed keycloak-X 
+
+
+```
+export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080
+```
+
+To start keycloak-x
+
+```
+docker run --name keycloak -p 8080:8080 \
+    -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=judo \
+    quay.io/keycloak/keycloak-x \
+    --auto-config --http-enabled=true 
+```
+
 ## Run keycloak as OS process
 
 ### Installing the Server
