@@ -1394,6 +1394,14 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `false`
 
+### caseInsensitiveLike
+
+*Description*:: LIKE function of exposed DAO filter (search) operation is case-insensitive. Enable only if ILIKE function is supported by database vendor (i.e. PostgreSQL).
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
 ### requiredStringValidatorOption
 
 *Description*:: Set configuration option how required string attributes are validated. This option can be combined with `trimString` to reject string values containing only white spaces.
