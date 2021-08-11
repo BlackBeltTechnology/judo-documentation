@@ -1641,7 +1641,7 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Default*:: `*`
 
-### allowCredentials
+### corsAllowCredentials
 
 *Description*:: The value for the Access-Control-Allow-Credentials header. If `false`, no header is added. If `true`, the header is added with the value `true`.
 
@@ -1649,15 +1649,15 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Default*:: `true`
 
-### allowHeaders
+### corsAllowHeaders
 
 *Description*:: The list of allowed headers for preflight checks. Section 5.2.6.
 
 *Value type*:: (comma-separated) string
 
-*Default*:: `Content-Type,Origin,Accept,Authorization,__signedIdentifier`
+*Default*:: `Content-Type,Origin,Accept,Authorization,X-Signed-Identifier`
 
-### exposeHeaders
+### corsExposeHeaders
 
 *Description*:: A list of non-simple headers to be exposed via Access-Control-Expose-Headers.
 
@@ -1665,7 +1665,7 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Default*:: `X-Exchange-Id`
 
-### maxAge
+### corsMaxAge
 
 *Description*:: The value for Access-Control-Max-Age.
 
@@ -1673,7 +1673,7 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Default*:: `-1`
 
-### prefligthErrorStatus
+### corsPrefligthErrorStatus
 
 *Description*:: Preflight error response status.
 
@@ -1681,7 +1681,7 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Default*:: `400`
 
-### blockIfUnauthorized
+### corsBlockIfUnauthorized
 
 *Description*:: Skip CORS from Unauthorized (401) HTTP responses.
 
@@ -1689,7 +1689,7 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Default*:: `false`
 
-### defaultOptionsMethodsHandlePreflight
+### corsDefaultOptionsMethodsHandlePreflight
 
 *Description*:: What to do when a preflight request comes along for a resource that has a handler method for `OPTIONS` and there is no @CrossResourceSharing(localPreflight = val) annotation on the method. If this is `true`, then the filter defers to the resource class method. If this is `false`, then this filter performs preflight processing.
 
