@@ -139,6 +139,12 @@
   | Invalid query mask.
   | Query mask parameter is invalid (syntax error or not matching model structure).
 | 400
+  | INVALID_IDENTIFIER_IN_QUERY_CUSTOMIZER
+  |
+* message: exception message
+  | Invalid identifier in query customizer.
+  | Query customizer identifier parameter is invalid (syntax error).
+| 400
   | ENTITY_NOT_FOUND
   |
 * __identifier: decoded identifier
