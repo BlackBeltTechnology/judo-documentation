@@ -180,6 +180,14 @@ does not match the system cannot start to avoid data corruption.
 
 *Default*:: With in memory database it is `true`, with persistent database it is `false` by default
 
+### jooqEnabled
+
+*Description*:: Enable jOOQ for persistence.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
 ## Narayana transaction manager settings
 
 Narayana transaction manager is used by default.
