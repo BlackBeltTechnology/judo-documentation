@@ -1129,14 +1129,6 @@ False means that the pool behaves as a FIFO queue - connections are taken from t
 
 *Default*:: `true`
 
-### daoChunkSize
-
-*Description*:: Chunk size used by DAO to split large IN parameter sets for filtering by parent/instance IDs.
-
-*Value type*:: integer
-
-*Default*:: `1000`
-
 ### securityProvider
 
 *Description*:: Only Keycloak security provider supported now
@@ -1336,6 +1328,20 @@ This parameters usaually haven't been changed. Change when the project need some
 *Value type*:: string
 
 *Default:* `UTC`
+
+### daoChunkSize
+
+*Description*:: Chunk size used by DAO to split large IN parameter sets for filtering by parent/instance IDs.
+
+*Value type*:: integer
+
+### markSelectedRangeItems
+
+*Description*:: Mark items that are already referenced by range operation calls.
+
+*Value type*:: boolean
+
+*Default*:: `true`
 
 ## Developer parameters
 
