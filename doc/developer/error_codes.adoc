@@ -126,6 +126,11 @@
   | Invalid identifier.
   | Signed identifier (signature) is invalid.
 | 400
+  | INVALID_FILE_TOKEN
+  |
+  | Invalid file token
+  | File token (used to set binary attribute to an uploaded file) is invalid.
+| 400
   | NOT_ACCEPTED_BY_RANGE
   |
 * __identifier: decoded identifier of referenced element
