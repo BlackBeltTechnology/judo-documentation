@@ -2132,3 +2132,61 @@ IMPORTANT: Do not use on production envirionment.
 *Value type*:: boolean
 
 
+# Filestore and binary type configuration
+
+This section contains configuration options for filestore and binary attributes.
+
+## Filestore
+
+### filestore
+
+*Description*:: Filestore provider
+
+*Options*::
+
+- `filesystem`
+- `rdbms`
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+### filestoreTokenExpiry
+
+*Description*:: Filestore token expiry (minutes, 0 = no expiry).
+
+*Value type*:: int
+
+*Default*:: `0`
+
+### uploadMaxSize
+
+*Description*:: Maximum upload size (used to restrict both request and single file sizes).
+
+*Value type*:: string
+
+*Default*:: `52428800`
+
+### slowUploadDelay
+
+*Description*:: Slow uploads delay (millisec).
+
+*Value type*:: long
+
+*Default*:: `0`
+
+### uploadNoDataTimeout
+
+*Description*:: No data timeout on upload (in millisec).
+
+*Value type*:: long
+
+*Default*:: `20000`
+
+### filestoreDirectory
+
+*Description*:: Directory used by filestore (if provider is `filesystem`).
+
+*Value type*:: string
+
+*Default*:: _not set (`$HOME/file-store` used)_
