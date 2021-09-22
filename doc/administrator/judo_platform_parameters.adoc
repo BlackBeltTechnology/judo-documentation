@@ -2161,7 +2161,7 @@ This section contains configuration options for filestore and binary attributes.
 
 ### uploadMaxSize
 
-*Description*:: Maximum upload size (used to restrict both request and single file sizes).
+*Description*:: Default maximum upload size (used to restrict both request and single file sizes). It is used if no upload size is speficied by the given binary type.
 
 *Value type*:: string
 
