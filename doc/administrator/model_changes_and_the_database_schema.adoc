@@ -1,0 +1,120 @@
+= Model channges and the Database schema
+Firstname Lastname <author@asciidoctor.org>
+3.0, July 29, 2022: AsciiDoc article template
+:toc:
+:icons: font
+
+== Introduction
+
+The ESM model entity layer describes stored datatypes, which have to be presisted in a database. The
+RDBMS and Liquibase model which is transformed from ESM (Designer) model's stored
+types are the blueprint of RDBMS structures. Over the time between model versions
+it can be chnaged, and that changes can be applyed to existing databases.
+It's called `RDBMS Schema Evolution` in JUDO terminology. The base of the evolution is
+the RDBMS model, because Liquibase model is created from the current RDBMS model, and it
+is a technical model only.
+
+
+== Type of changes
+
+Depends on the nature of ESM model change there are RDBMS model change types:
+
+1. Identical - The identical change type means the model changes does not effect
+any entity or attribute changes, so the the two version of schema is compatible, means
+bo changes can be placed.
+In that case `incremental changes` is not required, there is no need to make a incremental change
+package, tha last `base model` version stays in play. (or any other `identical` version)
+
+2. Applyable - There are changes which does not contain any changes
+which requires more information to be applied. This type of change when attribute, entity is
+deleted or not mandatory attributes are added.
+
+3. Review required - In that type of change some changes happened in the schema
+which cannot be applied without the definition of further information. These
+type of changes,  when a mandatory field are added to existing table (have to define the
+value for the existing records) or data type change of an attribute. In that
+case the RDBMS CLI Tool generates the script files which can be implemented as SQL Statements.
+
+== Versions
+
+The RDBMS states have to be consistent, means after any number of `incremental changes` applied, the result have to be
+`identical` with the last version of RSBMS model. That implies that all of the `incremental changes`
+are chained, all `incremental changes` based on the applied state of previous `incremental change` or the `initial state`.
+
+The Schema evolution can be gneretaed between two state of RDMS model, which have a
+version number. The version number have to be incremenral, which means tha larger
+version have to be applied always later, then versions before. To achive that
+semantic version system is used, and it recommended to follow <major>.<minor>.<qualifer> form.
+
+In thery the chains of `incremental changes` can be forked, but on that case have to carfully handled that
+the fork join points have to be identical on tha
+In the schema evolution scope this two model called `base model` and `update model`. The
+The changes between `base model` and `update model` called `incremental model`
+The `basem model` is the state where the applying of `incremental model` the result
+become identical to the `update model`.
+
+There is one special model type, called `initial model` which can be any `base model`. It
+represents the first version which applied to a database. When a model is applied to
+an apty databbase, the last model version is used for that.
+
+
+== The flow of schema change
+
+There is two operation can be distinguished while developing application. When a model
+change is finished, have to check what type of changes is presented between the currently
+deployed `base model` and the `update model` version. In that case the `update model` and
+the `incremental model` have to be created.
+
+To achive that `schema generation` can be called. It will make the following cheks:
+
+. Compare the current `base model` (which can be presented on a running database or a
+given model file). If it's `identical` no further work have to be be done.
++
+NOTE: The JUDO platform itself determinate this check in every start. If the `base model` of deployed
+database is `identical` with the deployed version of application, it will run. If the database
+is empty, it will create the database's schema based on the application's `base model`.
+If there there is any change between the application's `base model` and database's `base model`,
+the server stops  with an error, `incremental model` have to be created where the `update model` is
+identical with the application's `base model` and the `base model` is `identical` with the
+database'a `base model`. After that have to be executed in database by an administrator
+or developer.
+
+. If there is any change, run `schema generation` operation with the schema cli tool or
+schema maven plugin. The `schema generation` will create a folder named based on `base model` version and `update model`
+version, whixh is the `schema generation's` output directory, and will put files inside of it. That contains all
+changes required to apply. In that phase it can be edited freely. The schema change can contain `.sql.missing` files which represents
+changes which is related to a `review required` state. The files have to be renamed to `.sql` and
+have to be placed in `review directory` which can be same as the schema generation output folder.  On
+that case `.sql.missing` files will be not generated, because the review sql is presented. An `incremental changes`
+can be applyed when no `.sql.missing` file are generated, means all review have been created, so it is completed.
++
+IMPORTANT: In the generation process all files in output folder will be overwritten, except review
+files.
+
+. Create, test and package `incremental changes`
+It's recommeded every project have own project for that `incremental changes` keep tracked. The JUDO can generate
+standalone executable file (which can contain all `incremental changes`) to be able to `execute generation`.
+The best practice to keep tracking of schema changes to place inside the backend project (which is generating the RDBMS model itself)
+or place as independent version tracked project.
+Depends on the development process policies, the application can be deployed to several environments (dev, qa, test prod etc.) which
+can be in different model state. The Schema tool can handle this situation, because `incremental changes` can be generated
+between any `base model` and `update model`. The reason is some changes can be presented on particular
+environments only. (some hotfix which is not applied to other environment) - however this type of deployment process
+is not recommended, because it increases the possibility of mistakes.
+
+. Applying changes to database  which is called `schema incremental exectution`. Before that
+highly recommedn to stop all of the running application on that database to avoid data inconsistency and runtime application
+errors. This execution can be done with the maven schema plugin or the project
+specific schema cli (which contains the `incremental changes`). This tool
+in every execution detects that the database is `identical` with the `base model` and runs only
+when it is. The developer can apply tha `incremental changes` one by one, because
+there is no information stored which versions folows which, because the `schema genertion` creates `incremental changes`
+between thge given states, so the developr's responsibility to chose how to achive
+the required `update model` state. (because the `incremental changes` can be forked in non deterministic ways)
++
+WARNING: It's highly recommended to backup database every time before the execution of `schema incremental execution`.
+There can be errors on any review scripts which can cause data loss. The tool
+itself cannot guarantee that the statements are valid, because there can be data presented which causes SQL
+errors with the given scripts.
+The most secure method that backup the database, restore it in an isolated environment (for example developer's
+machine) and test it with the intended `schema incremental execution` before applying it on production database.
