@@ -194,6 +194,11 @@
   |
   | Access denied.
   | Mapped transfer object type of bound operation does not match type of signed identifier. User might call an operation by identifier of different representation (transfer object type) of the requested instance.
+| 403
+  | *BOUND_OPERATION_INSTANCE_IS_IMMUTABLE*
+  |
+  | Access denied.
+  | Instance of bound operation is immutable so operation call is not allowed.
 | 404
   | *BOUND_OPERATION_INSTANCE_NOT_FOUND*
   |
