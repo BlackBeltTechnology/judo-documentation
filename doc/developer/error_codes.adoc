@@ -204,6 +204,11 @@
   |
   | Not found.
   | Instance of bound operation not found in database. It might be deleted.
+| 422
+  | _Business Fault_
+  |
+  |
+  | See notes below.
 | 500
   | INTERNAL_SERVER_ERROR
   |
@@ -213,6 +218,8 @@
 |====================================================
 
 Error codes in bold must be handled by clients (fault caused by backend, i.e. referenced instance might be deleted).
+
+HTTP status code of business faults is 422. Root element of response message contains a single key in that case identifying fault type (returned in `X-Fault` header too), value is payload defined by model.
 
 _Path expression_ in location contains optional parameter name and navigation to an attribute or relation, for example:
 
