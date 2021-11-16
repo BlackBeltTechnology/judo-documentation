@@ -1107,6 +1107,25 @@ False means that the pool behaves as a FIFO queue - connections are taken from t
 
 *Default*:: `true`
 
+# Web application configurations
+
+## Base parameters
+
+### webApplicationIndex
+
+*Description*:: Web application index page enabled
+
+*Value type*:: string
+
+*Default*:: `true`
+
+### webApplicationIndexRoot
+
+*Description*:: Web application index page root
+
+*Value type*:: string
+
+*Default*:: `/apps`
 
 
 # Security configurations
