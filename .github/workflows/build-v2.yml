@@ -13,6 +13,11 @@ jobs:
     runs-on: judong
     timeout-minutes: 30
     steps:
+      - name: Set Working Directory
+        run:
+          shell: bash
+          working-directory: v2
+
       - uses: actions/checkout@v2
         with:
           fetch-depth: 2
@@ -69,7 +74,6 @@ jobs:
 
       - name: Build with Maven
         run: |-
-          cd v2 && \
           ./mvnw -B -Dstyle.color=always \
           -Drevision=${{ steps.version.outputs.version }} \
           clean install
@@ -82,7 +86,7 @@ jobs:
       - name: Upload
         uses: google-github-actions/upload-cloud-storage@v0.4.0
         with:
-          path: v2/build/
+          path: build/
           parent: false
           destination: judo-documentation
 
