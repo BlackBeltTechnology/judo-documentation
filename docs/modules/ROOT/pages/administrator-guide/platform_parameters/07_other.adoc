@@ -1,0 +1,361 @@
+= Other system configurations
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+This parameters usaually haven't been changed. Change when the project need some customizations in thuse base services only.
+
+== Base parameters
+
+=== checkMappedActors
+
+*Description*:: Check mapped actors are exist in database (on service calls).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== defaultZoneId
+
+*Description*:: Set Default zone ID used by current timestamp/current date
+
+*Value type*:: string
+
+*Default:* `UTC`
+
+=== daoChunkSize
+
+*Description*:: Chunk size used by DAO to split large IN parameter sets for filtering by parent/instance IDs.
+
+*Value type*:: integer
+
+=== markSelectedRangeItems
+
+*Description*:: Mark items that are already referenced by range operation calls.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+== Developer parameters
+
+=== bundleWatcher
+
+*Description*:: Bundle update watcher
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+=== skipMissingSdkOperationsCheck
+
+*Description*:: In the model can be defined operations which have to be implemented. The healthcheck
+will fail when any of them are missing. Some cases - for example smoke tests or just some model tests have to be run. For that case the healtchek will be not performed. 
+
+IMPORTANT: Do not use on production envirionment.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+=== enableDefaultValidation
+
+*Description*:: Enable default (request) validations defined by (primitive) data types, i.e. MaxLength, Precision/Scale, Pattern. Application can be extended with custom validation rules (registering OSGi components). Disable default validation rules and register/replace them manually to override them.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+== Metrics
+
+=== metricsEnabled
+
+*Description*:: Enable collecting metrics of runtime environment (i.e. dispatcher, DAO and SQL execution times).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+=== metricsVerboseLog
+
+*Description*:: Verbose log runtime metrics. Extra metrics logged is enabled, i.e. execution time of scripts.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+=== metricsReturned
+
+*Description*:: Return request processing metrics in response (i.e. as custom HTTP header of REST services)
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+=== trimString
+
+*Description*:: String attributes are trimmed automatically by exposing services.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+=== caseInsensitiveLike
+
+*Description*:: LIKE function of exposed DAO filter (search) operation is case-insensitive. Enable only if ILIKE function is supported by database vendor (i.e. PostgreSQL).
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+=== requiredStringValidatorOption
+
+*Description*:: Set configuration option how required string attributes are validated. This option can be combined with `trimString` to reject string values containing only white spaces.
+
+*Value type*:: String
+
+*Options*::
+- `ACCEPT_NON_EMPTY`: accept non-empty string values only
+- `ACCEPT_EMPTY`: accept empty string value
+
+*Default*:: `ACCEPT_NON_EMPTY`
+
+=== metricsInfluxdb
+
+*Description*:: Write metrics to InfluxDB (via Decanter).
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+=== influxUrl
+
+*Description*:: InfluxDB URL for metrics, i.e. `http://localhost:8086`. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+=== influxUsername
+
+*Description*:: InfluxDB username for metrics. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+=== influxPassword
+
+*Description*:: InfluxDB password for metrics. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+=== influxDatabase
+
+*Description*:: InfluxDB database name for metrics. Required if metricsInfluxdb is enabled.
+
+*Value type*:: String
+
+== Service implementations
+
+=== dispatcher
+
+*Description*:: Dispatcher implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+=== dataTypeManager
+
+*Description*:: Data type manager implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+=== accessManager
+
+*Description*:: Access manager implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+=== thread
+
+*Description*:: Context implementation. 
+
+*Options:*
+
+- `thread`
+
+*Value type*:: string
+
+*Default*:: `thread`
+
+
+=== variableProvider
+
+*Description*:: Variable provider implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+=== identifierProvider
+
+*Description*:: Identifier provider implementation
+
+*Options*::
+
+- `UUID`
+
+*Value type*:: string
+
+*Default*:: `UUID`
+
+
+=== coercerFactory
+
+*Description*:: Coercer factory implementation
+
+*Options*::
+
+- `default`
+
+*Value type*:: string
+
+*Default*:: `default`
+
+
+=== dao
+
+*Description*:: Rdbms dao implemetation
+
+*Options*::
+
+- `rdbms-dao-datasource-tracked`
+
+*Value type*:: string
+
+*Default*:: `rdbms-dao-datasource-tracked`
+
+== Sequences
+
+=== sequenceType
+
+*Description*:: Sequence type
+
+*Options*::
+
+- `rdbms`: RDBMS sequence
+- `transient`: non-persistent, in memory sequence; multi-node environments are not supported
+
+*Value type*:: string
+
+*Default*:: `rdbms`
+
+=== sequenceStart
+
+*Description*:: Initial value of sequence
+
+*Value type*:: long
+
+*Default*:: `1`
+
+=== sequenceIncrement
+
+*Description*:: Increment value of sequence
+
+*Value type*:: long
+
+*Default*:: `1`
+
+=== sequenceCreateIfNotExists
+
+
+*Description*:: Create sequence if not exists (supported by some kind of sequences only including RDBMS)
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+== CXF configurations
+
+=== Base parameters
+
+==== cxfLoggingEnabled
+
+*Description*:: CXF logging enabled.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+==== cxfMetricsEnabled
+
+*Description*:: CXF metrics enabled.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+==== cxfSkipDefaultJsonProviderRegistration
+
+*Description*:: Skip default JAX-RS JSON provider registration (CXF)
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+==== cxfWadlServiceDescriptionAvailable
+
+*Description*:: Enable WADL descriptor (CXF).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+==== cxfReturnRuntimeExceptions
+
+*Description*:: Return runtime exceptions.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+==== cxfIncludeBusinessFaultCause
+
+*Description*:: Return cause of business faults.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+

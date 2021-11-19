@@ -1,0 +1,205 @@
+= Tutorial 5
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_4.zip
+
+You can see the video version of this tutorial here:
+
+video::_m95gOSdVXI[youtube]
+
+== Add new package
+
+In order to provide better structure for the system model, you can create *packages*.
+
+`Packages` are elements used to group together other, semantically related elements of the model, including packages - organized in a hierarchy.
+
+Keep in mind that removing a package from your model also removes all elements owned by the package.
+
+[NOTE]
+====
+You can read more about packages in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
+====
+
+To create a package:
+****
+. Drag and drop the the Package icon from the Palette
++
+image::tutorial/tutorial5_package_icon.png[package icon]
+
+. Name it to *Teachers* and resize the package in order to fit some elements later:
++
+image::tutorial/tutorial5_package_created.png[package created]
+****
+
+== Enable the service layer
+
+We want to enable teachers to list their taught courses without giving them any unnecessary access to the domain model.
+
+To define custom visibility and access to our application, we must extend the service layer. This layer will act as a front-facing interface masking the underlying domain model by defining *Transfer Objects* and *Accesspoints*.
+
+We will cover both of these, but first, we must turn on these more advanced features by checking *Service Layer* in our model view:
+
+image::tutorial/tutorial5_service_layer.png[service layer]
+
+As you can see, our Palette has been extended with some new elements and now we can create our own *transfer objects*.
+
+== Add transfer objects
+
+A `transfer object` is a container for a set of aggregated and derived data that is _transferred_ between the service layer and any upper layers, like user interfaces or external systems. Transfer objects _may_ designate an `Entity` to be the target of it's *mapping*.
+
+`Mapping` is a configuration approach that copies values to and from an entity instance and a transfer object instance in a predefined way.
+
+Transfer objects with mapping are called *mapped transfer objects*, while without one, they are called *unmapped transfer objects*.
+
+Let's create a mapped transfer object with mapping to our previously created `Course` entity!
+
+****
+. Drag and drop a `Mapped TransferObject` from the Palette into our `Teachers` package
++
+image::tutorial/tutorial5_mapped_transferobject_icon.png[mapped transfer object icon]
+
+. Select the Entity Type `Course` for mapping in the Selection Wizard and press the btn:[Finish] button
++
+image::tutorial/tutorial5_mapped_transferobject_select_entitytype.png[mapped transfer selection wizard]
+
+. Select this newly created transfer object and in it's properties menu, rename it to `Course`
++
+image::tutorial/tutorial5_mto_course_base.png[mapped transfer course base]
+
+. Right-click on the `Course` transfer object and select _Add attributes from mapped entity_ 
++
+image::tutorial/tutorial5_mto_course_add_attributes.png[mapped transfer course add attributes]
++
+_You can add multiple mapped attributes by choosing Add all attributes from mapped entity in the context menu._
+
+. In the Selection Wizard, press the btn:[Finish] button
++
+image::tutorial/tutorial5_mto_course_add_name.png[mapped transfer course add name]
+
+. The result is this:
++
+image::tutorial/tutorial5_mto_course_result.png[mapped transfer course result]
+
+****
+
+You can also define `mapped transfer objects` by adding *mapping* to any previously created `unmapped transfer objects`:
+
+****
+. Drag and drop an `Unmapped TransferObject` from the Palette into our `Teachers` package and name it *Attendee*
++
+image::tutorial/tutorial5_unmapped_transferobject_icon.png[unmapped transfer object icon]
+
+. Select `Mapping` in the Palette
++
+image::tutorial/tutorial5_mapping_icon.png[mapping icon]
+
+. Click on the `Attendee` unmapped transfer object then link it with the `Attendance` entity
++
+image::tutorial/tutorial5_attendee_link.png[mapping link]
+
+. Now - like previously with the `Course` transfer object -, add mapped entity's (`Attendance`'s) *studentName* attribute
+****
+
+== Add transfer association
+
+`Transfer association` is a relationship between two transfer objects or between a transfer object and an entity. It is used to show that instances could be linked to each other in run-time.
+
+Transfer associations may only be unidirectional associations or aggregations.
+
+Let's add _aggregations_ to our transfer objects.
+
+`Aggregation` is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
+
+****
+. Add a new `Aggregation` by selecting Aggregation in the Palette and link the `Course` transfer object to the `Attendee` transfer object
++
+image::tutorial/tutorial5_create_aggregation.png[create aggregation]
+
+. In the newly created *attendee* association's Properties Window, set `Cardinality` to `0..*`, check `BOUND` and then you can set the bound `Member` to `Gradebook::Course.attendances`. Rename it to *attendees*
++
+image::tutorial/tutorial5_set_aggregation_properties.png[setup attendees]
+****
+
+[NOTE]
+====
+By setting *binding* to `Course` transfer object's *attendances* association, we ensured that the instances in the transfer associations and the instances in the entity's association are always the same at run-time.
+====
+
+We can also add another new transfer association similarly how we added transfer attributes in the previous step.
+
+****
+. Right-click on our `Attendee` transfer object to open the context menu
+
+. Hover over *Add relations* and click *Add relation from mapped entity*
+
+. In the Selection Wizard, select One Way Relation Member *grades* and press the btn:[Finish] button
+
+. In the Properties of the created transfer association set it's `Kind` to `AGGREGATION`
+
+. The result is:
++
+image::tutorial/tutorial5_setup_grades_result.png[setup attendees]
+****
+
+== Add accesspoint
+
+Another building blocks of the service layer are _accesspoints_.
+
+An `Accesspoint` is a gate for the external clients to access the services provided by our application. That is, an accesspoint _exposes services_ to the outside world. We can consider the accesspoints as the embodiments of external clients within the application.
+
+`Exposed graphs` indicate the accessible services of a given accesspoint. It exposes the instances of its target class and all its relations and the targets of relations recursively.
+
+Let's add an accesspoint to our model!
+
+****
+. Drag and drop the `Accesspoint` icon into our `Teachers` package with the name of *ForTeachers*
++
+image::tutorial/tutorial5_accesspoint_icon.png[accesspoint icon]
+
+. As with associations in the previous tutorials, click on the `ExposedGraph` icon in the Palette then connect `ForTeachers` accesspoint with `Course` transfer object
++
+image::tutorial/tutorial5_exposedgraph_icon.png[exposedgraph icon]
+
+. This tutorial's final diagram is this:
++
+image::tutorial/tutorial5_result_diagram.png[exposedgraph icon]
+****
+
+[NOTE]
+====
+You can read more about the service layer and it's building blocks in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
+====
+
+== Test the application
+
+As usual, *start* the project and then *open* the Swagger UI!
+
+This time though, we will first select our newly created `ForTeachers` definition schema in the upper right corner:
+
+image::tutorial/tutorial5_swagger_forteachers.png[swagger forteachers]
+
+After that, `get` the `course` of every teacher through our `ForTeachers` accesspoint.
+
+The response is this:
+
+image::tutorial/tutorial5_swagger_get_course.png[swagger get course]
+
+== Conclusion
+
+Well done!
+
+You have learned
+
+* how to create packages,
+* how to create and modify transfer objects,
+* how to create and modify transfer attributes and transfer associations and
+* how to create accesspoints with exposed graphs.
+
+Continue with the next tutorial!

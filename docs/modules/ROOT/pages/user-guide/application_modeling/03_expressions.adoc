@@ -1,0 +1,155 @@
+= Expressions
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Expressions use a special syntax called JQL (Judo Query Language).
+
+An expression is evaluated to a single value, which can be a reference, collection, etc. Newline characters are ignored in the expressions, so it is possible (and often advisable) to create multiline expression.
+
+JQL keywords are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
+
+== Comments
+There are two kinds of comment notations:
+
+* Single line comments, starting with `//`
+* Multiline comments, between `/\*` and `*/`
+
+== Expression types
+
+Expressions can be either _Data expressions_ or _Reference expressions_.
+
+Expressions use a predefined variable called `self`. The `self` variable holds a reference to the current instance of the entity type or the mapped transfer object's target entity type.
+
+[#data-expr]
+*Data expressions* represent values of data types, such as strings or integers. A data expression can be
+
+* a literal (e.g. `'Hello world'`, `3.14`),
+* an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
+* an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
+
+There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<list-of-data-types>> section.
+
+[NOTE]
+====
+
+Data Types are identified only by their value.
+Any instances of a Data Type with the same value are considered to be equal instances.
+
+====
+
+*Reference expressions* represent an instance or collection of instances. Reference expressions are created via
+
+* Collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* navigations, detailed in the following section.
+
+[#nav]
+== Navigation
+
+Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
+an instance or set of instances of interest.
+The supported navigation types are the following:
+
+* Instance from instance navigation: 
+----
+[instance reference]->[single-valued relation]
+----
+E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
+
+* Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
+----
+[instance reference]=>[multi-valued relation]
+----
+Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self->teacher=>courses`
+refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
+
+* Instance from collection navigation:
+----
+[collection reference]->[single-valued relation]
+----
+A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
+For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self=>courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
+
+* Collection from collection navigation:
+----
+[collection reference]=>[multi-valued relation]
+----
+
+Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self=>courses=>students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+
+[TIP]
+====
+One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readability.
+
+* For one-to-many relations, the selector operator is either `=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
+* For one-to-one relations, the selector operator is either `->` or dot (`.`), e.g. `items->product`, or `items.product`
+====
+
+== Functions
+
+There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
+and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
+
+Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
+`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
+
+[TIP]
+====
+You can chain functions as well!
+
+For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
+
+----
+self=>orders!filter(order | order.price > 100)!max(order | order.discount)
+----
+
+====
+
+== Undefined
+Attribute selectors and instance references can evaluate to `undefined`.
+Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
+
+All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<list-of-data-types,Boolean>>.
+
+Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self=>instances!count()`
+will evaluate to `undefined` instead of 0, when `self=>instances` is `undefined`.
+
+////
+NOT SUPPORTED: Változók esetében a változó deklarációban lehet jelölni, hogy a változó
+vehet-e fel NULL értéket
+
+     var a integer not NULL
+
+Futásidőben a not NULL változó hozzáféréskor (írás/olvasás) törénik 
+ellenőrzés, hogy a változó áltozó éréke NULL-e. NULL esetén futásidejű 
+hiba történik.
+
+Referencia set:
+
+     a set értéke lehet NULL
+
+     (head | tail) {} => NULL
+
+     (head | tail) NULL => NULL
+
+     A NULL értékű set nem iterálható (??? ezt miért írtuk fel??? ez nem jó)
+
+     count NULL => 0
+
+     A count a nem NULL értékű referenciákat számolja egy set-ben.
+
+List:
+
+     ha a list-ben van NULL érték, akkor a statisztikai függvények (sum, 
+avg,min, max) a NULL értékeket kihagyják.
+
+A NULL-t a nyelvben UNDEFINED-nak nevezzük.
+
+Rendezéskor a NULL +végtelen???
+
+a boolean esetén a növekvő rendezési sorrend (FALSE, TRUE) 
+////

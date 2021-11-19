@@ -1,0 +1,16 @@
+= Backend
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Tech stack
+
+TBD
+
+== Project layout
+
+TBD
+

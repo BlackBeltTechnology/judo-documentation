@@ -1,0 +1,66 @@
+= Managing Applications
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+JUDO Designer also bundles a run-time environment. Once you have a ready to test model you can deploy your model with one click.
+
+== Start application
+
+****
+*To start your application:*
+
+. Select the model that you want to start in the Model Explorer
++
+. Select menu:Run[Run application] in the Menu Bar or click on the start icon in the Toolbar.
+****
+
+Before starting your application the model validation is executed. If there is a model validation error the application won't start and a dialog appears to check the validation errors.
+
+If the model validation completed with no errors, the application starts. After successful starting of application the following message should be seen in the Console View.
+
+====
+16:33:57.324 INFO  Application 'YOUR APPLICATION' started successfully.
+
+16:33:57.325 INFO  --> Visit http://localhost:8181/api-spec/YOUR_APPLICATION to list and try exposed services <--  
+====
+
+== Test application
+
+After successful starting of your application you can test how your application works.
+
+[NOTE]
+====
+Current version of JUDO does not provide a graphical user interface. Instead, it provides a Swagger UI. The Swagger UI description can be found here: https://swagger.io/tools/swagger-ui/
+====
+
+****
+*To test your application:*
+
+. Select the model that you want to start in the Model Explorer
++
+. Select menu:Run[Open application in browser] in the Menu Bar or click on the browser icon in the Toolbar.
+****
+
+== Re-deploy application
+
+After improving your application model, there is no need to stop the server but you can re-deploy your improved model to the running server. This method is faster than stopping and re-starting your application.
+
+****
+*To re-deploy your application:*
+
+. Select the model that you want to start in the Model Explorer
++
+. Select menu:Run[Run application] in the Menu Bar or click on the start icon in the Toolbar.
+****
+
+== Stop application
+
+****
+*To stop your application:*
+
+. Select menu:Run[Stop application] in the Menu Bar or click on the stop icon in the Toolbar.
+****

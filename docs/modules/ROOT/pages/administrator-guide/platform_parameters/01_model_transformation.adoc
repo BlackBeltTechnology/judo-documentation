@@ -1,0 +1,70 @@
+= Model transformation pipeline configurations
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Base parameters
+
+=== modelPipeline
+
+*Description*:: Model transformation pipeline
+
+*Options*::
+
+- `model-tracked-separately` (Tracked by model basis, all model separated)
+- `psm-workflow`             (Tracked PSM model and model workflow called)
+- `all-in-bundle`            (precompiled PSM bundle deployed all in one JAR - usually all customized                                project with SDK uses that pipeline)
+
+*Value type*:: string
+
+*Default*:: `psm-workflow`
+
+
+== PSM Workflow Model pipeline parameters 
+
+=== modelPipelinePsmWorkflowIgnoreAsm2Sdk
+
+*Description*:: Ignore SDK generation on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== modelPipelinePsmWorkflowValidateModels
+
+*Description*:: Validate models on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== modelPipelinePsmWorkflowSaveCompletedModels
+
+*Description*:: Save success models on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== modelPipelinePsmWorkflowSaveFailedModels
+
+*Description*:: Save failed models on PSM Workflow Pipeline execution
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== modelPipelinePsmWorkflowOutputDirectory
+
+*Description*:: Output directory of saved models on PSM Workflow Pipeline execution
+
+*Value type*:: string
+
+*Default*:: `${karaf.data}/judo-models`

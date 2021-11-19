@@ -1,0 +1,25 @@
+= Appendix
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Allowed relationships
+
+image::user_guide/relation_entity_oneway_simple_stored.png[Unidirectional stored association, title="Unidirectional stored association"]
+
+image::user_guide/relation_entity_oneway_composition_stored.png[Unidirectional stored composition, title="Unidirectional stored composition"]
+
+image::user_guide/relation_entity_oneway_simple_derived.png[Unidirectional derived association, title="Unidirectional derived association"]
+
+image::user_guide/relation_entity_twoway.png[Bidirectional stored association, title="Bidirectional stored association"]
+
+image::user_guide/relation_unmapped_unmapped.png[Relations from unmapped to unmapped transfer objects, title="Relations from unmapped to unmapped transfer objects"]
+
+image::user_guide/relation_mapped_unmapped.png[Relations from mapped to unmapped transfer objects, title="Relations from mapped to unmapped transfer objects"]
+
+image::user_guide/relation_unmapped_mapped.png[Relations from unmapped to mapped transfer objects, title="Relations from unmapped to mapped transfer objects"]
+
+image::user_guide/relation_mapped_mapped.png[Relations from mapped to mapped transfer objects, title="Relations from mapped to mapped transfer objects"]

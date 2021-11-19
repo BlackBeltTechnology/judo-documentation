@@ -1,0 +1,55 @@
+= Tutorial
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Vision
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+== Preface
+
+=== Audience
+
+This tutorial has been prepared for beginners to learn the basic concepts and features of JUDO Designer. Once you have completed this tutorial and the https://download.judo.codes/documentation/1.0-beta1/user/user_guide.html[JUDO User Guide], you will have the experience to start modeling your own application domains.
+
+=== Prerequisites
+
+Before you begin the steps of this tutorial, read the https://download.judo.codes/documentation/1.0-beta1/intro/introduction.html[JUDO Introduction] and install JUDO Designer on your computer. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
+
+== Installation
+
+For JUDO Designer installation read the https://download.judo.codes/documentation/1.0-beta1/install/installation_guide.html[JUDO Installation Guide].
+
+== Project Overview
+
+During the steps of the tutorials we will create a gradebook application. The Gradebook application is for teachers to manage students' grades and for students to get information about their own grades.
+
+The project requirements are the following:
+
+. The application has three types of users:
+.. Teachers
+.. Students
+.. Administrators
+. The Administrators can manage (create, modify and delete)
+.. Courses
+.. Teachers
+.. Students
+. The Teachers can give grades to the Students
+. The Students can query
+.. Their grades per Course
+.. Their average grade for each Course
+
+== Steps
+1. xref:ROOT:getting-started/tutorial/01_create_a_project.adoc[Create a Project]
+2. xref:ROOT:getting-started/tutorial/02_create_additional_entities_with_attributes.adoc[Create additional Entities with Attributes]
+3. xref:ROOT:getting-started/tutorial/03_create_entity_to_represent_grades.adoc[Create an Entity to represent Grades]
+4. xref:ROOT:getting-started/tutorial/04_create_entity_to_represent_teachers.adoc[Create an Entity to represent Teachers]
+5. xref:ROOT:getting-started/tutorial/05_add_new_package.adoc[Add a new Package]
+6. xref:ROOT:getting-started/tutorial/06_add_new_transfer_object_for_grades.adoc[Add a new Transfer Object for Grades]
+7. xref:ROOT:getting-started/tutorial/07_add_package_for_students.adoc[Add a Package for Students]

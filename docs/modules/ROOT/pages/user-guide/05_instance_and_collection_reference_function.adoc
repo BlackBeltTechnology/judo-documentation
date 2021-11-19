@@ -1,0 +1,36 @@
+= Reference functions
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Instance functions
+* `container(type)` evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`
+* `kindof(type)`, evaluates to `true` if the given instance is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
+* `typeof(type)` evaluates to `true` if the given instance is of type
+* `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
+* `isDefined()` - evaluates to true if the object is not UNDEFINED
+* `isUndefined()` - evaluates to true if the object is UNDEFINED
+* `memberOf(<collection>)`
+
+== Collection functions
+* `head(<variable name> | <selector>)`
+* `tail(<variable name> | <selector>)`
+* `any()`
+// JNG-1596 * `limit(count, offset)`
+// JNG-* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
+//`self=>products!join(p | p.productName, ', ')`
+* `count()`
+* `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
+* `asCollection(type)`
+* `contains(<object>)`
+* `filter(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
+* `exists(<variable name> | <logical expression>)` e.g. `self.orderDetails!exists(od | od.price < 10)`
+* `forAll(<variable name> | <logical expression>)` e.g. `self.orderDetails!forAll(od | od.price < 10)`
+* `empty()`
+* `min(<variable name> | <selector>)`
+* `max(<variable name> | <selector>)`
+* `avg(<variable name> | <selector>)`
+* `sum(<variable name> | <selector>)`

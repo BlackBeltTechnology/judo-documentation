@@ -1,0 +1,409 @@
+= JCL
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+
+JUDO provides an implementation independent language for specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the processing to be carried out by the system. The name of the language is JUDO Control Language (JCL).
+
+== Statements
+
+An action or function consists of a number of statements. Each statement can be either a simple statement (such as an assignment to the attribute of an instance) or a control logic statement.
+
+Statements are optionally terminated by a semicolon.
+
+[NOTE]
+====
+When JCL is used to define instance based operations within the JUDO Designer, a special predefined variable `this` holds a reference to the current instance. Please review <<operation-modifier,modifiers of operation properties of the domain model>>.
+====
+
+== Working with input and output parameters
+Operations in JCL might be defined with input and/or output parameters. 
+
+The output parameter can not be used explitly, it will get its value via the `return` statement.
+
+The input parameter can be used as a variable. However this object or collection of objects will be immutable, its content cannot be changed, neither its attributes or relations. To change the object or objects you must make it mutable. Detailed description of immutable and mutable objects can be found in the <<../concept/lifecycle/transfer_object_lifecycle#immutable,Transfer Object Lifecycle>> document. 
+
+== Blocks
+
+The block statement allows to have statement sequences. Blocks are also allowed to have blocks inside. A block is surrounded by curly braces and optionally has a label.
+
+//ez igaz?
+[NOTE]
+====
+When JCL is used to define an operation body within the JUDO Designer, the _Body_ itself is a block without explicit curly braces.
+====
+
+// syntax statements should use optional []
+
+*Syntax:*
+
+----
+{   [ "<label>" | ]
+    <list of statements>
+}
+----
+
+*Examples:*
+
+----
+{ "My first block" |
+    var model::types::Integer max = 10
+    var model::types::Integer min = 10 * max
+
+    { "My second block" | }
+
+    { max = 20
+      min : max
+    }
+}
+----
+
+
+== Comments
+
+Just like JQL, JCL also has to kinds of comment notations.
+
+Comments may be inserted by the use of the `//` characters at any point in the line. When this pair of characters is detected, the remainder of the line (up to the new-line character) is considered to be a comment and is ignored.
+
+Multiple lines can be commented using the `/\*` and `*/` characters. All code is ignored between these characters.
+
+[#var-decl]
+== Variable Declaration
+
+The variable needs to be declared with the keyword `var`, which stands for ‘variable’.
+
+The type of the variable must be explicitly declared. The type can be the following:
+
+- primitive data type
+- primitive data type set
+- entity type reference
+- entity type reference set
+- transfer object type reference
+- transfer object type reference set
+
+Sets are expressed by using the qualified name of the type appended by an opening and a closing square bracket.
+
+Variable declarations are only allowed within blocks. They are visible from any subsequent statements in the block.
+
+Shadowing variables from outer scopes is not allowed.
+
+Variables declared outside of an expression using the `var` keyword are accessible from within other expressions.
+
+*Syntax:*
+
+----
+var <type> <local variable> [ = <expression> ]
+----
+
+*Examples:*
+
+----
+var model::types::Integer min = 10 * max
+var model::entities::Product product
+var model::entities::Product[] products = model::entities::Product
+----
+
+== Assignments
+
+Local variables can be assigned using the `=` operator.
+
+In case of entity type or transfer object type references the assignment puts the right hand side reference into the left hand side variable.
+
+[NOTE]
+====
+
+Note that assignment does not copy the instance itself, it copies its reference.
+
+====
+
+*Examples:*
+
+----
+min = 10 * max
+products = model::entities::Product
+----
+
+== Control structures
+
+=== If statement
+
+An if statement is used to choose between two different statements based on a predicate.
+
+If the predicate expression is evaluated to true, statements inside the body of `if` are executed and statements inside the body of `else` are skipped from execution.
+
+If the predicate expression is evaluated to false, statements inside the body of `if` are not executed and statements inside the body of `else` are executed.
+
+The `else` statement always belongs to the closest `if` statement.
+
+*Syntax:*
+
+----
+if (<boolean expression>) <statement> [ else <statement> ]
+----
+
+*Examples:*
+
+----
+if (a < 2) a = a + 1
+
+if (a < 2) {
+    a = a + 1
+    b = b - 1
+} else b = b + 1
+----
+
+=== For statement
+
+The for loop is used to execute a certain statement for each element of a set of references. The local variable is final, hence cannot be updated.
+
+*Syntax:*
+
+----
+for (<variable> in <references>) <statement>
+----
+
+*Examples:*
+
+----
+for (ref in references) ref.attr = 'value'
+----
+
+=== While statement
+
+The while loop is used to execute a certain statement as long as the predicate boolean expression is evaluated to true.
+
+*Syntax:*
+
+----
+while (<boolean expression>) <statement>
+----
+
+*Examples:*
+
+----
+while (i < 10) {
+  i = i + 1
+}
+----
+
+----
+ while (i < 10) {
+   this.doSideEffect()
+   i = i + 1
+ }
+----
+
+=== Return statement
+
+The return statement causes to leave the current operation and optionally returns with the result of an expression. The result of the expression must be reference or set of references to entity types or transfer object types.
+
+*Syntax:*
+
+----
+return
+----
+
+or
+
+----
+return <expression>
+----
+
+*Examples:*
+
+----
+var model::entities::Product[] products = model::entities::Product
+return products
+----
+
+== Type manipulations
+
+=== Create instance statement
+
+A new instance of an entity type or transfer object type can be created with the `new` keyword. The newly created instance can be assigned to a variable or returned by a function.
+
+*Syntax:*
+
+----
+new <type> [ (<list of member values>) ]
+----
+
+*Examples:*
+
+----
+var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
+var model::entities::Entity e = new model::entities::Entity()
+----
+
+----
+anInstance.testOperation(new Person(name = "John Doe", age = 20))
+----
+
+[NOTE]
+====
+
+When creating a new instance, all required attributes and relations must be defined in the list of member values.
+
+====
+
+If the entity type or transfer object type has only one member the name of the member can be omitted:
+
+----
+var model::IntegerWrapper integerWrapper = new model::IntegerWrapper(20)
+----
+
+----
+anInstance.otherTestOperation(new model::IntegerWrapper(20))
+----
+
+
+=== Delete instance statement
+
+Instances can also be deleted. The keyword `delete` will delete the instance together with its attributes and its containments. Review <<unidirectional-kind,kinds of unidirectional association main properties>> to find out more about containment.
+
+*Syntax:*
+
+----
+delete <reference expression>
+----
+
+*Examples:*
+
+The below example will delete the previously created instance assigned to the `person` variable.
+----
+var model::entities::Person person = new model::entities::Person(name = "John Doe", age = 20)
+delete person
+----
+
+The below example will delete all `Product` instances.
+----
+delete model::entities::Product
+----
+
+=== Accessing instance members
+
+Instance members can be read or written. The members can be accessed through data expressions. Read more about accessing members at <<data-expr,data expressions>>.
+
+*Syntax:*
+
+----
+<reference>.<member> = <expression>
+----
+
+*Examples:*
+
+----
+person.name = "John Doe"
+person.children = children
+----
+
+Instance members, which are not mandatory can be unset with the syntax:
+
+----
+unset <reference>.<member>
+----
+
+== Reference set manipulations
+
+// elamagyarázni, hogy a listákra nincs referencia, azok mindig másolódnak.
+
+=== Add and remove statement
+
+Reference sets can be declared and defined as described at <<var-decl,variable declarations>> or accessed through <<nav,navigations>>. Elements can be added and removed using the `+=` and `-=` operators.
+
+*Syntax:*
+
+To add elements, the following syntax shall be used.
+----
+<reference list> += <reference>
+----
+
+To remove elements, the following syntax shall be used.
+----
+<reference list> -= <reference>
+----
+
+*Examples:*
+
+----
+person.cars += car
+person.cars -= car
+----
+
+[NOTE]
+====
+
+A subset of the set can also be removed from a reference set:
+
+----
+person.cars -= someCars
+----
+
+A reference set can also be added to a reference set:
+
+----
+person.cars += newCars
+----
+
+=== Unset references
+
+References, which are not mandatory can be removed from the referring object using the `unset` keyword, with the syntax
+
+----
+unset <reference list>
+----
+
+====
+
+== Spawn transfer objects
+In certain cases you need to return or assign a transfer object as a different transfer object type, but still referring to the same entity. This is possible by _spawning_, which is similar to type casts in other programming languages.
+
+As an example let's assume we have a Fruit entity type, Apple and Pear as its children. Look at the following code, the comments will explain how spawning works.:
+[source]
+----
+var entities::Apple apple = new entities::Apple()
+var entities::Pear pear = new entities::Pear();
+var entities::Fruit fruit1 = new entities::Apple();
+var entities::Fruit fruit2 = new entities::Pear();
+
+var entities::Fruit appleAsFruit = apple; // implicit spawning
+var entities::Apple appleFromFruit1 = fruit1 as entities::Apple // explicit spawning using the 'as' keyword
+var entities::Pear pearFromFruit2 = fruit2 // will result in compile-time error
+var entities::Pear pearFromFruit1 = fruit1 as entities::Pear // will result in runtime error, as fruit1 contains an apple
+----
+
+== Expression functions in JCL
+
+JCL supports a subset of the built-in functions provided by the expression language. For detailed description, see <<List of Data Types>>
+
+=== Functions of instances
+* isDefined(), isUndefined()
+* memberOf()
+
+=== Functions of collection references
+
+* any(), head() - these don't take sorting parameters as for derived expressions, use sort() for sorting, e.g. `collection!sort()!head()`
+* sort() - sorting is possible only based on the attributes of the collection elements (e.g. navigation and other operations are not supported)
+* filter() - filtering is possible based on comparison of attribute selectors and constants. Besides common comparisons (<, >, ==, etc.) the matches is supported for strings.
+* count()
+* min(), max(), sum(), avg()
+* empty()
+* contains()
+
+=== Functions of string types
+
+* upperCase(), lowerCase()
+* length()
+* trim()
+* first(), last(), substring()
+* replace()
+* matches()
+* like()
+
+=== Functions of numeric types
+
+* round()

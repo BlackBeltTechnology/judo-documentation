@@ -1,0 +1,129 @@
+= Conceptual Model
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Before beginning with the JUDO framework, one must understand the basics of the object-oriented paradigm. Following object-oriented concepts are required to begin with JUDO.
+
+== Object
+
+In the "real" world, objects are the things of which the world is comprised. The real world consists of many objects interacting in many ways. The car parked in front of the house is an object, the mug from which you drink your tea is an object, and the person next to you is an object as well. It is the reality that we wish to capture in our software systems.
+
+== Class
+
+Many real world objects differ from each other only in their attributes or relations. For example, both a red pencil and a blue pencil are pencils. They differ only in the value of the color attribute, one has a red color and the other a blue color. On the other hand, two pencils may have the same color (e.g. both are blue) but are located on different desks. Thus, the two blue pencils have relations to different desks. Our object-oriented system needs a way to capture a pencil, independent of the value of its color or location.
+
+That is, we want to express that a set of objects (pencils) are almost the same, differing only in the values of their attributes or relations. To be more precise, we are trying to express abstract equivalence. Object-oriented systems use classes to express the abstract equivalence: **a class is a description of a set of objects**.
+
+Turning the description around, we can say that a class is a template or recipe for the creation of a particular object. That is, one can use a class to create ("instantiate") objects that are described by the class. Be careful not to make the very beginner's common mistake of equating classes and objects. A class is a specification of a set of objects, it is not the actual object.
+
+A class encapsulates two distinct features: attributes and behaviors. A class specifies the names and types of the attributes that can exist in an object (e.g. color is the name of the attribute in the pencil class and this attribute has a text type). An attribute can be interpreted as a container in a specific object where data values can be stored (e.g. "red" or "blue" or any other color).
+
+In addition to attributes, a class also defines the behaviors specific to its objects. The behavior is described by the possible messages the object is able to understand along with operations that are appropriate for each message.
+
+An operation is a sequence of instructions that performs a specific task. Any given operation might be called at any point during the application’s execution, including by other operations or itself.
+
+A class is represented by a rectangular box divided into compartments. A compartment is an area in the box to write information. The first compartment holds the name (e.g. Pencil), the second holds the attributes (e.g. color) and the types (e.g. text) of the attributes. We will get to know the other compartments later.
+
+.Example class
+[plantuml, Name, png]
+----
+@startuml
+hide circle
+class Pencil {
+    color : text
+}
+@enduml
+----
+
+== Association
+
+An object-oriented system can be characterized as a system of cooperating objects. Some objects interact only with certain other objects or perhaps only with a certain set of objects. A link represents a connection through which an object collaborates with other objects. Through a link, one object may navigate to another object. With other words, a link represents a relationship between two objects.
+
+Association is a group of links and depicts the relationship between two classes. This relationship is structural, because it specifies that objects of one kind (a class) are connected to objects of another (another class) and does not represent behavior. Conversely, we can say that a link is an instance of an association.
+
+There are several types associations between classes.
+
+Simple association, represented by a solid line with an open arrowhead that represents a "has a" relationship. The arrow points from the referring class to the referred class. Read as "..has a.." association between classes.
+
+An example of an association is that the teacher has a student to teach.
+
+.Example simple association
+[plantuml]
+----
+@startuml
+hide circle
+skinparam minClassWidth 170
+
+Teacher -right-> Student
+
+@enduml
+----
+
+Composition, represented by a solid line with a solid diamond
+at the tail end. A composition models the notion of one object "is part of"
+another and thus the containing object is responsible for the creation and destruction of the linked object. If the containing instance is destroyed then the contained object is destroyed too. Read as "..is part of..".
+
+An example of a composition is that the wall is part of the building. If we destroy the building, the wall will be destroyed.
+
+.Example composition
+[plantuml]
+----
+@startuml
+hide circle
+skinparam minClassWidth 170
+
+Building *-right-> Wall
+
+@enduml
+----
+
+Aggregation, represented by a solid line with a hollow diamond
+at the tail end. An aggregation models the notion that one object owns
+another object without being responsible for the creation and destruction of the linked object. If the containing instance is destroyed then the linked object is not destroyed. We can say, that aggregation is not as strong as a composition. Read as "..owns a ..".
+
+An example of an aggregation is the association between a car and its wheels. The car owns its wheels, however we can keep the car's wheel even if car is destroyed.
+
+.Example aggregation
+[plantuml]
+----
+@startuml
+hide circle
+skinparam minClassWidth 170
+
+Car o-right-> Wheel
+
+@enduml
+----
+
+Note that the relationship examples are always depend the business domain. In one domain, a relationship may be composition, while in another, it may be aggregation.
+
+== Inheritance
+
+Sometimes objects are treated as equivalent even though there may be specific differences between them, for instance a situation may call for a "fruit" whereupon an "apple" will do just as well as an "orange". That is, apples and oranges are treated as if they were the same. In object-oriented descriptions we have a mechanism to express this relationship: "is a" which is technically referred to as inheritance.
+
+Inheritance or "is-a" (sometimes also called generalization) relationships capture a hierarchical relationship between classes of objects. For instance, a "fruit" is a generalization of "apple", "orange", "mango" and many others. Conversely, we can say that since apples are fruit (i.e. an apple "is-a" fruit), that they inherit all the properties common to all fruit, such as being a container for the seed of a plant.
+
+Inheritance is looking at the class hierarchy from the bottom up. A subclass inherits behaviors and attributes from its superclass. A subclass automatically possesses certain behaviors and attributes simply because it is classified as being a subclass of an entity that possesses those behaviors and attributes. That is, a cherry can be said to automatically contain a seed because it is a subclass of Fruit and all fruit contain seeds.
+
+Inheritance represented by a solid line and a hollow triangular arrow. Read as "apple is a fruit".
+
+.Example inheritance relationship
+[plantuml]
+----
+@startuml
+hide circle
+skinparam minClassWidth 170
+
+class Fruit
+class Apple
+class Orange
+
+Fruit <|-- Apple
+Fruit <|-- Orange
+
+@enduml
+----

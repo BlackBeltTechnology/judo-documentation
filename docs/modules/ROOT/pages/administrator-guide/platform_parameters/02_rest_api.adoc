@@ -1,0 +1,39 @@
+= REST API configurations
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Base parameters
+
+=== jaxrs
+
+*Description*:: JAX-RS provider implementation
+
+*Options*::
+
+- `cxf`
+
+*Value type*:: string
+
+*Default*:: `cxf`
+
+
+=== restApiRoot
+
+*Description*:: Set Rest API root
+
+*Value type*:: string
+
+*Default*:: `/api`
+
+
+=== swaggerUi
+
+*Description*:: Swagger model based UI enabled
+
+*Value type*:: string
+
+*Default*:: `true`

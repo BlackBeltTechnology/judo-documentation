@@ -1,0 +1,23 @@
+= Preface
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Vision
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+== Audience
+
+This guide has been prepared for administrators, who will be responsible of the deployment, and management of applications created with the JUDO
+framework.
+
+== Prerequisites
+
+It's recommended to have at least a basic understanding of the devops / sysadmin fields. Most of our examples are related to Docker, therefore
+containerization is a key concept.

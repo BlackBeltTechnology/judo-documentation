@@ -1,0 +1,269 @@
+= Security configurations
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Base parameters
+
+=== userManagerEnabled
+
+*Description*:: Enable user manager.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+=== optimisticLockEnabled
+
+*Description*:: Enable optimistic lock (checking version on updates).
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+=== securityProvider
+
+*Description*:: Only Keycloak security provider supported now
+
+*Options*::
+
+- `keycloak`
+
+*Value type*:: string
+
+*Default*:: `keycloak`
+
+=== identifierSignerAlgorithm
+
+*Description*:: Identifier Signer (JWT) signature algorithm
+
+*Options*::
+
+- `HS256` (HMAC SHA-256)
+- `HS384` (HMAC SHA-384)
+- `HS512` (HMAC SHA-512)
+- `RS256` (RSA using SHA-256)
+- `RS384` (RSA using SHA-384)
+- `RS512` (RSA using SHA-512)
+- `ES256` (ECDSA using P256 curve and SHA256)
+- `ES384` (ECDSA using P384 curve and SHA384)
+- `ES512` (ECDSA using P512 curve and SHA5122)
+- `PS256` (RSA PSS using SHA256)
+- `PS384` (RSA PSS using SHA384)
+- `PS512` (RSA PSS using SHA512)
+
+*Value type*:: string
+
+*Default:* `HS512`
+
+=== identifierSignerSecret
+
+*Description*:: BASE64 coded secret for HMAC key - related to algorithm
+               It used when HMAC algorithm is selected
+               If not set, automatically generated. Example: c85830cff937442bf5993cb8f6279122cf619685802557db881
+               c8a16825c92b33474697015ae9c50fd441c9d950d2f4c70b2ec
+               01c17e218c93625a456997ce4c
+
+*Value type*:: string
+
+*Default*:: ``
+
+=== identifierSignerKeys
+
+*Description*:: BASE64 coded JSON of private and public RSA/EC key pair when algorithm are RSA / RSA.
+
+== Keycloak parameters
+
+=== keycloakAuthServerUrl
+
+*Description*:: Keycloak server URL for authentication
+
+*Default*:: http://localhost:8080/auth
+
+
+=== keycloakUser
+
+*Description*:: Keycloak admin user (for realm/user management).
+
+*Value type*:: string
+
+*Default*:: `admin`
+
+
+=== keycloakPassword
+
+*Description*:: Keycloak admin password (for realm/user management).
+
+*Value type*:: string
+
+*Defaul*: `judo`
+
+
+=== keycloakClientSecret
+
+*Description*:: Keycloak client secret for admin API, confidential clients only (for realm/user management)
+
+*Value type*:: string
+
+*Default*:: ``
+
+
+=== keycloakManagementEnabled
+
+*Description*:: Keycloak (realm/client) management enabled.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+=== keycloakDefaultPasswordPolicy
+
+*Description*:: Default password policy.
+
+*Options*::
+
+- `NO_PASSWORD`
+- `SAME_EMAIL`
+
+*Value type*:: string
+
+*Default*:: `NO_PASSWORD`
+
+
+=== keycloakUpdateExistingUsers
+
+*Description*:: Set Update existing users on create by default.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== keycloakHumanActorAccessType
+
+*Description*:: Set Default Keycloak client access type of system actors.
+Used as default when in Keycloak model is not set by tatami!
+
+*Options*::
+
+- `PUBLIC`
+- `CONFIDENTIAL`
+- `BEARER_ONLY`
+
+*Value type*:: string
+
+*Default*:: `CONFIDENTIAL`
+
+
+=== keycloakSystemActorAccessType
+
+*Description*:: Set Default Keycloak client access type of system actors.
+Used as default when in Keycloak model is not set by tatami!
+
+*Options*::
+
+- `PUBLIC`
+- `CONFIDENTIAL`
+- `BEARER_ONLY`
+
+*Value type*:: string
+
+*Default*:: `BEARER_ONLY`
+
+
+=== keycloakSupportLoginByEmail
+
+*Description*:: Keycloak realm support to login with email by default (in realms created on-the-fly).
+               (Used as default when in Keycloak model is not set by tatami!_
+
+*Default*:: `true`
+
+*Value type*:: boolean
+
+
+=== keycloakRequiredActionsOnUserCreate
+
+*Description*:: Keycloak required actions on user creation (comma-separated list).
+
+*Options*::
+
+- `update_user_locale`
+- `CONFIGURE_TOTP`
+- `VERIFY_EMAIL`
+- `UPDATE_PASSWORD`
+- `UPDATE_PROFILE`
+
+*Value type*:: string
+
+*Default*:: ``
+
+== CORS parameters
+
+Configuration parameters for CORS support (https://www.moesif.com/blog/technical/cors/Authoritative-Guide-to-CORS-Cross-Origin-Resource-Sharing-for-REST-APIs/).
+
+=== corsAllowOrigin
+
+*Description*:: The origin strings to allow. Value `*` has special meaning, it accepts all origins.
+
+*Value type*:: (comma-separated) string
+
+*Default*:: `*`
+
+=== corsAllowCredentials
+
+*Description*:: The value for the Access-Control-Allow-Credentials header. If `false`, no header is added. If `true`, the header is added with the value `true`.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+=== corsAllowHeaders
+
+*Description*:: The list of allowed headers for preflight checks. Section 5.2.6.
+
+*Value type*:: (comma-separated) string
+
+*Default*:: `Content-Type,Origin,Accept,Authorization,X-Signed-Identifier`
+
+=== corsExposeHeaders
+
+*Description*:: A list of non-simple headers to be exposed via Access-Control-Expose-Headers.
+
+*Value type*:: (comma-separated) string
+
+*Default*:: `X-Exchange-Id,X-Fault`
+
+=== corsMaxAge
+
+*Description*:: The value for Access-Control-Max-Age.
+
+*Value type*:: integer
+
+*Default*:: `-1`
+
+=== corsPrefligthErrorStatus
+
+*Description*:: Preflight error response status.
+
+*Value type*:: integer
+
+*Default*:: `400`
+
+=== corsBlockIfUnauthorized
+
+*Description*:: Skip CORS from Unauthorized (401) HTTP responses.
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+=== corsDefaultOptionsMethodsHandlePreflight
+
+*Description*:: What to do when a preflight request comes along for a resource that has a handler method for `OPTIONS` and there is no @CrossResourceSharing(localPreflight = val) annotation on the method. If this is `true`, then the filter defers to the resource class method. If this is `false`, then this filter performs preflight processing.
+
+*Value type*:: boolean
+
+*Default*:: `false`
