@@ -1,0 +1,441 @@
+= Domain model
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+
+Domain model is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
+
+== Entity
+
+The persistent data of an application is stored in the form of entities. An entity type (or shortly an entity) is a class: it may have attributes, relations and properties that are referred to as members of an entity.
+
+The entities in the domain model enables designers to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, designers can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
+
+An entity is represented in a diagram by a rectangular box divided into compartments. A compartment is an area in the box to write information. Entities have the following compartments:
+
+. The topmost compartment displays the name
+. The second holds the attributes
+. The third shows the associations
+. The last shows the operations
+
+image::user_guide/entity.png[Entity example, title="Entity example"]
+
+****
+*To create an entity:*
+
+. Drop the Entity from the Palette to an open diagram
++
+. Enter the name of the new entity in the dialog
++
+. Click btn:[Ok]
+****
+
+[TIP]
+====
+The associations compartment is not visible by default.
+
+****
+*To unhide associations compartment of entities:*
+
+. Click on a blank space in the diagram
++
+. Click on the Filters icon in the button bar of the diagram and uncheck the "Hide relation compartment".
+****
+====
+
+
+=== Entity properties
+
+Name:: The name is used for identification of the element within its container package.
+
+Package:: The qualified name of the package where the entity can be found.
+
+Abstract:: An entity can be defined as abstract. An abstract entity can not be instantiated, it is intended to be inherited by other entities.
+
+Supertypes:: The list of parent entities from which the entity inherits attributes and relations.
+
+== Inheritance
+
+Inheritance is a mechanism by which more specific entities (called derived entities) incorporate structure of the more general entities (called parent or super entities).
+
+Derived entities inherits attributes, relations, sequences and entity constraints from their parent entities. Derived and parent entities are in IS-A relation, a parent entity can be replaced by its derived entities.
+
+Inherited members of an entity which were defined in the parent behave as if they were defined in the derived entity itself. An inherited member that is an attribute or a relation may have a value in any instance of the derived entity.
+
+An entity may have any number of derived entities and may have any number of parent entities. An entity is not allowed to be directly or indirectly inherited from itself.
+
+It is not allowed that an entity has two different inherited or non inherited members with the same name. Thus, member overriding is not allowed. Two members are considered to be different if they are defined in two separate entities or if they have different names.
+
+****
+*To create an inheritance relationship between two entities:*
+
+. Click on the Inheritance icon in the Palette
++
+. Click on the entity in the diagram that shall be the derived entity
++
+. Click on the entity in the diagram that shall be the supertype.
+****
+
+== Attribute
+
+An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element. Attributes do not support containing multiple primitive typed values (i.e. lists, sets) but single primitive value only. Relations can be used to store collection of values as a different entity so items are extendable in this way (new attributes can be added to items without changing base entity and the relation).
+
+Instances of an entity must contain values for each attribute that is a member of that entity, in accordance with the characteristics of the attribute (data type, required, identifier).
+
+****
+*To create an attribute:*
+
+. Click on the Attribute icon in the Palette
++
+. Click on the entity in the diagram where the new attribute shall be placed
++
+. Enter the name of the new attribute in the dialog
++
+. Select the type of the new attribute in the dialog
++
+. Click btn:[Ok]
+****
+
+During modeling it may happen that attributes shall be re-designed.
+
+****
+*To change the container entity of an attribute:*
+
+. Click on the attribute in the diagram. The attribute will be selected.
++
+. Drag the attribute and drop it on another entity in the diagram.
+****
+
+[NOTE]
+====
+You can not drag & drop inherited attributes. 
+====
+
+=== Attribute properties
+
+Name:: The name is used for identification of the attribute within the entity.
+
+Datatype:: The qualified name of the type of the attribute.
+
+Read-only:: The flag that shows if the attribute is read-only or writeable. This field cannot be set directly. 
+
+Required:: If an attribute is required its value is not allowed to be UNDEFINED. A newly created entity instance must have this attribute set. 
+
+Attribute type:: An attribute can be a simple attribute called attribute or it can be a property. A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression. 
+
+Getter expression:: This field is available only if the attribute is a property. The getter expression is used to return the property value.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
+
+Identifier:: A simple attribute can be an identifier. If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique). The undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+
+Default expression:: currently not in use
+
+[TIP]
+====
+****
+*To create a property attribute directly:*
+
+. Click on the Property icon in the Palette
++
+. Click on the entity in the diagram where the new property shall be placed
++
+. Enter the name of the new property in the dialog
++
+. Select the type of the new property in the dialog
++
+. Click btn:[Ok]
+****
+
+====
+
+== Association
+
+Association is a relationship between entities which is used to show that instances of entities could be linked to each other in run-time. In run-time, an association designates a unique and unordered set of instances of an entity called target entity.
+
+Associations can be unidirectional or bidirectional associations.
+
+An unidirectional association is navigable to only one direction: from the referring side to the target of the association. Navigation means that at run-time an instance of the owner of the relation knows about instance(s) of the target of the link.
+
+A bidirectional association is navigable to both directions. At least one end of a bidirectional association should have 0 value in its lower bound.
+
+****
+*To create an unidirectional association:*
+
+. Click on the Unidirectional association icon in the Palette
++
+. Click on the entity in the diagram which instances will refer to the target entity instances.
++
+. Click on the entity in the diagram which will be the target.
+****
+
+[NOTE]
+====
+The referring and the target entities could be the same entity.
+====
+
+****
+*To create an bidirectional association:*
+
+. Click on the Bidirectional association icon in the Palette.
++
+. Click on the entity in the diagram which will be one end of the bidirectional association.
+
+. Click on the entity in the diagram which will be the other end of the bidirectional association.
+****
+
+[NOTE]
+====
+The two ends can be the same entity of a bidirectional association.
+====
+
+During modeling it may happen that associations shall be re-designed.
+
+****
+*To change the target of an association:*
+
+. Click on the association in the diagram. The association will be selected.
++
+. Drag target end of the association and drop it on another entity in the diagram.
+****
+
+[NOTE]
+====
+The referring end of an association can also be changed by drag & drop.
+====
+
+=== Unidirectional association main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name.
+
+Target:: The qualified name of the target entity.
+
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
++
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is \*).
+Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
+
+Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
+
+Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
+
+[#unidirectional-kind]
+Kind::
+An unidirectional association can be simple, aggregation or composition.
++
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on derived associations.
++
+Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
+
+Reverse cascade delete:: Reverse cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+
+Default expression:: currently not in use
+
+Range expression:: currently not in use
+
+
+=== Unidirectional association CRUD properties
+
+CRUD properties can be found on CRUD tab of the properties window.
+
+Create is allowed:: If create is allowed external clients are allowed to create target entities into the association.
+
+Update is allowed:: If update is allowed external clients are allowed to modify the attributes and associations of instances in the association.
+
+Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association.
+
+
+[TIP]
+====
+****
+*To create a composition association directly:*
+
+. Click on the Composition association icon in the Palette
++
+. Click on the entity in the diagram which will be the container part.
++
+. Click on the entity in the diagram which will be contained part.
+****
+
+You can also directly create aggregation, derived association and derived aggregation using the Palette icons respectively.
+
+====
+
+
+=== Bidirectional association main properties
+
+Main properties can be found on Main tab of the properties window. The Main tab of the bidirectional association falls into an upper and a lower pane. The upper pane shows the properties of one end of the bidirectional association, the bottom pane shows the properties of the other end of the association.
+
+Because the lower and the upper parts are identical the properties are described only once.
+
+Name:: The name is used for identification of the association within the entity. The name of the association is commonly referred to as role name.
+
+Target:: The qualified name of the target entity.
+
+Cardinality:: Association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target entity instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
++
+An association called optional if lower bound is 0, required otherwise. An association called multiple (or collection) if upper bound is greater than 1 (or is \*).
+Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
+
+Relation type:: An unidirectional association can be a simple association or it can be a derived association. A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression. 
+
+Getter expression:: This field is available only if the association is derived. The getter expression is used to return the association value. The getter expression calculates the value of the association using an expression. The expression must return the same type of entity or set of entities as the association's target is.
+
+Kind::
+An unidirectional association can be simple, aggregation or composition.
++
+Composition is an unidirectional association representing a whole/part relationship, where a containment (part) may be included in at most one container (whole) at a time. A containment is not allowed to be removed from its container. Deletion of the container is considered to cascade to its containments. With other words, the deletion of the container is always resulted in deletion of all its containments. Composition is not allowed on derived associations.
++
+Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
+
+Reverse cascade delete:: Reverse cascade delete means that if the target end of an association is deleted, the referring end will be deleted. Cascade delete behavior are only allowed from endpoints having "1" in their upper bound.
+
+Default expression:: currently not in use
+
+Range expression:: currently not in use
+
+== Operation
+
+An entity can also define behaviors called operations. The operation has a body, which is the piece of code (script) that is executed when the operation is invoked.
+
+When an operation is invoked, the caller may pass a value as a parameter. This value is referred to as input parameter. The input parameter can be a list or a single value. Input parameter is optional, an operation may contain no input parameters. An operation may have one input type at most. The type of the input parameter must be a class (entity or transfer object), no primitive data type is allowed.
+
+The operation may return a computed value to its caller (its return value). This value is referred to as output. An operation may have one output type at most. The type of the output parameter must be a class (entity or transfer object), no primitive data type is allowed.
+
+An operation may return different type of faults. The definition of faults is not implemented yet.
+
+An operation that has an output value is called a function.
+
+An operation that has no output value is called an action. 
+
+Operation overriding refers to a subclass redefining the implementation of a method of its superclass.
+
+// TODO: operation override is ok, but operation input and output may change according to inheritance hierarchy
+
+Operation overloading (defining different input types for operations having the same name) is not allowed.
+
+****
+*To create an action:*
+
+. Click on the Action icon in the Palette
++
+. Click on the entity in the diagram which will have the new action
++
+. Enter the name of the new action in the dialog
++
+. Click btn:[Ok]
+****
+
+****
+*To create a function:*
+
+. Click on the Function icon in the Palette
++
+. Click on the entity in the diagram which will have the new function
++
+. Click on the entity or transfer object which will be the type of the output
++
+. Enter the name of the new function in the dialog
++
+. Click btn:[Ok]
+****
+
+[TIP]
+====
+To remove the input or the output of an operation click on the appropriate  btn:[Remove] button in the Input/Output tab.
+====
+
+=== Operation main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the operation within the entity.
+
+[#operation-modifier]
+Modifier:: An operation modifier can be none, abstract or static.
++
+Operations with modifier none are instance based operations. Instance based operations require an instance of its entity to be created before they can be invoked. With other words, to invoke an instance based operation, we have to create an instance of that entity within the operation is defined. Besides its input parameter an instance based operation has a further hidden parameter called `this`. The `this` parameter refers to the owner entity instance. The `this` parameter can be used anywhere in the body script.
++
+Abstract operations have no body. Abstract operations are used for defining interface. Abstract operations are only allowed within an abstract entity.
++
+Static operations are meant to be relevant to all the instances of an entity rather than to any specific instance. Static method has no owning instance and it receives all information from its input parameter. A static operation can be invoked even if no instances of the entity exist yet. Static operations do not have `this` parameter.
+
+Initializer:: If the initializer flag for the operation is set to yes, the operation is called immediately after the application starts. Initializer flag can be set to yes only for static operations, thus initializer operations do not have `this` parameter.
++
+If the application has more than one initialization operation, the execution order is not specified.
+
+=== Operation input/output properties
+
+Input/output properties can be found on Input/Output tab of the properties window.
+
+****
+*To create an input parameter for the operation:*
+
+. Click on the btn:[New input] button in the Input/Output tab of the operation property window.
++
+. Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
++
+Note, that only entities and transfer objects can be selected.
++
+. Select the cardinality of the input from the Cardinality combo box.
++
+It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
++
+. Click btn:[Ok]
+****
+
+****
+*To create an output for the operation:*
+
+. Click on the btn:[New output] button in the Input/Output tab of the operation property window.
++
+. Select the type of the input in the dialog by clicking on the btn:[...] button next to Target label.
++
+Note, that only entities and transfer objects can be selected.
++
+. Select the cardinality of the output from the Cardinality combo box.
++
+It can be single optional (0..1), or single mandatory (1..1) or a list (0..*).
++
+. Click btn:[Ok]
+****
+
+To change the input parameter or the output of an operation use the following properties in the Input/Output tab.
+
+In the Input parameter section:
+
+Target:: It is the type of the input parameter. Only entities and transfer objects can be selected by the clicking on the btn:[...] button. The input parameter is accessible in the operation body as `input`.
+
+Cardinality:: It is the cardinality of the input parameter.
+
+
+In the Output parameter section:
+
+Target:: It is the type of the output parameter. Only entities and transfer objects can be selected by the clicking on the btn:[...] button.
+
+Cardinality:: It is the cardinality of the output parameter.
+
+
+=== Operation body properties
+
+Body properties can be found on Body tab of the properties window.
+
+Stateful:: Stateful flag set to false indicates that the operation does not change, create or delete any entity instance. This flag helps the JUDO architecture to provide better performing application.
+
+Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is implemented as JCL in the Body property of the operation.
+
+Body:: The body of the operation which shall contain a JUDO script called JCL.

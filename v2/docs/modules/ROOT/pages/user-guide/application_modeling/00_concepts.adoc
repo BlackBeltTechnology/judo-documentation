@@ -1,0 +1,101 @@
+= Application Modeling
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+This chapter gives an overview of the applications modeled in JUDO.
+
+An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
+
+Domain logic layer is the part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. 
+
+The service layer acts as a front-facing interface masking the underlying domain model. It can hide the complexity and the details of the domain model and provides a simpler interface to the clients of the application. In addition to hiding the complexity, the service model reduces the dependencies between the domain model and the outside world.
+
+The service model also allows different interfaces to be provided to different type of clients.
+
+== Basic concepts
+
+=== Model element
+
+In an application model everything (packages, entities, transfer objects, attributes, relationships etc.) is called a model element or shortly element.
+
+Elements must have a name. The name is used for identification of the element within its container. Elements should have unique names within the enclosing container. Different types of elements in the same container are also not allowed to have the same name.
+
+The rules for the name of an element are the following:
+
+* Names are case-sensitive.
+
+* A name can be an unlimited-length sequence of uppercase and lowercase English letters (A-Z, a-z), digits (0-9) and underscore characters (_).
+
+* A name shall have at least one character.
+
+* The first character of a name shall be a letter or the underscore character.
+
+* The last character of a name can not be the underscore character.
+
+* Two subsequent underscore characters are not allowed in name.
+
+* Name of elements must be unique within their container in a case-insensitive manner.
+
+=== Package
+
+Package is an element used to group together other elements that are semantically related. It is a general purpose mechanism to organize elements into groups to provide better structure for system model. If a package is removed from a model, so are all the elements owned by the package.
+
+Packages can be organized into a hierarchy. With other words, a package by itself could also be a member of another package.
+
+Each element has a qualified name that allows it to be unambiguously identified within the hierarchy of nested packages. Qualified name is constructed from the names of the containing packages starting at the root of the hierarchy and ending with the name of the element itself.
+
+The names in a qualified name are separated by “::”.
+
+****
+*To create a package:*
+
+. Drop the Package icon from the Palette to an open diagram
++
+. Enter the name of the new package in the dialog
++
+. Click btn:[Ok]
+****
+
+==== Package properties
+
+Name:: The name is used for identification of the element within its container package.
+
+Package:: The qualified name of the package where the entity can be found. To move the package into an other container package select the new container package in the combo box.
+
+Demo accesspoint:: If this field is set to yes, the package will have a non-editable accesspoint which exposes all entities of the package. This flag is not interpreted recursively, that is, entities of the sub-packages will not be exposed.
+
+=== Model
+
+The root element of the package hierarchy is always the model. With other words, the model is the topmost package. The name of the model element used to identify the system.
+
+A system always has exactly one model element.
+
+==== Model properties
+
+Name:: The name is used for identification of the model. This is the name of the modelled system.
+
+Demo accesspoint:: If this field is set to yes, the model will have a non-editable accesspoint which exposes all entities of the root package (located directly in the model). This flag is not interpreted recursively, that is, entities of the sub-packages will not be exposed.
+
+== Data type
+
+Data type defines how the designer intends to use the data. Data types are atomic and are called primitives.
+
+List of primitives:
+
+* String
+* Numeric
+* Measured numeric
+* Boolean
+* Enumeration
+* Date
+* Timestamp
+
+Operations on primitives are provided by JUDO (e.g. addition of numeric values, concatenating two texts).
+
+An attribute of a class always has data type. For example a pencil has a color attribute with String data type.
+
+Constants are notation for representing a fixed value. Where it is desired to override the precedence conventions, or even simply to emphasize them, parentheses `( )` can indicate an alternate order or reinforce the default order to avoid confusion.

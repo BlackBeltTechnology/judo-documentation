@@ -1,0 +1,241 @@
+= Tutorial 2
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+If you want to use the results of the previous tutorial, you can download and import the model here:
+
+https://download.judo.codes/documentation/latest/tutorial/models/judo_tutorial_1.zip
+
+You can see the video version of this tutorial here:
+
+video::duxO86XzpYQ[youtube]
+
+Optionally you can download and import the result of the previous tutorial as follows:
+
+****
+. Download the above ZIP file into a local folder.
+
+. If you have an existing Gradebook model in your JUDO Designer
+
+.. Select the Gradebook project in the Model Explorer
++
+image::tutorial/select_gradebook_project.png[select gradebook project]
+
+.. Right click on the Gradebook project and select menu:Delete[] from the local menu
+
+.. Check the "Delete project contents on disk (cannot be undone)" option in the dialog
+
+.. Click on the btn:[OK] button
+
+. Select menu:File[Import...] in the Menu Bar.
+
+. Select the "Existing Projects into Workspace" wizard in the Import dialog.
++
+image::tutorial/import_wizard_dialog.png[import wizard dialog]
+
+. Click on the btn:[Next >] button.
+
+. Check the "Select archive file:" option in the Import dialog.
+
+. Click on the btn:[Browse...] button and locate the downloaded ZIP file.
+
+. Click on the btn:[Finish]
+
+****
+
+== Create additional entities with attributes
+
+Proceeding with the tutorial, we will add the new `Course` and `Attendance` entities just as we did with the `Student` entity in the previous tutorial.
+
+Add a new attribute with `String` datatype to `Course`, representing the `name` of the newly created entity. Don't forget to set this attribute to "Required" in the Properties view, since every course must have a name.
+
+After doing so, you should see these entities:
+
+image::tutorial/student_attendance_course_entities_without_associations.png[student-attendance-course entities]
+
+Instances of the `Course` entity will be the courses available to our students, while the instances of `Attendance` entity will be used to represent and manage their relation to each other more easily.
+
+[NOTE]
+====
+If you're not sure how to create entities with attributes, check the corresponding parts of the previous tutorial.
+====
+
+== New associations
+
+An entity may also contain associations. An association is a relationship between entities showing that instances of entities could be linked to each other in run-time.
+
+Add a new Bidirectional association between `Student` and `Course`:
+
+****
+. Click on the Bidirectional association icon in the Palette
++
+image::tutorial/bidirectional_association_icon.png[bidirectional association icon]
+
+. First, click on the `Attendance` entity in the diagram:
++
+image::tutorial/bidirectional_association_between_linking.png[bidirectional association between linking]
+
+. Secondly, click on the `Student` entity, linking the two entities together
++
+image::tutorial/bidirectional_association_before_linking.png[bidirectional association before linking]
++
+image::tutorial/bidirectional_association_after_linking.png[bidirectional association after linking]
+
+****
+
+Now, you have created your first association.
+
+== Modify associations
+
+Every association end has a property of cardinality, which is an inclusive interval defining the allowed number of instances of target entity instances.
+
+The _lower bound_ must be a positive integer or zero. 
+The _upper bound_ must be greater than or equal to the lower bound. This can be unlimited, marked by an asterisk (*), denoting unlimited number of targetted entity instances.
+
+[NOTE]
+====
+Cardinality other than `0..1`, `1..1`, `0..*` will be added in a later version of JUDO.
+====
+
+Proceed by modifying the newly created association in its Properties Window.
+
+****
+. Click on either the association arrow or the corresponding texts
++
+image::tutorial/bidirectional_association_select.png[bidirectional association select]
+
+. In the properties of *attendance*, set the `Cardinality` to `0..*`, representing that every `Student` instances can have an _unlimited number_ of `Attendance` instances (if any)
++
+image::tutorial/bidirectional_association_attendance_cardinality.png[attendance cardinality]
+
+. Also in the Properties Window, *rename* the end point to `attendances`, better showing this multiplicity
+
+. Scroll down and in the properties of _student_, set the `Cardinality` to `1..1`, representing that every `Attendance` instances must have _exactly one_ partaking student
++
+image::tutorial/bidirectional_association_student_cardinality.png[student cardinality]
++
+[NOTE]
+====
+Note that after selecting cardinality with a lower bound of 1, the association end is highlighted in bold on the Diagram View, implying that it is *required*. In contrast, if lower bound is set to 0, it is considered _optional_.
+====
+. The result is the following:
++
+image::tutorial/bidirectional_association_first_result.png[bidirectional associations result]
+****
+
+
+
+== Add and modify another association
+
+Let's define another bidirectional association between the two newly created entities - `Attendance` and `Course` - as well.
+
+Set the `Cardinality` of association end *course* to `1..1`, and the `Cardinality` of association end *attendance* to `0..*`. As previously, *rename* `attendance` to `attendances`.
+
+After doing so, the following is seen in the Diagram View:
+
+image::tutorial/bidirectional_associations_result.png[associations result]
+
+These associations represents that each related `Attendance` instance of a `Student` instance must be linked to exactly one `Course` instance, but also each `Attendance` instance of a `Course` instance must have exactly one `Student` instance.
+
+== Add initializer for the application
+
+Before testing our progression so far, we create a new _abstract entity_ with an _operation_ that instantiates our entities along with their associations.
+
+An _abstract entity_ is an entity that can not be instantiated.
+
+_Operations_ are behaviors that can be defined by an entity. An operation has a _body_, which is a piece of code - a script - that is executed when the operation is invoked.
+
+[NOTE]
+====
+For more informations on operations and their properties, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
+====
+
+****
+. In order to do so, create a new `Gradebook` entity and set it to _abstract_ in the Property Window
++
+image::tutorial/gradebook_abstract_entity.png[abstract gradebook entity]
+
+. Find the `Action` icon in the Palette and then drag and drop it on our `Gradebook` entity
++
+image::tutorial/action_icon.png[action icon]
+
+. Name it to _initGradebook_ and the result is:
++
+image::tutorial/initgradebook_base.png[initgradebook base]
+
+.. Since our `Gradebook` entity is _abstract_, it's not possible to instantiate it, so in order to be able to invoke it, switch `initGradebook`'s `Modifier` to _STATIC_ in the Properties Window
++
+image::tutorial/initgradebook_static.png[initgradebook static]
+
+.. After doing so, you may have noticed that the `Initializer` option below is no longer greyed out. Setting `Initializer` to _Yes_ ensures that this operation will be called *immediately* after the application starts
++
+image::tutorial/initgradebook_initializer.png[initgradebook initializer]
+
+.. To add the initializer script, we must also set `Custom implementation` to _No_ and paste the following code into `Body`
++
+----
+var Gradebook::Student student_1 = new Gradebook::Student(studentID = "id1", firstName = "Harry", lastName = "Potter")
+var Gradebook::Student student_2 = new Gradebook::Student(studentID = "id2", firstName = "Ron", lastName = "Weasley")
+var Gradebook::Student student_3 = new Gradebook::Student(studentID = "id3", firstName = "Hermione", lastName = "Granger")
+
+var Gradebook::Course course_1 = new Gradebook::Course(name = "Flying")
+var Gradebook::Course course_2 = new Gradebook::Course(name = "History of Magic")
+
+for (course in Gradebook::Course) {
+	for (student in Gradebook::Student) {
+		var Gradebook::Attendance attendance = new Gradebook::Attendance(course = course, student = student)
+	}
+}
+----
++
+image::tutorial/initgradebook_with_body.png[initgradebook with body]
+
+Now, whenever the application starts, our `initGradebook()` script will first instantiate some students and a few courses. It will also make each student attend all available courses.
+****
+
+The final diagram in this tutorial should look like this:
+
+image::tutorial/tutorial2_result.png[tutorial2 result]
+
+== Test the application
+
+First things first, *save* your model and *start* your application. Now you can *open* the `Swagger UI`.
+
+It will show all those methods we have added to the model throughout this tutorial.
+
+[NOTE]
+====
+If you are in doubt on how to start your application or how to open the Swagger UI, you can find a detailed explanation in the previous tutorial.
+====
+
+Finally, let's see those entity instances we instantiated by our `initGradebook()` operation:
+****
+. Get the list of Students:
++
+image::tutorial/tutorial2_student_response.png[tutorial2 student response]
+
+. Get the list of Courses:
++
+image::tutorial/tutorial2_course_response.png[tutorial2 course response]
+
+. Get the list of Attendances:
++
+image::tutorial/tutorial2_attendance_response.png[tutorial2 attendance response]
+****
+
+== Conclusion
+
+Good job!
+
+You have learned
+
+* how to create and modify associations,
+* how to modify entities,
+* how to create and modify actions and
+* how to write your an initializer script.
+
+Continue with the next tutorial!

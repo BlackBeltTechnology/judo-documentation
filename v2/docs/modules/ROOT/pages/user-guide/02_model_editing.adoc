@@ -1,0 +1,226 @@
+= Model Editing
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+
+== Workspace
+
+When you start JUDO Designer you are asked to indicate a workspace directory. As the name suggests, it is your "space of work". You may use a workspace for storing, developing your modeling projects.
+
+Note, that you can launch several JUDO Designer applications in parallel, but one workspace can be used only by one JUDO Designer instance that locks it. If you try to use an workspace already in use by an existing JUDO Designer instance, you'll be signaled "Workspace in use or cannot be created, choose a different one".
+
+You can switch at any time to another workspace from Menu Bar menu:File[Switch Workspace...].
+
+
+== User Interface Overview
+
+JUDO Designer is integrated into Eclipse and provides the default views of Eclipse. For detailed introduction of Eclipse please check http://help.eclipse.org .
+
+Once you start JUDO Designer, the main window appears. The main window contains
+
+. The Menu Bar which contains the top-level menus, for example File, Edit, Navigate etc.
+
+. The Toolbar which contains buttons with icons to shortcut the most important actions.
+
+. The Model Explorer which is the main view to see the hierarchical structure of the model(s). It shows the all the diagrams, classes, data types and other elements that build up your model. The Model Explorer allows you to have a quick overview of the elements composing your model. The Model Explorer also gives you a quick way to switch between the different diagrams in your model and inserting elements from your model into the current diagram.
+
+. The Outline which shows a miniature overview of the diagram currently opened.
+
+. The Properties view which gives detailed information about the currently selected element.
+
+. The Problems view where the user will find validation errors on the models.
+
+. The Console view for run-time error messages and logs.
+
+. The Work Area which is the editing area and this is where the real action takes place. You use the Work Area to edit and view the diagrams of your model. The Work Area may have several tabs where you can switch between the open diagrams. 
+
+. The Palette which shows the elements you can create in the model.
+
+image::user_guide/designer_main_window.png[JUDO Designer, title="JUDO Designer"]
+
+
+== Managing Project
+
+=== New Project
+
+****
+*To create a new modeling project:*
+
+. Press kbd:[Ctrl+N] or select menu:File[New > Project...] from the Menu Bar. This will open the "New Project" window.
++
+. In the "New Project" window select the "New Judo Project" wizard.
++
+. Click on the btn:[Next] button. This will open the "Creating new Judo project" dialog.
++
+. In the "New Judo Project" window give the project a name. This doesn't have to be the final name for your program, but should help you and others identify the project.
++
+. Select the project template. You can select either an empty project template or a project template with default data types and measures. It is recommended that you select the `Default Judo Model with Measures and Data types` template for smooth modeling experience.
++
+. The "Include access point" checkbox is set by default. If it is set, JUDO will automatically generate endpoints for each entities that are in the root namespace.
++
+. Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling. 
+****
+
+=== Save Project
+
+****
+You can save the working project into a file by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
+
+If you want to save all open projects, press kbd:[Shift+Ctrl+S] or select menu:File[Save All].
+****
+
+=== Close Project
+
+When a project is closed, it cannot be changed in the JUDO Designer and its views do not appear, but they do still reside in the workspace.
+
+****
+*To close a project:*
+
+. Select the project in the Model Explorer.
++
+. Click "Close Project" on the pop-up menu.
+****
+
+=== Open Project
+
+****
+*To open a project:*
+
+. Select the project in the Model Explorer.
++
+. Click "Open Project" on the pop-up menu.
+****
+
+=== Other actions on a project
+
+As for any other kind of project in Eclipse, the following actions exist on a JUDO Designer project:
+
+* Delete
+* Rename
+* Export
+* Import
+
+== Editing diagram
+
+The EntityType diagram is used to describe the structure of the system by showing the entities, the transfer objects, the access points, their attributes, their operations and their relationships.
+
+It is important to distinguish between the model of a system and the set of diagrams of a system. A diagram is not a model. A diagram is a partial graphic representation of a system's model. A model can be represented in one or more diagrams with different aspects. For example, a diagram can focus on class hierarchical structure while another diagram can focus on interaction between objects. Diagrams consists of view elements, which are visual representations of a model element. The set of diagrams need not completely cover the model and deleting a diagram does not change the model. 
+
+A model element may have multiple corresponding view elements. A model element has its own data such as name, type, etc. A view element just renders the corresponding model element in a diagram. Model elements may be represented multiple times in a diagram in the form of different view elements. If the name of a model element changed, all corresponding view elements reflect the changes in their diagrams.
+
+=== Create diagram
+
+****
+*To create a new diagram:*
+
+. Left click on a package or the model in the Model Explorer where a new diagram to be contained as a child.
++
+. Select the menu:New Representation[new EntityType Diagram]. This will open the "New EntityType Diagram" dialog window.
++
+. Enter the name of the new diagram, and press btn:[OK]. A new empty diagram shall be opened.
+****
+
+=== Close diagram
+
+****
+*To close a diagram:*
+
+. Click the close button btn:[X] in the tab of the work area or select menu:File[Close] from the menu bar.
++
+. Note the prompt to save the file before the diagram is closed.
++
+. Click btn:[OK] to save any changes and close the diagram.
+****
+
+If the diagram was closed using menu:File[Close], notice that the option menu:File[Close All] was also displayed. This is a quick way to close all of the open diagrams. If menu:File[Close All] is chosen, a prompt will appear to choose which diagrams with unsaved changes should be saved.
+
+=== Delete diagram
+
+****
+*To delete a diagram:*
+
+. Right click a diagram in the Model Explorer.
++
+. Select Delete in Context Menu.
+****
+
+== Editing elements
+
+The EntityType diagram is an unsynchronized diagram which means that the user has to add existing elements manually on the diagram to see them.
+
+
+=== Create element
+
+It is possible to create an element by selecting the type creation tool from the palette and then clicking on the diagram or an element.
+
+A diagram is associated to a package and when the user clicks on the diagram background the element is created under the corresponding package in the model. If the user selects a container, the element will be created under the corresponding element in the model.
+
+=== Modify element
+
+Model elements that already exist in the model can be changed in the Properties view. The Properties view can be found under the Work Area. To bring to front the Properties view click on the Properties tab under the Work Area.
+
+[TIP]
+====
+If you cannot find the Properties view
+
+****
+*To show the Properties view:*
+
+In the Main Bar select the menu:Window[Show View, Properties]
+****
+====
+
+The Properties view always shows the properties of the actually selected model element. You can select a model element by clicking on it in the Model Explorer or in the Work Area.
+
+The Properties view is a tabbed view. It may have several tabs on its left side. Each element type (e.g. entity, package, attribute) has a specific Properties view appearance; the tabs are changing accordingly to the selected model element. However, every model element has a Main tab.
+
+Tabs contain one or more foldable sections with a list of property fields in the sections. The property fields are usually editable. You can change an element by entering/setting/selecting a new value in a property field.  
+
+[TIP]
+====
+Once you have finished the modification of your model do not forget to save the model by pressing kbd:[Ctrl + S].
+====
+
+=== Delete element
+
+****
+*To delete an element from the model:*
+
+. Select the element by clicking on it in the diagram
++
+. Press the kbd:[Del] or kbd:[Ctrl + D] and the element disappears from the diagram and is deleted from the model.
+****
+
+****
+*An alternative way to delete an element:*
+
+. Select the element by clicking on it in the diagram
++
+. Right click to show the pop-up context menu
++
+. Select menu:Edit[Delete from Model]
+****
+
+=== Remove element from diagram
+
+****
+*To remove an element only from the diagram:*
+
+. Select the element by clicking on it in the diagram
++
+. Press the kbd:[Shift + Ctrl + D] and the element disappears from the diagram but it is not deleted from the model.
+****
+
+****
+*An alternative solution to delete an element only from the diagram:*
+
+. Select the element by clicking on it in the diagram
++
+. Right click to show the pop-up context menu
++
+. Select menu:Edit[Delete from Diagram]
+****

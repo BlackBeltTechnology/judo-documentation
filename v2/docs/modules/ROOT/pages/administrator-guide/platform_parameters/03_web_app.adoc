@@ -1,0 +1,25 @@
+= Web application configurations
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Base parameters
+
+=== webApplicationIndex
+
+*Description*:: Web application index page enabled
+
+*Value type*:: string
+
+*Default*:: `true`
+
+=== webApplicationIndexRoot
+
+*Description*:: Web application index page root
+
+*Value type*:: string
+
+*Default*:: `/apps`

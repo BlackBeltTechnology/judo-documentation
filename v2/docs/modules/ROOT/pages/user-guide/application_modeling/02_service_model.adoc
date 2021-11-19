@@ -1,0 +1,419 @@
+= Service Model
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+
+The service layer acts as a front-facing interface masking the underlying domain model. It can hide the complexity and the details of the domain model and provides a simpler interface to the clients of the application. In addition to hiding the complexity, the service model reduces the dependencies between the domain model and the outside world.
+
+The main building blocks of the service model are the service access points and the transfer objects.
+
+[IMPORTANT]
+====
+Service design is an advanced way of application modeling. To have access to the service modeling elements you should unhide the service modeling layer in the diagram editor. 
+====
+
+****
+*To unhide service modeling elements in a diagram:*
+
+. Click on a blank space in the diagram
++
+. Click on the Layers icon in the button bar of the diagram and check the Service Layer.
+****
+
+== Transfer object
+
+A transfer object is a container for a set of aggregated and derived data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain some business logic and activities such as internal consistency checking and basic validation.
+
+There are two types of transfer objects: mapped and unmapped transfer objects.
+
+[NOTE]
+====
+The term "transfer object" is a short version of "transfer object type". The correct term would be "transfer object type". However, to distinguish between the type and the instance, the object is called "instance of a transfer object".
+====
+
+The domain logic layer and the service layer require to map between their different object models (e.g. between entities and transfer objects). Mapping between entities and transfer objects is a tedious and error-prone task. Mapped transfer objects aim at automating this work. The mapping is a configuration approach that copies values to and from an instance of one entity to an instance of a transfer object in a predefined way. A transfer object may designate an entity to be the target of the mapping. The transfer object that has a target entity assigned to the mapping is called mapped transfer object.
+
+Unmapped transfer objects do not have target entity. The data values carried by an unmapped transfer object can be get and set by operations.
+
+****
+*To create an unmapped transfer object:*
+
+. Drop the Unmapped TransferObject from the Palette to an open diagram
++
+. Enter the name of the new transfer object in the dialog
++
+. Click btn:[Ok]
+****
+
+****
+*To convert an unmapped transfer object to a mapped transfer object:*
+
+. Click on the Mapping icon in the Palette
++
+. Click on the unmapped transfer object in the diagram that shall be mapped
++
+. Click on the entity in the diagram that shall be the target of the mapping
+****
+
+****
+*To convert an mapped transfer object to an unmapped transfer object:*
+
+. Select the dashed mapping line on the diagram between the mapped transfer object and the entity
++
+. Press the kbd:[Del]
+****
+
+****
+*To create a mapped transfer object directly:*
+
+. Drop the Mapped TransferObject from the Palette to an open diagram
++
+. Select the entity in the dialog that shall be the target of the mapping
++
+. Click btn:[Ok]
+****
+
+****
+*To create a mapped transfer object with all members of an existing entity:*
+
+. Select the entity in the diagram for which you would create a transfer object
++
+. Select the "Add transfer object" from the popup menu of the entity (right click on the entity) 
+****
+
+
+=== Transfer object properties
+
+Name:: The name is used for identification of the element within its container package.
+
+Package:: The qualified name of the package where the entity can be found.
+
+Mapped EntityType:: The qualified name of the entity to which the transfer object is mapped.
+
+Supertypes:: The list of parent entities from which the transfer object reuse attributes and relations. See Mixin!
+
+== Mixin
+
+Inheritance between transfer objects is not allowed. Instead of inheritance the concept of mixins are supported between transfer objects.
+
+Mixin is a concept that allows a designers to inject attributes, association or operations into a transfer object. Mixin is a style of design, in which members are created in a transfer object and then mixed in with other transfer objects.
+
+A mixin transfer object acts as the parent, containing the desired members. A subclass can then inherit or simply reuse these members, but not as a means of inheritance. The mixin will export the members to a child transfer object, without creating a rigid "is a" relationship. Here lies the important difference between the concepts of mixins and inheritance, in that the child transfer object can still inherit all the members of the parent transfer object, but, the semantics about the child "being a kind of" the parent is not applied.  With other words, mixin is not an "IS-A" relation.  Mixins can be described as being "included" rather than "inherited".
+
+****
+*To create an mixin relationship between two transfer objects:*
+
+. Click on the Mixin icon in the Palette
++
+. Click on the transfer object in the diagram that will include the members from the parent transfer object
++
+. Click on the parent transfer object in the diagram that will export its members
+****
+
+****
+*To delete an mixin relationship between two transfer objects:*
+
+. Select the dotted mixin line on the diagram between the two transfer objects
++
+. Press the kbd:[Del]
+****
+
+== Transfer attribute
+
+A transfer object may contain data field descriptions called transfer attributes. A transfer attribute has an associated primitive data type or with other words, the transfer attribute is a primitive typed element. Transfer attributes do not support containing multiple primitive typed values (i.e. lists, sets) but single primitive value only.
+
+Instances of a transfer object must contain values for each attribute that is a member of that transfer object, in accordance with the characteristics of the transfer attribute (data type, required).
+
+****
+*To create a transfer attribute:*
+
+. Click on the Attribute icon in the Palette. Note, that there is no Transfer Attribute on the Palette, you should use the same Attribute on the Palette that was used for creating an attribute within an entity.
++
+. Click on the transfer object in the diagram where the new transfer attribute shall be placed
++
+. Enter the name of the new transfer attribute in the dialog
++
+. Select the type of the new transfer attribute in the dialog
++
+. Click btn:[Ok]
+****
+
+During modeling it may happen that transfer attributes shall be re-designed.
+
+****
+*To change the container transfer object of a transfer attribute:*
+
+. Click on the transfer attribute in the diagram. The transfer attribute will be selected.
++
+. Drag the transfer attribute and drop it on another transfer object in the diagram.
+****
+
+[NOTE]
+====
+You can not drag & drop mixed attributes. 
+====
+
+=== Transfer attribute properties
+
+Name:: The name is used for identification of the transfer attribute within the transfer object.
+
+Datatype:: The qualified name of the type of the transfer attribute.
+
+Read-only:: The flag that shows if the transfer attribute is read-only or writeable. This field cannot be set directly. 
+
+Required:: If a transfer attribute is required its value is not allowed to be UNDEFINED. The run-time architecture checks if the received transfer objects' attributes are conform with the required flag.
+
+Kind:: A transfer attribute can be a simple attribute, a property, or a bound attribute.
++
+A simple attribute stores data value according to its type. Simple attributes are not related to the attributes of the mapped entity. You can access the simple attribute in a script.
++
+A property is a kind of attribute that provides a flexible mechanism to read its value. The value of the properties are not allowed to set. Properties can be used as if they are ordinary attributes, but they have a special expressions called getter expression.
++
+A bound attribute has a direct binding to one of the attributes of the mapped entity. Binding means that the value of the transfer attribute and the value of the entity's attribute are always the same at run-time. Once the transfer attribute set, the attribute of the entity will also change to which it is bound.
+
+Getter expression:: This field is available only if the transfer attribute is a property. The getter expression is used to return the property value. The expression has a predefined variable called `self`. The `self` variable holds a reference to the mapped transfer object's target entity.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
+
+Member:: The attribute of the entity to which the transfer attribute is bound.
+
+Default expression:: currently not in use
+
+****
+*To create bound transfer attribute(s) in a mapped transfer object:*
+
+. Select the mapped transfer object in the diagram in which you would create a mapped transfer object
++
+. Select menu:Add attributes[Add attribute from mapped entity] in the popup menu
++
+. Select one or more attributes in the dialog
++
+. Click btn:[Finish]
+****
+
+
+== Transfer association
+
+Transfer association is a relationship between two transfer objects or between a transfer object and an entity. It is used to show that instances could be linked to each other in run-time.
+
+Transfer associations may only be unidirectional associations or aggregations.
+
+Transfer associations are navigable to only one direction: from the referring side to the target of the association. Navigation means that at run-time an instance of the owner of the relation knows about instance(s) of the target of the link.
+
+****
+*To create a unidirectional transfer association:*
+
+. Click on the Unidirectional association icon in the Palette
++
+. Click on the mapped transfer object in the diagram which instances will refer to the target instances.
++
+. Click on the transfer object or the entity in the diagram which will be the target.
+****
+
+[WARNING]
+====
+The referring side of a unidirectional transfer relation must be a mapped transfer object.
+====
+
+****
+*To create an aggregation transfer association:*
+
+. Click on the Aggregation icon in the Palette
++
+. Click on the transfer object in the diagram which instances will refer to the target instances.
++
+. Click on the transfer object or the entity in the diagram which will be the target.
+****
+
+[NOTE]
+====
+The referring side of an aggregation transfer relation may be either an unmapped or a mapped transfer object.
+====
+
+=== Transfer association main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the transfer association within the transfer object. The name of the transfer association is commonly referred to as role name.
+
+Target:: The qualified name of the target.
+
+Cardinality:: Transfer association has a cardinality that provides an inclusive interval to specify the allowable number of instances of target instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
++
+Currently only 0..1, 1..1, and 0..* cardinality intervals are allowed.
+
+Relation type:: A transfer association can be a simple association, a derived association or a bound association.
++
+Simple associations are not related to the associations of the mapped entity.
++
+A derived association is a kind of association that provides a flexible mechanism to read its value. The value of a derived association is not allowed to set. However, derived associations can be used as if they are ordinary associations, but they have a special expressions called getter expression.
++
+A bound association has a direct binding to one of the associations of the mapped entity. Binding means that the instances in the transfer associations and the instances in the entity's association are always the same at run-time. Once a new instance is added to the transfer association, the same instance is added to the association of the entity to which the transfer association is bound.
+
+Getter expression:: This field is available only if the association is derived. The getter expression is used to return the instances in the transfer association. The getter expression calculates the target instances of the transfer association using an expression. The expression must return the instance(s) of same type of class as the transfer association's target is.
++
+[WARNING]
+====
+Circular dependency between getter expressions is not allowed.
+====
+
+Kind::
+An unidirectional association can be simple, aggregation.
++
+Aggregation is very similar to simple association. The only difference is that when an external client requests a transfer object, it also receives all associated transfer objects that are linked via aggregate transfer associations.
+
+Default expression:: currently not in use
+
+Range expression:: currently not in use
+
+
+=== Transfer association CRUD properties
+
+CRUD properties can be found on CRUD tab of the properties window.
+
+Create is allowed:: If create is allowed external clients are allowed to create target transfer objects into the association.
+
+Update is allowed:: If update is allowed external clients are allowed to modify the attributes and associations of instances in the association.
+
+Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association. Deleting a mapped transfer object also deletes the mapped entity.
+
+
+== Operation
+
+Like entities, transfer objects can define behaviors called operations. The definition of operations is the same as for entities; operations may have an input parameter, an output and a body. In addition, operations are classified in the same way as we have seen for entities, operations can be actions or functions.
+
+****
+*To create an action in a transfer object:*
+
+. Click on the Action icon in the Palette
++
+. Click on the transfer object in the diagram which will have the new action
++
+. Enter the name of the new action in the dialog
++
+. Click btn:[Ok]
+****
+
+****
+*To create a function in a transfer object:*
+
+. Click on the Function icon in the Palette
++
+. Click on the transfer object in the diagram which will have the new function
++
+. Click on the entity or transfer object which will be the type of the output
++
+. Enter the name of the new function in the dialog
++
+. Click btn:[Ok]
+****
+
+=== Operation main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the operation within the transfer object.
+
+Modifier:: An operation modifier can be none or static.
++
+Operations with modifier none are instance based operations. Instance based operations can be created only for mapped transfer objects. Instance based operations require an instance of its mapped transfer object to be created before they can be invoked. With other words, to invoke an instance based operation, we have to create an instance of that mapped transfer object within the operation is defined. Instance based operations in mapped transfer objects cannot have body. Instance based operations must be bound to one of the compatible operations defined in the mapped entity. That is, the instance based operations of the mapped transfer objects are only interface definitions, the operation body is always defined by an operation in the mapped entity. 
++
+Static operations can be created both for mapped and unmapped transfer objects. Static operations are meant to be relevant to all the instances of a transfer object rather than to any specific instance. Static method has no owning instance and it receives all information from its input parameter. A static operation can be invoked even if no instances of the transfer object exist yet. Static operations do not have `this` parameter. The body can be defined locally in the static operation, or other compatible static operations can be used as body definitions.
+
+Initializer:: If the initializer flag for the operation is set to yes, the operation is called immediately after the application starts. Initializer flag can be set to yes only for static operations, thus initializer operations do not have `this` parameter.
++
+If the application has more than one initialization operation, the execution order is not specified.
+
+Bound:: If this flag is set to yes, the operation has a direct binding to one of the compatible operations of the mapped entity or any other static operation. Binding means that once the operation is called its bound operation invoked immediately. You can also interpret that instead of the body of this operation, the body of the referenced operation is used.
+
+=== Operation input/output properties
+
+Same as the entity operation.
+
+=== Operation body properties
+
+Same as the entity operation.
+
+== Accesspoint
+
+Accesspoints are the gates for the external clients to access the services provided by your application. That is, an accesspoint exposes services to the outside world. We can consider the accesspoints as the embodiments of external clients within the application.
+
+****
+*To create an accesspoint:*
+
+. Drop the Accesspoint from the Palette to an open diagram
++
+. Enter the name of the new accesspoint in the dialog
++
+. Click btn:[Ok]
+****
+
+=== Accesspoint main properties
+
+Name:: The name is used for identification of the accesspoint within its container package.
+
+Package:: The qualified name of the package where the accespoint can be found.
+
+Demo accesspoint:: It is a read-only flag. If this field is set to yes, the accesspoint is generated automatically into the package. Demo accesspoints are not allowed to delete or change. See package and model demo accesspoint description.
+
+== Exposed graph
+
+Exposed graphs indicate the accessible services of a given accesspoint. An accesspoint can have multiple exposed graphs. The exposed graph exposes the instances of its target class. It may allow the external clients to query, create, delete or update the exposed instances. 
+The exposed graph exposes not only the instances of the classes that it targets, but will expose all its relations and the targets of relations recursively.
+
+Besides the instances and relations, the exposed graph also exposes the static and instance based operations of the exposed classes to the external client.
+
+****
+*To create an exposed graph:*
+
+. Click on the ExposedGraph icon in the Palette
++
+. Click on the accesspoint in the diagram which will expose to the target entity or mapped transfer object instances.
++
+. Click on the entity or mapped transfer object in the diagram which will be exposed.
+****
+
+During modeling it may happen that exposed graphs shall be re-designed.
+
+****
+*To change the target of an exposed graph:*
+
+. Click on the exposed graph in the diagram. The exposed graph will be selected.
++
+. Drag target end of the exposed graph and drop it on another entity or mapped transfer object in the diagram.
+****
+
+[NOTE]
+====
+The accesspoint end of an exposed graph can also be changed by drag & drop.
+====
+
+=== Exposed graph main properties
+
+Main properties can be found on Main tab of the properties window.
+
+Name:: The name is used for identification of the exposed within the accesspoint.
+
+Target:: The qualified name of the target entity or mapped transfer object.
+
+Cardinality:: Exposed graph has a cardinality that provides an inclusive interval to specify the allowable number of instances of target class instances. Cardinality interval has a lower bound and an upper bound. Lower bound must be zero or a positive integer constant. Upper bound must be a positive integer constant or it could be also specified as asterisk (*) which denotes unlimited number of elements. Upper bound should be greater than or equal to the lower bound.
+
+Getter expression:: The getter expression is used to return the instances of the target class on client request. The getter expression specifies the instance or set of instances using an expression. The expression must return instances of the same type of class as the exposed graph's target.
+
+=== Exposed graph CRUD properties
+
+CRUD properties can be found on CRUD tab of the properties window.
+
+Create is allowed:: If create is allowed external clients are allowed to create target entities into the exposed graph.
+
+Update is allowed:: If update is allowed external clients are allowed to modify the attributes and associations of instances in the exposed graph.
+
+Delete is allowed:: If delete is allowed external clients are allowed to delete an instances from the association.
+

@@ -1,0 +1,23 @@
+# JUDO Docs
+
+
+## Build UI
+```
+cd ui
+npm run build
+```
+
+## Generate docs
+```
+# in the project root
+npm run generate
+```
+
+## Spec
+
+https://app.zeplin.io/project/60099cd1ca4a5b8abd76a882/screen/602296b8ed2bf208134ec87b
+
+
+## Plan
+
+https://blackbelt.atlassian.net/wiki/spaces/JUDO/pages/3474128897/JUDO+Documentation+requirements

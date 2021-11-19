@@ -1,0 +1,28 @@
+= Preface
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+== Vision
+
+""
+Enable business domain experts and software professionals to work together efficiently to deliver high value enterprise automation software products.
+""
+
+== Audience
+
+This guide has been prepared for developers to learn the concepts and features of the underlying JUDO stack. Once you have completed this guide, you will be able to implement complex functionalities, and modify applications in a fine-grained manner.
+
+== Prerequisites
+
+Depending on the stack / layer you will work in, it's recommended to have at least a basic understanding of the Java and Dart languages. Additionally
+the following frameworks are used under the hood:
+
+- OSGi (backend)
+- Flutter (frontend)
+
+
+We also recommend that you complete the JUDO tutorial to have a hands-on experience before reading this user guide.

@@ -1,0 +1,22 @@
+site:
+  title: JUDO
+  url: https://documentation.judo.technology/judo
+content:
+  branches: master
+  sources:
+  - url: .
+    branches: HEAD
+    start_path: docs
+#urls:
+#  redirect_facility: nginx
+ui:
+  bundle:
+    url: ./ui/build/ui-bundle.zip
+output: 
+  clean: true
+  dir: ./build
+asciidoc:
+  attributes:
+    page-pagination: true
+  extensions:
+  - asciidoctor-kroki

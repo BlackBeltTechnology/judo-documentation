@@ -1,0 +1,109 @@
+= Platform parameters
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Judo parameters can be set via 
+
+ 1. Environment variable with `JUDO_PLATFORM` prefix.
+ 2. Java system property (for example JAVA_EXTRA_OPTS env variable with `-D` parameter)
+ 3. As OSGi parameters. (ConfigAdmin service or .cfg files inside karaf)
+
+For configuration we are using: https://github.com/BlackBeltTechnology/osgi-configuration-mapper[OSGi configuration mapper]
+
+The default precedence (the last have the highest priority): osgi, system, environment
+
+== Configset
+
+Configset is a context which collect group of parameters,
+for example judo platform configset is used by judo services, the parameters can be used
+config templates which is defined in /judo-platform-templates.
+
+== The name susbstitution
+
+The parameter name is camel case by default. OSGi and System parameters using parameter name, so
+in a .cfg file a parameter value can be set with:
+```
+paramName=paramValue
+```
+form. The parameter handled as string, the service which consumes configuration handling the parameter type.
+
+When environment variable is used prefix is used for set and the parameter name are snake cased.
+For example, when parameter name is `paramaterName` it can be set in environment as `JUDO_PLATFORM_PARAMATER_NAME`.
+
+== Checking log for parameter values
+
+When karaf is starting all the config parameters are printed (except parameters contains `Password` or
+`Secret` in the name.
+
+```
+12:34:03.209 INFO  [features-4-thread-1] Activating config set: configset.45ae6932-61ca-41cf-b961-7ca6ce4fba0d
+12:34:03.275 INFO  [features-4-thread-1] Properties used for configuration template: 
+
+	accessManager (osgi) = default
+	awt_toolkit (system) = sun.lwawt.macosx.LWCToolkit
+	bundleWatcher (osgi) = true
+	checkMappedActors (osgi) = true
+	coercerFactory (osgi) = default
+	com_sun_management_jmxremote (system) = 
+	component_id (osgi) = 281
+	component_name (osgi) = configset
+	cxfLoggingEnabled (osgi) = true
+	cxfMetricsEnabled (osgi) = false
+	cxfSkipDefaultJsonProviderRegistration (osgi) = true
+	cxfWadlServiceDescriptionAvailable (osgi) = true
+	dao (osgi) = rdbms-dao-datasource-tracked
+	dataTypeManager (osgi) = default
+	dispatcher (osgi) = default
+	envPrefix (osgi) = JUDO_PLATFORM_
+	felix_fileinstall_filename (osgi) = file:/Users/robson/Project/kozut-eugyfel-services/.karaf/etc/configset-judo-platform-sdk.cfg
+	file_encoding (system) = UTF-8
+	file_encoding_pkg (system) = sun.io
+	file_separator (system) = /
+	ftp_nonProxyHosts (system) = local|*.local|169.254/16|*.169.254/16
+	gopherProxySet (system) = false
+	http_nonProxyHosts (system) = local|*.local|169.254/16|*.169.254/16
+	identifierProvider (osgi) = UUID
+	identifierSignerAlgorithm (osgi) = HS512
+	java_awt_graphicsenv (system) = sun.awt.CGraphicsEnvironment
+	java_awt_printerjob (system) = sun.lwawt.macosx.CPrinterJob
+	keycloakAuthServerUrl (environment) = http://localhost:8080/auth
+	keycloakClientSecret (environment) = **************
+	keycloakDefaultPasswordPolicy (environment) = **************
+	keycloakHumanActorAccessType (environment) = CONFIDENTIAL
+	keycloakManagementEnabled (environment) = true
+	keycloakPassword (environment) = **************
+	keycloakRequiredActionsOnUserCreate (environment) =  
+	keycloakServerUrl (environment) = http://localhost:8080
+	keycloakSupportLoginByEmail (environment) = true
+	keycloakSystemActorAccessType (environment) = BEARER_ONLY
+	keycloakUpdateExistingUsers (environment) = true
+	keycloakUser (environment) = admin
+	modelPipeline (osgi) = all-in-bundle
+	modelPipelinePsmWorkflowIgnoreAsm2Sdk (osgi) = true
+	modelPipelinePsmWorkflowOutputDirectory (osgi) = /Users/robson/Project/kozut-eugyfel-services/.karaf/data/judo-models
+	modelPipelinePsmWorkflowSaveCompletedModels (osgi) = true
+	modelPipelinePsmWorkflowSaveFailedModels (osgi) = true
+	modelPipelinePsmWorkflowValidateModels (osgi) = true
+	rdbmsDbPool (osgi) = hikari
+	rdbmsDbXa (osgi) = false
+	rdbmsDialect (osgi) = hsqldb
+	restApiRoot (osgi) = /api
+	securityProvider (osgi) = keycloak
+	swaggerUi (osgi) = true
+	templatePath (osgi) = /judo-platform-config-templates
+	userManagerEnabled (environment) = true
+	user_country (system) = HU
+	user_dir (system) = /Users/robson/Project/kozut-eugyfel-services/.karaf
+	user_home (system) = /Users/robson
+	user_language (system) = en
+	user_name (system) = robson
+	user_timezone (system) = Europe/Budapest
+	variableScopePrecedence (osgi) = osgi,environment,system
+	variableScopePreference (osgi) = osgi,environment,system
+	xml_catalog_files (system) = 
+
+```

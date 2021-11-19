@@ -1,0 +1,19 @@
+{
+  "name": "judo-docs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "generate": "npm run antora antora-playbook.yml",
+    "antora": "antora",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@antora/cli": "2.3",
+    "@antora/site-generator-default": "2.3",
+    "asciidoctor-kroki": "^0.14.0"
+  }
+}
