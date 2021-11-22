@@ -2,13 +2,11 @@ site:
   title: JUDO
   url: https://documentation.judo.technology
 content:
-  branches: master
+  branches: develop
   sources:
   - url: .
     branches: HEAD
     start_path: docs
-#urls:
-#  redirect_facility: nginx
 ui:
   bundle:
     url: ./ui/build/ui-bundle.zip
