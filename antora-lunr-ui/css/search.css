@@ -5,6 +5,7 @@
   --color-judo-orange: #e7501d;
 
   --rem-base: 18; /* used to compute rem value from desired pixel value (e.g., calc(18 / var(--rem-base) * 1rem) = 18px) */
+  --nav-width: calc(280 / var(--rem-base) * 1rem);
 
   --body-font-size: 1.0625em; /* 17px */
   --body-font-size--desktop: 1.125em; /* 18px */
@@ -45,7 +46,7 @@
 
 @media screen and (min-width: 769px) {
   #search-input {
-    width: 200px;
+    width: 100%;
     font-size: var(--doc-font-size-desktop);
   }
 }
@@ -54,19 +55,20 @@
   position: absolute;
   z-index: 100;
   display: block;
-  right: 0;
-  left: inherit;
-  top: 100%;
+  /* right: 0; */
+  /* left: inherit; */
+  top: 46px;
   border-radius: 4px;
-  margin: 6px 0 0;
+  /* margin: 6px 0 0; */
   padding: 0;
   text-align: left;
   height: auto;
   background: transparent;
   border: none;
-  max-width: 600px;
+  max-width: calc(100% - var(--nav-width));
   min-width: 500px;
   box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.2), 0 2px 3px 0 rgba(0, 0, 0, 0.1);
+  /* width: calc(100% - var(--nav-width)); */
 }
 
 @media screen and (max-width: 768px) {
@@ -77,6 +79,8 @@
 
   .search-result-dropdown-menu {
     min-width: calc(100vw - 3.75rem);
+    right: 0;
+    left: inherit;
   }
 }
 

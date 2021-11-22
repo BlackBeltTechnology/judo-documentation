@@ -266,6 +266,10 @@ body {
   .navbar-dropdown a.navbar-item:hover {
     background: var(--navbar-menu_hover-background);
   }
+
+  .site-title {
+    width: calc(var(--nav-width) - 1rem);
+  }
 }
 
 .site-title svg {
