@@ -1,6 +1,6 @@
 site:
   title: JUDO
-  url: https://documentation.judo.technology/judo
+  url: https://documentation.judo.technology
 content:
   branches: master
   sources:
@@ -12,6 +12,7 @@ content:
 ui:
   bundle:
     url: ./ui/build/ui-bundle.zip
+  supplemental_files: ./antora-lunr-ui
 output: 
   clean: true
   dir: ./build

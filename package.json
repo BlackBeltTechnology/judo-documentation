@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "install": "node post-install.js",
+    "build-ui": "cd ui && npm run build",
     "generate": "npm run antora antora-playbook.yml",
-    "antora": "antora",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "antora": "DOCSEARCH_ENABLED=true DOCSEARCH_ENGINE=lunr antora"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,8 @@
   "dependencies": {
     "@antora/cli": "2.3",
     "@antora/site-generator-default": "2.3",
-    "asciidoctor-kroki": "^0.14.0"
+    "antora-lunr": "0.8.0",
+    "asciidoctor-kroki": "0.14.0",
+    "fs-extra": "^10.0.0"
   }
 }

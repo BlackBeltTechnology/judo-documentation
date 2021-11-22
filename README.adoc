@@ -1,17 +1,27 @@
 # JUDO Docs
 
-https://documentation.judo.technology/judo
+https://documentation.judo.technology
 
 ## Build UI
-```
-cd ui
-npm run build
+
+Every time we make changes in the UI sources, we need to build the package, and push changes!
+
+```bash
+npm run build-ui
 ```
 
 ## Generate docs
-```
-# in the project root
+
+NPM way:
+
+```bash
 npm run generate
+```
+
+## Create Maven Bundle
+
+```bash
+mvn clean install
 ```
 
 ## Spec
