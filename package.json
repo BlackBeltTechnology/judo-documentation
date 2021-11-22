@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "install": "node post-install.js",
-    "build-ui": "cd ui && npm run build",
+    "build-ui": "cd ui && npm install && npm run build",
     "generate": "npm run antora antora-playbook.yml",
     "antora": "DOCSEARCH_ENABLED=true DOCSEARCH_ENGINE=lunr antora"
   },
