@@ -3,7 +3,7 @@
     <groupId>hu.blackbelt.judo.documentation</groupId>
     <artifactId>judo-documentation</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <packaging>pom</packaging>
+    <packaging>bundle</packaging>
 
     <name>JUDO Documentation</name>
     <description>Documentation for the JUDO Project</description>
@@ -57,6 +57,29 @@
                 <configuration>
                     <nodeVersion>${node-version}</nodeVersion>
                     <npmVersion>${npm-version}</npmVersion>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.0.2</version>
+                <configuration>
+                    <outputDirectory>build</outputDirectory>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.felix</groupId>
+                <artifactId>maven-bundle-plugin</artifactId>
+                <version>4.2.1</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <instructions>
+                        <Web-ContextPath>judo-documentation</Web-ContextPath>
+                        <Include-Resource>
+                            /=${project.basedir}/build
+                        </Include-Resource>
+                    </instructions>
                 </configuration>
             </plugin>
         </plugins>

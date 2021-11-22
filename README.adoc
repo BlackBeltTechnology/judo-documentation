@@ -22,3 +22,7 @@ https://app.zeplin.io/project/60099cd1ca4a5b8abd76a882/screen/602296b8ed2bf20813
 ## Plan
 
 https://blackbelt.atlassian.net/wiki/spaces/JUDO/pages/3474128897/JUDO+Documentation+requirements
+
+## Karaf integration
+
+Depends on `pax-war` feature!
