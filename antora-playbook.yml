@@ -2,7 +2,6 @@ site:
   title: JUDO
   url: https://documentation.judo.technology
 content:
-  branches: develop
   sources:
   - url: .
     branches: HEAD

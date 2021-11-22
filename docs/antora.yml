@@ -1,6 +1,6 @@
 name: judo
 title: Judo
-version: develop
+version: master
 start_page: ROOT:getting-started/introduction.adoc
 nav:
 - modules/ROOT/nav.adoc
