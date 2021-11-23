@@ -1,0 +1,124 @@
+Versions
+--------
+
+|=======================
+| JUDO Designer       | 1.0.0.20211123_000551_512ea69d_develop
+| JUDO Platform       | 2.0.1.20211122_235123_ac2eb534_develop
+| JUDO Tatami         | 1.1.0.20211122_232244_4ecbff7b_develop
+| JUDO Tatami Client  | 1.1.0.20211122_233305_f5fd636e_develop
+| JUDO Services       | 1.1.0.20211122_233310_387a95f1_develop
+| JUDO DAO API        | 1.0.2.20211104_152509_0c96c4e3_develop
+| JUDO Dispatcher API | 1.0.2.20211021_104251_84f05cf1_develop
+| JUDO SDK Common     | 1.0.0.20211122_214547_a3c30732_develop
+| JUDO RDBMS Schema   | 1.0.0.20211122_233306_cf8855f9_develop
+| JUDO Architect      | 1.0.0.20211026_110808_0182f082_develop
+|=======================
+
+Download Designer
+-----------------
+
+Version: 1.0.0.20211123_000551_512ea69d_develop
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20211123_000551_512ea69d_develop/judo-designer_1.0.0.20211123_000551_512ea69d_develop-macosx.cocoa.x86_64.tar.gz[MacOS] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20211123_000551_512ea69d_develop/judo-designer_1.0.0.20211123_000551_512ea69d_develop-linux.gtk.x86_64.tar.gz[Linux] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20211123_000551_512ea69d_develop/judo-designer_1.0.0.20211123_000551_512ea69d_develop-linux.gtk.x86_64_all.deb[Linux Debian/Ubuntu] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20211123_000551_512ea69d_develop/judo-designer_1.0.0.20211123_000551_512ea69d_develop-win32.win32.x86_64.zip[Windows ZIP] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20211123_000551_512ea69d_develop/judo-designer_1.0.0.20211123_000551_512ea69d_develop-win32.win32.x86_64.exe[Windows Installer] |
+
+Download Architect
+------------------
+
+Version: 1.0.0.20211026_110808_0182f082_develop
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-macosx.cocoa.x86_64.tar.gz[MacOS] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-linux.gtk.x86_64.tar.gz[Linux] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-linux.gtk.x86_64_all.deb[Linux Debian/Ubuntu] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-win32.win32.x86_64.zip[Windows ZIP] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-win32.win32.x86_64.exe[Windows Installer] |
+
+Changelog
+---------
+
+[options="header"]
+
+|=======================
+| ID | Type | Summary | Status | Notes
+| https://blackbelt.atlassian.net/browse/JNG-1856[JNG-1856^] | Story | Parameterable CORS support | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-1894[JNG-1894^] | Story | Add generation ignore (glob pattern) | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-1966[JNG-1966^] | Story | Operation return / Relation target value can be mutable or immutable | In Progress | 
+| https://blackbelt.atlassian.net/browse/JNG-1968[JNG-1968^] | Story | Range validation | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2234[JNG-2234^] | Bug | CI is not working, because of Github API fail | To Do | 
+| https://blackbelt.atlassian.net/browse/JNG-2304[JNG-2304^] | Story | String constraints improvements | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2329[JNG-2329^] | Story | Improve referesh page logic | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2340[JNG-2340^] | Task | Cells should be clickable, instead of rows on tables | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2353[JNG-2353^] | Story | Return structured faults on authentication/authorization failures | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2406[JNG-2406^] | Bug | HSQLDB throws exception on using variable to compare | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2411[JNG-2411^] | Sub-task | Unit tests | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2448[JNG-2448^] | Task | Select tool for performance testing | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2476[JNG-2476^] | Story | Add upload/download component to client | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2510[JNG-2510^] | Story | Default REST service blob content upload  / download service | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2522[JNG-2522^] | Task | Schema migration: create diff between RDBMS model of DB and RDBMS to load | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2532[JNG-2532^] | Story | Support !asString() function in JQL/JCL | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2556[JNG-2556^] | Story | Add LIKE function | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2578[JNG-2578^] | Story | DataSource / Transaction manager have to be configurable | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2583[JNG-2583^] | Sub-task | Add documentation field to ESM model elements | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2608[JNG-2608^] | Task | Add InfluxDB Decanter configuration template/feature | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2617[JNG-2617^] | Story | Add mask parameter to query customizer | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2618[JNG-2618^] | Story | Handling multiple query if IN operator have more then 10000 elements  | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2640[JNG-2640^] | Story | Managed DataSource parameters cannot be set | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2679[JNG-2679^] | Story | Mark items of range that are already persisted by relation | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2688[JNG-2688^] | Story | Resolve parameters by parameter type of relation | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2716[JNG-2716^] | Task | Add default Order to UI model | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2727[JNG-2727^] | Story | When getPrincipal() does not give access, "Contact admin" page have to be shown | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2756[JNG-2756^] | Story | Return business fault if referenced instance not found | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2811[JNG-2811^] | Epic | Error Handling | To Do | 
+| https://blackbelt.atlassian.net/browse/JNG-2845[JNG-2845^] | Story | Handling business faults by dispatcher | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2867[JNG-2867^] | Story | [POC] Creating global sequence service in backend | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2876[JNG-2876^] | Task | Add hideBy to esm2ui transformation | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2927[JNG-2927^] | Story | Keep modeled tab order for inputs on edit form | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2944[JNG-2944^] | Bug | Error message for using self in expression is misleading | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3002[JNG-3002^] | Story | Case insensitive String Search | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3008[JNG-3008^] | Story | Add ID filter to query customizer | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3012[JNG-3012^] | Story | jOOQ replacement | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3035[JNG-3035^] | Task | Move environment variable valid and invalid test cases from services to meta-expression | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3040[JNG-3040^] | Task | JudoLink Formatter code should utilize generic function to render text | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3081[JNG-3081^] | Bug | Transient reference is not returned with operation output | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3095[JNG-3095^] | Task | FrontEnd Page / Next logic improvement | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3105[JNG-3105^] | Story | UI should remember user defined Filters of tables | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3135[JNG-3135^] | Task | Deploy platform docker image to registry | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3143[JNG-3143^] | Bug | ~validate throws error when timestamp input is included in request payload | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3165[JNG-3165^] | Task | Filter out query attribute / relations from UI (Esm2Ui) | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3176[JNG-3176^] | Task | Moving from Wercker to Github actions | In Progress | 
+| https://blackbelt.atlassian.net/browse/JNG-3179[JNG-3179^] | Bug | Create button is disabled on association table | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3180[JNG-3180^] | Task | Add validation rule: parameterized relation must not be embedded | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3181[JNG-3181^] | Task | Add validation rule: parameterized features are not referencable by derived expressions | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3186[JNG-3186^] | Bug | Detaching is not done during setting mapped TO to another TO when both a single two way association and a multi composition points to the target TO | To Do | 
+| https://blackbelt.atlassian.net/browse/JNG-3194[JNG-3194^] | Task | Support Binary Type and Mime Type in Designer | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3199[JNG-3199^] | Story | Customizable Page titles on Flutter UI (Appbar) | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3201[JNG-3201^] | Task | Customizable table cell renderer | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3204[JNG-3204^] | Story | Support parameterized attributes in SDK | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3205[JNG-3205^] | Task | Support calling queries from expression having the same or mixin input parameters | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3206[JNG-3206^] | Bug | UI actions must be mapped by ActionType (besides kind and data element) | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3207[JNG-3207^] | Task | Update preview parsers to handle binary type inputs and columns | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3208[JNG-3208^] | Bug | Semantic version qualifier part not handled well in incremental | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3209[JNG-3209^] | Story | Support parameterized attributes by DAO | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3210[JNG-3210^] | Bug | Confirmation condition attributes are not in mask | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3211[JNG-3211^] | Task | Add validation rule: query must have input parameter | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3212[JNG-3212^] | Story | Add validation rules | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3224[JNG-3224^] | Story | Add support for additional routes in Flutter apps | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3225[JNG-3225^] | Task | Sort comparator should be generic | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3226[JNG-3226^] | Bug | Pagination by timestamp attribute fails | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3232[JNG-3232^] | Bug | Multiple parallel model deploy causes liquibase error in HSQLDB | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3234[JNG-3234^] | Bug | Tables without sortable columns cause compile error | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3235[JNG-3235^] | Bug | State looses context when navigating to edit or output page | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3240[JNG-3240^] | Bug | Generated query model is invalid | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3242[JNG-3242^] | Bug | Enum Filter serialization error prevents lists from loading | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3243[JNG-3243^] | Bug | Transformation of customOperation flag is incomplete | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3248[JNG-3248^] | Task | Performance improvement for judo-platform | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3249[JNG-3249^] | Task | Rename ESM::BinaryType's maxFileSize to maxUploadSize | To Do | 
+| https://blackbelt.atlassian.net/browse/JNG-3251[JNG-3251^] | Task | Add index page for installed applications | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3254[JNG-3254^] | Bug | Add action on association table is not working properly | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3256[JNG-3256^] | Bug | Do not mark models as resource directory | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3258[JNG-3258^] | Task | Update attribute/relation support in SDK | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3263[JNG-3263^] | Bug | Fix ESM validation | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3268[JNG-3268^] | Bug | Fixing JQL for parametrized query | To Do | 
+| https://blackbelt.atlassian.net/browse/JNG-422[JNG-422^] | Story | Support optimistic locking | Done | 
+|=======================

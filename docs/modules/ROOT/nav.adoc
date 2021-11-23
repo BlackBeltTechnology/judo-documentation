@@ -53,3 +53,5 @@
 ** xref:administrator-guide/platform_parameters/07_other.adoc[Other]
 * xref:administrator-guide/04_schema_migration.adoc[Schema migration]
 
+.Release Notes
+* xref:release-notes/relnotes_2021_11_23.adoc[2021-11-23]
