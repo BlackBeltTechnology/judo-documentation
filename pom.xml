@@ -59,7 +59,7 @@
                                 <phase>generate-sources</phase>
                                 <configuration>
                                     <checkoutDirectory>${git-cache-dir}/judo-tatami-client</checkoutDirectory>
-                                    <connectionUrl>scm:git:ssh://${git-host}/judo-tatami-client.git</connectionUrl>
+                                    <connectionUrl>scm:git:${git-host}/judo-tatami-client.git</connectionUrl>
                                     <includes>docs/**</includes>
                                     <scmVersion>v${judo-tatami-client-version}</scmVersion>
                                 </configuration>
