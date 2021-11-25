@@ -23,7 +23,3 @@ asciidoc:
     page-pagination: true
   extensions:
   - asciidoctor-kroki
-
-git:
-  credentials:
-    path: .git-credentials
