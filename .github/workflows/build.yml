@@ -71,6 +71,7 @@ jobs:
         run: |-
           ./mvnw -B -Dstyle.color=always \
           -Dclone \
+          -Dgit-host=https://github.com/BlackBeltTechnology \
           -Drevision=${{ steps.version.outputs.version }} \
           clean install
 

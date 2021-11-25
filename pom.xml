@@ -15,6 +15,7 @@
         <maven.compiler.target>11</maven.compiler.target>
 
         <git-cache-dir>.git-cache</git-cache-dir>
+        <git-host>git@github.com:BlackBeltTechnology</git-host>
 
         <frontend-maven-plugin-version>1.12.0</frontend-maven-plugin-version>
         <maven-resources-plugin-version>3.0.2</maven-resources-plugin-version>
@@ -73,7 +74,7 @@
                                         <argument>clone</argument>
                                         <argument>-b</argument>
                                         <argument>develop</argument>
-                                        <argument>git@github.com:BlackBeltTechnology/judo-tatami-client.git</argument>
+                                        <argument>${git-host}/judo-tatami-client.git</argument>
                                         <argument>${git-cache-dir}/judo-tatami-client</argument>
                                     </arguments>
                                 </configuration>
