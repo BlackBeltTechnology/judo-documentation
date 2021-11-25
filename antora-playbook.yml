@@ -1,11 +1,16 @@
 site:
   title: JUDO
   url: https://documentation.judo.technology
+  start_page: ROOT:getting-started/introduction.adoc
 content:
   sources:
   - url: .
     branches: HEAD
     start_path: docs
+  - url: https://github.com/BlackBeltTechnology/judo-tatami-client.git
+    start_path: doc
+    branches: feature/JNG-3255-new-docs
+
 ui:
   bundle:
     url: ./ui/build/ui-bundle.zip
@@ -18,3 +23,6 @@ asciidoc:
     page-pagination: true
   extensions:
   - asciidoctor-kroki
+git:
+  credentials:
+    path: .git-credentials
