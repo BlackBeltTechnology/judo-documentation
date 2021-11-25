@@ -6,19 +6,15 @@ https://documentation.judo.technology
 
 Every time we make changes in the UI sources, we need to build the package, and push changes!
 
-```bash
-npm run build-ui
-```
+> Certain Antora Modules are pulled in from different Git Repos
 
-## Generate docs
-
-NPM way:
+### Default way (implicit cloning git repo dependencies)
 
 ```bash
-npm run generate
+mvn clean install -Dclone
 ```
 
-## Create Maven Bundle
+### If there are no changes in remotes
 
 ```bash
 mvn clean install
