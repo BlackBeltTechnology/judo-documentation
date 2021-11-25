@@ -5,7 +5,6 @@ node_modules
 node
 **/*.log
 target
-.git-credentials
 .git-cache
 docs/modules
 !docs/modules/ROOT
