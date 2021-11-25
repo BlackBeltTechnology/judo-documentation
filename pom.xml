@@ -14,7 +14,7 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
 
-        <git-cache-dir>.git-cache</git-cache-dir>
+        <git-cache-dir>${basedir}/target/.git-cache</git-cache-dir>
         <git-host>git@github.com:BlackBeltTechnology</git-host>
 
         <frontend-maven-plugin-version>1.12.0</frontend-maven-plugin-version>
@@ -25,6 +25,8 @@
 
         <node-version>v14.18.1</node-version>
         <npm-version>8.1.1</npm-version>
+
+        <judo-tatami-client-version>1.1.0.20211125_154328_2f0f9449_develop</judo-tatami-client-version>
     </properties>
 
     <profiles>
@@ -40,43 +42,26 @@
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-antrun-plugin</artifactId>
-                        <version>${maven-antrun-plugin-version}</version>
+                        <artifactId>maven-scm-plugin</artifactId>
+                        <version>1.12.0</version>
+                        <configuration>
+                            <providerImplementations> 
+                                <git>git</git>
+                            </providerImplementations>
+                            <scmVersionType>tag</scmVersionType>
+                        </configuration>
                         <executions>
                             <execution>
-                                <id>clean-git-cache</id>
-                                <phase>clean</phase>
+                                <id>download_judo_tatami_client</id>
                                 <goals>
-                                    <goal>run</goal>
+                                    <goal>checkout</goal>
                                 </goals>
+                                <phase>generate-sources</phase>
                                 <configuration>
-                                    <target name="del">
-                                        <delete dir="${git-cache-dir}" includeEmptyDirs="true" />
-                                    </target>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>exec-maven-plugin</artifactId>
-                        <version>${exec-maven-plugin-version}</version>
-                        <executions>
-                            <execution>
-                                <id>clone-judo-tatami-client</id>
-                                <goals>
-                                    <goal>exec</goal>
-                                </goals>
-                                <phase>validate</phase>
-                                <configuration>
-                                    <executable>git</executable>
-                                    <arguments>
-                                        <argument>clone</argument>
-                                        <argument>-b</argument>
-                                        <argument>develop</argument>
-                                        <argument>${git-host}/judo-tatami-client.git</argument>
-                                        <argument>${git-cache-dir}/judo-tatami-client</argument>
-                                    </arguments>
+                                    <checkoutDirectory>${git-cache-dir}/judo-tatami-client</checkoutDirectory>
+                                    <connectionUrl>scm:git:${git-host}/judo-tatami-client.git</connectionUrl>
+                                    <includes>docs/**</includes>
+                                    <scmVersion>v${judo-tatami-client-version}</scmVersion>
                                 </configuration>
                             </execution>
                         </executions>
@@ -96,7 +81,7 @@
                         <id>copy-resources</id>
                         <phase>generate-resources</phase>
                         <goals>
-                        <goal>copy-resources</goal>
+                            <goal>copy-resources</goal>
                         </goals>
                         <configuration>
                         <outputDirectory>${basedir}/docs/modules/frontend</outputDirectory>
@@ -120,14 +105,14 @@
                         <goals>
                             <goal>install-node-and-npm</goal>
                         </goals>
-                        <phase>generate-resources</phase>
+                        <phase>validate</phase>
                     </execution>
                     <execution>
                         <id>install dependencies</id>
                         <goals>
                             <goal>npm</goal>
                         </goals>
-                        <phase>generate-resources</phase>
+                        <phase>compile</phase>
                         <configuration>
                             <arguments>install</arguments>
                         </configuration>
@@ -137,7 +122,7 @@
                         <goals>
                             <goal>npm</goal>
                         </goals>
-                        <phase>generate-resources</phase>
+                        <phase>compile</phase>
                         <configuration>
                             <arguments>run generate</arguments>
                         </configuration>
