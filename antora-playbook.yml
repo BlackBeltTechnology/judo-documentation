@@ -8,7 +8,7 @@ content:
     branches: HEAD
     start_path: docs
   - url: https://github.com/BlackBeltTechnology/judo-tatami-client.git
-    start_path: doc
+    start_path: docs
     branches: develop
 
 ui:
