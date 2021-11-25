@@ -32,10 +32,10 @@
 * xref:developer-guide/01_backend_guide.adoc[Backend]
 ** xref:developer-guide/backend/00_developing_custom_operations.adoc[Implement custom operations]
 ** xref:developer-guide/backend/01_tatami_workflow_maven_plugin.adoc[Tatami Workflow Maven Plugin]
-* xref:judo-tatami-client::index.adoc[Frontend]
-** xref:judo-tatami-client::00_override_and_configuration.adoc[Overrides and Configuration]
-** xref:judo-tatami-client::01_speed_up_development.adoc[Speeding up the development time]
-** xref:judo-tatami-client::02_flutter_maven_plugin.adoc[Flutter Maven Plugin]
+* xref:frontend:index.adoc[Frontend]
+** xref:frontend:00_override_and_configuration.adoc[Overrides and Configuration]
+** xref:frontend:01_speed_up_development.adoc[Speeding up the development time]
+** xref:frontend:02_flutter_maven_plugin.adoc[Flutter Maven Plugin]
 * xref:developer-guide/03_error_codes.adoc[Error Codes]
 
 .Administrator Guide
