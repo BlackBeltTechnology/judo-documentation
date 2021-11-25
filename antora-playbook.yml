@@ -9,7 +9,7 @@ content:
     start_path: docs
   - url: https://github.com/BlackBeltTechnology/judo-tatami-client.git
     start_path: doc
-    branches: feature/JNG-3255-new-docs
+    branches: develop
 
 ui:
   bundle:
