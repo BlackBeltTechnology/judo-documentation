@@ -1,0 +1,128 @@
+= How to use variables in JQL expression?
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+JQL expressions are used to define derived attributes and relations in a declarative way. Some expressions need dynamic
+fragments that is provided by runtime environment and cannot be "wired" into model as constant, i.e. current time or
+logged-in user's email address.
+
+JQL variables are special category and key pairs that are evaluated by runtime environment and can be used in the
+following syntax: `__PrimitiveTypeName__!getVariable('CATEGORY', 'key')`.
+
+[WARNING]
+====
+_There is not stack_: JQL variable providers do not have information about context they are called from (ie. what's the
+derived attribute or relation in which evaluation provider is called from).
+====
+
+This table contains variables provided by JUDO platform:
+
+[options="header",cols="2a,3a,2a,6a"]
+|===================================================================================
+|Category     |Key                     |Description                |Notes
+|`SYSTEM`     |`current_date`          |Current date               |Shortcut: `Date!now()`
+|`SYSTEM`     |`current_timestamp`     |Current timestamp          |Shortcut: `Timestamp!now()`
+|`SYSTEM`     |`current_time`          |Current time               |Shortcut: `Time!now()`
+|`ENVIRONMENT`|_any_                   |Get OS environment variable|Examples:
+
+* path for the current working directory: `String!getVariable('ENVIRONMENT', 'PWD')`
+* UID of running OS user: `Integer!getVariable('ENVIRONMENT', 'UID')`
+|`ACTOR`      |_claim name_            |Get claim of current actor |
+|`PRINCIPAL`  |_access token attribute_|Get attribute from access token |Examples:
+
+* Username from OAuth 2.0 token: `String!getVariable('PRINCIPAL', 'preferred_username')`
+|`SEQUENCE`   |_sequence name_         |Get next value of the given sequence | Examples:
+
+* Get next *Order* number: `Long!getVariable('SEQUENCE', 'Order')`
+|===================================================================================
+
+[TIP]
+====
+_Add data related to current request to provider_
+
+****
+It's possible to inject `hu.blackbelt.judo.dispatcher.api.Context` component to the variable provider. Some request
+context data (i.e. logged-in user) is filled by JUDO runtime so provider can depend on it. Note that provider must not
+be cacheable in this case.
+****
+====
+
+== Adding custom variables
+
+Custom variable providers can be registered easily by creating an OSGi component with the following configuration
+properties:
+
+* `judo.environment-variable-provider`: value must be `true`
+* `category`: category of variable
+* `key` (optional): key of variable (provider is used to resolve any key if not specified)
+** OSGi component must be registered as `java.util.function.Supplier` if `key` is defined
+** OSGi component must be registered as `java.util.function.Function` if `key` is not defined
+* `cacheable` (default: `true`): cache variable so not called on evaluating next JQL expression
+
+== _Example_: Random number provider
+
+A new variable provider is registered below to support random numbers in JQL expressions.
+
+****
+. Create OSGi component returning with random number.
++
+[source,java]
+```
+@Component(configurationPolicy = ConfigurationPolicy.REQUIRE, property = {
+        "judo.environment-variable-provider=true",
+        "category=SYSTEM",
+        "key=random",
+        "cacheable=false"
+})
+public class RandomProvider implements Supplier<Integer> {
+
+    @ObjectClassDefinition
+    public @interface Config {
+
+        @AttributeDefinition(name = "Low")
+        int low();
+
+        @AttributeDefinition(name = "High")
+        int high();
+    }
+
+    private int low = 0;
+    private int high = 100;
+
+    @Activate
+    @Modified
+    void start(Config config) {
+        if (config.low() > config.high()) {
+            throw new IllegalArgumentException("Invalid configuration, low must be less than high.");
+        }
+        low = config.low();
+        high = config.high();
+    }
+
+    @Override
+    public Integer get() {
+        Random r = new Random();
+        return r.nextInt(high-low) + low;
+    }
+}
+```
++
+. Create configuration file (in runtime environment) to instantiate `RandomProvider` OSGi component (`RandomProvider.cfg`):
++
+```
+low = 0
+high = 1000
+```
+// TODO - reference OSGi configuration mapper to configure random provider similar to JUDO application
++
+. Add JQL expression to the model (can be used in static context, i.e. as derived attribute of an unmapped transfer
+object type).
++
+```
+/random = Integer!getVariable('SYSTEM', 'random')
+```
+****
