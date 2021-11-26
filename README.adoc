@@ -4,7 +4,7 @@ https://documentation.judo.technology
 
 ## Build UI
 
-Every time we make changes in the UI sources, we need to build the package, and push changes!
+Every time we make changes in the UI sources, we need to build the package, and `git add ui/build/ -f` the new artifact!
 
 > Certain Antora Modules are pulled in from different Git Repos
 

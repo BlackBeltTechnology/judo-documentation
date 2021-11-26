@@ -152,7 +152,7 @@ _Operations_ are behaviors that can be defined by an entity. An operation has a 
 
 [NOTE]
 ====
-For more informations on operations and their properties, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]!
+For more informations on operations and their properties, check the xref:user-guide/application_modeling/01_domain_model.adoc[Designer Guide / Application Modeling / Domain Model] section!
 ====
 
 ****

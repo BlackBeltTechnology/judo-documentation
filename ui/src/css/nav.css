@@ -255,9 +255,7 @@ html.is-clipped--nav {
 }
 
 .nav-item.is-current-page.is-active > a {
-  text-decoration: underline;
-  text-decoration-color: var(--color-judo-orange);
-  text-decoration-thickness: 2px;
+  font-weight: 700;
 }
 
 .judo-nav-toggle > span {

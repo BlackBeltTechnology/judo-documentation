@@ -547,8 +547,9 @@ We strongly recommend setting this value, and it should be at least 30 seconds l
 == DBCP Pool settings
 
 Pool settings. For more details please read:
-https://ops4j1.jira.com/wiki/display/PAXJDBC/Pooling+and+XA+support+for+DataSourceFactory
-http://commons.apache.org/proper/commons-dbcp/configuration.html
+
+- https://ops4j1.jira.com/wiki/display/PAXJDBC/Pooling+and+XA+support+for+DataSourceFactory
+- http://commons.apache.org/proper/commons-dbcp/configuration.html
 
 === dbcpFactoryCacheState
 
