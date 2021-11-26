@@ -6,7 +6,7 @@ endif::[]
 :idprefix:
 :idseparator: -
 
-//. xref:ROOT:howto/01_custom_data_types.adoc[How to add custom data type?]
+. xref:ROOT:howto/01_custom_data_types.adoc[How to add custom data type?]
 //. xref:ROOT:howto/02_jql_variables.adoc[How to use variables in JQL expression?]
 //. xref:ROOT:howto/03_business_fault.adoc[How to throw/check business faults?]
 //. xref:ROOT:howto/04_healthcheck.adoc[How to check application health?]

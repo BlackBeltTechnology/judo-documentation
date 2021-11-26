@@ -14,7 +14,7 @@
 
 .HowTo
 * xref:howto/00_overview.adoc[Overview]
-//* xref:howto/01_custom_data_types.adoc[How to add custom data type?]
+* xref:howto/01_custom_data_types.adoc[How to add custom data type?]
 //* xref:howto/02_jql_variables.adoc[How to use variables in JQL expression?]
 //* xref:howto/03_business_fault.adoc[How to throw/check business faults?]
 //* xref:howto/04_healthcheck.adoc[How to check application health?]
