@@ -4,6 +4,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 
 You can see the video version of this tutorial here:
