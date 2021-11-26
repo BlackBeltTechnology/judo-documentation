@@ -12,6 +12,20 @@
 * xref:tutorial/06_add_new_transfer_object_for_grades.adoc[Transfer Object for Grades]
 * xref:tutorial/07_add_package_for_students.adoc[Package for Students]
 
+.HowTo
+* xref:howto/00_overview.adoc[Overview]
+//* xref:howto/01_custom_data_types.adoc[How to add custom data type?]
+//* xref:howto/02_jql_variables.adoc[How to use variables in JQL expression?]
+//* xref:howto/03_business_fault.adoc[How to throw/check business faults?]
+//* xref:howto/04_healthcheck.adoc[How to check application health?]
+//* xref:howto/05_access_control.adoc[How to control access?]
+//* xref:howto/06_context_variable.adoc[How to use context variables?]
+//* xref:howto/07_access_token.adoc[How to get custom attributes from access token?]
+//* xref:howto/08_logging.adoc[How to use logging?]
+//* xref:howto/09_rest_customization.adoc[How to customize REST services?]
+//* xref:howto/10_custom_sequence.adoc[How to implement custom sequence type?]
+//* xref:howto/11_application_metrics.adoc[How to publish application metrics?]
+
 .Designer Guide
 * xref:user-guide/00_preface.adoc[Preface]
 * xref:user-guide/01_conceptual_model.adoc[Conceptual Model]
