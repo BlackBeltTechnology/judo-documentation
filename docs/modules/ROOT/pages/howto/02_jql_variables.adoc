@@ -7,7 +7,7 @@ endif::[]
 :idseparator: -
 
 JQL expressions are used to define derived attributes and relations in a declarative way. Some expressions need dynamic
-fragments that is provided by runtime environment and cannot be "wired" into model as constant, i.e. current time or
+fragments that is provided by the runtime environment and cannot be "wired" into model as constant, i.e. current time or
 logged-in user's email address.
 
 JQL variables are special category and key pairs that are evaluated by runtime environment and can be used in the
@@ -15,7 +15,7 @@ following syntax: `__PrimitiveTypeName__!getVariable('CATEGORY', 'key')`.
 
 [WARNING]
 ====
-_There is not stack_: JQL variable providers do not have information about context they are called from (ie. what's the
+_There is no stack_: JQL variable providers do not have information about context they are called from (i.e. what's the
 derived attribute or relation in which evaluation provider is called from).
 ====
 
@@ -46,8 +46,8 @@ _Add data related to current request to provider_
 
 ****
 It's possible to inject `hu.blackbelt.judo.dispatcher.api.Context` component to the variable provider. Some request
-context data (i.e. logged-in user) is filled by JUDO runtime so provider can depend on it. Note that provider must not
-be cacheable in this case.
+context data (i.e. logged-in user) is filled by JUDO runtime so provider can depend on it. Note that the provider must
+not be cacheable in this case.
 ****
 ====
 

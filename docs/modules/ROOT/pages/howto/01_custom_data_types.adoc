@@ -25,7 +25,7 @@ _There are some limitations of custom data types:_
 ****
 * Custom data types are exposed and stored as string.
 * Adding new JQL function that is working on custom data type is not supported. Attribute selector expressions are
-supported only (ie. `self.location` if data type of `location` attribute is a custom `Gps` type).
+supported only (i.e. `self.location` if data type of `location` attribute is a custom `Gps` type).
 ****
 ====
 
@@ -70,7 +70,7 @@ public class Gps {
 }
 ```
 +
-. Create converter(s) for the custom data type. Converters are required to convert data to different data type, ie. JUDO
+. Create converter(s) for the custom data type. Converters are required to convert data to different data type, i.e. JUDO
 converts data to string to store/expose custom data and parse string if custom data is read from database or sent in
 client's request parameter. JUDO calls `toString()` method if no custom -> string converter found. See documentation of
 https://github.com/BlackBeltTechnology/mapper for details.
