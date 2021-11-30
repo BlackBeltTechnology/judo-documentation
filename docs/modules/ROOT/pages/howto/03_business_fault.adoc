@@ -139,8 +139,8 @@ Some operations may need timestamp data that must be in the future. JUDO support
 rules for attributes and relations as explained below.
 
 ****
-. Add `Future` annotation to timestamp attributes that must be in the future in ASM model. (JUDO Tatami and Designer
-extension required!)
+. Create a new timestamp data type called `FutureTime`. (`Future` annotation will be better but
+transformation is not prepared yet.)
 +
 . Create `hu.blackbelt.judo.services.dispatcher.validators.Validator` component implementing the new validation rule.
 +
@@ -154,9 +154,11 @@ public class FutureValidator implements Validator {
 
     @Override
     public boolean isApplicable(final EStructuralFeature feature) {
-        return feature instanceof EAttribute
-                && AsmUtils.isTimestamp(((EAttribute) feature).getEAttributeType())
-                && AsmUtils.getExtensionAnnotationListByName(feature, CONSTRAINTS).stream().anyMatch(constraint -> constraint.getDetails().containsKey(CONSTRAINT_NAME));
+        // TODO - check annotation in ASM model
+        // return feature instanceof EAttribute
+        //        && AsmUtils.isTimestamp(((EAttribute) feature).getEAttributeType())
+        //        && AsmUtils.getExtensionAnnotationListByName(feature, CONSTRAINTS).stream().anyMatch(constraint -> constraint.getDetails().containsKey(CONSTRAINT_NAME));
+        return feature instanceof EAttribute && "demo.northwind.types.FutureTime".equals(AsmUtils.getAttributeFQName((EAttribute) feature));
     }
 
     @Override
@@ -183,6 +185,6 @@ public class FutureValidator implements Validator {
 }
 ```
 +
-. All request's timestamp attributes annotated with `Future` are validated by JUDO platform automatically, no need to
-implement it in custom operations or scripts.
+. All request's `FutureTime` attributes are validated by JUDO platform automatically, no need to implement it in custom
+operations or scripts.
 ****
