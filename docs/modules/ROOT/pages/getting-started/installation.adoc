@@ -4,6 +4,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 :example-caption!:
 

@@ -4,6 +4,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 
 This chapter gives an overview of the applications modeled in JUDO.

@@ -26,7 +26,9 @@
         <node-version>v14.18.1</node-version>
         <npm-version>8.1.1</npm-version>
 
-        <judo-tatami-client-version>1.1.0.20211125_154328_2f0f9449_develop</judo-tatami-client-version>
+        <judo-tatami-client-version>1.1.0.20211126_154719_5dc33c16_develop</judo-tatami-client-version>
+        <judo-meta-psm-jql-version>1.0.1.20211126_144054_a43f314c_develop</judo-meta-psm-jql-version>
+        <judo-tatami-version>1.1.0.20211126_150751_5beb70de_develop</judo-tatami-version>
     </properties>
 
     <profiles>
@@ -60,8 +62,39 @@
                                 <configuration>
                                     <checkoutDirectory>${git-cache-dir}/judo-tatami-client</checkoutDirectory>
                                     <connectionUrl>scm:git:${git-host}/judo-tatami-client.git</connectionUrl>
-                                    <includes>docs/**</includes>
+                                    <includes>
+                                        judo-tatami-client-workflow-maven-plugin/docs/**,
+                                        judo-tatami-ui2client/docs/**
+                                    </includes>
                                     <scmVersion>v${judo-tatami-client-version}</scmVersion>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>download_judo_meta_psm_jql</id>
+                                <goals>
+                                    <goal>checkout</goal>
+                                </goals>
+                                <phase>generate-sources</phase>
+                                <configuration>
+                                    <checkoutDirectory>${git-cache-dir}/judo-meta-psm-jql</checkoutDirectory>
+                                    <connectionUrl>scm:git:${git-host}/judo-meta-psm-jql.git</connectionUrl>
+                                    <includes>docs/**</includes>
+                                    <scmVersion>v${judo-meta-psm-jql-version}</scmVersion>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>download_judo_tatami</id>
+                                <goals>
+                                    <goal>checkout</goal>
+                                </goals>
+                                <phase>generate-sources</phase>
+                                <configuration>
+                                    <checkoutDirectory>${git-cache-dir}/judo-tatami</checkoutDirectory>
+                                    <connectionUrl>scm:git:${git-host}/judo-tatami.git</connectionUrl>
+                                    <includes>
+                                        judo-tatami-workflow-maven-plugin/docs/**
+                                    </includes>
+                                    <scmVersion>v${judo-tatami-version}</scmVersion>
                                 </configuration>
                             </execution>
                         </executions>
@@ -78,16 +111,61 @@
                 <version>${maven-resources-plugin-version}</version>
                 <executions>
                     <execution>
-                        <id>copy-resources</id>
+                        <id>copy-frontend-resources</id>
                         <phase>generate-resources</phase>
                         <goals>
                             <goal>copy-resources</goal>
                         </goals>
                         <configuration>
-                        <outputDirectory>${basedir}/docs/modules/frontend</outputDirectory>
+                        <outputDirectory>${basedir}/docs/modules/tatami-ui2client</outputDirectory>
                         <resources>          
                             <resource>
-                                <directory>${git-cache-dir}/judo-tatami-client/docs</directory>
+                                <directory>${git-cache-dir}/judo-tatami-client/judo-tatami-ui2client/docs</directory>
+                            </resource>
+                        </resources>              
+                        </configuration>            
+                    </execution>
+                    <execution>
+                        <id>copy-tatami-client-workflow-maven-plugin</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                        <outputDirectory>${basedir}/docs/modules/tatami-client-workflow-maven-plugin</outputDirectory>
+                        <resources>          
+                            <resource>
+                                <directory>${git-cache-dir}/judo-tatami-client/judo-tatami-client-workflow-maven-plugin/docs</directory>
+                            </resource>
+                        </resources>              
+                        </configuration>            
+                    </execution>
+                    <execution>
+                        <id>copy-meta-psm-jql</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                        <outputDirectory>${basedir}/docs/modules/meta-psm-jql</outputDirectory>
+                        <resources>          
+                            <resource>
+                                <directory>${git-cache-dir}/judo-meta-psm-jql/docs</directory>
+                            </resource>
+                        </resources>              
+                        </configuration>            
+                    </execution>
+                    <execution>
+                        <id>copy-tatami-workflow-maven-plugin</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                        <outputDirectory>${basedir}/docs/modules/tatami-workflow-maven-plugin</outputDirectory>
+                        <resources>          
+                            <resource>
+                                <directory>${git-cache-dir}/judo-tatami/judo-tatami-workflow-maven-plugin/docs</directory>
                             </resource>
                         </resources>              
                         </configuration>            

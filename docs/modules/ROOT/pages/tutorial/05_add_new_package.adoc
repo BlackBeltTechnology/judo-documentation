@@ -4,6 +4,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 
 If you want to use the results of the previous tutorial, you can download and import the model here:
@@ -24,7 +25,7 @@ Keep in mind that removing a package from your model also removes all elements o
 
 [NOTE]
 ====
-You can read more about packages in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
+You can read more about packages in the corresponding xref:user-guide/application_modeling/00_concepts.adoc[Designer Guide / Application Modeling] section.
 ====
 
 To create a package:
@@ -174,7 +175,7 @@ image::tutorial/tutorial5_result_diagram.png[exposedgraph icon]
 
 [NOTE]
 ====
-You can read more about the service layer and it's building blocks in the corresponding http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide] section.
+You can read more about the service layer and it's building blocks in the corresponding xref:user-guide/application_modeling/02_service_model.adoc[Designer Guide / Application Model / Service Model] section.
 ====
 
 == Test the application

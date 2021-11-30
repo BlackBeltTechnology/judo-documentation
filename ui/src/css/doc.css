@@ -877,6 +877,7 @@
 
 .doc b.button {
   white-space: nowrap; /* effectively ignores hyphens setting */
+  font-weight: 900;
 }
 
 .doc b.button::before {

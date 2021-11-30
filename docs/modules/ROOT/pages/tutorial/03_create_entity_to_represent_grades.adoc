@@ -35,7 +35,7 @@ image::tutorial/tutorial3_grade_result.png[Grade result]
 ====
 Unidirectional associations differ from bidirectional associations in that they're _only_ navigable from the containing entity (`Attendance`) to the target entity (`Grade`).
 
-For more information on associations, check Tutorial 2 and the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]
+For more information on associations, check Tutorial 2 and the xref:user-guide/application_modeling/01_domain_model.adoc[Designer Guide / Application Modeling / Domain Model] page!
 ====
 
 == Add derived attributes to the model
@@ -113,7 +113,7 @@ This expression navigates an `Attendance` instance's _all_ associated `Grade` in
 
 [NOTE]
 ====
-To read more about expressions and their built-in functions, check http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]
+To read more about expressions and their built-in functions, check xref:user-guide/application_modeling/03_expressions.adoc[Designer Guide / Application Modeling / Expressions]
 ====
 
 This tutorial's model diagram should look like this:

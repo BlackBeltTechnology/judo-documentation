@@ -4,6 +4,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 
 If you want to use the results of the previous tutorial, you can download and import the model here:
@@ -64,7 +65,7 @@ A `Function` is an `operation` that - in contrast to `Actions` previously create
 ====
 You can also add an `Output parameter` to any existing `Action` to get the same result.
 
-To read more about functions, visit the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide].
+To read more about functions, visit the xref:user-guide/05_instance_and_collection_reference_function.adoc[Designer Guide / Reference functions] section.
 ====
 
 ****
@@ -198,4 +199,4 @@ In this tutorial, you have learned
 
 You have successfully completed this tutorial. Congratulations!
 
-For more detailed information on topics throughout this tutorial, don't forget to read the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide].
+For more detailed information on topics throughout this tutorial, don't forget to read the xref:user-guide/00_preface.adoc[Designer Guide].

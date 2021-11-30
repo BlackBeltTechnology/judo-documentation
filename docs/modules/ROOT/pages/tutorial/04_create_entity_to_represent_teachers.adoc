@@ -4,6 +4,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 
 If you want to use the results of the previous tutorial, you can download and import the model here:
@@ -36,7 +37,7 @@ We will use _inheritance_ for this by defining an _abstract_ `Person` entity con
 
 [NOTE]
 ====
-To read more about inheritance and other object oriented concepts, check the http://download.judo.codes/documentation/latest/user/user_guide.html[JUDO User Guide]
+To read more about inheritance and other object oriented concepts, check the xref:user-guide/application_modeling/01_domain_model.adoc[Designer Guide / Application Modeling / Domain Model] section!
 ====
 
 Also, for the sake of better maintainability and readibility, let's add a new diagram to our model for this purpose.
