@@ -1,0 +1,73 @@
+= How to use context variables?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+There is a `hu.blackbelt.judo.dispatcher.api.Context` component in JUDO that can be used to get context variables. Context variables are in _request scope_ of exposed services and cleaned up by dispatcher at the end of (the exposed) service call. They can be used as generic parameters that are not passed as operation parameters, but available to all components during request processing. Default implementation is using Java https://docs.oracle.com/javase/7/docs/api/java/lang/InheritableThreadLocal.html[`InheritableThreadLocal`].
+
+The following table contains context variables used by JUDO platform (R = read, W = write).
+
+[options="header"]
+|===================================================================================
+|Context variable |CompositeDao|RdbmsDaoImpl|DefaultDispatcher|MetricsCollector|AlwaysRollbackTransactionBehaviour|AccessTokenVariableProvider|ActorVariableProvider|DefaultVariableProvider|PrincipalVariableProvider
+|__actor                 ^|   ^| R ^| W  ^|    ^|    ^|   ^| R ^|    ^|
+|__principal             ^|   ^| R ^| W  ^|    ^|    ^| R ^|   ^|    ^| R
+|__variables             ^|   ^|   ^|    ^|    ^|    ^|   ^|   ^| RW ^|
+|FRAMEWORK_METRICS       ^|   ^|   ^|    ^| RW ^|    ^|   ^|   ^|    ^|
+|FRAMEWORK_METRICS_stack ^|   ^|   ^|    ^| RW ^|    ^|   ^|   ^|    ^|
+|ROLLBACK                ^| R ^| R ^|    ^|    ^| RW ^|   ^|   ^|    ^|
+|STATEFUL                ^|   ^| R ^| RW ^|    ^|    ^|   ^|   ^|    ^|
+|===================================================================================
+
+== _Example_: request scoped cache
+
+Create a cache to store items retrieved using remote service call temporary (i.e. processing list of orders and a product may be included by many orders).
+
+****
+. Add Maven dependency.
++
+[source,xml]
+----
+        <dependency>
+            <groupId>hu.blackbelt.judo</groupId>
+            <artifactId>judo-dispatcher-api</artifactId>
+        </dependency>
+----
++
+. Create component using `Context`.
++
+[source,java]
+----
+@Component
+@Service
+public class OrderProcessor implements operation.demo.OrderProcessor {
+
+    @Inject
+    @Greedy
+    @Service
+    @Dynamic
+    ProductManager productManager;
+
+    @Inject
+    @Greedy
+    @Service
+    @Dynamic
+    @OsgiService(filter = "(judo.model.name=demo)")
+    Context context;
+
+    @Override
+    public void process(Order order) {
+        Map<String, Product> products = context.putIfAbsent("products_cache", new ConcurrentHashMap<>());
+        if (!products.containsKey(order.getProductId())) {
+            products.put(order.getProductId(), productManager.get(order.getProductId()));
+        }
+    }
+}
+----
++
+. The component is using a cache (stored in context variable `products_cache`), so orders containing the same product will be retrieved one time per request.
+****
