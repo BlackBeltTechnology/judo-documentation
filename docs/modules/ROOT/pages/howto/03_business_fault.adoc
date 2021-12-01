@@ -38,7 +38,7 @@ exception if the order has been shipped already.
 . Create the component implementing custom operation using SDK.
 +
 [source,java]
-```
+----
 @Service
 @Component
 public class ChangeShipment implements operation.northwind.entities.Order.ChangeShipment {
@@ -54,11 +54,11 @@ public class ChangeShipment implements operation.northwind.entities.Order.Change
         // change shipment
     }
 }
-```
+----
 +
 . Check HTTP response if REST operation called on an order that is already shipped.
 +
-```
+----
 Content-Type: application/json
 Date: Thu, 10 Jan 2021 10:20:30 GMT
 Server: Jetty(9.4.43.v20210629)
@@ -72,7 +72,7 @@ X-Fault: northwind.services.AlreadyShipped
         "message": "Order is already shipped at 2021-01-02 10:11:12"
     }
 }
-```
+----
 ****
 
 == _Example_: validate request data
@@ -89,18 +89,18 @@ in package `hu.blackbelt.judo.services.core.exception` that can be thrown by any
 . Import Maven module: `hu.blackbelt.judo.services:judo-services-core`
 +
 [source,xml]
-```
+----
         <dependency>
             <groupId>hu.blackbelt.judo.services</groupId>
             <artifactId>judo-services-core</artifactId>
             <version>${judo-services-version}</version>
         </dependency>
-```
+----
 +
 . Add validation fragment throwing `ValidationException`.
 +
 [source,java]
-```
+----
 @Service
 @Component
 public class ChangeShipment implements operation.northwind.entities.Order.ChangeShipment {
@@ -127,7 +127,7 @@ public class ChangeShipment implements operation.northwind.entities.Order.Change
         // change shipment
     }
 }
-```
+----
 +
 . Validation errors are presented similar to build-in validation messages (based on model elements, i.e. required flag,
 maximum length of strings, etc). See xref:ROOT:developer-guide/03_error_codes.adoc[Error codes] for details.
@@ -145,7 +145,7 @@ transformation is not prepared yet.)
 . Create `hu.blackbelt.judo.services.dispatcher.validators.Validator` component implementing the new validation rule.
 +
 [source,java]
-```
+----
 @Component
 @Service
 public class FutureValidator implements Validator {
@@ -183,7 +183,7 @@ public class FutureValidator implements Validator {
         return feedbackItems;
     }
 }
-```
+----
 +
 . All request's `FutureTime` attributes are validated by JUDO platform automatically, no need to implement it in custom
 operations or scripts.

@@ -38,7 +38,7 @@ standard Java or 3rd party classes too.
 . Create `Gps` Java class to support locations.
 +
 [source,java]
-```
+----
 @Getter
 @Builder
 @EqualsAndHashCode
@@ -68,7 +68,7 @@ public class Gps {
         }
     }
 }
-```
+----
 +
 . Create converter(s) for the custom data type. Converters are required to convert data to different data type, i.e. JUDO
 converts data to string to store/expose custom data and parse string if custom data is read from database or sent in
@@ -76,7 +76,7 @@ client's request parameter. JUDO calls `toString()` method if no custom -> strin
 https://github.com/BlackBeltTechnology/mapper for details.
 +
 [source,java]
-```
+----
 public class StringToGpsConverter implements Converter<String, Gps> {
 
     @Override
@@ -94,12 +94,12 @@ public class StringToGpsConverter implements Converter<String, Gps> {
         return Gps.parseString(s);
     }
 }
-```
+----
 +
 . Create a component with activator to register custom data type.
 +
 [source,java]
-```
+----
 @Component
 @Service
 public class CustomDataTypeProvider {
@@ -127,5 +127,5 @@ public class CustomDataTypeProvider {
         dataTypeManager.registerCustomType(modelType, javaClassName, converters);
     }
 }
-```
+----
 ****

@@ -71,7 +71,7 @@ A new variable provider is registered below to support random numbers in JQL exp
 . Create OSGi component returning with random number.
 +
 [source,java]
-```
+----
 @Component(configurationPolicy = ConfigurationPolicy.REQUIRE, property = {
         "judo.environment-variable-provider=true",
         "category=SYSTEM",
@@ -109,20 +109,53 @@ public class RandomProvider implements Supplier<Integer> {
         return r.nextInt(high-low) + low;
     }
 }
-```
+----
 +
 . Create configuration file (in runtime environment) to instantiate `RandomProvider` OSGi component (`RandomProvider.cfg`):
 +
-```
+----
 low = 0
 high = 1000
-```
+----
 // TODO - reference OSGi configuration mapper to configure random provider similar to JUDO application
 +
 . Add JQL expression to the model (can be used in static context, i.e. as derived attribute of an unmapped transfer
 object type).
 +
-```
+----
 /random = Integer!getVariable('SYSTEM', 'random')
-```
+----
+****
+
+== _Example_: getting JQL variables in custom operation
+
+There are two ways to get JQL variables in custom operation:
+
+* create an unmapped transfer object type having a derived attribute defining JQL expression to get variable (needs model change),
+* use `hu.blackbelt.judo.dispatcher.api.VariableResolver` component.
+
+****
+. Create a custom operation injecting `VariableResolver`.
++
+[source,java]
+----
+@Service
+@Component
+@Slf4j
+public class CustomOperation implements operation.demo.CustomOperation {
+
+    @Inject
+    @Greedy
+    @Service
+    @Dynamic
+    @OsgiService(filter = "(judo.model.name=demo)")
+    VariableResolver variableResolver;
+
+    @Override
+    public void apply() {
+        final Integer randomNumber = variableResolver.resolve(Integer.class, "SYSTEM", "random");
+        log.info("Random number: {}", randomNumber);
+    }
+}
+----
 ****

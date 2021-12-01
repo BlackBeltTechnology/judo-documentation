@@ -1,0 +1,109 @@
+= How to control access?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Application designers can define graphs of transfer object types that are used to control access instead of access
+control lists (ACLs) so developers don't need to maintain similar redundant definition (navigation logic and access
+control).
+
+== Traditional access control
+
+Most of the traditional applications expose (REST) services containing an identifier to define the instance of a web
+page by a navigation link. Applications providing record (instance, database ID in common use cases) based access
+control need to define validation logic to check if a given user has access to the selected instance. This logic is
+redundant with business logic used to render web content containing the links.
+
+== The JUDO way
+
+Entity identifiers are useless on their own because instances are exposed as transfer objects. Transfer objects are used
+to
+
+* define structure (including derived data) of the instance used by the operation,
+* define operations (actions) that are callable on a given instance.
+
+Mapped (persistent) transfer objects have signed identifiers, so an already known entity identifier cannot be used as
+different kind of transfer object that may be used by a different actor (having additional operations). Application
+designers can reuse derived relations (defined by JQL expression) targeting different transfer object types, so JUDO can
+expose different group of actions for each actor.
+
+From the opposite perspective: a given transfer object type (with list of actions) can be used by multiple actors on
+different instances (navigation is defined by access or relation with different JQL expressions). End users can see
+that a given operation is available on a different set of instances (i.e. all orders are listable for each user but
+orders of the user's city are editable only). This functionality is provided by JUDO as navigation graph is represented
+similar to https://en.wikipedia.org/wiki/Markov_chain[Markov chains]:
+
+* nodes are the contents (transfer object types),
+* edges are the navigation and operation calls (transfer object relation).
+
+Signed identifiers of transfer objects contain the type of last edge (navigation or operation) so JUDO platform can
+check if the next operation is available to the caller.
+
+There are some default CRUD operations that are also provided by the platform:
+
+* `get` or `list` operation for all mapped transfer object relations,
+* `create` operation if transfer object relation is marked as _Creatable_,
+* `update` operation for the target of transfer object relation if it is marked as _Updatable_,
+** `set` operations are generated for all relations of the updatable type,
+** `range` operations are generated for all relations exposed to human actors or having range definition,
+** `unset` operations are generated for all _single_ relations of the updatable type,
+** `add` and `remove` operations are generated for all _single_ relations of the updatable type,
+* `delete` operation for the target of transfer object relation if it is marked as _Deletable_.
+* `refresh` operation for the target of transfer object relation.
+
+[WARNING]
+====
+_Do not expose entity types._
+
+****
+Entity types are used to define the structure of persistence layer and derived features. They can be used as transfer
+object types so application designers and developers don't need to create the same data transfer object (DTO) structure
+(similar to JPA frameworks) for writing scripts and custom (SDK) Java operations but exposing them is not recommended
+because the whole database could become available for the actors as relations are used for navigation.
+****
+====
+
+[WARNING]
+====
+_Take care of joined graphs._
+
+****
+Actors having access to joined graphs (network of transfer object types available from access) have the same operations
+on them. https://en.wikipedia.org/wiki/Directed_acyclic_graph[Directed acyclic graph (DAG)] topology is recommended in
+this case because unexpected data and operations could be exposed easily if a "back reference" is defined (i.e. on a
+different diagram).
+****
+====
+
+== _Example_: structure of Northwind model
+
+A few examples are included below from Northwind model demonstrating access control.
+
+****
+. Create entity types: `Category`, `Product`, `Shipper`, `Order` and `OrderDetail`.
+// add entity diagram
++
+. Create transfer object types used to return orders: `CategoryInfo`, `ProductInfo`, `ShipperInfo`, `OrderInfo` and
+`OrderItem`.
+// add transfer object diagram
++
+. Define some accesses that return orders in the same structure.
++
+.. all orders (`allOrders`): `northwind::entities::Order`
+.. orders in my region (`ordersInMyRegion`): `northwind::entities::Order!filter(o | o.region == northwind::types::String!getVariable('ACTOR', 'region'))`
+.. most expensive order this week (`mostExpensiveOrderThisWeek`): `northwind::entities::Order!filter(o | northwind::types::Timestamp!now()!elapsedTimeFrom(o.orderDate) < 1 [week])!head(o | o.price DESC)`
++
+. Set _updatable_ flag of `ordersInMyRegion` so users can edit orders in their region only. Updating order of other
+region will be rejected because signature of an instance identifier contains access that is used to get it.
++
+. Add transfer object types (`AdminCategory`, `AdminProduct`) and accesses used to manage categories and products. Note
+that using identifier of a `ProductInfo` (above) as identifier of an `AdminProduct` is not supported.
++
+.. all categories (`allCategories`): `northwind::entities::Category`
+.. all products (`allProducts`): `northwind::entities::Product`
+// add new transfer object diagram
+****
