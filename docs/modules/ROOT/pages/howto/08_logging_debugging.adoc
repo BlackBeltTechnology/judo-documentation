@@ -1,0 +1,105 @@
+= How to use logging and debug JUDO applications?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+JUDO application developers can use standard Java logging and debugging tools. On overview of them can be found below.
+
+== Logging
+
+JUDO platform logs are written by http://www.slf4j.org/[SLF4J] facade library wrapping https://logging.apache.org/log4j/2.x[Apache Log4j 2
+] in http://karaf.apache.org/[Apache Karaf] runtime environment.
+
+The following SLF4J API dependency is required to use the same logging services and configuration.
+
+[source, xml]
+----
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+----
+
+[source, java]
+----
+@Component
+@Service
+public class CustomOperation implements operation.demo.CustomOperation {
+    private static Logger log = LoggerFactory.getLogger(CustomOperation.class);
+
+    @Override
+    public void apply(InputParameter inputParameter) {
+        log.info("Custom operation called with input parameter: {}", inputParameter);
+    }
+}
+----
+
+[TIP]
+====
+_Use https://projectlombok.org/[Lombok] to reduce sources_
+
+****
+Add `@Slf4j` annotation to Java classes so no need to define `log` variables, it is added in a similar way at compile time. Add the following Maven dependency to use it:
+[source, xml]
+----
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+----
+****
+====
+
+Some http://www.slf4j.org/api/org/slf4j/MDC.html[Mapped Diagnostic Context (MDC)] attributes are filled by JUDO platform so all log entries will contain them:
+
+[options="header",cols="2a,4a"]
+|===================================================================================
+|Attribute | Description
+|`RequestExchangeId` | Unique identifier of a request and used as http://cxf.apache.org/[Apache CXF] `exchangeId`, too.
+|`operation`         | Fully qualified name of exposed operation called by clients.
+|`user`              | Username (that is used to log in) from OAuth 2.0 access token.
+|===================================================================================
+
+[NOTE]
+====
+_Default logging settings and location_
+
+****
+Pattern used by default logger is defined in `KARAF_HOME/etc/org.ops4j.pax.logging.cfg`.
+
+----
+log4j2.pattern = %d{ISO8601} | %X{RequestExchangeId} | %X{operation} | %X{user} | %-5p | %-16t | %-32c{1} | %X{bundle.id} - %X{bundle.name} - %X{bundle.version} | %m%n
+----
+
+Log file is written to `KARAF_HOME/data/log/karaf.log`.
+****
+====
+
+=== _Example_: enable logging SQL statements
+
+Developers may need to change log levels of some components without restarting the application. Here is the list of steps for it:
+
+****
+. Log in to Karaf console using `KARAF_HOME/bin/client` (default username/password is `karaf` / `karaf`; ensure it is not commented out in `KARAF_HOME/etc/users.properties` if login fails).
++
+. Set log level using `log:set _LEVEL_ _category_`, i.e. enable logging SQL statements:
++
+----
+log:set DEBUG hu.blackbelt.judo.services.dao
+----
++
+. Send a request and check server log.
++
+image::howto/05_logging_mdc.png[alt="Logs of executed SQL statements"]
+****
+
+== Debugging
+
+== JMX
+
+=== _Example_: check if application started successfully
