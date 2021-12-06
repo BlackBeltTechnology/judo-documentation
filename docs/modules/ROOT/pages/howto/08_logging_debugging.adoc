@@ -100,6 +100,68 @@ image::howto/05_logging_mdc.png[alt="Logs of executed SQL statements"]
 
 == Debugging
 
+Remote debugging gives developers the ability to diagnose unique bugs on a server or another process. It provides the means to track down those annoying runtime bugs and identify performance bottlenecks and resource sinks.
+
+Debugger for JUDO (Apache Karaf) runtime environment can be enabled by `KARAF_DEBUG=true` environment variable so developers can connect to port `5005` (use `JAVA_DEBUG_PORT` environment variable to override port number or use `*:5005` to allow connection from any host, i.e. enable debugging JUDO in Docker container).
+
+=== Example: attach remote JVM debugger
+
+****
+. Set environment variables.
++
+[source,bash]
+----
+export KARAF_DEBUG=true
+export JAVA_DEBUG_PORT=*:5005
+----
++
+. Start JUDO application.
++
+. Attach debugger to port `5005`.
++
+. Add Java breakpoint and debug application
+****
+
 == JMX
 
+Java Management Extensions (JMX) framework provides an easily configurable, scalable, reliable and more or less friendly infrastructure for managing Java application either locally or remotely. The framework introduces the concept of MBeans for real-time management of applications.
+
+The following runtime metrics are available via JMX:
+
+* standard Java metrics, i.e. memory usage, threads, garbage collector statistics,
+* 3rd party library (Jetty, CXF, TransX) and runtime container metrics,
+* application metrics (Apache Felix Healthcheck, custom JMX MBeans).
+
+[NOTE]
+====
+_Recommended JMX clients_
+****
+. Standard Java metrics and attributes of MBeans can be checked with JConsole (included in most Java distributions),
++
+image::howto/06_jconsole.png[alt="JConsole: checking MBeans"]
++
+. https://visualvm.github.io[VisualVM] supports visualizing Java thread states (Running/Sleeping/Wait/Park/Monitor) and heap walking (check object's data and references)
++
+image::howto/07_visualvm_threads.png[alt="VisualVM: checking threads"]
++
+image::howto/08_visualvm_heap_walker.png[alt="VisualVM: heap walker"]
++
+. Java Flight Recorder (JFR) is a monitoring tool that collects information about the events in a Java Virtual Machine (JVM) during the execution of a Java application. JFR doesn't have a standalone tool but https://www.azul.com/products/components/zulu-mission-control[Azul Mission Control] contains a plugin that allows us to visualize the data collected by JFR.
++
+image::howto/09_zmc_dashboard.png[alt="ZMC: dashboard"]
++
+image::howto/10_zmc_flight_recorder.png[alt="ZMC: Flight recorder"]
+****
+====
+
 === _Example_: check if application started successfully
+
+JUDO provides MBean `hu.blackbelt.judo:type=_ModelName_,name=Application` containing boolean attribute `Started` to check if a given (_ModelName_) application started successfully.
+
+****
+. Start JConsole.
++
+. Start a JUDO application.
++
+. Check MBean described above.
+****
