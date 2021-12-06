@@ -1,0 +1,63 @@
+= How to check application health?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+JUDO uses some https://felix.apache.org/documentation/subprojects/apache-felix-healthchecks.html[Apache Felix Health Check] rules to support checking if an application has been started. Health check status page is available at `http://localhost:8181/system/health?tags=_ModelName_`.
+
+The following health check rules are provided by default:
+
+* *ModelsCheck*: all models are deployed successfully
+** ASM model: structure of the application is available (definition of data, entity and transfer object types and operations)
+** Measure model: list of supported measures and their units
+** Expression model: JQL expressions are parsed and validated
+** RDBMS model: generic definition of persistence layer is available
+** Liquibase model: the vendor-specific database model is available
+* *OperationsCheck*: operations are available
+** there is no missing script implementation (scripts are deployed successfully)
+** there is no missing SDK implementation (custom operations marked as _implementation required_ are available)
+* *PlatformComponentsCheck*: system components are initialized
+** Dispatcher (wrapper of operation calls) is available
+** JAX-RS applications are ready for all actors in model
+** persistence is ready: database schema is created/updated
+** scripts are ready (details are covered by rule *OperationsCheck*)
+** SDK operations are ready (details are covered by rule *OperationsCheck*)
+** identity manager is ready (if model contains non-anonymous actor(s)) and OAuth 2.0 provider (Keycloak) is up
+** initialization script completed successfully
+
+[TIP]
+====
+_Add custom health check_
+
+****
+Create an OSGi component implementing `org.apache.felix.hc.api.HealthCheck` to add new health check rules. Details are
+described at https://github.com/apache/felix-dev/blob/master/healthcheck/README.md[GitHub repo of Apache Felix Health Check].
+****
+====
+
+== _Example_: Northwind health check
+
+Start Northwind sample application and check status page.
+
+****
+. All models are deployed but operations and application are not ready.
++
+image::howto/01_healthcheck.png[alt="Health check status page #1"]
++
+. All models are deployed but operations and application are not ready. Dispatcher function provider became available so
+health check rule can list missing SDK operations and scripts.
++
+image::howto/02_healthcheck.png[alt="Health check status page #2"]
++
+. All models and operations are available but application is not ready because initializer scripts are not completed yet.
++
+image::howto/03_healthcheck.png[alt="Health check status page #3"]
++
+. Application is up.
++
+image::howto/04_healthcheck.png[alt="Health check status page #4"]
+****

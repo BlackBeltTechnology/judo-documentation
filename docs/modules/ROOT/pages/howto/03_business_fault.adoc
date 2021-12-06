@@ -1,0 +1,190 @@
+= How to throw/check business faults?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Business faults are responses of failed operations that can be presented to the users, i.e. errors related to
+validation, authorization or simultaneous editing. They are part of the model, and clients can prepare to handle them.
+
+A Java Exception is generated for all business faults in SDK as embedded class of transfer object type (interface) and
+has three constructors:
+
+* having one argument: fault data (transfer object type),
+* having two arguments: error code (string) and fault data (transfer object type),
+* having three arguments: error code (string), fault data (transfer object type) and cause (throwable).
+
+Developers using SDK can throw checked exception in operations matching its signature (based on the model).
+
+Clients can check the result of REST service response:
+
+* HTTP status code of response containing business fault is 422.
+* Value of HTTP header `X-Fault` is fully qualified name of the business fault.
+* Response body is a JSON document containing keys
+** `code` (optional): error code
+** `_fully qualified name of fault_`: fault data
+
+== _Example_: throwing business fault in SDK
+
+Add an operation into an order management application to change a given shipment. Application needs to throw a business
+exception if the order has been shipped already.
+
+****
+. Add operation `changeShipment` to model with fault `AlreadyShipped`.
++
+. Create the component implementing custom operation using SDK.
++
+[source,java]
+----
+@Service
+@Component
+public class ChangeShipment implements operation.northwind.entities.Order.ChangeShipment {
+
+    @Override
+    public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShipped.Exception {
+        if (_this.getShippedTime() != null) {
+            throw new AlreadyShipped.Exception("ALREADY_SHIPPED", AlreadyShipped.builder()
+                    .withMessage("Order is already shipped at " + _this.getShippedTime())
+                    .build());
+        }
+
+        // change shipment
+    }
+}
+----
++
+. Check HTTP response if REST operation called on an order that is already shipped.
++
+----
+Content-Type: application/json
+Date: Thu, 10 Jan 2021 10:20:30 GMT
+Server: Jetty(9.4.43.v20210629)
+Transfer-Encoding: chunked
+X-Exchange-Id: 1e264f2f-231e-4f27-9989-85bf271fec75
+X-Fault: northwind.services.AlreadyShipped
+
+{
+    "code": "ALREADY_SHIPPED",
+    "northwind.services.AlreadyShipped": {
+        "message": "Order is already shipped at 2021-01-02 10:11:12"
+    }
+}
+----
+****
+
+== _Example_: validate request data
+
+There are a few standard business faults having special structure and HTTP response code. They are runtime exceptions
+in package `hu.blackbelt.judo.services.core.exception` that can be thrown by any operation:
+
+* `AccessDeniedException` (403)
+* `AuthenticationRequiredException` (401)
+* `NotFoundException` (404)
+* `ValidationException` (400)
+
+****
+. Import Maven module: `hu.blackbelt.judo.services:judo-services-core`
++
+[source,xml]
+----
+        <dependency>
+            <groupId>hu.blackbelt.judo.services</groupId>
+            <artifactId>judo-services-core</artifactId>
+            <version>${judo-services-version}</version>
+        </dependency>
+----
++
+. Add validation fragment throwing `ValidationException`.
++
+[source,java]
+----
+@Service
+@Component
+public class ChangeShipment implements operation.northwind.entities.Order.ChangeShipment {
+
+    @Override
+    public OrderInfo apply(Order _this, ShipmentChange input) throws AlreadyShipped.Exception {
+        if (_this.getShippedTime() != null) {
+            throw new AlreadyShipped.Exception("ALREADY_SHIPPED", AlreadyShipped.builder()
+                    .withMessage("Order is already shipped at " + _this.getShippedTime())
+                    .build());
+        }
+
+        if (input.getShippedTime() != null && input.getShippedTime().isBefore(_this.getOrderTime())) {
+            Map<String, Object> details = new LinkedHashMap<>();
+            details.put("shipmentTime", input.getShipmentTime());
+            details.put("orderTime", _this.getOrderTime());
+            throw new ValidationException(Collections.singleton(FeedbackItem.builder()
+                    .code("SHIPPED_TIME_MUST_AFTER_ORDER_TIME")
+                    .level(FeedbackItem.Level.ERROR)
+                    .details(details)
+                    .build()));
+        }
+
+        // change shipment
+    }
+}
+----
++
+. Validation errors are presented similar to build-in validation messages (based on model elements, i.e. required flag,
+maximum length of strings, etc). See xref:ROOT:developer-guide/03_error_codes.adoc[Error codes] for details.
+****
+
+== _Example_: add generic Future validator
+
+Some operations may need timestamp data that must be in the future. JUDO supports adding generic, model based validation
+rules for attributes and relations as explained below.
+
+****
+. Create a new timestamp data type called `FutureTime`. (`Future` annotation will be better but
+transformation is not prepared yet.)
++
+. Create `hu.blackbelt.judo.services.dispatcher.validators.Validator` component implementing the new validation rule.
++
+[source,java]
+----
+@Component
+@Service
+public class FutureValidator implements Validator {
+
+    private static final String CONSTRAINT_NAME = "future";
+
+    @Override
+    public boolean isApplicable(final EStructuralFeature feature) {
+        // TODO - check annotation in ASM model
+        // return feature instanceof EAttribute
+        //        && AsmUtils.isTimestamp(((EAttribute) feature).getEAttributeType())
+        //        && AsmUtils.getExtensionAnnotationListByName(feature, CONSTRAINTS).stream().anyMatch(constraint -> constraint.getDetails().containsKey(CONSTRAINT_NAME));
+        return feature instanceof EAttribute && "demo.northwind.types.FutureTime".equals(AsmUtils.getAttributeFQName((EAttribute) feature));
+    }
+
+    @Override
+    public Collection<FeedbackItem> validateValue(Payload instance, final EStructuralFeature feature, final Object value, final Map<String, Object> context) {
+        final Collection<FeedbackItem> feedbackItems = new ArrayList<>();
+
+        if (value instanceof OffsetDateTime && !((OffsetDateTime) value).isBefore(OffsetDateTime.now())) {
+            final Map<String, Object> details = new LinkedHashMap<>();
+            details.put(FEATURE_KEY, RequestConverter.ATTRIBUTE_TO_MODEL_TYPE.apply((EAttribute) feature));
+            details.put(VALUE_KEY, value);
+            if (instance.containsKey(DefaultDispatcher.REFERENCE_ID_KEY)) {
+                details.put(DefaultDispatcher.REFERENCE_ID_KEY, instance.get(DefaultDispatcher.REFERENCE_ID_KEY));
+            }
+            feedbackItems.add(FeedbackItem.builder()
+                    .code("MUST_BE_IN_THE_FUTURE")
+                    .level(FeedbackItem.Level.ERROR)
+                    .location(context.get(RequestConverter.LOCATION_KEY))
+                    .details(details)
+                    .build());
+        }
+
+        return feedbackItems;
+    }
+}
+----
++
+. All request's `FutureTime` attributes are validated by JUDO platform automatically, no need to implement it in custom
+operations or scripts.
+****

@@ -1,0 +1,167 @@
+= How to use logging and debug JUDO applications?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+JUDO application developers can use standard Java logging and debugging tools. On overview of them can be found below.
+
+== Logging
+
+JUDO platform logs are written by http://www.slf4j.org/[SLF4J] facade library wrapping https://logging.apache.org/log4j/2.x[Apache Log4j 2
+] in http://karaf.apache.org/[Apache Karaf] runtime environment.
+
+The following SLF4J API dependency is required to use the same logging services and configuration.
+
+[source, xml]
+----
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+----
+
+[source, java]
+----
+@Component
+@Service
+public class CustomOperation implements operation.demo.CustomOperation {
+    private static Logger log = LoggerFactory.getLogger(CustomOperation.class);
+
+    @Override
+    public void apply(InputParameter inputParameter) {
+        log.info("Custom operation called with input parameter: {}", inputParameter);
+    }
+}
+----
+
+[TIP]
+====
+_Use https://projectlombok.org/[Lombok] to reduce sources_
+
+****
+Add `@Slf4j` annotation to Java classes so no need to define `log` variables, it is added in a similar way at compile time. Add the following Maven dependency to use it:
+[source, xml]
+----
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+----
+****
+====
+
+Some http://www.slf4j.org/api/org/slf4j/MDC.html[Mapped Diagnostic Context (MDC)] attributes are filled by JUDO platform so all log entries will contain them:
+
+[options="header",cols="2a,4a"]
+|===================================================================================
+|Attribute | Description
+|`RequestExchangeId` | Unique identifier of a request and used as http://cxf.apache.org/[Apache CXF] `exchangeId`, too.
+|`operation`         | Fully qualified name of exposed operation called by clients.
+|`user`              | Username (that is used to log in) from OAuth 2.0 access token.
+|===================================================================================
+
+[NOTE]
+====
+_Default logging settings and location_
+
+****
+Pattern used by default logger is defined in `KARAF_HOME/etc/org.ops4j.pax.logging.cfg`.
+
+----
+log4j2.pattern = %d{ISO8601} | %X{RequestExchangeId} | %X{operation} | %X{user} | %-5p | %-16t | %-32c{1} | %X{bundle.id} - %X{bundle.name} - %X{bundle.version} | %m%n
+----
+
+Log file is written to `KARAF_HOME/data/log/karaf.log`.
+****
+====
+
+=== _Example_: enable logging SQL statements
+
+Developers may need to change log levels of some components without restarting the application. Here is the list of steps for it:
+
+****
+. Log in to Karaf console using `KARAF_HOME/bin/client` (default username/password is `karaf` / `karaf`; ensure it is not commented out in `KARAF_HOME/etc/users.properties` if login fails).
++
+. Set log level using `log:set _LEVEL_ _category_`, i.e. enable logging SQL statements:
++
+----
+log:set DEBUG hu.blackbelt.judo.services.dao
+----
++
+. Send a request and check server log.
++
+image::howto/05_logging_mdc.png[alt="Logs of executed SQL statements"]
+****
+
+== Debugging
+
+Remote debugging gives developers the ability to diagnose unique bugs on a server or another process. It provides the means to track down those annoying runtime bugs and identify performance bottlenecks and resource sinks.
+
+Debugger for JUDO (Apache Karaf) runtime environment can be enabled by `KARAF_DEBUG=true` environment variable so developers can connect to port `5005` (use `JAVA_DEBUG_PORT` environment variable to override port number or use `*:5005` to allow connection from any host, i.e. enable debugging JUDO in Docker container).
+
+=== Example: attach remote JVM debugger
+
+****
+. Set environment variables.
++
+[source,bash]
+----
+export KARAF_DEBUG=true
+export JAVA_DEBUG_PORT=*:5005
+----
++
+. Start JUDO application.
++
+. Attach debugger to port `5005`.
++
+. Add Java breakpoint and debug application
+****
+
+== JMX
+
+Java Management Extensions (JMX) framework provides an easily configurable, scalable, reliable and more or less friendly infrastructure for managing Java application either locally or remotely. The framework introduces the concept of MBeans for real-time management of applications.
+
+The following runtime metrics are available via JMX:
+
+* standard Java metrics, i.e. memory usage, threads, garbage collector statistics,
+* 3rd party library (Jetty, CXF, TransX) and runtime container metrics,
+* application metrics (Apache Felix Healthcheck, custom JMX MBeans).
+
+[NOTE]
+====
+_Recommended JMX clients_
+****
+. Standard Java metrics and attributes of MBeans can be checked with JConsole (included in most Java distributions),
++
+image::howto/06_jconsole.png[alt="JConsole: checking MBeans"]
++
+. https://visualvm.github.io[VisualVM] supports visualizing Java thread states (Running/Sleeping/Wait/Park/Monitor) and heap walking (check object's data and references)
++
+image::howto/07_visualvm_threads.png[alt="VisualVM: checking threads"]
++
+image::howto/08_visualvm_heap_walker.png[alt="VisualVM: heap walker"]
++
+. Java Flight Recorder (JFR) is a monitoring tool that collects information about the events in a Java Virtual Machine (JVM) during the execution of a Java application. JFR doesn't have a standalone tool but https://www.azul.com/products/components/zulu-mission-control[Azul Mission Control] contains a plugin that allows us to visualize the data collected by JFR.
++
+image::howto/09_zmc_dashboard.png[alt="ZMC: dashboard"]
++
+image::howto/10_zmc_flight_recorder.png[alt="ZMC: Flight recorder"]
+****
+====
+
+=== _Example_: check if application started successfully
+
+JUDO provides MBean `hu.blackbelt.judo:type=_ModelName_,name=Application` containing boolean attribute `Started` to check if a given (_ModelName_) application started successfully.
+
+****
+. Start JConsole.
++
+. Start a JUDO application.
++
+. Check MBean described above.
+****

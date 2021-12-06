@@ -1,0 +1,131 @@
+= How to add custom data type?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Basic data types (i.e. String, Boolean, Number) are supported by JUDO, so they
+
+* can be used as type of attributes,
+* are supported by JQL expressions,
+* are stored and exposed (by REST API) in a standard way.
+
+Developers may need to use their own data types that are not supported by the platform to implement operations using
+SDK. JUDO application can do data mapping if type of such attributes is "custom data type" and expected Java type is
+registered by SDK.
+
+
+[WARNING]
+====
+_There are some limitations of custom data types:_
+
+****
+* Custom data types are exposed and stored as string.
+* Adding new JQL function that is working on custom data type is not supported. Attribute selector expressions are
+supported only (i.e. `self.location` if data type of `location` attribute is a custom `Gps` type).
+****
+====
+
+== _Example_: GPS data type
+
+A new custom data type will be registered in this example to support GPS locations. Custom types can be registered for
+standard Java or 3rd party classes too.
+
+****
+. Create `Gps` Java class to support locations.
++
+[source,java]
+----
+@Getter
+@Builder
+@EqualsAndHashCode
+public class Gps {
+
+    @NonNull
+    private final double latitude;
+
+    @NonNull
+    private final double longitude;
+
+    @Override
+    public String toString() {
+        return latitude + "," + longitude;
+    }
+
+    public static Gps parseString(final String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return null;
+        } else {
+            final String[] parts = value.split(",");
+            if (parts.length != 2) {
+                throw new IllegalArgumentException("Invalid GPS: " + value);
+            } else {
+                return Gps.builder().latitude(Double.parseDouble(parts[0])).longitude(Double.parseDouble(parts[1])).build();
+            }
+        }
+    }
+}
+----
++
+. Create converter(s) for the custom data type. Converters are required to convert data to different data type, i.e. JUDO
+converts data to string to store/expose custom data and parse string if custom data is read from database or sent in
+client's request parameter. JUDO calls `toString()` method if no custom -> string converter found. See documentation of
+https://github.com/BlackBeltTechnology/mapper for details.
++
+[source,java]
+----
+public class StringToGpsConverter implements Converter<String, Gps> {
+
+    @Override
+    public Class<String> getSourceType() {
+        return String.class;
+    }
+
+    @Override
+    public Class<Gps> getTargetType() {
+        return Gps.class;
+    }
+
+    @Override
+    public Gps apply(final String s) {
+        return Gps.parseString(s);
+    }
+}
+----
++
+. Create a component with activator to register custom data type.
++
+[source,java]
+----
+@Component
+@Service
+public class CustomDataTypeProvider {
+
+    @Inject
+    @Greedy
+    @Service
+    @Dynamic
+    @OsgiService(filter = "(judo.model.name=ApplicationName)")
+    DataTypeManager dataTypeManager;
+
+    @Inject
+    @Greedy
+    @Service
+    @Dynamic
+    @OsgiService(filter = "(judo.model.name=ApplicationName)")
+    AsmModel asmModel;
+
+    @PostConstruct
+    public void init() {
+        AsmUtils asmUtils = new AsmUtils(asmModel.getResourceSet());
+        EDataType modelType = (EDataType) asmUtils.resolve("ApplicationName.types.Gsp").get(); // get ASM data type by fully qualified name
+        String javaClassName = Gps.class.getName();                                            // fully qualified Java class name for the given type
+        Collection<Converter> converters = Collections.singleton(new StringToGpsConverter());  // list of converters registered for the given type
+        dataTypeManager.registerCustomType(modelType, javaClassName, converters);
+    }
+}
+----
+****

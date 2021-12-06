@@ -1,0 +1,67 @@
+= How to get attributes from access token?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Authentication of users is based on https://oauth.net/2/[OAuth 2.0] in JUDO. https://oauth.net/2/access-tokens/[Access tokens] are using https://jwt.io/[JWT] standard and a https://www.keycloak.org/[Keycloak] server is embedded as authorization server. Users may not be persisted by the application itself but stored in https://en.wikipedia.org/wiki/Lightweight_Directory_Access_Protocol[LDAP] (Federation) or 3rd party company (i.e. Google, GitHub, authenticated using https://openid.net/connect/[OpenID Connect (OIDC)] standard).
+
+Access token attributes (claims) may be included (i.e. phone number, photo URL) that needed by the application. They are available as xref:ROOT:howto/02_jql_variables.adoc[JQL environment variable] in category `PRINCIPAL`.
+
+== _Example_: getting standard user attributes
+
+The following attributes are supported in Keycloak by default: `preferred_username`, `email`, `name`, `given_name`, `family_name`. They are added to the access token on login and can be referenced by derived expressions.
+
+****
+. Create unmapped transfer object type `User` and use it as principal of an actor.
+// add diagram
++
+. Add derived attributes: `email` and `preferredUsername`.
+.. `/email = demo::String!getVariable('PRINCIPAL', 'email')`
+.. `/preferredUsername = demo::String!getVariable('PRINCIPAL', 'preferred_username')`
++
+. Login to Keycloak as admin and create realm of actor used above.
+.. Set OpenID Connect provider (i.e. GitHub).
+.. Add client named fully qualified name of the actor.
++
+. Create view page showing principal data.
++
+. Start the application and check if email address and preferred username are returned.
+****
+
+== _Example_: getting GitHub photo URL
+
+Social Identity Providers (GitHub, Facebook, Linkedin, Instagram, Microsoft, Bitbucket, Twitter, Openshift, GitLab, Paypal, Stackoverflow, etc.) can be registered so Single Sign On (SSO) is supported from such accounts without registering users in JUDO application. This feature can be enabled by Keycloak configuration.
+
+https://docs.github.com/en/rest/reference/users#get-the-authenticated-user--code-samples[GitHub photo URL] will be added to JUDO principal in this example, so it can be used in the application.
+
+[NOTE]
+====
+_Why GitHub example was chosen?_
+
+****
+Some OIDC providers (including Google) have additional check, i.e. `redirect_uri` must contain valid public URL.
+****
+====
+
+****
+. Start Keycloak and login as admin.
+. Start JUDO application to create realms and clients, or create them manually on admin console.
+. Select realm and start creating GitHub Identity Provider (do not save it because _Redirect URL_ is needed by GitHub application).
+. Login to GitHub and create application under Settings > Developer Settings > OAuth Apps:
+.. Set _Application name_, _Homepage URL_ and _Authorization callback URL_ (_Redirect URI_ in Keycloak).
+.. Generate client secret.
+.. Copy _Client ID_ and _Client secret_ to complete Keycloak configuration.
+. Complete creating Keycloak Identity Provider:
+.. Set _Client ID_ and _Client Secret_ (created above in GitHub).
+.. Set _Default Scopes_ to get all user profile information: `user`.
+.. Set _Sync Mode_ to `force` so user attributes are overridden on each login.
+. Create Identity Provider Mapper to include photo URL in access tokens:
+.. Set _Name_ (`picture`), _Social Profile JSON Field Path_ (`avatar_url`) and _User Attribute Name_ (`picture`), keep other values untouched.
+. Add derived attribute `picture` to unmapped transfer object type `User` in previous example.
+.. `/picture = demo::String!getVariable('PRINCIPAL', 'picture')`
+. Add picture attribute of principal to dashboard of the application and check it is displayed correctly if logged in using GitHub.
+****
