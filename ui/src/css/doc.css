@@ -138,7 +138,7 @@
 .doc thead code,
 .doc .colist > table code {
   color: var(--color-white);
-  background: var(--color-judo-orange);
+  background: var(--color-gray-70);
   border-radius: 0.25em;
   font-size: 0.95em;
   padding: 0.125em 0.25em;
