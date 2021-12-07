@@ -22,7 +22,7 @@
 * xref:howto/06_context_variable.adoc[How to use context variables?]
 * xref:howto/07_access_token.adoc[How to get attributes from access token?]
 * xref:howto/08_logging_debugging.adoc[How to use logging and debug JUDO applications?]
-//* xref:howto/09_rest_customization.adoc[How to customize REST services?]
+* xref:howto/09_rest_customization.adoc[How to customize REST services?]
 //* xref:howto/10_custom_sequence.adoc[How to implement custom sequence type?]
 //* xref:howto/11_application_metrics.adoc[How to publish application metrics?]
 
