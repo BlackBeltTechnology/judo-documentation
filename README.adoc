@@ -2,6 +2,11 @@
 
 https://documentation.judo.technology
 
+*The build process does not work when ran inside git-submodules:*
+https://gitlab.com/antora/antora/-/issues/895
+
+_(Please check out the project separately)_
+
 ## Build UI
 
 Every time we make changes in the UI sources, we need to build the package, and `git add ui/build/ -f` the new artifact!
