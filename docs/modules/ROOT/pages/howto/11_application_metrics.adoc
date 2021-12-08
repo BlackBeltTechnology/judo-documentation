@@ -1,0 +1,136 @@
+= How to publish application metrics/KPIs?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Metrics are measures of quantitative assessment commonly used for comparing, and tracking performance or production. Metrics can be used in a variety of scenarios. Some metrics are analyzed by technical people (architects, developers) to check application health (i.e. response time, memory usage). Key Performance Indicators (KPIs) are the metrics by which business people gauge business critical initiatives, objectives, or goals.
+
+Some categories of JUDO technical metrics:
+
+* JVM metrics (provided by Java runtime environments out of the box, visualized by xref:ROOT:howto/08_logging_debugging.adoc[JMX] tools, too).
+* Metrics of 3rd party libraries (i.e. Jetty, Karaf, CXF).
+* Custom metrics published by applications.
+
+Some KPI examples:
+
+* Number of items waiting to process.
+* Total time needed to process a given type of request.
+
+JUDO includes https://karaf.apache.org/manual/decanter/latest-2/html/[Apache Karaf Decanter] that composed of three parts:
+
+* Collectors are responsible for harvesting monitoring data. Decanter provides collectors to harvest different kinds of data. We have two kinds of collectors:
+** Event Driven Collectors automatically react to events and send the event data to the Decanter appenders.
+** Polled Collectors are periodically called by the Decanter Scheduler. They harvest data and send it to the Decanter appenders
+* Appenders receive the data from the collectors and are responsible to store the data into a given backend. Decanter provides appenders depending on the backend storage that you want to use.
+* Alerters are a special kind of appender. A check is performed on all harvested data. If a check fails, an alert event is created and sent to the alerters. Decanter provides alerters depending on the kind of notification that you want.
+
+Developers can publish OSGi events containing metrics at any point of applications, data is forwarded to time series database automatically. A few configuration files and running 3rd party components are required only.
+
+
+== _Example_: display graphs of standard JVM metrics
+
+Standard JVM metrics are visualized in this example. Metrics are stored in time series databases, some of them are push based (InfluxDB) while others are pull based (Prometheus).
+
+****
+. Create Prometheus configuration file defining JMX metrics to export.
++
+----
+---
+lowercaseOutputLabelNames: true
+lowercaseOutputName: true
+whitelistObjectNames:
+  - "java.lang:type=OperatingSystem"
+  - "java.nio:type=BufferPool,*"
+blacklistObjectNames: []
+rules:
+  - pattern: 'java.lang<type=OperatingSystem><>(committed_virtual_memory|free_physical_memory|free_swap_space|total_physical_memory|total_swap_space)_size:'
+    name: os_$1_bytes
+    type: GAUGE
+    attrNameSnakeCase: true
+  - pattern: 'java.lang<type=OperatingSystem><>((?!process_cpu_time)\w+):'
+    name: os_$1
+    type: GAUGE
+    attrNameSnakeCase: true
+----
++
+. Add `-javaagent:/usr/lib/jmx_prometheus_javaagent.jar=9101:/var/lib/karaf/jmx_exporter.yaml` command line argument for exporting metrics on port `9101`.
++
+. Install Prometheus (i.e. https://docs.docker.com/config/daemon/prometheus/[Docker container]) and set scrape configuration.
++
+. Install Grafana (i.e. https://hub.docker.com/r/grafana/grafana[Docker container]), create datasource and add JVM dashboard.
++
+image::howto/11_jvm_metrics.png[alt="JVM metrics"]
+****
+
+== _Example_: number of contracts to approve
+
+Assuming a contract management application, a bar chart visualizing number of contracts waiting for approval grouped by people is created in this example.
+
+****
+. Create mapped transfer object type mapped to users of the application containing derived attribute (`contractsWaitingForApproval`).
++
+. Ensure `judo-platform-metrics-influxdb` Apache Karaf feature is included by JUDO application and `JUDO_PLATFORM_METRICS_INFLUXDB=true` environment variable is set.
++
+. Setup configuration parameters (`JUDO_PLATFORM_INFLUX_URL`, `JUDO_PLATFORM_INFLUX_USERNAME`, `JUDO_PLATFORM_INFLUX_PASSWORD`, `JUDO_PLATFORM_INFLUX_DATABASE`) for InfuxDB connection.
++
+. Create scheduled task running query defined above (by mapped transfer object type). `EventAdmin` is a standard OSGi component.
++
+[source,java]
+----
+        users.forEach(u -> {
+            Map<String, Object> kpi = new HashMap<>();
+            kpi.put("type", "judo");
+            kpi.put("model", modelName);
+            kpi.put("user", u.getEmail());
+            kpi.put("contractsToApprove", u.getContractsToApprove());
+            eventAdmin.postEvent(new Event("decanter/collect/judo", kpi));
+        });
+----
++
+. Install InfluxDB (i.e. https://hub.docker.com/_/influxdb[Docker container]) and create database to store data.
++
+. Run JUDO application and load some test data.
++
+. Install Grafana (i.e. https://hub.docker.com/r/grafana/grafana[Docker container]), create datasource and add KPI dashboard.
+****
+
+== _Example_: visualize request processing time
+
+Some applications depend on external services that may take quite long and DevOps team need to analyze such problems. Developers can use `hu.blackbelt.judo.services.core.MetricsCollector` OSGi component to discriminate fragments of request processing time.
+
+[NOTE]
+====
+_Some phases of request processing are already measured._
+
+****
+* `dispatcher`: processing request (including validation and access control).
+* `call-script`: calling JCL script.
+* `call-sdk`: calling custom operation (implemented by Java developers using SDK).
+* `call-judo`: calling default DAO (CRUD) operation.
+* `dao-query`: calling DAO to run queries.
+* `dao-change`: preparing and running DML statements.
+* `select-prepare`: preparing SQL queries (i.e. applying query customizers and creating SQL statements).
+* `select-query`: running SQL statements.
+* `select-processing`: processing SQL result set (copying data query results to transfer object structure).
+****
+====
+
+****
+. Measure time of generating PDF documents using injected component `MetricsCollector` if available.
++
+[source, java]
+----
+        try {
+            Optional.ofNullable(metricsCollector).ifPresent(mc -> mc.start(METRICS_GENERATE_PDF));
+            return pdfGenerator.generate(reportData);
+        } finally {
+            Optional.ofNullable(metricsCollector).ifPresent(mc -> mc.stop());
+        }
+----
++
+. Install Grafana (i.e. https://hub.docker.com/r/grafana/grafana[Docker container]), create datasource and add dashboard to visualize collected data as stack.
+****
