@@ -123,6 +123,7 @@
 
 .doc a.bare {
   hyphens: none;
+  color: inherit;
 }
 
 .doc a.unresolved {
@@ -204,6 +205,8 @@
 .doc table.tableblock {
   font-size: calc(15 / var(--rem-base) * 1rem);
   margin: 1.5rem 0 0;
+  overflow-x: auto;
+  display: block;
 }
 
 .doc table.tableblock + * {
