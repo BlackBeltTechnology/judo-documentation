@@ -1,0 +1,85 @@
+= How to implement custom sequence type?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+Sequences provide incrementing series of integer numbers in JUDO applications similar to database sequences. A sequence value may be dropped by business logic (i.e. transaction may be rolled back) so "holes" may be found in set of used values.
+
+Sequence values can be referenced as xref:ROOT:howto/02_jql_variables.adoc[JQL variables] in category `SEQUENCE`, default implementation is using database sequences. Developers can add custom OSGi component (implemented and registered as `hu.blackbelt.judo.dispatcher.api.Sequence`) to support different persistence layer (i.e. https://docs.hazelcast.com/imdg/4.2/data-structures/flake-id-generator[Flake ID in Hazelcast]).
+
+== Example: create in-memory sequence
+
+A simple, non-persistent, in-memory sequence is created in this example based on Java `AtomicLong`.
+
+****
+. Create OSGi component implementing sequence.
++
+[source,java]
+----
+@Component(configurationPolicy = ConfigurationPolicy.REQUIRE, property = {
+        Sequence.TYPE_KEY + "=" + TransientSequence.TYPE
+})
+@Designate(ocd = TransientSequence.Config.class)
+@NoArgsConstructor
+@AllArgsConstructor
+public class TransientSequence implements Sequence<Long> {
+
+    static final String TYPE = "transient";
+
+    @ObjectClassDefinition()
+    public @interface Config {
+
+        @AttributeDefinition(name = "start", description = "Start value", type = AttributeType.LONG)
+        long start() default 1L;
+
+        @AttributeDefinition(name = "increment", description = "Increment by", type = AttributeType.LONG)
+        long increment() default 1L;
+    }
+
+    private static final Map<String, AtomicLong> sequences = new ConcurrentHashMap<>();
+
+    private Long start = DEFAULT_START;
+
+    private Long increment = DEFAULT_INCREMENT;
+
+    @Activate
+    void start(Config config) {
+        start = config.start();
+        increment = config.increment();
+    }
+
+    @Override
+    public Long getNextValue(final String sequenceName) {
+        return increment != null
+                ? getSequence(sequenceName).addAndGet(increment)
+                : getSequence(sequenceName).incrementAndGet();
+    }
+
+    @Override
+    public Long getCurrentValue(String sequenceName) {
+        return getSequence(sequenceName).get();
+    }
+
+    private synchronized AtomicLong getSequence(final String sequenceName) {
+        if (sequences.containsKey(sequenceName)) {
+            return sequences.get(sequenceName);
+        } else {
+            final AtomicLong sequence = start != null && increment != null ? new AtomicLong(start - increment) : new AtomicLong();
+            sequences.put(sequenceName, sequence);
+            return sequence;
+        }
+    }
+}
+----
++
+. Add configuration file (`KARAF_HOME/etc/sample.TransientSequence.cfg`) to set start and increment values.
++
+----
+start=10
+increment=2
+----
+****
