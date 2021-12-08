@@ -1,0 +1,68 @@
+= How to customize REST services?
+
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+REST services of JUDO applications are exposed by https://cxf.apache.org[Apache CXF] framework. There are some extension points where developers can customize REST services, i.e. enable HTTP compression or add JSON marshaller for custom data types.
+
+https://github.com/BlackBeltTechnology/cxf-jaxrs-application-manager[CXF JAX-RS Application Manager] is a custom library tracking OSGi components and exposing services based on OSGi Declarative Services.
+
+== JAX-RS providers
+
+Providers in https://jcp.org/en/jsr/detail?id=370[JAX-RS] are responsible for various cross-cutting concerns such as filtering requests, converting representations into Java objects, mapping exceptions to responses, etc.
+
+Custom providers of JUDO application must be OSGi components annotated with `@javax.ws.rs.ext.Provider`. Container OSGi bundle must have Manifest header: `X-JAXRS-Provider: true`. They are detected and used by runtime environment. See https://github.com/BlackBeltTechnology/cxf-jaxrs-application-manager[documentation] for more details.
+
+[NOTE]
+====
+_Providers used by JUDO platform:_
+
+****
+* `hu.blackbelt.jaxrs.providers.JacksonProvider` (shared by all JUDO applications in a runtime!) is registered automatically to support JSON serialization. It is using common `com.fasterxml.jackson.databind.ObjectMapper` registered by JUDO platform, too.
+* Exception mappers use to serialize Java exceptions to JSON format.
+****
+====
+
+== CXF interceptors
+
+JAXRS runtime flow is mainly implemented by a pair of 'classical' CXF interceptors. JAXRSInInterceptor is currently at Phase.UNMARSHAL phase while JAXRSOutInterceptor is currently at Phase.MARSHAL phase.
+
+JAXRS filters can be thought of as additional handlers. JAXRSInInterceptor deals with a chain of Pre and Post Match ContainerRequestFilters, just before the invocation. JAXRSOutInterceptor deals with a chain of ContainerResponseFilters, just after the invocation but before message body writers get their chance.
+
+Sometimes developers may want to use CXF interceptors rather than writing JAXRS filters, i.e. reusing the existing CXF interceptors to log or compress messages. The easiest way to enable such feature is creating an OSGi component that implements and registered as `org.apache.cxf.interceptor.Interceptor` with the following properties:
+
+* `judo.model.name`: name of JUDO application (model),
+* `interceptor.direction`: interceptor type (`in`, `out` or `fault`).
+
+[NOTE]
+====
+_CXF interceptors used by JUDO platform:_
+
+****
+* `ExchangeIdDecorator`: create CXF ExchangeID eagerly and set MDC (logger) attribute, so it is available during processing request.
+* `ExchangeIdResponseWriter`: write CXF ExchangeID to REST responses in HTTP header `X-Exchange-Id`.
+* `FaultInterceptor`: handle faults out of JAX-RS scope (i.e. reading/writing messages).
+****
+====
+
+== Jackson ObjectMapper
+
+https://github.com/FasterXML/jackson[Jackson] is the JSON marshaller library used by JUDO platform. An `ObjectMapper` component is created by runtime environment (shared by all JUDO applications in a runtime!). Developers need to use OSGi filter `(&(source=judo-services-jackson-objectmapper)(type=extended))` to get it.
+
+[NOTE]
+====
+_The following modules are registered / configurations are set by default:_
+
+****
+* ParameterNamesModule,
+* Jdk8Module,
+* JavaTimeModule,
+* GuavaModule,
+* JSR353Module,
+* only properties with non-null values are included.
+****
+====
