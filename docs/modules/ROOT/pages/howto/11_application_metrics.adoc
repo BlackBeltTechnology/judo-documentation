@@ -30,6 +30,14 @@ JUDO includes https://karaf.apache.org/manual/decanter/latest-2/html/[Apache Kar
 
 Developers can publish OSGi events containing metrics at any point of applications, data is forwarded to time series database automatically. A few configuration files and running 3rd party components are required only.
 
+[TIP]
+====
+_Grafana dashboards_
+
+****
+A few Grafana sample dashboards can be found at https://github.com/BlackBeltTechnology/kozut-eugyfel-services/tree/develop/docker-compose/config/grafana/dashboards[Közút repository].
+****
+====
 
 == _Example_: display graphs of standard JVM metrics
 
