@@ -1,6 +1,6 @@
 = Tutorial
 ifndef::env-site,env-github[]
-include::_attributes.adoc[]
+include::../_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
@@ -28,19 +28,12 @@ For JUDO Designer installation read the xref:getting-started/installation.adoc[I
 
 == Project Overview
 
-During the steps of the tutorials we will create a gradebook application. The Gradebook application is for teachers to manage students' grades and for students to get information about their own grades.
+During the steps of the tutorials we will create a customer relations management application called CRM. The application is for sales managers to monitor and oversee the productivity of salespersons.
 
 The project requirements are the following:
 
-. The application has three types of users:
-.. Teachers
-.. Students
-.. Administrators
-. The Administrators can manage (create, modify and delete)
-.. Courses
-.. Teachers
-.. Students
-. The Teachers can give grades to the Students
-. The Students can query
-.. Their grades per Course
-.. Their average grade for each Course
+. The application has a user: Manager
+. The Manager can manage (create, modify and delete)
+.. Salespersons
+.. Leads
+.. Customers
