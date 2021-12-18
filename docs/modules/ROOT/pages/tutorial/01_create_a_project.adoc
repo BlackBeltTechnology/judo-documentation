@@ -7,7 +7,11 @@ endif::[]
 :experimental:
 :idseparator: -
 
-An application created with JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model together with a graphical interface, and we will test our application.
+An application created with JUDO has a two-layer logical structure which enables modelers to create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
+
+https://documentation.judo.technology/judo/user-guide/application_modeling/01_domain_model.html[Domain model] is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. Whereas the https://documentation.judo.technology/judo/user-guide/application_modeling/02_service_model.html[service layer] acts as a front-facing interface masking the underlying domain model.
+
+In this tutorial we will create a very simple domain model together with a graphical interface, and we will test our application.
 
 == Create a Project
 
@@ -138,12 +142,12 @@ Read more about designing the user interface in xref:tutorial/08_placeholder_tut
 
 == Add an Actor
 
-At this point you have a basic domain model and a graphical user interface. The last thing you need to do before testing your application is to expose its services to the outside world. In order to do this we will add an `Actor` which can be considered as the embodiment of external clients within the application. The `Actor` will be able to access the `SalesPerson` entity, which in this case means that exposed services will include listing all `SalesPersons`, creating a new `SalesPerson`, editing the data of a `SalesPerson` and deleting a `SalesPerson`.
+At this point you have a basic domain model and a graphical user interface. The last thing you need to do before testing your application is to expose its services to the outside world. In order to do this we will add an actor which can be considered as the embodiment of external clients within the application. The actor will be able to access the `SalesPerson` entity, which in this case means that exposed services will include listing all `SalesPersons`, creating a new `SalesPerson`, editing the data of a `SalesPerson` and deleting a `SalesPerson`.
 
-Let's add an `Actor` to the model.
+Let's add an actor to the model.
 
 ****
-. Drop the Actor from the Palette to the diagram.
+. Drop the `Actor` from the Palette to the diagram.
 +
 image::tutorial/actor_palette.png[actor palette]
 +
@@ -155,7 +159,7 @@ image::tutorial/enter_actor_name.png[enter actor name]
 +
 image::tutorial/actor_basic.png[actor basic]
 +
-. Click the Access icon in the Palette.
+. Click the `Access` icon in the Palette.
 +
 image::tutorial/access_palette.png[access palette]
 +
