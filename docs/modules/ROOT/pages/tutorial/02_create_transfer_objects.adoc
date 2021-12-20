@@ -164,6 +164,8 @@ var CRM::Customer john = new CRM::Customer(firstName = "John", lastName = "Doe")
 var CRM::Customer juan = new CRM::Customer(firstName = "Juan", lastName = "Perez")
 var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupont")
 ----
++
+. Press btn:[Ctrl + S] to save the changes, then close the editor and save the model as well.
 ****
 
 The final diagram in this tutorial should look like this:
