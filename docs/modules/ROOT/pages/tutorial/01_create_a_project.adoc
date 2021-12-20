@@ -58,7 +58,7 @@ image::tutorial/salesperson_entity_no_attr.png[salesperson entity no attr]
 
 [NOTE]
 ====
-The icons in the bottom right corner of the entity diagram are representing the CRUD operations allowed on the `SalesPerson` entity. You will learn about CRUD operations in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X].
+The icons in the bottom right corner of the entity diagram are representing the CRUD operations allowed on the `SalesPerson` entity. You will learn about CRUD operations in xref:tutorial/03_create_relations.adoc[Tutorial 3].
 ====
 
 == Add an Attribute
@@ -187,7 +187,7 @@ image::tutorial/entity_with_access.png[entity with access]
 
 [NOTE]
 ====
-You may notice that there are notations above and below the name of the access. These notations indicate the cardinality of the access (`[0..*]`) and the services that are exposed through this access (`create`, `read`, `update`, `delete`). Find out more about cardinality in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X] and about CRUD operations in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X].
+You may notice that there are notations above and below the name of the access. These notations indicate the cardinality of the access (`[0..*]`) and the services that are exposed through this access (`create`, `read`, `update`, `delete`). Find out more about cardinality in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X] and about CRUD operations in xref:tutorial/03_create_relations.adoc[Tutorial 3].
 ====
 
 [NOTE]
