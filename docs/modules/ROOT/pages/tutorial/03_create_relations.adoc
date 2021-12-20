@@ -22,29 +22,13 @@ We will now add a bidirectional association linking the `SalesPerson` and the `L
 
 ****
 . Select the Bidirectional association on the Palette
-+
-image::tutorial/bidirectional_association_icon.png[bidirectional association icon]
 
 . First, click on the `SalesPerson` entity in the diagram then click on the `Lead` entity as it turns red.
-+
-image::tutorial/bidirectional_association_between_linking.png[bidirectional association between linking]
 
 . In the "Relation Dialog" change the name of the relation `CRM::SalesPerson.lead` to `leads`, then change the cardinality of the relation `CRM::Lead.salesPerson` to `1..1`. Click btn:[Ok].
 ****
 
-Let's add an unidirectional association linking the `Lead` and the `Customer` entities.
-
-****
-. Select the Unidirectional association on the Palette
-+
-image::tutorial/bidirectional_association_icon.png[bidirectional association icon]
-
-. First, click the `Lead` entity in the diagram then click the `Customer` entity as it turns red.
-+
-image::tutorial/bidirectional_association_between_linking.png[bidirectional association between linking]
-
-. In the "Relation Dialog" change the cardinality of the relation to `1..1`. Click btn:[Ok].
-****
+Let's add an other bidirectional association linking the `Lead` and the `Customer` entities. In the "Relation Dialog" change the name of the relation `CRM::Customer.lead` to `leads`, then change the cardinality of the relation `CRM::Lead.customer` to `1..1`.
 
 Now our entities have their relationships defined.
 
@@ -52,21 +36,22 @@ image::tutorial/crm_entity_relations.png[crm entity relations]
 
 == Add Mapped Relations to Mapped Transfer Objects
 
-A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` to which the `Lead` belongs. The `Lead` instances are also refencing `Customer` instances now. But our service layer does not know about that yet. Let's add some relations that are mapped to the above created associations.
+A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` to which the `Lead` belongs. The `Lead` instances are also referencing `Customer` instances now. But our service layer does not know about that yet. Let's add some relations that are mapped to the above created associations.
 
 ****
 . Click the white area of the diagram then click the drop-down arrow next to the filter icon among the diagram toolbar. From the drop-down menu select "Hide relation compartment" to disable the hiding of the relation compartment.
-+
-image::tutorial/bidirectional_association_icon.png[bidirectional association icon]
 
 . Now you can drag and drop the relation `leads` from the `SalesPerson` entity to the `SalesPerson` transfer object.
-+
-image::tutorial/bidirectional_association_between_linking.png[bidirectional association between linking]
 
 . The target of the transfer object's mapped relation is the `Lead` entity. Click the white area of the diagram to deselect the copied features. Update the relation's target by clicking the anchor point connecting the relation and `Lead` entity and dragging it to the `Lead` transfer object.
 
 . Repeat the above steps, but this time drag the `salesPerson` and `customer` relations from the `Lead` entity to its mapped transfer object. Don't forget to update its target as well.
+
 ****
+
+Now your diagram should look like below. We are leaving the `leads` relation of the `Customer` entity without a mapping for now.
+
+image::tutorial/crm_transfer_relations_added.png[transfer relations]
 
 == Modify a Relation
 
@@ -118,6 +103,13 @@ Let's modify the CRUD options of `Lead` transfer object.
 . Select the CRUD tab on the Properties view.
 . Select 'Yes' for all options.
 ****
+
+image::tutorial/crm_after_modifying_lead_to.png[crm after modifying lead to]
+
+[NOTE]
+====
+Find out more about the CRUD tabs in the next tutorial.
+====
 
 == Modify the Operation Body
 
@@ -171,4 +163,4 @@ You have learned
 
 * and how to modify operation bodies.
 
-Continue with the next tutorial!
+Continue with the next tutorial.
