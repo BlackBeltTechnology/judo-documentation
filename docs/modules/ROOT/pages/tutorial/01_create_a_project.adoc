@@ -114,7 +114,7 @@ image::tutorial/salesperson_entity_full.png[salesperson entity full]
 
 [NOTE]
 ====
-Learn more about the properties of attributes in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X].
+Learn more about the properties of attributes in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
 ====
 
 == Create the Graphical User Interface
@@ -137,7 +137,7 @@ image::tutorial/salesperson_add_features_dialog.png[salesperson add features dia
 
 [NOTE]
 ====
-Read more about designing the user interface in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X].
+Read more about designing the user interface in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
 ====
 
 == Add an Actor
@@ -187,12 +187,12 @@ image::tutorial/entity_with_access.png[entity with access]
 
 [NOTE]
 ====
-You may notice that there are notations above and below the name of the access. These notations indicate the cardinality of the access (`[0..*]`) and the services that are exposed through this access (`create`, `read`, `update`, `delete`). Find out more about cardinality in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X] and about CRUD operations in xref:tutorial/03_create_relations.adoc[Tutorial 3].
+You may notice that there are notations above and below the name of the access. These notations indicate the cardinality of the access (`[0..*]`) and the services that are exposed through this access (`create`, `read`, `update`, `delete`). Find out more about CRUD operations in xref:tutorial/03_create_relations.adoc[Tutorial 3] and xref:tutorial/04_create_derived_features.adoc[Tutorial 4].
 ====
 
 [NOTE]
 ====
-When you add a new `Access` to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/08_placeholder_tutorial.adoc[Tutorial X].
+When you add a new `Access` to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
 ====
 
 == Start the Application

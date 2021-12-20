@@ -23,8 +23,6 @@ If you didn't follow along with the previous section, you can download the resul
 . If you have an existing CRM model in your JUDO Designer
 
 .. select the CRM project in the Model Explorer
-+
-image::tutorial/select_gradebook_project.png[select gradebook project]
 
 .. right click on the CRM project and select menu:Delete[] from the local menu
 
@@ -35,8 +33,6 @@ image::tutorial/select_gradebook_project.png[select gradebook project]
 . Select menu:File[Import...] in the Menu Bar.
 
 . Select the "Existing Projects into Workspace" wizard in the Import dialog.
-+
-image::tutorial/import_wizard_dialog.png[import wizard dialog]
 
 . Click the btn:[Next >] button.
 
@@ -61,17 +57,19 @@ The next steps show you how to create a package for your service layer.
 
 ****
 . Drop the `Package` from the Palette to the diagram.
-+
-image::tutorial/actor_palette.png[actor palette]
-+
+
 . Enter Service in the dialog.
-+
-image::tutorial/enter_actor_name.png[enter actor name]
-+
+
 . Click btn:[OK] and you will have a new package in the diagram. Extend its size by clicking and dragging one of its corners.
-+
-image::tutorial/actor_basic.png[actor basic]
+
 ****
+
+image::tutorial/crm_package.png[diagram after package]
+
+[TIP]
+====
+You can move elements by clicking and dragging them around the diagram.
+====
 
 == Create a Mapped Transfer Object
 
@@ -79,13 +77,9 @@ Now let's create a mapped transfer object for the `SalesPerson` entity.
 
 ****
 . Right-click on the `SalesPerson` entity and select `Add transfer object`.
-+
-image::tutorial/salesperson_options.png[salesperson options]
-+
-. Now you have a transfer object called `SalesPerson_2` mapped to the `SalesPerson` entity. Click and drag it into the previously created package, then rename it to `SalesPerson`.
-+
-image::tutorial/salesperson_add_features_dialog.png[salesperson add features dialog]
-+
+
+. Now you have a transfer object called `SalesPerson_2` mapped to the `SalesPerson` entity. Click and drag it into the previously created package `Service`, then rename it to `SalesPerson`.
+
 . You can rename the transfer object by selecting it and editing its name in the xref:tutorial/01_create_a_project.adoc[Properties view] or select the transfer object and click its name for in place editing.
 ****
 
@@ -95,6 +89,8 @@ To finish our service layer, we must change the target of the access `salesPerso
 . Select the `salesPersons` access.
 
 . Click the anchor point of the access where it connects to the `SalesPerson` entity and drag it over the `SalesPerson` transfer object, then release the anchor point when the transfer object turns red.
+
+. Finally, move the `Manager` actor into the package as well by clicking and dragging.
 ****
 
 After completing the above steps, your diagram should look like this:
@@ -168,7 +164,9 @@ var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupon
 . Press btn:[Ctrl + S] to save the changes, then close the editor and save the model as well.
 ****
 
-The final diagram in this tutorial should look like this:
+The final diagram in this tutorial should look like this.
+
+image::tutorial/crm_action_added.png[crm action added]
 
 == Test the Application
 
