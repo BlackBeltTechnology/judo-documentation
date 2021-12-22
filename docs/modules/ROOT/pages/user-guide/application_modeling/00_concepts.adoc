@@ -100,3 +100,11 @@ Operations on primitives are provided by JUDO (e.g. addition of numeric values, 
 An attribute of a class always has data type. For example a pencil has a color attribute with String data type.
 
 Constants are notation for representing a fixed value. Where it is desired to override the precedence conventions, or even simply to emphasize them, parentheses `( )` can indicate an alternate order or reinforce the default order to avoid confusion.
+
+== Parameterized queries
+
+Parameterized queries are special types of attributes and relations. These types of attributes are called `primitive queries` and relations are called `complex queries`.
+
+Using and implementing a query type is almost identical to derived features. One difference is that a query type has an additional single cardinality TransferObject input, which can be used in JQL expressions with variable name `input`. The other difference is that a primitive query's output is a single primitive type while a complex query's output is a collection of a TransferObject.
+
+NOTE: At the time of writing, only attribute features of an input can be used, relations - for example - are not available (yet).
