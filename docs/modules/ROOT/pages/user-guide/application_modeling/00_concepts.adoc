@@ -107,4 +107,4 @@ Parameterized queries are special types of attributes and relations. These types
 
 Using and implementing a query type is almost identical to derived features. One difference is that a query type has an additional single cardinality TransferObject input, which can be used in JQL expressions with variable name `input`. The other difference is that a primitive query's output is a single primitive type while a complex query's output is a collection of a TransferObject.
 
-NOTE: At the time of writing, only attribute features of an input can be used, relations - for example - are not available (yet).
+NOTE: Only attribute features of an input can be used, relations are not available, therefore TransferObjects without relations are recommended to use.
