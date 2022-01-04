@@ -20,8 +20,8 @@ In Tutorial 1 you learned how to add an actor and an access to the model, then i
 Let's add some new accesses.
 
 ****
-. Select Access from the palette and add it to the `Manager` actor with `Customer` mapped transfer object as target. Name it customers.
-. Select Access from the palette again and add it to the `Manager` actor with `Lead` mapped transfer object as target this time. Name it leads.
+. Select btn:[Access] from the Palette and add it to the `Manager` actor with `Customer` mapped transfer object as target. Name it `customers`.
+. Select btn:[Access] from the Palette again and add it to the `Manager` actor with `Lead` mapped transfer object as target this time. Name it `leads`.
 . Select the `leads` access and open the CRUD tab of its Properties view. Set "Create is allowed" to "No", because we do not want to expose the service of creating a `Lead` instance through this access.
 
 ****
@@ -40,7 +40,7 @@ A derived attribute is a kind of attribute that provides a flexible mechanism to
 The below steps show you how to add a derived attribute and how to write your first getter expression.
 
 ****
-. Select Attribute from the Palette and drag it the `Lead` mapped transfer object.
+. Select btn:[Attribute] from the Palette and drag it the `Lead` mapped transfer object.
 
 . Name the attribute `salesPersonName` and choose DERIVED for Attribtue type. Click the btn:[OK] button.
 
@@ -66,9 +66,9 @@ Just like attributes, relations have their derived versions as well, and adding 
 Follow the below steps to add a derived relation to the `SalesPerson` transfer object, that selects a `SalesPerson` instance's `Leads` with the probability higher than 50.0.
 
 ****
-. Select Unidirectional from the Palette and drag it the `SalesPerson` mapped transfer object.
+. Select btn:[Unidirectional] from the Palette and drag it over the `SalesPerson` mapped transfer object.
 
-. Name the relation `strongLeads` and choose DERIVED for Relation type. Click the btn:[OK] button.
+. Name the relation `strongLeads` and choose DERIVED for "Relation type". Click the btn:[OK] button.
 
 . Select the Relation tab from the newly added realtion's Properties view, and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
 +
@@ -86,7 +86,7 @@ Let's say we want the `Manager` actor to be able to see all the `Leads` of a `Cu
 In order to do this let's add a mapping of the `leads` relation of `Customer` entity to the service layer.
 
 ****
-. Drag and drop the `leads` relation of `Customer` entity to the `Customer` transfer object and update the mapped relations target as done in Tutorial 3. Change its Aggregation setting to "No" in the Relation tab of the new relation's Property view.
+. Drag and drop the `leads` relation of `Customer` entity to the `Customer` transfer object and update the mapped relations target as done in Tutorial 3. Change its "Aggregation" setting to "No" in the Relation tab of the new relation's Property view.
 
 . Select the CRUD tab from the newly added relation's Properties view, and set "Defined by" to "Relation".
 ****
@@ -97,7 +97,7 @@ image::tutorial/crm_more_crud.png[more on crud]
 ====
 You may noticed that Entity Types, Transfer Object Types, Relations and Accesses all have CRUD options in their Properties view.
 
-In JUDO `create`, `read`, `update` and `delete` actions are primarily defined by relations. If a relation has its `C`, `U`, `D` flags, it means that its *target* -- which is an entity or a mapped transfer object -- can be created, edited and deleted __if it was accessed via__ the said relation.
+In JUDO `create`, `read`, `update` and `delete` actions are primarily defined by relations. If a relation has its `C`, `U`, `D` flags, it means that its *target* -- which is an entity or a mapped transfer object -- can be created, edited and deleted __if it is accessed via__ the said relation.
 
 There is a shortcut however, which we used in Tutorial 3 when we changed the `CRUD` settings of the `Lead` transfer object. Due to this change the `Lead` transfer object can be created, updated and deleted when accessed via any relation that has its CRUD flags defined by its target.
 ====
@@ -107,7 +107,7 @@ There is a shortcut however, which we used in Tutorial 3 when we changed the `CR
 The newly added features do not have visual representations yet, so let's add them to the model.
 
 ****
-. Click the white area of the diagram to unselect all elements, then right-click the white area.
+. Click the white area of the Diagram to unselect all elements, then right-click the white area.
 
 . Select "Add features to all representation" from the options. Click btn:[Ok] on the confirmation dialog.
 ****

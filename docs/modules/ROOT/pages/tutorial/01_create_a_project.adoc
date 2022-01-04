@@ -22,13 +22,13 @@ First, let's create the `CRM` project in JUDO Designer.
 +
 image::tutorial/new_project_icon.png[new project icon]
 +
-. In the "New Judo Project" window give the project a name. Enter `CRM` to field "Project name".
+. In the "Creating new Judo Project" window give the project a name. Enter `CRM` to field "Project name".
 +
 . Leave the fields "Project template" and "Group ID" as they are.
 +
 image::tutorial/new_project_dialog.png[new project dialog]
 +
-. Click the btn:[Finish] button. The new project will be added to the Model Explorer, and you will get an empty entity diagram opened. You can start modeling.
+. Click the btn:[Finish] button. The new project will be added to the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling.
 ****
 
 == Create an Entity
@@ -43,11 +43,11 @@ Read more about entities in the xref:user-guide/application_modeling/01_domain_m
 Let's start with creating the `SalesPerson` entity.
 
 ****
-. Drop the `Entity` from the Palette to the diagram.
+. Drop the btn:[Entity] from the Palette to the Diagram.
 +
 image::tutorial/entity_palette.png[entity palette]
 +
-. Enter `SalesPerson` in the dialog.
+. Enter `SalesPerson` in the "Enter new entity name" dialog.
 +
 image::tutorial/enter_entity_name.png[enter entity name]
 +
@@ -68,19 +68,19 @@ An entity may contain data field descriptions called attributes. An attribute ha
 Let's add a new attribute `firstName` to the `SalesPerson` entity.
 
 ****
-. Click the `Attribute` icon in the Palette.
+. Click the btn:[Attribute] icon in the Palette.
 +
 image::tutorial/attribute_palette.png[attribute palette]
 +
-. Click the `SalesPerson` entity's attribute compartment.
+. Click the `SalesPerson` entity's Attribute Compartment.
 +
 image::tutorial/salesperson_entity_attribute_compartment.png[attribute dialog]
 +
-. Enter `firstName` in the "Name" field of the dialog.
+. Enter `firstName` in the "Name" field of the "Attribute Dialog".
 +
-. Select the `CRM::types::String` datatype in the dialog.
+. Select `CRM::types::String` for the field "Datatype" in the dialog.
 +
-. Select the `Stored` attribute type in the dialog, representing that the value of the attribute `firstName` is persisted in the database.
+. Select `Stored` for the field "Attribute type" in the dialog. This means that the attribute `firstName` is persisted in the database.
 +
 image::tutorial/attribute_dialog.png[attribute dialog]
 +
@@ -91,18 +91,18 @@ image::tutorial/salesperson_entity_basic.png[salesperson entity basic]
 
 == Modify an Attribute
 
-Model elements that already exist in the model can be changed in the Properties view. The Properties view always shows the properties of the selected model element. You can select a model element by clicking it in the diagram or in the Model Explorer.
+Model elements that already exist in the model can be changed in the Properties view. The Properties view always shows the properties of the selected model element. You can select a model element by clicking it in the Diagram or selecting it in the Model Explorer.
 
-The Properties view can be found under the diagram. If you don't see the Properties view, click the Properties tab under the diagram to bring it to the front.
+The Properties view can be found under the Diagram. If you don't see the Properties view, click the Properties tab under the Diagram to bring it to the front.
 
 An attribute of an entity has several properties. If an attribute is required its value must always be defined. We will make the `firstName` attribute required.
 
 ****
-. Select the `firstName` attribute by clicking it in the diagram. You shall see the following properties below the diagram.
+. Select the `firstName` attribute by clicking it in the Diagram. You shall see the following properties below the Diagram.
 +
 image::tutorial/properties_view_firstname.png[properties view firstname]
 +
-. Select `Yes` next to the `Required` label in the Properties view. The attribute name will be displayed in bold in the diagram.
+. Select "Yes" next to the "Required" label in the Properties view. The attribute name will be displayed in bold in the Diagram.
 +
 image::tutorial/salesperson_entity_bold_firstname.png[salesperson entity bold firstname]
 ****
@@ -119,14 +119,14 @@ Learn more about the properties of attributes in xref:tutorial/08_advanced_topic
 
 == Create the Graphical User Interface
 
-Judo provides a graphical user interface (GUI) as well. You can create the visual representations of an entity by defining its `View`, `Form` and `Table`.
+Judo provides a graphical user interface (GUI) as well. You can create the visual representations of an entity by defining its View, Form and Table.
 
-The `View` of an entity displays the values of its selected features that can be edited too, the `Form` can be used to create a new instance of the entity, and last but not least, the `Table` defines how multiple instances of the entity are represented on the GUI.
+The View of an entity displays the values of its selected features that can be edited too. The Form can be used to create a new instance of the entity, and last but not least. The Table defines how multiple instances of the entity are represented on the GUI.
 
 We will now add the GUI to our model.
 
 ****
-. Right-click the `SalesPerson` entity and select `Add features to representations`.
+. Right-click the `SalesPerson` entity and select btn:[Add features to representations].
 +
 image::tutorial/salesperson_options.png[salesperson options]
 +
@@ -147,11 +147,11 @@ At this point you have a basic domain model and a graphical user interface. The 
 Let's add an actor to the model.
 
 ****
-. Drop the `Actor` from the Palette to the diagram.
+. Drop the btn:[Actor] from the Palette to the Diagram.
 +
 image::tutorial/actor_palette.png[actor palette]
 +
-. Enter Manager in the dialog.
+. Enter `Manager` in the "Enter new actor name" dialog.
 +
 image::tutorial/enter_actor_name.png[enter actor name]
 +
@@ -167,7 +167,7 @@ The actor we just added to the model will be able to access the `SalesPerson` en
 The steps below show you how to add an access to your actor.
 
 ****
-. Click the `Access` icon in the Palette.
+. Click the btn:[Access] icon in the Palette.
 +
 image::tutorial/access_palette.png[access palette]
 +
@@ -176,7 +176,7 @@ image::tutorial/access_palette.png[access palette]
 image::tutorial/access_between_actor_and_entity_1.png[access between actor and entity 1]
 image::tutorial/access_between_actor_and_entity_2.png[access between actor and entity 2]
 +
-. Enter `salesPersons` as the name of the `Access` in the dialog that comes up, then click btn:[OK]
+. Enter `salesPersons` as the name of the access in the "Enter new access name" dialog that comes up, then click btn:[OK]
 +
 image::tutorial/enter_access_name.png[enter access name]
 ****
@@ -192,7 +192,7 @@ You may notice that there are notations above and below the name of the access. 
 
 [NOTE]
 ====
-When you add a new `Access` to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+When you add a new access to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
 ====
 
 == Start the Application
@@ -225,15 +225,15 @@ After successfully starting the CRM application you can discover how it works.
 image::tutorial/crm_dashboard.png[crm dashboard]
 image::tutorial/crm_salespersons_table.png[crm salespersons table]
 +
-. Click the `Create` button in the top right corner of the page. This will take you to a form where you can enter the first name and the last name of the `SalesPerson`. Keep in mind that we set these fields required, so you must fill both of them.
+. Click the btn:[Create] button in the top right corner of the page. This will take you to a form where you can enter the first name and the last name of the `SalesPerson`. Keep in mind that we set these fields required, so you must fill both of them.
 +
 image::tutorial/crm_salesperson_form.png[crm salesperson form]
 +
-. After filling the form click the `Save` button in the top right corner. You are navigated back to the table of `SalesPersons` but this time the table is not empty, because you just created a new `SalesPerson`.
+. After filling the form click the btn:[Save] button in the top right corner. You are navigated back to the table of `SalesPersons` but this time the table is not empty, because you just created a new `SalesPerson`.
 +
 image::tutorial/crm_salesperson_table_of_one_salesperson.png[swagger demo app]
 +
-. To edit the data of the newly created `SalesPerson` click the additional options icon and choose the Edit option. You will be navigated to the edit page of the recently created `SalesPerson`, where you can edit the first name and save your changes.
+. To edit the data of the newly created `SalesPerson` click the additional options icon and choose the btn:[Edit] option. You will be navigated to the edit page of the recently created `SalesPerson`, where you can edit the first name and save your changes.
 +
 image::tutorial/crm_salesperson_edit_action.png[swagger demo app]
 +
@@ -243,7 +243,7 @@ image::tutorial/crm_salesperson_edit_name.png[swagger demo app]
 +
 image::tutorial/crm_salesperson_table_of_one_salesperson.png[swagger demo app]
 +
-. Now you can try deleting the `SalesPerson` by clicking the additional options icon again and choosing the Delete action this time. The table will be empty again.
+. Now you can try deleting the `SalesPerson` by clicking the additional options icon again and choosing the btn:[Delete] action this time. The table will be empty again.
 +
 image::tutorial/crm_delete_salesperson.png[swagger demo app]
 ****

@@ -23,7 +23,7 @@ We will now add a bidirectional association linking the `SalesPerson` and the `L
 ****
 . Select the Bidirectional association on the Palette
 
-. First, click on the `SalesPerson` entity in the diagram then click on the `Lead` entity as it turns red.
+. First, click on the `SalesPerson` entity in the Diagram then click on the `Lead` entity as it turns red.
 
 . In the "Relation Dialog" change the name of the relation `CRM::SalesPerson.lead` to `leads`, then change the cardinality of the relation `CRM::Lead.salesPerson` to `1..1`. Click btn:[Ok].
 ****
@@ -39,17 +39,17 @@ image::tutorial/crm_entity_relations.png[crm entity relations]
 A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` to which the `Lead` belongs. The `Lead` instances are also referencing `Customer` instances now. But our service layer does not know about that yet. Let's add some relations that are mapped to the above created associations.
 
 ****
-. Click the white area of the diagram then click the drop-down arrow next to the filter icon among the diagram toolbar. From the drop-down menu select "Hide relation compartment" to disable the hiding of the relation compartment.
+. Click the white area of the Diagram then click the drop-down arrow next to the filter icon among the Diagram toolbar. From the drop-down menu select "Hide relation compartment" to unhide the Relation Compartment.
 
 . Now you can drag and drop the relation `leads` from the `SalesPerson` entity to the `SalesPerson` transfer object.
 
-. The target of the transfer object's mapped relation is the `Lead` entity. Click the white area of the diagram to deselect the copied features. Update the relation's target by clicking the anchor point connecting the relation and `Lead` entity and dragging it to the `Lead` transfer object.
+. The target of the transfer object's mapped relation is the `Lead` entity. Click the white area of the Diagram to deselect the copied features. Update the relation's target by clicking the anchor point connecting the relation and `Lead` entity and dragging it to the `Lead` transfer object.
 
 . Repeat the above steps, but this time drag the `salesPerson` and `customer` relations from the `Lead` entity to its mapped transfer object. Don't forget to update its target as well.
 
 ****
 
-Now your diagram should look like below. We are leaving the `leads` relation of the `Customer` entity without a mapping for now.
+Now your Diagram should look like below. We are leaving the `leads` relation of the `Customer` entity without a mapping for now.
 
 image::tutorial/crm_transfer_relations_added.png[transfer relations]
 
@@ -59,14 +59,14 @@ A relation of an entity or a transfer object has several properties that can be 
 
 [NOTE]
 ====
-Aggregation is very similar to simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
+An aggregation is very similar to a simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
 ====
 
 ****
-. Select the `salesPerson` relation of `Lead` transfer object. You shall see the following properties below the diagram.
+. Select the `salesPerson` relation of `Lead` transfer object. You shall see the following properties below the Diagram.
 
 +
-. Select `Yes` next to the `Aggregation` label in the Properties view. You will notice the empty diamond disappearing from the relation end on the diagram.
+. Select "Yes" next to the "Aggregation" label in the Properties view. You will notice the empty diamond disappearing from the relation end on the Diagram.
 
 ****
 
@@ -77,7 +77,7 @@ image::tutorial/crm_relations_added.png[crm with relations]
 The newly added features do not have visual representations yet, so let's add them to the model.
 
 ****
-. Click the white area of the diagram to unselect all elements, then right-click the white area.
+. Click the white area of the Diagram to unselect all elements, then right-click the white area.
 
 . Select "Add features to all representation" from the options. Click btn:[Ok] on the confirmation dialog.
 ****
@@ -99,7 +99,7 @@ By default all these operations are allowed on entities, but not on their mapped
 Let's modify the CRUD options of `Lead` transfer object.
 
 ****
-. Select `Lead` mapped transfer object on the diagram.
+. Select `Lead` mapped transfer object on the Diagram.
 . Select the CRUD tab on the Properties view.
 . Select 'Yes' for all options.
 ****
