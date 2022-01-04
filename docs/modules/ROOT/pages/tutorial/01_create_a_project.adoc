@@ -1,123 +1,203 @@
 = Tutorial 1
 ifndef::env-site,env-github[]
-include::_attributes.adoc[]
+include::../_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
 :experimental:
 :idseparator: -
 
-You can see the video version of this tutorial here:
+An application created with JUDO has a two-layer logical structure which enables modelers to create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer.
 
-video::Ec-lBuqvjII[youtube]
+https://documentation.judo.technology/judo/user-guide/application_modeling/01_domain_model.html[Domain model] is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. Whereas the https://documentation.judo.technology/judo/user-guide/application_modeling/02_service_model.html[service layer] acts as a front-facing interface masking the underlying domain model.
 
-An application modeled in JUDO has a two-layer logical structure by means of modelers can create flexible and reusable systems. An application model is composed of a domain logic layer and a service layer. In this tutorial we will create a very simple domain model and we will test our application.
+In this tutorial we will create a very simple domain model together with a graphical interface, and we will test our application.
 
-== Create a project
+== Create a Project
 
-Create the `Gradebook` project in JUDO Designer.
+First, let's create the `CRM` project in JUDO Designer.
 
 ****
-. Click on the btn:[New project] icon in the Button bar. This will open the "Creating new Judo project" dialog.
+. Click the btn:[New project] icon in the Button bar. This will open the "Creating new Judo project" dialog.
 +
 image::tutorial/new_project_icon.png[new project icon]
 +
-. In the "New Judo Project" window give the project a name. Enter `Gradebook` to field "Project name".
+. In the "Creating new Judo Project" window give the project a name. Enter `CRM` to field "Project name".
 +
-. Leave the fields "Project template" and "Include access point" as they are.
+. Leave the fields "Project template" and "Group ID" as they are.
 +
 image::tutorial/new_project_dialog.png[new project dialog]
 +
-. Click on the btn:[Finish] button. The new project will open in the Model Explorer, and you will get an empty entity diagram opened. You can start modeling. 
+. Click the btn:[Finish] button. The new project will be added to the Model Explorer, and you will get an empty Entity Diagram opened. You can start modeling.
 ****
 
-== Create an entity
+== Create an Entity
 
 Domain model is the core part of the application model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed. The persistent data of an application is stored in the form of entity types. Entity types are briefly referred to as entities.
 
-The entities in the domain model enables designers to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, designers can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
+[NOTE]
+====
+Read more about entities in the xref:user-guide/application_modeling/01_domain_model.adoc[Designer Guide].
+====
 
-Add the new `Student` entity.
+Let's start with creating the `SalesPerson` entity.
 
 ****
-. Drop the Entity from the Palette to the diagram
+. Drop the btn:[Entity] from the Palette to the Diagram.
 +
 image::tutorial/entity_palette.png[entity palette]
 +
-. Enter `Student` in the dialog
+. Enter `SalesPerson` in the "Enter new entity name" dialog.
 +
 image::tutorial/enter_entity_name.png[enter entity name]
 +
-. Click btn:[Ok] and you will have the following entity in the diagram.
+. Click btn:[OK] and you will have the following entity in the diagram.
 +
-image::tutorial/student_entity_no_attr.png[student entity no attr]
+image::tutorial/salesperson_entity_no_attr.png[salesperson entity no attr]
 ****
 
-== Add attributes
+[NOTE]
+====
+The icons in the bottom right corner of the entity diagram are representing the CRUD operations allowed on the `SalesPerson` entity. You will learn about CRUD operations in xref:tutorial/03_create_relations.adoc[Tutorial 3].
+====
 
-An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type or with other words, the attribute is a primitive typed element.
+== Add an Attribute
 
-Add a new attribute `studentID` to the `Student` entity.
+An entity may contain data field descriptions called attributes. An attribute has an associated primitive data type, in other words, the attribute is a primitive typed element.
+
+Let's add a new attribute `firstName` to the `SalesPerson` entity.
 
 ****
-. Click on the Attribute icon in the Palette
+. Click the btn:[Attribute] icon in the Palette.
 +
 image::tutorial/attribute_palette.png[attribute palette]
 +
-. Click on the `Student` entity in the diagram where the new attribute shall be placed. The Attribute Dialog appears.
+. Click the `SalesPerson` entity's Attribute Compartment.
 +
-. Enter `studentID` in the "Name" field of the dialog
+image::tutorial/salesperson_entity_attribute_compartment.png[attribute dialog]
 +
-. Select the `Gradebook::types::String` datatype in the dialog
+. Enter `firstName` in the "Name" field of the "Attribute Dialog".
++
+. Select `CRM::types::String` for the field "Datatype" in the dialog.
++
+. Select `Stored` for the field "Attribute type" in the dialog. This means that the attribute `firstName` is persisted in the database.
 +
 image::tutorial/attribute_dialog.png[attribute dialog]
 +
-. Click btn:[Ok] and you will have the following entity in the diagram.
+. Click btn:[OK] and you will have the following entity in the diagram.
 +
-image::tutorial/student_entity_basic.png[student entity basic]
+image::tutorial/salesperson_entity_basic.png[salesperson entity basic]
 ****
 
-== Modify attributes
+== Modify an Attribute
 
-Model elements that already exist in the model can be changed in the Properties view. The Properties view always shows the properties of the actually selected model element. You can select a model element by clicking on it in the diagram or in the Model Explorer.
+Model elements that already exist in the model can be changed in the Properties view. The Properties view always shows the properties of the selected model element. You can select a model element by clicking it in the Diagram or selecting it in the Model Explorer.
 
-The Properties view can be found under the diagram. If you cannot see the Properties view, click on the Properties tab under the diagram to bring it to the front.
+The Properties view can be found under the Diagram. If you don't see the Properties view, click the Properties tab under the Diagram to bring it to the front.
 
-An attribute of an entity has several properties. If an attribute is required its value must always be defined. We will set the `studentID` attribute's required and identifier properties to 'Yes'.
-
-****
-. Select the 'studentID' attribute by clicking on it in the diagram. You see the following properties:
-+
-image::tutorial/properties_view_studentid.png[properties view studentid]
-+
-. Click on the `Yes` next to the "Required" label in the Properties view. The attribute name will be displayed in bold in the diagram.
-+
-image::tutorial/student_entity_bold_studentid.png[student entity basic]
-****
-
-If an attribute is an identifier, it is ensured that all values in that attribute of entity instances are different (unique).
+An attribute of an entity has several properties. If an attribute is required its value must always be defined. We will make the `firstName` attribute required.
 
 ****
-. Select the 'studentID' attribute by clicking on it in the diagram.
+. Select the `firstName` attribute by clicking it in the Diagram. You shall see the following properties below the Diagram.
 +
-. Click on the `Yes` next to the "Identifier" label in the Properties view. The attribute name will be underscored in the diagram.
+image::tutorial/properties_view_firstname.png[properties view firstname]
 +
-image::tutorial/student_entity_bold_underscore_studentid.png[student entity bold underscore studentid]
+. Select "Yes" next to the "Required" label in the Properties view. The attribute name will be displayed in bold in the Diagram.
++
+image::tutorial/salesperson_entity_bold_firstname.png[salesperson entity bold firstname]
 ****
 
-Create two additional attributes.
-
+In the same way as described above, create one additional required attribute `lastName`. Your entity then should look like the one below.
 ****
-. Add `firstName` attribute with `String` datatype to the `Student` entity. Set its "Required" flag to `Yes`.
-+
-. Add `lastName` attribute with `String` datatype to the `Student` entity. Set its "Required" flag to `Yes`. Your entity should look like this:
-+
-image::tutorial/student_entity_full.png[student entity full]
+image::tutorial/salesperson_entity_full.png[salesperson entity full]
 ****
 
-== Start the application
+[NOTE]
+====
+Learn more about the properties of attributes in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+====
 
-First, save your Gradebook project!
+== Create the Graphical User Interface
+
+Judo provides a graphical user interface (GUI) as well. You can create the visual representations of an entity by defining its View, Form and Table.
+
+The View of an entity displays the values of its selected features that can be edited too. The Form can be used to create a new instance of the entity, and last but not least. The Table defines how multiple instances of the entity are represented on the GUI.
+
+We will now add the GUI to our model.
+
+****
+. Right-click the `SalesPerson` entity and select btn:[Add features to representations].
++
+image::tutorial/salesperson_options.png[salesperson options]
++
+. Click btn:[OK] on the confirmation dialog that comes up.
++
+image::tutorial/salesperson_add_features_dialog.png[salesperson add features dialog]
+****
+
+[NOTE]
+====
+Read more about designing the user interface in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+====
+
+== Add an Actor
+
+At this point you have a basic domain model and a graphical user interface. The last thing you need to do before testing your application is to expose its services to the outside world. In order to do this we will add an actor which can be considered as the embodiment of external clients within the application.
+
+Let's add an actor to the model.
+
+****
+. Drop the btn:[Actor] from the Palette to the Diagram.
++
+image::tutorial/actor_palette.png[actor palette]
++
+. Enter `Manager` in the "Enter new actor name" dialog.
++
+image::tutorial/enter_actor_name.png[enter actor name]
++
+. Click btn:[OK] and you will have the following actor in the diagram.
++
+image::tutorial/actor_basic.png[actor basic]
+****
+
+== Add an Access
+
+The actor we just added to the model will be able to access the `SalesPerson` entity, which in this case means that exposed services will include listing all `SalesPersons`, creating a new `SalesPerson`, editing the data of a `SalesPerson` and deleting a `SalesPerson`.
+
+The steps below show you how to add an access to your actor.
+
+****
+. Click the btn:[Access] icon in the Palette.
++
+image::tutorial/access_palette.png[access palette]
++
+. First, click the `Manager` actor in the diagram, then click the `SalesPerson` entity, linking the two elements together.
++
+image::tutorial/access_between_actor_and_entity_1.png[access between actor and entity 1]
+image::tutorial/access_between_actor_and_entity_2.png[access between actor and entity 2]
++
+. Enter `salesPersons` as the name of the access in the "Enter new access name" dialog that comes up, then click btn:[OK]
++
+image::tutorial/enter_access_name.png[enter access name]
+****
+
+After completing the above steps your diagram should look like the one below.
+
+image::tutorial/entity_with_access.png[entity with access]
+
+[NOTE]
+====
+You may notice that there are notations above and below the name of the access. These notations indicate the cardinality of the access (`[0..*]`) and the services that are exposed through this access (`create`, `read`, `update`, `delete`). Find out more about CRUD operations in xref:tutorial/03_create_relations.adoc[Tutorial 3] and xref:tutorial/04_create_derived_features.adoc[Tutorial 4].
+====
+
+[NOTE]
+====
+When you add a new access to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+====
+
+== Start the Application
+
+First, save your CRM project.
 
 ****
 You can save the project by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
@@ -125,127 +205,47 @@ You can save the project by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
 If you want to save all open projects, press kbd:[Shift+Ctrl+S] or select menu:File[Save All].
 ****
 
-Now, we are ready to test the first version of our Gradebook model.
-
-Before starting our application the model validation is executed. If there is a model validation error the application won't start and a dialog appears to check the validation errors. If the model validation completed with no errors, the application starts. If you have followed the instructions carefully, you should not see any errors.
-
-To start the application:
+Now, we are ready to test the first version of our CRM model.
 
 ****
-. Select the `Gradebook` model in the Model Explorer.
-+
-image::tutorial/gradebook_in_model_explorer.png[gradebook in model explorer]
-+
-. Click on the "Run application" icon in the Toolbar.
-+
-image::tutorial/start_application_button.png[start application button]
-. After successful starting of the application the following message should be seen in the Console View.
-+
-image::tutorial/application_started.png[application started]
+. ...
+
+. ...
+
+. ...
 ****
 
-[NOTE]
-====
-When you start your modeled application on Windows, you may see the following error message in the Console view:
-----
-org.osgi.framework.BundleException: Unable to resolve hu.blackbelt.judo.application-listener
-----
-The error does not affect the operation of the application.
-====
+== Test the Application
 
-== Test the application
-
-After successful starting of the Gradebook application you can test how your application works.
-
-[NOTE]
-====
-Current version of JUDO does not provide a graphical user interface. Instead, it provides a Swagger UI. The Swagger UI description can be found here: https://swagger.io/tools/swagger-ui/
-====
-
-To test your application:
+After successfully starting the CRM application you can discover how it works.
 
 ****
-. Select the `Gradebook` model in the Model Explorer.
+. Selecting the `SalesPersons` menu item will take you to the table of `SalesPersons`. Since there are no `SalesPersons` in our database at this point, the table is still empty. So let's create a new `SalesPerson`.
 +
-. Click on the "Open application in browser" icon in the Toolbar.
+image::tutorial/crm_dashboard.png[crm dashboard]
+image::tutorial/crm_salespersons_table.png[crm salespersons table]
 +
-image::tutorial/browse_application_button.png[browse application button]
+. Click the btn:[Create] button in the top right corner of the page. This will take you to a form where you can enter the first name and the last name of the `SalesPerson`. Keep in mind that we set these fields required, so you must fill both of them.
 +
-. Your favorite browser will appear with the following content:
+image::tutorial/crm_salesperson_form.png[crm salesperson form]
 +
-image::tutorial/swagger_demo_ap.png[swagger demo app]
-****
-
-Your browser displays the default services published by the Gradebook application.
-
-* Get students (`/demo_ap/Student/get`) - to get the list of students
-* Create student (`/demo_ap/Student/create`) - to create a new student instance
-* Delete student (`/demo_ap/Student/delete`) - to delete an existing student instance
-* Update student (`/demo_ap/Student/update`) - to update an existing student instance
-
-[NOTE]
-====
-The services are published as REST services. For more information about REST services visit https://www.tutorialspoint.com/restful/index.htm
-====
-
-Create the some Student entity instances.
-
-****
-. Click on "/demo_ap/Student/create"
+. After filling the form click the btn:[Save] button in the top right corner. You are navigated back to the table of `SalesPersons` but this time the table is not empty, because you just created a new `SalesPerson`.
 +
-. Click on btn:[Try it out] button.
+image::tutorial/crm_salesperson_table_of_one_salesperson.png[swagger demo app]
 +
-image::tutorial/create_student_try_out.png[create student try out]
+. To edit the data of the newly created `SalesPerson` click the additional options icon and choose the btn:[Edit] option. You will be navigated to the edit page of the recently created `SalesPerson`, where you can edit the first name and save your changes.
 +
-. An input form is displayed.
+image::tutorial/crm_salesperson_edit_action.png[swagger demo app]
 +
-image::tutorial/create_student_input_form.png[create student input form]
+image::tutorial/crm_salesperson_edit_name.png[swagger demo app]
 +
-. Copy the following JSON data into "body" input field.
+. After saving your changes you are returned to the table of `SalesPersons`, where you can see the changed data.
 +
-[source,json]
-----
-{
-    "studentID": "id1",
-    "lastName": "Potter",
-    "firstName": "Harry"
-}
-----
-
-. Click on the blue btn:[Execute] button.
-
-. Under the input form a response form shall be displayed.
+image::tutorial/crm_salesperson_table_of_one_salesperson.png[swagger demo app]
 +
-The response code 200 means that you have successfully created a new student entity. You can also find the attributes of the newly created entity in the response.
+. Now you can try deleting the `SalesPerson` by clicking the additional options icon again and choosing the btn:[Delete] action this time. The table will be empty again.
 +
-image::tutorial/create_student_response.png[create student response]
-+
-[NOTE]
-====
-The response data contains an additional attribute called `__identifier`. This additional data is an identifier that is generated by the system. Each instance has a system identifier. The value of the system identifier attribute cannot be changed.
-====
-+
-. Create one more student with the following data. Copy JSON data into "body" input field and click on the blue btn:[Execute] button again.
-+
-[source,json]
-----
-{
-    "studentID": "id2",
-    "lastName": "Granger",
-    "firstName": "Hermione"
-}
-----
-****
-
-In order to verify that the Student instances have been successfully created, we query the Student instances.
-
-****
-. Locate and click on "/demo_ap/Student/get"
-. Click on btn:[Try it out] button.
-. Click on the blue btn:[Execute] button.
-. A response form shall be displayed with the following "Response body" data.
-+
-image::tutorial/student_get_response.png[student get response]
+image::tutorial/crm_delete_salesperson.png[swagger demo app]
 ****
 
 == Conclusion
@@ -257,7 +257,9 @@ You have learned
 * how to create projects,
 * how to create entities,
 * how to add and modify attributes,
+* how to add graphical user interface,
+* how to add actors and accesses,
 * how to start your application and
-* how to invoke the application services.
+* how to test the application services.
 
 Continue with the next tutorial!

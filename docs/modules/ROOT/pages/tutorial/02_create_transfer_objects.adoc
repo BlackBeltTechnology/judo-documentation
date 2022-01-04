@@ -1,0 +1,186 @@
+= Tutorial 2
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:experimental:
+:idseparator: -
+
+In the previous tutorial you learned that JUDO has a two-layer logical structure and an application model is composed of a domain logic layer and a service layer. You also learned how to build a basic domain model with JUDO and you also ran and tested your application. "So, where is the service layer in my `CRM` application?" you might ask. Well, this tutorial is about to answer this question for you.
+
+The https://documentation.judo.technology/judo/user-guide/application_modeling/02_service_model.html[service layer] acts as a front-facing interface masking the underlying domain model. It can hide the complexity and the details of the domain model and provides a simpler interface to the clients of the application.
+
+The main building blocks of the service model are the actors and their accesses and the https://documentation.judo.technology/judo/user-guide/application_modeling/02_service_model.html#transfer-object[transfer objects]. We have already added an actor to the model and connected it to the entity via an access. The reason we could do this is that the entity can also act as a transfer object.
+
+In this tutorial we will add a new package and a transfer object to the `CRM` model. We will also add some new entities and transfer objects to get some practice.
+
+If you didn't follow along with the previous section, you can download the result of Tutorial 1 here and you can import the project to your workspace as follows.
+
+****
+. Download the above zip file into a local folder.
+
+. If you have an existing CRM model in your JUDO Designer
+
+.. select the CRM project in the Model Explorer
+
+.. right click on the CRM project and select menu:Delete[] from the local menu
+
+.. check the "Delete project contents on disk (cannot be undone)" option in the dialog
+
+.. click the btn:[OK] button
+
+. Select menu:File[Import...] in the Menu Bar.
+
+. Select the "Existing Projects into Workspace" wizard in the Import dialog.
+
+. Click the btn:[Next >] button.
+
+. Check the "Select archive file:" option in the Import dialog.
+
+. Click the btn:[Browse...] button and locate the downloaded zip file.
+
+. Click the btn:[Finish] button.
+
+****
+
+The `SalesPerson` entity can also act as a https://documentation.judo.technology/judo/user-guide/application_modeling/02_service_model.html#transfer-object[transfer object], which you can think of as a container for a set of data that is transferred between the service layer and any upper layers (e.g. user interface or external system). If it's a container for persisted data, it has to be mapped to an entity, hence it's called mapped transfer object.
+
+[CAUTION]
+====
+It may seem convenient to skip the modeling of the service layer and use your entities as transfer objects as well, but be aware that in general it is considered bad practice (especially as your domain model gets bigger), not to mention that you will miss out on important functionality.
+====
+
+== Create a New Package
+
+The next steps show you how to create a package for your service layer.
+
+****
+. Drop the btn:[Package] from the Palette to the Diagram.
+
+. Enter Service in the dialog.
+
+. Click btn:[OK] and you will have a new package in the Diagram. Extend its size by clicking and dragging one of its corners.
+
+****
+
+image::tutorial/crm_package.png[diagram after package]
+
+[TIP]
+====
+You can move elements by clicking and dragging them around the Diagram.
+====
+
+== Create a Mapped Transfer Object
+
+Now let's create a mapped transfer object for the `SalesPerson` entity.
+
+****
+. Right-click on the `SalesPerson` entity and select btn:[Add transfer object].
+
+. Now you have a transfer object called `SalesPerson_2` mapped to the `SalesPerson` entity. Click and drag it into the previously created package `Service`, then rename it to `SalesPerson`.
+
+. You can rename the transfer object by selecting it and editing its name in the xref:tutorial/01_create_a_project.adoc[Properties view] or select the transfer object and click its name for in place editing.
+****
+
+To finish our service layer, we must change the target of the access `salesPersons`:
+
+****
+. Select the `salesPersons` access.
+
+. Click the anchor point of the access where it connects to the `SalesPerson` entity and drag it over the `SalesPerson` transfer object, then release the anchor point when the transfer object turns red.
+
+. Finally, move the `Manager` actor into the package as well by clicking and dragging.
+****
+
+After completing the above steps, your Diagram should look like this:
+
+image::tutorial/diagram_after_first_to.png[diagram after first transfer object]
+
+== Add More Entities and Transfer Objects
+
+Proceeding with the tutorial, we will add two new entities and their mapped transfer objects to the model: `Customer` and `Lead`.
+
+Since `Customer` entity will also have two attributes `firstName` and `lastName` just like our `SalesPerson` entity, we shall copy the `SalesPerson` entity and its mapped transfer object.
+
+****
+. Select `SalesPerson` entity, then select `SalesPerson` transfer object by shift clicking it.
+
+. Right-click the entity or the transfer object and select menu:Edit[Copy]. You can also press btn:[Ctrl + C].
+
+. Remove selection by clicking the white area of the Diagram. Then right-click on the white area and select menu:Edit[Paste] or press You can also press btn:[Ctrl + V].
+
+. Move the copy of the `SalesPerson` transfer object to the package, then rename the copied elements to `Customer`.
+****
+
+Now you have all the knowledge to add our last entity `Lead` to the model. The `Lead` entity will have three attributes: `probability`, `value` and `date`, where `probability` and `value` are of type `Double` and `date` is of type `Date`. Let's make them all required.
+
+Your Diagram now should look like the below.
+
+image::tutorial/crm_all_entities_and_transfer_objects.png[crm all attributes and transfer objects]
+
+== Creating Graphical Representation for Multiple Elements
+
+Some new model elements are missing their visual representations. We can add them all at once by using the below shortcut.
+
+****
+. Click the white area of the Diagram to unselect all elements, then right-click the white area.
+
+. Select btn:[Add features to all representation] from the options. Click btn:[Ok] on the confirmation dialog.
+****
+
+== Add initializer for the application
+
+Before testing our application again, we shall populate its database by adding an initializer operation to the model.
+
+_Operations_ are behaviors that can be defined by an entity or a transfer object. An operation has a _body_, which is a piece of code - a script - that is executed when the operation is invoked. An initializer operation gets executed upon starting the application.
+
+[NOTE]
+====
+For more informations on operations and their properties, check the xref:user-guide/application_modeling/01_domain_model.adoc[Designer Guide / Application Modeling / Domain Model] section!
+====
+
+You can add an initializer operation to the application by following the below steps.
+
+****
+. Find the btn:[Action] icon in the Palette and then drag and drop it on the `SalesPerson` entity.
++
+
+. In the dialog window enter the name `init` and select "INITIALIZER" from the operation type options. Leave the operation selected and go to the Implementation tab of Properties window.
+
++
+. To add the initializer script double click on the operation inside the `SalesPerson` entity, then paste the below code in the editor that pops up.
++
+----
+var CRM::SalesPerson willy = new CRM::SalesPerson(firstName = "Willy", lastName = "Loman")
+var CRM::SalesPerson jordan = new CRM::SalesPerson(firstName = "Jordan", lastName = "Belfort")
+var CRM::SalesPerson edward = new CRM::SalesPerson(firstName = "Edward", lastName = "Bloom")
+
+var CRM::Customer john = new CRM::Customer(firstName = "John", lastName = "Doe")
+var CRM::Customer juan = new CRM::Customer(firstName = "Juan", lastName = "Perez")
+var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupont")
+----
++
+. Press btn:[Ctrl + S] to save the changes, then close the editor and save the model as well.
+****
+
+The final Diagram in this tutorial should look like this.
+
+image::tutorial/crm_action_added.png[crm action added]
+
+== Test the Application
+
+Save the application and test it as described in the previous tutorial.
+
+After starting the application and selecting the `SalesPersons` menu item, you will find the list of `SalesPerson` instances created by the initializer operation. But other than that nothing has changed compared to the previous version of the application. The initializer operation created some `Customer` instances as well, but those are not exposed to the outside world yet.
+
+Proceed with the next tutorial to learn how to define the relationships between the entities of our model.
+
+== Conclusion
+
+In this chapter you have learned
+
+* how to create packages,
+* how to create mapped transfer objects,
+* how to modify accesses,
+* how to add graphical representations to multiple elements.

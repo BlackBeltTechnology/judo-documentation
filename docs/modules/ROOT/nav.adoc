@@ -4,13 +4,14 @@
 
 .Tutorial
 * xref:tutorial/00_overview.adoc[Overview]
-* xref:tutorial/01_create_a_project.adoc[Create a Project]
-* xref:tutorial/02_create_additional_entities_with_attributes.adoc[Entities with Attributes]
-* xref:tutorial/03_create_entity_to_represent_grades.adoc[Entity representing Grades]
-* xref:tutorial/04_create_entity_to_represent_teachers.adoc[Entity representing Teachers]
-* xref:tutorial/05_add_new_package.adoc[Add a new Package]
-* xref:tutorial/06_add_new_transfer_object_for_grades.adoc[Transfer Object for Grades]
-* xref:tutorial/07_add_package_for_students.adoc[Package for Students]
+* xref:tutorial/01_create_a_project.adoc[Domain Model]
+* xref:tutorial/02_create_transfer_objects.adoc[Service Model]
+* xref:tutorial/03_create_relations.adoc[Relations]
+* xref:tutorial/04_create_derived_features.adoc[Derived Features]
+* xref:tutorial/05_operations.adoc[Operations]
+* xref:tutorial/06_authentication.adoc[Authentication]
+* xref:tutorial/07_ui_design.adoc[UI Design]
+* xref:tutorial/08_advanced_topics.adoc[Advanced]
 
 .HowTo
 * xref:howto/00_overview.adoc[Overview]

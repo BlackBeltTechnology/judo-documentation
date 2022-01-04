@@ -1,0 +1,166 @@
+= Tutorial 3
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+// Settings
+:idprefix:
+:experimental:
+:idseparator: -
+
+The previous tutorial showed you how to create the service layer of your application and how to add an initializer script that populates the database. You also added some more entities and mapped transfer objects to the model, but their relationships are not defined yet.
+
+In this tutorial we will add associations to the entities of the `CRM` model and create their mappings in the service layer. We will also update the initializer operation and test the updated application.
+
+If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+
+== Add an Association
+
+Besides attributes, an entity may also contain associations. An association is a relationship between entities showing that instances of entities could be linked to each other at runtime. Associations can be unidirectional or bidirectional associations. If the association is unidirectional, only one of the linked instances can access the other instance efficiently. In the bidirectional case both of the linked instances can access the other one.
+
+We will now add a bidirectional association linking the `SalesPerson` and the `Lead` entities.
+
+****
+. Select the Bidirectional association on the Palette
+
+. First, click on the `SalesPerson` entity in the Diagram then click on the `Lead` entity as it turns red.
+
+. In the "Relation Dialog" change the name of the relation `CRM::SalesPerson.lead` to `leads`, then change the cardinality of the relation `CRM::Lead.salesPerson` to `1..1`. Click btn:[Ok].
+****
+
+Let's add an other bidirectional association linking the `Lead` and the `Customer` entities. In the "Relation Dialog" change the name of the relation `CRM::Customer.lead` to `leads`, then change the cardinality of the relation `CRM::Lead.customer` to `1..1`.
+
+Now our entities have their relationships defined.
+
+image::tutorial/crm_entity_relations.png[crm entity relations]
+
+== Add Mapped Relations to Mapped Transfer Objects
+
+A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` to which the `Lead` belongs. The `Lead` instances are also referencing `Customer` instances now. But our service layer does not know about that yet. Let's add some relations that are mapped to the above created associations.
+
+****
+. Click the white area of the Diagram then click the drop-down arrow next to the filter icon among the Diagram toolbar. From the drop-down menu select "Hide relation compartment" to unhide the Relation Compartment.
+
+. Now you can drag and drop the relation `leads` from the `SalesPerson` entity to the `SalesPerson` transfer object.
+
+. The target of the transfer object's mapped relation is the `Lead` entity. Click the white area of the Diagram to deselect the copied features. Update the relation's target by clicking the anchor point connecting the relation and `Lead` entity and dragging it to the `Lead` transfer object.
+
+. Repeat the above steps, but this time drag the `salesPerson` and `customer` relations from the `Lead` entity to its mapped transfer object. Don't forget to update its target as well.
+
+****
+
+Now your Diagram should look like below. We are leaving the `leads` relation of the `Customer` entity without a mapping for now.
+
+image::tutorial/crm_transfer_relations_added.png[transfer relations]
+
+== Modify a Relation
+
+A relation of an entity or a transfer object has several properties that can be updated in the Properties view. The below steps will show you how to make the `salesPerson` relation of `Lead` transfer object an association instead of an aggregation.
+
+[NOTE]
+====
+An aggregation is very similar to a simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
+====
+
+****
+. Select the `salesPerson` relation of `Lead` transfer object. You shall see the following properties below the Diagram.
+
++
+. Select "Yes" next to the "Aggregation" label in the Properties view. You will notice the empty diamond disappearing from the relation end on the Diagram.
+
+****
+
+image::tutorial/crm_relations_added.png[crm with relations]
+
+== Add Visual Representations
+
+The newly added features do not have visual representations yet, so let's add them to the model.
+
+****
+. Click the white area of the Diagram to unselect all elements, then right-click the white area.
+
+. Select "Add features to all representation" from the options. Click btn:[Ok] on the confirmation dialog.
+****
+
+== Modify a Mapped Transfer Object
+
+The icons in the bottom right corner of the entities are representing the CRUD (acronym for Create, Read, Update, Delete) operations allowed on them.
+
+The green plus sign indicates that create is allowed, meaning that external clients are allowed to create an instance of this entity.
+
+The pencil icon indicates that update is allowed, so external clients are allowed to modify the attributes and associations of instances of this entity type.
+
+The X icon indicates that delete is allowed, which means that external clients are allowed to delete an instances of this entity type.
+
+The read operation is not indicated, because reading is allowed for external clients if the instance is exposed through accesses and relations.
+
+By default all these operations are allowed on entities, but not on their mapped transfer object. this means that if we started the current version of our application, we wouldn't be able to create `Lead` instances for our `SalesPersons`.
+
+Let's modify the CRUD options of `Lead` transfer object.
+
+****
+. Select `Lead` mapped transfer object on the Diagram.
+. Select the CRUD tab on the Properties view.
+. Select 'Yes' for all options.
+****
+
+image::tutorial/crm_after_modifying_lead_to.png[crm after modifying lead to]
+
+[NOTE]
+====
+Find out more about the CRUD tabs in the next tutorial.
+====
+
+== Modify the Operation Body
+
+The last thing to do before testing our application is to update the body of the `init` operation.
+
+****
+. Double click the `init` operation on the diagram.
+. Paste the below code in the editor that pops up.
++
+----
+var CRM::SalesPerson willy = new CRM::SalesPerson(firstName = "Willy", lastName = "Loman")
+var CRM::SalesPerson jordan = new CRM::SalesPerson(firstName = "Jordan", lastName = "Belfort")
+var CRM::SalesPerson edward = new CRM::SalesPerson(firstName = "Edward", lastName = "Bloom")
+
+var CRM::Customer john = new CRM::Customer(firstName = "John", lastName = "Doe")
+var CRM::Customer juan = new CRM::Customer(firstName = "Juan", lastName = "Perez")
+var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupont")
+
+var CRM::Lead lead1 = new CRM::Lead(salesPerson = willy, customer = john, value = 500, probability = 50, date = `2021-12-01`)
+var CRM::Lead lead2 = new CRM::Lead(salesPerson = jordan, customer = juan, value = 300, probability = 90, date = `2021-12-14`)
+var CRM::Lead lead3 = new CRM::Lead(salesPerson = jordan, customer = jean, value = 432, probability = 85, date = `2021-12-03`)
+var CRM::Lead lead4 = new CRM::Lead(salesPerson = edward, customer = john, value = 210, probability = 74, date = `2021-12-19`)
+var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value = 605, probability = 32, date = `2021-12-04`)
+----
++
+. Press btn:[Ctrl + S] to save the changes, then close the editor and save the model as well.
+****
+
+== Test application
+
+Save the model then start the application as described in Tutorial 1.
+
+
+Let's create a new `Lead` for a `SalesPerson`.
+
+Let's update a `Lead` by changing its `Customer`.
+
+== Conclusion
+
+Good job finishing Tutorial 3.
+
+You have learned
+
+* how to add associations to entities,
+
+* how to add mapped relations to mapped transfer object,
+
+* how to modify the target, name and cardinality of associations,
+
+* how to modify CRUD labels of mapped transfer objects
+
+* and how to modify operation bodies.
+
+Continue with the next tutorial.
