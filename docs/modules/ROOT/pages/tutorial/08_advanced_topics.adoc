@@ -1,1 +1,12 @@
 = Tutorial 8
+
+== More on CRUD Settings
+
+[NOTE]
+====
+You may noticed that Entity Types, Transfer Object Types, Relations and Accesses all have CRUD options in their Properties view.
+
+In JUDO `create`, `read`, `update` and `delete` actions are primarily defined by relations. If a relation has its `C`, `U`, `D` flags, it means that its *target* -- which is an entity or a mapped transfer object -- can be created, edited and deleted __if it is accessed via__ the said relation.
+
+There is a shortcut however, which we used in Tutorial 3 when we changed the `CRUD` settings of the `Lead` transfer object. Due to this change the `Lead` transfer object can be created, updated and deleted when accessed via any relation that has its CRUD flags defined by its target.
+====

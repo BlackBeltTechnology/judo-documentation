@@ -45,11 +45,11 @@ A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` 
 
 . The target of the transfer object's mapped relation is the `Lead` entity. Click the white area of the Diagram to deselect the copied features. Update the relation's target by clicking the anchor point connecting the relation and `Lead` entity and dragging it to the `Lead` transfer object.
 
-. Repeat the above steps, but this time drag the `salesPerson` and `customer` relations from the `Lead` entity to its mapped transfer object. Don't forget to update its target as well.
+. Repeat the above steps, but this time drag the `salesPerson` and `customer` relations from the `Lead` entity to its mapped transfer object. Then do the same thing with `leads` relation of `Customer`. Don't forget to update its target as well.
 
 ****
 
-Now your Diagram should look like below. We are leaving the `leads` relation of the `Customer` entity without a mapping for now.
+Now your Diagram should look like below.
 
 image::tutorial/crm_transfer_relations_added.png[transfer relations]
 
@@ -63,10 +63,12 @@ An aggregation is very similar to a simple association. The only difference is t
 ====
 
 ****
-. Select the `salesPerson` relation of `Lead` transfer object. You shall see the following properties below the Diagram.
+. Select the `leads` relation of `SalesPerson` transfer object. You shall see the following properties below the Diagram.
 
 +
-. Select "Yes" next to the "Aggregation" label in the Properties view. You will notice the empty diamond disappearing from the relation end on the Diagram.
+. Select "No" next to the "Aggregation" label in the Properties view. You will notice the empty diamond disappearing from the relation end on the Diagram.
+
+. Now select `leads` of `Customer` and do the same thing.
 
 ****
 
@@ -108,7 +110,7 @@ image::tutorial/crm_after_modifying_lead_to.png[crm after modifying lead to]
 
 [NOTE]
 ====
-Find out more about the CRUD tabs in the next tutorial.
+Find out more about the CRUD tabs in the Tutorial 8.
 ====
 
 == Modify the Operation Body
