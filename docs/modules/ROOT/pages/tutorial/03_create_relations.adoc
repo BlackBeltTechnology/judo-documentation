@@ -41,11 +41,13 @@ A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` 
 ****
 . Click the white area of the Diagram then click the drop-down arrow next to the filter icon among the Diagram toolbar. From the drop-down menu select "Hide relation compartment" to unhide the Relation Compartment.
 
-. Now you can drag and drop the relation `leads` from the `SalesPerson` entity to the `SalesPerson` transfer object.
+. Now you can drag and drop the relation `salesPerson` from the `Lead` entity to the `Lead` transfer object.
 
-. The target of the transfer object's mapped relation is the `Lead` entity. Click the white area of the Diagram to deselect the copied features. Update the relation's target by clicking the anchor point connecting the relation and `Lead` entity and dragging it to the `Lead` transfer object.
+. The targets of the transfer object's mapped relation is the `SalesPerson` entity.
 
-. Repeat the above steps, but this time drag the `salesPerson` and `customer` relations from the `Lead` entity to its mapped transfer object. Then do the same thing with `leads` relation of `Customer`. Don't forget to update its target as well.
+. Click the white area of the Diagram to deselect the copied features. Update the `salesPerson` relation's target by clicking the anchor point connecting the relation and `SalesPerson` entity and dragging it to the `SalesPerson` transfer object.
+
+. Repeat the above steps, but this time create a mapping for the `customer` relation of `Lead`. Don't forget to update its target as well.
 
 ****
 
@@ -53,26 +55,12 @@ Now your Diagram should look like below.
 
 image::tutorial/crm_transfer_relations_added.png[transfer relations]
 
-== Modify a Relation
-
-A relation of an entity or a transfer object has several properties that can be updated in the Properties view. The below steps will show you how to make the `salesPerson` relation of `Lead` transfer object an association instead of an aggregation.
-
 [NOTE]
 ====
+The diamond shape on the newly added relations means that these are aggregations.
+
 An aggregation is very similar to a simple association. The only difference is that when an external client requests an entity, it also receives all associated entities that are linked via aggregate associations.
 ====
-
-****
-. Select the `leads` relation of `SalesPerson` transfer object. You shall see the following properties below the Diagram.
-
-+
-. Select "No" next to the "Aggregation" label in the Properties view. You will notice the empty diamond disappearing from the relation end on the Diagram.
-
-. Now select `leads` of `Customer` and do the same thing.
-
-****
-
-image::tutorial/crm_relations_added.png[crm with relations]
 
 == Add Visual Representations
 
@@ -140,14 +128,26 @@ var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value
 . Press btn:[Ctrl + S] to save the changes, then close the editor and save the model as well.
 ****
 
+== Add more Accesses
+
+In the previous tutrials you learned how to create accesses and modify their targets. Now we want to extend the exposed services so that the `Manager` is able to create, update and delete `Leads` and `Customers` as well.
+
+Let's add some new accesses.
+
+****
+. Select btn:[Access] from the Palette and add it to the `Manager` actor with `Customer` mapped transfer object as target. Name it `customers`.
+. Select btn:[Access] from the Palette again and add it to the `Manager` actor with `Lead` mapped transfer object as target this time. Name it `leads`.
+
+****
+
+image::tutorial/crm_with_more_accesses.png[crm with more accesses]
+
+
 == Test application
 
 Save the model then start the application as described in Tutorial 1.
 
 
-Let's create a new `Lead` for a `SalesPerson`.
-
-Let's update a `Lead` by changing its `Customer`.
 
 == Conclusion
 
