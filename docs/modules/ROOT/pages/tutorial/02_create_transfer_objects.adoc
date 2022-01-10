@@ -146,7 +146,7 @@ You can add an initializer operation to the application by following the below s
 . Find the btn:[Action] icon in the Palette and then drag and drop it on the `SalesPerson` entity.
 +
 
-. In the dialog window enter the name `init` and select "INITIALIZER" from the operation type options. Leave the operation selected and go to the Implementation tab of Properties window.
+. In the dialog window enter the name `init` and select "INITIALIZER" from the operation type options.
 
 +
 . To add the initializer script double click on the operation inside the `SalesPerson` entity, then paste the below code in the editor that pops up.

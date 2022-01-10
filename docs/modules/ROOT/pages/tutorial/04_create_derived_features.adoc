@@ -7,73 +7,81 @@ endif::[]
 :experimental:
 :idseparator: -
 
-Using our `CRM` application we can view, create, edit and even delete `SalesPerson` instances. We can also create `Leads` for them, which we can also delete and edit, if we want to. However while creating or editing a `Lead` we can only choose from `Customers` that were created by the initializer operation. We also cannot review all `Lead` instances at once.
+Using our `CRM` application we can view, create, edit and even delete `SalesPerson`, `Customer` and `Lead` instances.
 
-In this tutorial we will add new accesses to our model. Furthermore, you will learn how to create derived features which come in handy if you want to define attributes or relationships that are calculated based on the persisted values of other model elements.
+In this tutorial you will learn how to create derived features which come in handy if you want to define attributes or relationships that are calculated based on the persisted values of other model elements.
 
 If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
 
-== Add more Accesses
-
-In Tutorial 1 you learned how to add an actor and an access to the model, then in Tutorial 2 you learned how to modify the target of an access. Now we want to extend the exposed services so that the `Manager` is able to list all `Leads` at once and create, update or delete `Customers`.
-
-Let's add some new accesses.
-
-****
-. Select btn:[Access] from the Palette and add it to the `Manager` actor with `Customer` mapped transfer object as target. Name it `customers`.
-. Select btn:[Access] from the Palette again and add it to the `Manager` actor with `Lead` mapped transfer object as target this time. Name it `leads`.
-
-****
-
-image::tutorial/crm_with_more_accesses.png[crm with more accesses]
-
 == Add Derived Attributes
 
-If you started the application now, you would find two new menu items and one of them (`Leads`) would navigate you to the list of all `Leads` in the database. You can probably guess, that the table of `Leads` wouldn't include the name of the `SalesPerson` and the `Customer` it belongs to. The names are however useful information that we want to include in the list of `Leads`. In order to do so, we will add some derived attributes to the `Lead` transfer object.
+Suppose we want to see how many leads a `SalesPerson` closed. We need to calculate it based on how many leads they have and how many they closed. The representation of this data in the model will be a derived attribute called `closedLeads`.
 
 [NOTE]
 ====
 A derived attribute is a kind of attribute that provides a flexible mechanism to read its value. They can be used as if they were ordinary attributes, but they are not allowed to be set. Instead, they have a special expression called getter expression to return the derived attribute’s value.
 ====
 
-The below steps show you how to add a derived attribute and how to write your first getter expression.
+In order to calculate the `closedLeads` we need to indicate whether a `Lead` is closed or not. First let's create a new attribute `closed` (of datatype Boolean) for `Lead` entity. Follow the steps of adding a new attribute in Tutorial 1. Your diagram shall look like the below one.
+
+image::tutorial/crm_lead_with_closed_attribute.png[crm lead closed attribute]
+
+To create a mapping for this attribute, click and drag it to the Attribute Compartment of the `Lead` transfer object.
+
+image::tutorial/crm_lead_with_closed_attribute_mapping.png[crm lead closed attribute]
+
+Now we have all the data to calculate the number of closed leads. By following the below steps you will create your first derived attribute.
 
 ****
-. Select btn:[Attribute] from the Palette and drag it the `Lead` mapped transfer object.
+. Select btn:[Attribute] from the Palette and drag it over the `SalesPerson` mapped transfer object.
 
-. Name the attribute `salesPersonName` and choose DERIVED for Attribtue type. Click the btn:[OK] button.
+. Name the attribute `closedLeads` and choose Integer for dataType and DERIVED for Attribute type. Click the btn:[OK] button.
 
 . Select the Attribute tab from the newly added attribute's Properties view and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
 +
 ----
-self.salesPerson.firstName + " " + self.salesPerson.lastName
+self.leads!filter(lead | lead.closed)!count()
 ----
 ****
 
-Now repeat the above steps but this time name the new attribute `customerName` and paste the below expression in the Getter expression text box. Then save the model.
-
-----
-self.customer.firstName + " " + self.customer.lastName
-----
-
 image::tutorial/crm_lead_derived_attributes.png[crm derived attributes]
+
+Let's update the `init` script as well, so `closed` is initialized for `Leads`.
+
+----
+var CRM::SalesPerson willy = new CRM::SalesPerson(firstName = "Willy", lastName = "Loman")
+var CRM::SalesPerson jordan = new CRM::SalesPerson(firstName = "Jordan", lastName = "Belfort")
+var CRM::SalesPerson edward = new CRM::SalesPerson(firstName = "Edward", lastName = "Bloom")
+
+var CRM::Customer john = new CRM::Customer(firstName = "John", lastName = "Doe")
+var CRM::Customer juan = new CRM::Customer(firstName = "Juan", lastName = "Perez")
+var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupont")
+
+var CRM::Lead lead1 = new CRM::Lead(salesPerson = willy, customer = john, value = 500, probability = 50, date = `2021-12-01`, closed = false)
+var CRM::Lead lead2 = new CRM::Lead(salesPerson = jordan, customer = juan, value = 300, probability = 90, date = `2021-12-14`, closed = false)
+var CRM::Lead lead3 = new CRM::Lead(salesPerson = jordan, customer = jean, value = 432, probability = 85, date = `2021-12-03`, closed = false)
+var CRM::Lead lead4 = new CRM::Lead(salesPerson = edward, customer = john, value = 210, probability = 74, date = `2021-12-19`, closed = false)
+var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value = 605, probability = 32, date = `2021-12-04`, closed = false)
+----
 
 == Add a Derived Relation
 
-Just like attributes, relations have their derived versions as well, and adding a derived relation to the model is just as easy as adding a derived attribute to it.
+Just like attributes, relations have their derived versions as well, and adding a derived relation to the model is just as easy as creating a derived attribute.
 
-Follow the below steps to add a derived relation to the `SalesPerson` transfer object, that selects a `SalesPerson` instance's `Leads` with the probability higher than 50.0.
+It would be useful to see all `Leads` of a `SalesPersn` on their page. Follow the below steps to add a derived relation to the `SalesPerson` transfer object, that will get the `Leads` of the `SalesPerson`.
 
 ****
 . Select btn:[Unidirectional] from the Palette and drag it over the `SalesPerson` mapped transfer object.
 
-. Name the relation `strongLeads` and choose DERIVED for "Relation type". Click the btn:[OK] button.
+. Name the relation `leads` and choose DERIVED for "Relation type". Click the btn:[OK] button.
 
-. Select the Relation tab from the newly added realtion's Properties view, and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
+. Select the Relation tab from the newly added relation's Properties view, and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
 +
 ----
-self.leads!filter(l | l.probability > 50)
+self.leads
 ----
+
+. In the same tab select "No" next to the "Aggregation" label. You will notice the empty diamond disappearing from the relation end on the Diagram.
 ****
 
 image::tutorial/crm_sp_derived_relation.png[crm derived relation]
@@ -98,10 +106,6 @@ Good job finishing Tutorial 4.
 
 You have learned
 
-* how to add and modify accesses,
-
 * how to add derived attributes,
 
 * how to add derived relations,
-
-* how to use CRUD settings.
