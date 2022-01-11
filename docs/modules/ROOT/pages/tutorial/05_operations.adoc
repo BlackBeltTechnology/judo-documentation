@@ -1,8 +1,103 @@
 = Tutorial 5
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:experimental:
+:idseparator: -
+
+At this point our CRM application can perform CRUD operations which is great, but what if we want to extend the services of the application by adding some custom functionality to our model? In this tutorial you will learn how to define custom operations. In Tutorial 2 we have already created an initializer operation which is executed upon starting our application. Adding a custom operation will be as easy as that was.
+
+If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+
+Let's assume that a `SalesPerson` wants to leave the company, but we want to make sure that all their open `Leads` are taken care of. So we want to assign their open `Leads` to another `SalesPerson`. In this tutorial we will add an operation that handles this.
+
+We also want to keep the records of our leaving `SalesPerson`, so instead of deleting the leaving `SalesPerson`, we will add a attribute of Boolean type named `active` to indicate whether the `SalesPerson` still works at the company.
+
+Go ahead and add the Boolean attribute to the `SalesPerson` entity just like you did with the attribute `closed` in the previous tutorial. The diagram shall now look like the below one.
+
+image::tutorial/crm_salesperson_derived_attribute.png[crm salesperson derived attributes]
+
+Instead of creating a mapping for this attribute we will add a derived attribute to represent this data in our service model. Add a derived attribute to the `SalesPerson` transfer object as described in the previous tutorial. The Getter Expression of the derived attribute `active` shall be
+----
+self.active
+----
+
+The Diagram is now looking like this:
+
+image::tutorial/crm_salesperson_to_derived_attribute.png[crm salesperson derived attributes]
+
+[TIP]
+====
+Derived features are not allowed to be set. By creating a derived attribute `active` in our service model referencing the attribute `active` in our domain model, we are making it read-only for the Actor. It means they will not be able to flip this flag on the view of the given `SalesPerson`.
+====
+
+== Add an Operation
+_Operations_ are behaviors that can be defined by an entity or a transfer object. An operation has a _body_, which is a piece of code - a script - that is executed when the operation is invoked.
+
+[NOTE]
+====
+For more information on operations and their properties, check the xref:user-guide/application_modeling/01_domain_model.adoc[Designer Guide / Application Modeling / Domain Model] section!
+====
+
+Let's create an operation first that checks if the given `SalesPerson` has any open `Leads` and if they don't have any it sets their `active` flag false.
+
+****
+. Find the btn:[ Action ] icon in the Palette and then drag and drop it on the `SalesPerson` entity type.
++
+
+. In the dialog window enter the name `setInactive` and select "INSTANCE" from the operation type options.
+
++
+. To add the operation script double click on the `setInactive` operation inside the `SalesPerson` entity, then paste the below code in the editor that pops up.
++
+----
+if (this.leads!filter(lead | not lead.closed)!empty()) {
+	this.active = false
+}
+----
++
+. Press btn:[Ctrl + S] to save the changes, then close the editor and save the model as well.
+****
+
+image::tutorial/crm_action_set_inactive_added.png[crm action added]
+
+== Add a Mapped Operation
+
+To access this operation in the service layer we shall add a mapping of it to the `SalesPerson` transfer object. It is just like creating a mapping for an attribute or a relation.
+
+****
+. Select the newly created operation in the `SalesPerson` then click and drag it over the `SalesPerson` entity.
++
+
+. Add all visual representation to the model as described in previous tutorials.
+
+. Press btn:[Ctrl + S] to save the changes.
+****
+
+image::tutorial/crm_mapped_action_set_inactive_added.png[crm action added]
+
+Before trying out our new feature, let's update the `init` operation to initialize the `active` flag of our `SalesPersons`.
+----
+var CRM::SalesPerson willy = new CRM::SalesPerson(firstName = "Willy", lastName = "Loman", active = true)
+var CRM::SalesPerson jordan = new CRM::SalesPerson(firstName = "Jordan", lastName = "Belfort", active = true)
+var CRM::SalesPerson edward = new CRM::SalesPerson(firstName = "Edward", lastName = "Bloom", active = true)
+
+var CRM::Customer john = new CRM::Customer(firstName = "John", lastName = "Doe")
+var CRM::Customer juan = new CRM::Customer(firstName = "Juan", lastName = "Perez")
+var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupont")
+
+var CRM::Lead lead1 = new CRM::Lead(salesPerson = willy, customer = john, value = 500, probability = 50, date = `2021-12-01`, closed = false)
+var CRM::Lead lead2 = new CRM::Lead(salesPerson = jordan, customer = juan, value = 300, probability = 90, date = `2021-12-14`, closed = false)
+var CRM::Lead lead3 = new CRM::Lead(salesPerson = jordan, customer = jean, value = 432, probability = 85, date = `2021-12-03`, closed = false)
+var CRM::Lead lead4 = new CRM::Lead(salesPerson = edward, customer = john, value = 210, probability = 74, date = `2021-12-19`, closed = false)
+var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value = 605, probability = 32, date = `2021-12-04`, closed = false)
+----
+
+Save the model and give your application a try.
 
 == Unmapped Transfer Objects
-
-== Operations
 
 == Operation Inputs
 
