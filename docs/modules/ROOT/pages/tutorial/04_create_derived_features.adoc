@@ -15,14 +15,14 @@ If you want to use the results of the previous tutorial, you can download the mo
 
 == Add Derived Attributes
 
-Suppose we want to see how many leads a `SalesPerson` closed. We need to calculate it based on how many leads they have and how many they closed. The representation of this data in the model will be a derived attribute called `closedLeads`.
+Suppose we want to see how productive a `SalesPerson` is based on how many `Leads` they have and how many they closed. The representation of this data in the model will be a derived attribute called `successRate`.
 
 [NOTE]
 ====
 A derived attribute is a kind of attribute that provides a flexible mechanism to read its value. They can be used as if they were ordinary attributes, but they are not allowed to be set. Instead, they have a special expression called getter expression to return the derived attribute’s value.
 ====
 
-In order to calculate the `closedLeads` we need to indicate whether a `Lead` is closed or not. First let's create a new attribute `closed` (of datatype Boolean) for `Lead` entity. Follow the steps of adding a new attribute in Tutorial 1. Your diagram shall look like the below one.
+In order to calculate the `successRate` we need to indicate whether a `Lead` is closed or not. First let's create a new attribute `closed` (of datatype Boolean) for `Lead` entity. Follow the steps of adding a new attribute in Tutorial 1. Your diagram shall look like the below one.
 
 image::tutorial/crm_lead_with_closed_attribute.png[crm lead closed attribute]
 
@@ -40,7 +40,7 @@ Now we have all the data to calculate the number of closed leads. By following t
 . Select the Attribute tab from the newly added attribute's Properties view and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
 +
 ----
-self.leads!filter(lead | lead.closed)!count()
+self.leads!count() > 0 ? self.leads!filter(lead | lead.closed)!count() * 1.00 / self.leads!count() : 0
 ----
 ****
 
