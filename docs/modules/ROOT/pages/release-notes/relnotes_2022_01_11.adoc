@@ -1,0 +1,65 @@
+Versions
+--------
+
+|=======================
+| JUDO Designer       | 1.0.0.20220111_193825_c33c6c5d_develop
+| JUDO Platform       | 2.0.1.20220111_191632_111911f1_develop
+| JUDO Tatami         | 1.1.0.20220111_142454_f37807e0_develop
+| JUDO Tatami Client  | 1.1.0.20220111_190435_06d48f5d_develop
+| JUDO Services       | 1.1.0.20220111_143248_5821dbd9_develop
+| JUDO DAO API        | 1.0.2.20211104_152509_0c96c4e3_develop
+| JUDO Dispatcher API | 1.0.2.20211021_104251_84f05cf1_develop
+| JUDO SDK Common     | 1.0.0.20220111_141417_c3426f5f_develop
+| JUDO RDBMS Schema   | 1.0.0.20220111_143240_03cabf06_develop
+| JUDO Architect      | 1.0.0.20211026_110808_0182f082_develop
+|=======================
+
+Download Designer
+-----------------
+
+Version: 1.0.0.20220111_193825_c33c6c5d_develop
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20220111_193825_c33c6c5d_develop/judo-designer_1.0.0.20220111_193825_c33c6c5d_develop-macosx.cocoa.x86_64.tar.gz[MacOS] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20220111_193825_c33c6c5d_develop/judo-designer_1.0.0.20220111_193825_c33c6c5d_develop-linux.gtk.x86_64.tar.gz[Linux] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20220111_193825_c33c6c5d_develop/judo-designer_1.0.0.20220111_193825_c33c6c5d_develop-linux.gtk.x86_64_all.deb[Linux Debian/Ubuntu] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20220111_193825_c33c6c5d_develop/judo-designer_1.0.0.20220111_193825_c33c6c5d_develop-win32.win32.x86_64.zip[Windows ZIP] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20220111_193825_c33c6c5d_develop/judo-designer_1.0.0.20220111_193825_c33c6c5d_develop-win32.win32.x86_64.exe[Windows Installer] |
+
+Download Architect
+------------------
+
+Version: 1.0.0.20211026_110808_0182f082_develop
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-macosx.cocoa.x86_64.tar.gz[MacOS] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-linux.gtk.x86_64.tar.gz[Linux] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-linux.gtk.x86_64_all.deb[Linux Debian/Ubuntu] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-win32.win32.x86_64.zip[Windows ZIP] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20211026_110808_0182f082_develop/judo-architect_1.0.0.20211026_110808_0182f082_develop-win32.win32.x86_64.exe[Windows Installer] |
+
+Changelog
+---------
+
+[options="header"]
+
+|=======================
+| ID | Type | Summary | Status | Notes
+| https://blackbelt.atlassian.net/browse/JNG-2497[JNG-2497^] | Bug | Support liquibase offline | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2638[JNG-2638^] | Task | SDK should returns empty collection instead of null | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-2914[JNG-2914^] | Bug | Operation button navigates to 'empty' output view page when there is no output | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3129[JNG-3129^] | Bug | Cannot scroll disabled multiline textarea | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3176[JNG-3176^] | Task | Moving from Wercker to Github actions | In Progress | 
+| https://blackbelt.atlassian.net/browse/JNG-3188[JNG-3188^] | Task | Karaf ports can be changed in integration tests in platform | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3213[JNG-3213^] | Task | Update Flutter Git dependency URL format | Won't fix | 
+| https://blackbelt.atlassian.net/browse/JNG-3296[JNG-3296^] | Bug | 1.2.0-SNAPSHOT version is reported missing | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3354[JNG-3354^] | Task | Add appearance logic of the table rows action to Preview | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3366[JNG-3366^] | Bug | Aggregation table sorting is not working | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3369[JNG-3369^] | Bug | Text component values are missing from both view and edit screens | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3370[JNG-3370^] | Bug | Input text area is never rendered in preview | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3379[JNG-3379^] | Task | Add healthcheck status to application index | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3382[JNG-3382^] | Bug | The RANGE mask have to contain mandatory composition relations recursively | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3389[JNG-3389^] | Bug | Operation button is disabled on mapped output page | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3393[JNG-3393^] | Bug | TrackerBasedComponentActivator does not handle already unregistered services | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3397[JNG-3397^] | Task | Fix favicon in Flutter apps | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3399[JNG-3399^] | Task | Update Karaf version to 4.3.4 | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3400[JNG-3400^] | Task | Make TransferObjectView and TransferObjectForm vertical by default | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3401[JNG-3401^] | Task | Default height of aggregated tables should be more than 1 | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3402[JNG-3402^] | Bug | Default cardinality of operation parameters is 0..* | Done | 
+|=======================
