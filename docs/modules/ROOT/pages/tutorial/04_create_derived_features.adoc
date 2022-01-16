@@ -108,4 +108,4 @@ You have learned
 
 * how to add derived attributes,
 
-* how to add derived relations,
+* how to add derived relations.
