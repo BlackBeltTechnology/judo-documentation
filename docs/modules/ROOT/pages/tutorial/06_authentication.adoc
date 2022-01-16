@@ -1,6 +1,190 @@
 = Tutorial 6
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:experimental:
+:idseparator: -
 
-== Principal
+In the first tutorial you learned about creating an Actor which can be considered as the embodiment of external clients within the application. At this point all `SalesPersons`, `Customers` and `Leads` are exposed to the Actor `Manager`. So let's consider the use case that a `SalesPerson` wants to review their `Leads` or check `Customer` data. We certainly don't want them to access all other `SalesPersons` or `Customers` that they don't have contact with. This means that we have to authenticate our `SalesPersons` before they start using our application.
 
-== Realm Settings
+If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
 
+In this tutorial you will learn how authentication can be modeled in JUDO. To avoid chaos on our current diagram, we will add a new Diagram to the model, and we will model our authenticated `SalesPerson` there.
+
+First, let's rename our current Diagram first to `Manager Diagram` indicating that it is the Diagram of our Actor `Manager`.
+
+****
+. In the Model Explorer right-click the current Diagram and select Rename from the drop-down menu.
+
+. In the pop-up window type in the new name `Manager Diagram` and click btn:[OK].
+****
+
+Now we shall add the new Diagram by copying the current one.
+
+****
+. In the Model Explorer right-click on the renamed Diagram (`Manager Diagram`) and select Copy from the drop-down menu.
+
+. In the pop-up window type in the name `SalesPerson Diagram` and click btn:[OK].
+
+. Right-click on the Actor `Manager Diagram` and select menu:Edit[Delete From Diagram] or press Ctrl + Shift + D.
+
+. Press btn:[Ctrl + S] to save the changes.
+****
+
+image::tutorial/crm_diagrams.png[crm diagrams]
+
+As described in the first Tutorial add a new actor to the `Service` package. Name it `User`. Select Actor on the Palette than drag it over the `Service` package. This way the new actor will be added to the package.
+
+image::tutorial/crm_new_diagram.png[crm new diagram]
+
+== Principal and Realm Settings
+The newly created actor is the representation of the `SalesPerson` who is using the CRM application. In order to indicate that only authenticated `SalesPersons` can access the services exposed to this actor, we will define the `SalesPerson` transfer object as principal of the actor `User`.
+
+Before defining the Principal and the Realm of the authentication we need to add an attribute to the `SalesPerson` that will be used as an identifier because at the moment only the `firstName` and the `lastName` of the `SalesPerson` can be set, which both can be the same for different `SalesPersons`. So let's add an attribute `email` to the `SalesPerson` entity then create a mapping for it in the `SalesPerson` transfer object.
+
+****
+. Click the btn:[Attribute] icon in the Palette then click the `SalesPerson` entity. In the pop-up window name the new attribute `email` and select `CRM::types::String` for Datatype then click ok.
+
+. Select the new attribute then navigate to the tab Attribute in the Properties window. Set Yes for both Required and Identifier in the Stored properties section.
+
+. Drag the new attribute to the `SalesPerson` transfer object to create the mapping.
+
+. Right-click the white area of the diagram and select Add features to all representations, the save the model.
+
+****
+
+image::tutorial/email_attribute.png[email attribute]
+
+Now we can proceed with defining the principal and the realm.
+
+****
+. Click the btn:[Principal] icon in the Palette.
+
+. First, click the `User` actor in the User Diagram, then click the `SalesPerson` transfer object, linking the two elements together.
+
+. Select the principal relation and navigate to the tab Realm in the Properties window. Rename the Realm to CRMSALESPERSON.
+
+. Click New next to the Claims box.
+
+. In the pop-up window select the attribute `CRM::Service::SalesPerson.email` and EMAIL from the drop-down list of Claim types.
++
+image::tutorial/crm_principal_properties.png[crm principal properties]
++
+. Save the model.
+****
+
+The diagram shall now look like the below one.
+
+image::tutorial/crm_principal.png[crm principal]
+
+== Adding new Accesses
+
+We would like our authenticated `SalesPerson` to access their own personal data, their leads and the customers that they are in contact with. So we have to add some accesses to the actor `User`.
+
+****
+. Click the Access in the Palette then click the actor `User` and link the access to the `SalesPerson` transfer object.
+
+. Select the newly added access and navigate to the tab Access in the Properties window.
+
+. Select Derived as Access type.
+
+. Select 0..1 for Cardinality.
+
+. Copy the following expression to the Getter expression text box.
+
+```
+CRM::SalesPerson!filter(sp | sp.email == CRM::types::String!getVariable("ACTOR", "email"))!any()
+```
+****
+
+The SalesPerson Diagram is now looking like this:
+
+image::tutorial/crm_derived_access_1.png[crm derived access]
+
+Before testing the application we shall update the `init` operation script, because the authenticated objects are `SalesPerson` transfer objects and in the script we are instantiating entities. Open the `init` operation script editor window by double-clicking the operation in the `SalesPerson` entity then copy the following script. Don't forget to save your model.
+
+```
+var CRM::Service::SalesPerson willy = new CRM::Service::SalesPerson(firstName = "Willy", lastName = "Loman", active = true, email = "loman@crm.com")
+var CRM::Service::SalesPerson jordan = new CRM::Service::SalesPerson(firstName = "Jordan", lastName = "Belfort", active = true, email = "belfort@crm.com")
+var CRM::Service::SalesPerson edward = new CRM::Service::SalesPerson(firstName = "Edward", lastName = "Bloom", active = true, email = "bloom@crm.com")
+
+var CRM::Customer john = new CRM::Customer(firstName = "John", lastName = "Doe")
+var CRM::Customer juan = new CRM::Customer(firstName = "Juan", lastName = "Perez")
+var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupont")
+
+var CRM::Lead lead1 = new CRM::Lead(salesPerson = willy, customer = john, value = 500, probability = 50, date = `2021-12-01`, closed = false)
+var CRM::Lead lead2 = new CRM::Lead(salesPerson = jordan, customer = juan, value = 300, probability = 90, date = `2021-12-14`, closed = false)
+var CRM::Lead lead3 = new CRM::Lead(salesPerson = jordan, customer = jean, value = 432, probability = 85, date = `2021-12-03`, closed = false)
+var CRM::Lead lead4 = new CRM::Lead(salesPerson = edward, customer = john, value = 210, probability = 74, date = `2021-12-19`, closed = false)
+var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value = 605, probability = 32, date = `2021-12-04`, closed = false)
+
+```
+
+[NOTE]
+====
+For more information on authentication check ....
+====
+
+== Test the Application
+
+After you started the application you will be navigated to the login page. We set the `email` of `SalesPerson` as claim and by default the email is used as password as well.
+
+image::tutorial/crm_login.png[crm login]
+
+Test the application. The app has now one menu item `SalesPerson` which navigates us to the view page of the authenticated `SalesPerson`.
+
+== New Accesses
+
+The authenticated `SalesPerson` can now review their own data. Let's add some more accesses to the model so that the `SalesPerson` can access their `Leads` and `Customers` as well.
+
+****
+. Click the Access in the Palette then click the actor `User` and link the access to the `Lead` transfer object. Name the access `leads`.
+
+. Select the newly added access and navigate to the tab Access in the Properties window.
+
+. Select 0..* for Cardinality.
+
+. Select Derived as Access type.
+
+. Copy the following expression to the Getter expression text box:
+
+```
+CRM::SalesPerson!filter(sp | sp.email == CRM::types::String!getVariable("ACTOR", "email"))!any().leads
+```
+****
+
+image::tutorial/crm_user_leads.png[crm user leads]
+
+****
+. Click the Access in the Palette then click the actor `User` and link the access to the `Customer` transfer object. Name the access `customers`.
+
+. Select the newly added access and navigate to the tab Access in the Properties window.
+
+. Select 0..* for Cardinality.
+
+. Select Derived as Access type.
+
+. Copy the following expression to the Getter expression text box:
+
+```
+CRM::SalesPerson!filter(sp | sp.email == CRM::types::String!getVariable("ACTOR", "email"))!any().leads.customer
+```
+****
+
+image::tutorial/crm_user_customers.png[crm user customer]
+
+== Test application
+
+Save the model then start the application as described in Tutorial 1.
+
+== Conclusion
+
+Good job finishing Tutorial 6.
+
+You have learned
+
+* how to add derived accesses,
+
+* how to define the realm and principal for your application.

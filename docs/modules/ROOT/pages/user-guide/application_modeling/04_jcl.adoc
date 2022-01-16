@@ -1,6 +1,6 @@
 = JCL
 ifndef::env-site,env-github[]
-include::_attributes.adoc[]
+include::../_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
@@ -23,9 +23,9 @@ When JCL is used to define instance based operations within the JUDO Designer, a
 == Working with input and output parameters
 Operations in JCL might be defined with input and/or output parameters. 
 
-The output parameter can not be used explitly, it will get its value via the `return` statement.
+The output parameter can not be used explicitly, it will get its value via the `return` statement.
 
-The input parameter can be used as a variable. However this object or collection of objects will be immutable, its content cannot be changed, neither its attributes or relations. To change the object or objects you must make it mutable. Detailed description of immutable and mutable objects can be found in the <<../concept/lifecycle/transfer_object_lifecycle#immutable,Transfer Object Lifecycle>> document. 
+The input parameter can be used as a variable. However this object or collection of objects will be immutable, its content cannot be changed, neither its attributes or relations. To change the object or objects you must make it mutable. Detailed description of immutable and mutable objects can be found in the <<object_lifecycle,Transfer Object Lifecycle document>>.
 
 == Blocks
 
@@ -58,7 +58,6 @@ When JCL is used to define an operation body within the JUDO Designer, the _Body
 
     { max = 20
       min : max
-    }
 }
 ----
 

@@ -1,0 +1,538 @@
+:icons: font
+
+[#object_lifecycle]
+= Judo objects lifecycle
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+
+Understanding the concept of *entities* and *transfer objects*, their relation and behavior when creating, using, updating and deleting them is crucial when working with Judo.
+
+_Entities_ represent persistent data, independent of the underlying data storage mechanism. When modeling the business domain, the persistent data is defined in terms of entity types, their attributes and relations.
+Actual data is stored by creating instances of entity types. A very important aspect of entities is that they have *identity*, that is, all instances of an entity type have a (universally) unique identifier that never changes.
+
+A _transfer object_ is a data container that can be transferred between the service layer and any upper layers (e.g. user interface or external system).
+A transfer object also can have attributes and relations.
+
+[IMPORTANT]
+Based on best practice, when working with Judo, one can never directly query and manipulate entities. All interaction with persistent data is carried out via transfer objects. This way transfer objects provide a view of the underlying entities, for example when using entities in different roles and different use cases. This approach also makes it possible that the entity model, ie. the persistent data model, change independently of the upper layers, and similarly, changes in the requirements or structure of the user interface or the provided API can change without affecting the entity model.
+
+As interaction with persistent data (ie. entities) is always done using transfer objects, a mapping must be defined between entities and transfer objects.
+As an example this mapping might include the definition of how attributes of an entity type are represented as the attributes of a transfer object type.
+In Judo there exists an automated mechanism of this mapping, to eliminate the error-prone and tedious task of creating this mapping manually, via the so called *mapped transfer objects*.
+A mapped transfer object is a data container with a binding to an entity. All attributes and relations of this target entity can be made available through this transfer object, these are the *bound* attributes and relations.
+However, as mapped transfer objects are data containers, one can define unbound attributes and relations, which are totally independent from the bound entity.
+
+Unmapped transfer objects have no such connection to an entity, they generally act as data transfer objects. However, as unmapped transfer objects can contain relations to other transfer objects, including mapped ones, later we discuss their behavior when in relation with mapped transfer objects.
+
+== Using transfer objects
+
+In the simplest scenario you would like to define an entity of the business domain and execute traditional CRUD (create/read/update/delete) operations in your application. As we mentioned in the previous section, all interaction with persistent data is done via transfer objects.
+
+As an example look at the following simple model, where a Student can enroll to Courses. The Student entity has a legacy identifier, which is no longer in use, but for consistency with old data, it is still part of the data model.
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Course {
+        name : string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+Student "*" - "*" Course
+}
+@enduml
+----
+
+As the `legacyId` field is only used in internal processes, it should not appear on the user interface, or be part of the API,
+so it makes sense to define a transfer object, which represent this Student entity, but _does not_ contain the legacy id. We can create the following mapped transfer object:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+    class Course {
+        name : string
+    }
+    Student "*" - "*" Course
+}
+
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+----
+
+It is important to note that this transfer object actually _represent_ the mapped entity, they have a _shared identity_.
+Let's look at the following script:
+
+[source, javascript]
+----
+new entities::Student(firstName = 'John', lastName = 'Smith', legacyId = 1)
+return transfer_objects::StudentInfo
+----
+
+We created a new instance of Student entity, and then returned the collection of all `transfer_objects::StudentInfo` instances.
+When calling the operation via the REST API, the following JSON is returned:
+
+[source]
+----
+[ {
+    lastName : 'John',
+    firstName : 'Doe',
+    '__identifier' : '932ec9ec-6860-11ea-bc55-0242ac130003',
+    '__entityType' : 'entities.Student'
+} ]
+----
+
+The legacy id, which is not part of the transfer object type definition will not be part of the returned structure. Note that the `Student` entity type's relation to the `Course` entity type is not present for the `StudentInfo` transfer object type. This is also an example of how transfer objects act as views for an entity: the `StudentInfo` provides a view of the `Student` entity ignoring the `Course` relation.
+
+== Default transfer objects
+
+We emphasized that all interaction with entities are done via transfer objects. However, in the previous script it seemed we directly created an instance of the `Student` entity type:
+
+[source, javascript]
+----
+new entities::Student(firstName = 'John', lastName = 'Smith', legacyId = 1)
+----
+
+However, behind the scenes Judo automatically creates a mapped transfer object type for all defined entity types, where all attributes and relations of the entity type are mapped to the respective transfer object attribute or relation.
+
+For these entity types Judo automatically creates the following default transfer object types:
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Course {
+        name : string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+Student "*" - "*" Course
+}
+
+namespace default_transfer_objects {
+    class Course {
+        name : string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+Student "*" - "*" Course
+}
+
+entities.Student <.. default_transfer_objects.Student : target
+entities.Course <.. default_transfer_objects.Course : target
+@enduml
+----
+
+[NOTE]
+This is a simplified conceptual diagram, the actual package names and structure for default transfer objects will be different.
+
+These default transfer objects are not visible for the user (by default) and the user doesn't have to explicitly refer to their name.
+For example in a script you write the following to create a new instance of Student:
+
+[source, javascript]
+----
+new entities::Student(firstName = 'John', lastName = 'Doe', legacyId = 1)
+----
+
+But behind the scenes the framework will create a transfer object containing the given attribute values and send that to the backend.
+
+Also, when querying for all students, the result will contain a list of transfer objects. See the following script:
+
+[source, javascript]
+----
+return entities::Student
+----
+
+The result of this operation when called through the REST API will result something like the following JSON:
+
+[source, javascript]
+[ {
+    lastName : 'John',
+    firstName : 'Doe',
+    legacyId : 1,
+    '__identifier' : '932ec9ec-6860-11ea-bc55-0242ac130003',
+    '__entityType' : 'entities.Student'
+} ]
+
+As all mapping between attributes and relations are automatically created and filled, these default transfer objects behave and look like the entities themselves.
+However, the distinction between entities and transfer objects are a fundamental concept in Judo.
+In the following section we elaborate on the importance and consequences of this distinction.
+
+== Lifecycle of mapped transfer objects and entities
+
+The _shared identity_ of mapped transfer objects and entities have important consequences.
+Let's define a mapped transfer object for the Student entity in the previous section, which contains the legacy id only. (You can set up transfer object attributes to be bound to different entity attributes, but for the sake of simplicity here we assume that attributes are bound based on their name.)
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+    }
+    class LegacyStudentInfo {
+        legacyId : long
+    }
+}
+namespace default_transfer_objects {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+transfer_objects.LegacyStudentInfo ..> entities.Student : target
+default_transfer_objects.Student ..> entities.Student : target
+----
+
+As you can see in the picture, the Student entity is the target of three different mapped transfer objects.
+That means for example, that you can create and retrieve Student entities via any of these transfer objects.
+
+And what is even more important, you can also update and delete Student entities via any of these transfer objects.
+
+[IMPORTANT]
+It is crucial to remember that mapped transfer objects have shared identity with the entity and thus with each other as well.
+It can be understood as if the mapped transfer objects are actually references of the given entity. When the entity is changed or
+deleted, the mapped transfer objects are changed or deleted as well.
+
+As an example look at the following script, operating on the previous model:
+
+[source, javascript]
+----
+var entities::Student student1 = new entities::Student('firstName' = 'Joe', lastName = 'Bloggs', legacyId = 1)
+var entities::Student student2 = new entities::Student('firstName' = 'Alice', lastName = 'Roe', legacyId = 2)
+var entities::Student student3 = new entities::Student('firstName' = 'Bob', lastName = 'Public', legacyId = 3) // <1>
+
+var transfer_objects::StudentInfo[] studentInfos = transfer_objects::StudentInfo // <2>
+
+for (studentInfo in studentInfos) {
+    if (studentInfo.firstName == 'Bob') {
+        delete studentInfo; // <3>
+    } else {
+        studentInfo.firstName = studentInfo.firstName + '_'
+    }
+} // <4>
+
+for (legacyStudentInfo in transfer_objects::LegacyStudentInfo) {
+    legacyStudentInfo.legacyId = legacyStudentInfo.legacyId * 10
+} // <5>
+
+student2.legacyId = 0
+
+return entities::Student // <6>
+----
+<1> Here we create three instances of Student entites
+<2> The `studentInfos` variable now contains 3 transfer objects, according to the 3 entity instances
+<3> Deleting the `studentInfo` will mean the following: due to the shared identity, the instance (with first name Bob)
+will be deleted from the database, and also the `studentInfos` variable will no longer contain that transfer object.
+<4> At the end of this iteration, the `studentInfos` variable contains only two students.
+<5> Iterating through all `LegacyStudentInfo` effectively means iterating through all `Student` entities via the `LegacyStudentInfo` transfer object.
+As we deleted an instance, only 2 instance will be handled here.
+<6> The result of this operation will be the following:
+
+[source, javascript]
+----
+[ { 'firstName' : 'Joe_', 'lastName' : 'Bloggs', 'legacyId' : 10, '__identifier' : '...', '__entityType' : 'entities.Student' },
+  { 'firstName' : 'Alice_', 'lastName' : 'Roe', 'legacyId' : 0, '__identifier' : '...', '__entityType' : 'entities.Student' }
+]
+----
+
+Note that regardless of which transfer object we used to manipulate the entity, all transfer objects representing the entity, and also
+the content of the database got updated or deleted.
+
+=== Unbound attributes and relations
+In a mapped transfer object you can have attributes and relations that do not have a corresponding attribute or relation in the entity. These are the *unbound* attributes and relations. Their behavior is relatively straightforward: unbound attributes and relations are kept intact when the mapped entity instance changes. Look at the following example:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+        extraField : string
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+----
+
+[source, javascript]
+----
+var transfer_objects::StudentInfo studentInfo = new transfer_objects::StudentInfo(firstName = 'John', lastName = 'Doe', extraField='CustomValue') // <1>
+for (student in entities::Student) {
+    student.firstName = '_' + student.firstName // <2>
+}
+return studentInfo // <3>
+----
+
+<1> Here we create a new transfer object, but through that also a new instance of the Student entity
+<2> We iterate through all the Student instances and change an attribute
+<3> When we return the `studentInfo` variable, it's `firstName` attribute is now changed (due to the shared identity with the Student instance we changed during the iteration. However, the `extraField` attribute is kept intact. So we get a JSON like the listing below.
+
+[source, javascript]
+----
+{ 'firstName': '_John', 'lastName': 'Doe', 'extraField': 'CustomValue', '__entityType': 'entities.Student', '__identifier': '...' }
+----
+
+=== Updating/deleting unmapped transfer object relations
+
+Based on the previous section, the behavior of unmapped transfer objects should be straightforward.
+Let's use the following model:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Student {
+        lastName : string
+        firstName : string
+        legacyId : long
+    }
+}
+namespace transfer_objects {
+    class StudentInfo {
+        lastName : string
+        firstName : string
+    }
+}
+namespace services {
+    class StudentList {
+        customValue : string
+    }
+}
+transfer_objects.StudentInfo ..> entities.Student : target
+services.StudentList o-> transfer_objects.StudentInfo : "      students"
+----
+
+Look at the following script:
+
+[source,javascript]
+----
+var services::StudentList list = new services::StudentList('Custom')
+var transfer_objects::StudentInfo student = new transfer_objects::StudentInfo(firstName = 'Bob', lastName = 'Public')
+list += student
+list += new transfer_objects::StudentInfo(firstName = 'John', lastName = 'Doe')
+list += new transfer_objects::StudentInfo(firstName = 'Alice', lastName = 'Wonder')
+for (student in entities::Student) {
+  student.firstName = '_' + student.firstName
+}
+delete student
+return list
+----
+
+The resulting JSON object will something like this:
+[source, javascript]
+----
+{ 'students' : [
+    { 'firstName' : '_John', 'lastName' : 'Doe', '__identifier': ... },
+    { 'firstName' : '_Alice', 'lastName' : 'Wonder', '__identifier': ... },
+],
+  'customValue' : 'Custom'
+}
+----
+
+It is worth noting the following:
+
+- the resulting `StudentList` transfer object doesn't contain an `__identifier` value, as it doesn't have an identity
+- when updating first names, we iterated through a list of `entities::Student` instances. This change affected the list of `StudentInfo` objects inside the `students` relation of `StudentList`. This demonstrates shared identity.
+- though we added three mapped transfer objects to the `students` relation of `StudentList` transfer object, only two is in the returned result: the `delete student` statement removed the entity,
+so all references to that entity becomes invalid, so they no longer appear.
+
+=== Scope of modifications
+
+When a script is called a new transaction is started. When a running script invokes an other script, the existing transaction is used.
+Transaction isolation level depends on the underlying database setting, however the Judo framework provides the _read committed_ isolation level by default.
+
+During the execution of a script (and the scripts invoked from it), when a script deletes or updates an entity, all references to that entity during the execution of the script (in transfer objects, local variables, lists etc.) will reflect those changes. However, scripts running in parallel will not affect each other this way.
+
+[#immutable]
+== Immutable copies in scripts
+In the previous sections we've shown that due to the shared identity of transfer objects and entities, any change on bound attributes and relations will be visible in all transfer objects mapped to the same entity. This can have a negative effect on performance as the value of these attributes and relations might need to be reloaded from the database. Also in some cases we might have requirements that would be hard to implement with such reloads.
+
+Consider the following script:
+
+[source, javascript]
+----
+var entities::Student[] allStudents = entities::Student
+for (student in allStudents) {
+    if (student.points < student.groupAverage - 10) { // groupAverage is a derived attribute calculated from the points of all students
+        student.points = student.points + 0.5
+    }
+}
+----
+
+Changing the `points` attribute of one student will change the value of the derived attribute `groupAverage`. However, our intention was to add 0.5 points to the students who had points much less than the average. If we reload the value of groupAverage, the average will continuously change.
+
+To help with these situations the script language provides the `immutable` keyword to create copies of transfer objects, which are no longer reloaded when the entities are changed, neither can they be used to change the underlying the entity. Look at the usage of `immutable` keyword in the previous script:
+
+[source, javascript]
+----
+var immutable entities::Student[] allStudents = immutable entities::Student
+for (student in allStudents) {
+    if (student.points < student.groupAverage - 10) { // groupAverage is a derived attribute calculated from the points of all students
+        (mutable student).points = student.points + 0.5
+    }
+}
+----
+
+As `allStudents` is now annotated with the `immutable` keyword, its elements will not be reloaded after writing to the corresponding entities. As the name of the `immutable` keyword implies, contents of these immutable copies can not be changed. So we could not have had modified the `points` attribute without the `mutable` keyword. This keyword takes an immutable value and looks up its entity, which then can be modified.
+
+To create a copy of a transfer object, use the the `immutable` keyword. If you assign an immutable copy to a variable, you must add the `immutable` keyword to the type declaration:
+
+[source, javascript]
+----
+var entities::Student student = new entities::Student(firstName = 'John', lastName = 'Doe')
+var immutable entities::Student copy = immutable student
+student.firstName = 'Joe'
+// INVALID: copy.firstName = 'George'
+return copy // Returns: { firstName: 'John', lastName: 'Doe', ... } (other fields are the same as in student)
+----
+
+You can create immutable copies of any transfer object, referenced entities, lists etc. Some examples:
+
+[source, javascript]
+----
+var immutable entities::Student studentCopy = immutable new Student('firstName'=...) <1>
+var immutable entities::Course[] coursesCopy = immutable student.courses <2>
+var immutable entities::Student[] studentCopies = immutable new Student[] {
+        studentCopy, // an immutable variable
+        immutable new Student('firstName'=...)
+        // new Student(...) --> invalid, as a list of immutable objects cannot contain mutable objects
+    }
+----
+
+<1> A new Student entity is created in the database, then its immutable copy is assigned to the `studentCopy` variable
+<2> The `immutable` keyword for lists means that the given list only contain immutable copies. You can still add and remove elements from the list.
+
+=== Relations in immutable copies
+As immutable copies are essentially detached from the underlying data, you can only navigate through relations which are already fetched from the database. Look at the following model and script:
+
+[plantuml]
+----
+@startuml
+hide circle
+namespace entities {
+    class Course {
+        name : string
+    }
+    class Book {
+        title: string
+    }
+    class Student {
+        lastName : string
+        firstName : string
+    }
+Student "*" -- "*" Course
+Student  o- "*" Book : "     books "
+}
+@enduml
+----
+
+[source, javascript]
+----
+for (student in entities::Student) {
+    for (course in student.courses) { // this is valid
+        // ...
+    }
+    var immutable entities::Student studentCopy = immutable student;
+    for (course in studentCopy.courses) { // this is invalid, as studentCopy doesn't have the courses relation fetched from the database, because it is not an aggregation or composition
+    }
+    for (books in studentCopy.books) { // this is valid, as the books relation is fetched along with the student, because it is modeled as aggregation
+        // ...
+    }
+}
+----
+
+If you want to navigate from an immutable objects through an assocation (which is not aggregation or composition), you must create a mutable object from it using the `mutable` keyword (as described in the section <<mutable>>).
+
+==== Adding immutable objects to collections
+An immutable object can act as a reference to the underlying entity, so the following is valid.
+
+[source, javascript]
+----
+var demo::entities::E e = new demo::entities::E()
+var immutable demo::entities::F f = new immutable demo::entities::F()
+e.fs += f
+----
+
+In this case the persistent `e` entity's `fs` collection will contain the persisted entity that was used to create the immutable `f` object.
+
+==== Immutable objects and delete
+Persistent data can be removed from the database using the `delete` keyword.
+As immutable objects (and their relations) are detached from persistent data, i.e. they are only copies of the persistent data, `delete` is not applicable for immutable objects and their relations.
+To delete a persistent object via an immutable copy, first get a mutable object from the copy.
+
+[#mutable]
+=== Get a mutable object from an immutable one
+You can have the script reload the entity represented by the immutable object  using the `mutable` keyword, this way getting an instance that you also can modify:
+
+[source, javascript]
+----
+for (student in (immutable entities::Student)) {
+    this.otherOperation()
+    if (student.firstName == 'John') {
+        var entities::Student persistentStudent = mutable student // here the entity is reloaded from the database
+        persistentStudent.firstName = 'Joe'
+    }
+}
+----
+
+Note that the `mutable` keyword loads the data from the database, and it only uses the identifier of the immutable object. The immutable object's attributes, relations etc. will be not written to the mutable object.
+
+[NOTE]
+====
+There are limitations in using immutable object:
+
+* Immutable objects cannot be returned from operations.
+* Operations cannot be called on immutable objects.
+====
+
+== Optimistic locking
+JUDO provides optimistic locking when storing entities in the database, ie. a version field is updated upon every write to the entity.
+When there is an entity to be saved, first the version is checked. If the entity's version field differs from what is in the request, the save is declined and must be repeated with data refreshed from the database.
