@@ -71,6 +71,7 @@
 * xref:administrator-guide/04_schema_migration.adoc[Schema migration]
 
 .Release Notes
+* xref:release-notes/relnotes_2022_01_26.adoc[2022-01-26]
 * xref:release-notes/relnotes_2022_01_11.adoc[2022-01-11]
 * xref:release-notes/relnotes_2021_12_07.adoc[2021-12-07]
 * xref:release-notes/relnotes_2021_11_23.adoc[2021-11-23]
