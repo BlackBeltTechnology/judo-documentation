@@ -24,18 +24,18 @@ A derived attribute is a kind of attribute that provides a flexible mechanism to
 
 In order to calculate the `successRate` we need to indicate whether a `Lead` is closed or not. First let's create a new attribute `closed` (of datatype Boolean) for `Lead` entity. Follow the steps of adding a new attribute in Tutorial 1. Your diagram shall look like the below one.
 
-image::tutorial/crm_lead_with_closed_attribute.png[crm lead closed attribute]
+image::tutorial/t4-1.png[crm lead closed attribute]
 
 To create a mapping for this attribute, click and drag it to the Attribute Compartment of the `Lead` transfer object.
 
-image::tutorial/crm_lead_with_closed_attribute_mapping.png[crm lead closed attribute]
+image::tutorial/t4-2.png[crm lead closed attribute]
 
 Now we have all the data to calculate the number of closed leads. By following the below steps you will create your first derived attribute.
 
 ****
 . Select btn:[Attribute] from the Palette and drag it over the `SalesPerson` mapped transfer object.
 
-. Name the attribute `closedLeads` and choose Integer for dataType and DERIVED for Attribute type. Click the btn:[OK] button.
+. Name the attribute `successRate` and choose Double for Datatype and DERIVED for Attribute type. Click the btn:[OK] button.
 
 . Select the Attribute tab from the newly added attribute's Properties view and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
 +
@@ -44,7 +44,7 @@ self.leads!count() > 0 ? self.leads!filter(lead | lead.closed)!count() * 1.00 / 
 ----
 ****
 
-image::tutorial/crm_lead_derived_attributes.png[crm derived attributes]
+image::tutorial/t4-3.png[crm derived attributes]
 
 Let's update the `init` script as well, so `closed` is initialized for `Leads`.
 
@@ -68,23 +68,21 @@ var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value
 
 Just like attributes, relations have their derived versions as well, and adding a derived relation to the model is just as easy as creating a derived attribute.
 
-It would be useful to see all `Leads` of a `SalesPersn` on their page. Follow the below steps to add a derived relation to the `SalesPerson` transfer object, that will get the `Leads` of the `SalesPerson`.
+It would be useful to see all `Leads` of a `SalesPerson` on their page. Follow the below steps to add a derived relation to the `SalesPerson` transfer object, that will get the `Leads` of the `SalesPerson`.
 
 ****
-. Select btn:[Unidirectional] from the Palette and drag it over the `SalesPerson` mapped transfer object.
+. Select btn:[Unidirectional] from the Palette, and first select the `SalesPerson` mapped transfer object, then the `Lead` transfer object.
 
-. Name the relation `leads` and choose DERIVED for "Relation type". Click the btn:[OK] button.
+. In the "Relation Dialog", change the name of the relation to `leads`, the cardinality to `[0..*]`, the relation type to `Derived`, and select "No" next to the "Aggregation" label. Click the btn:[OK] button.
 
 . Select the Relation tab from the newly added relation's Properties view, and you will find a text box with the label "Getter expression". Paste the below expression in the text box.
 +
 ----
 self.leads
 ----
-
-. In the same tab select "No" next to the "Aggregation" label. You will notice the empty diamond disappearing from the relation end on the Diagram.
 ****
 
-image::tutorial/crm_sp_derived_relation.png[crm derived relation]
+image::tutorial/t4-4.png[crm derived relation]
 
 == Add Visual Representations
 

@@ -28,7 +28,7 @@ Now we shall add the new Diagram by copying the current one.
 
 . In the pop-up window type in the name `SalesPerson Diagram` and click btn:[OK].
 
-. Right-click on the Actor `Manager Diagram` and select menu:Edit[Delete From Diagram] or press Ctrl + Shift + D.
+. Right-click on the Actor `Manager` and select menu:Edit[Delete From Diagram] or press Ctrl + Shift + D.
 
 . Press btn:[Ctrl + S] to save the changes.
 ****
