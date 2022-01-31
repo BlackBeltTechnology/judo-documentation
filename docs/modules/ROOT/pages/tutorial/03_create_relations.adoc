@@ -32,7 +32,7 @@ Let's add an other bidirectional association linking the `Lead` and the `Custome
 
 Now our entities have their relationships defined.
 
-image::tutorial/crm_entity_relations.png[crm entity relations]
+image::tutorial/t3-1.png[crm entity relations]
 
 == Add Mapped Relations to Mapped Transfer Objects
 
@@ -53,7 +53,7 @@ A `SalesPerson` can now have `Leads` and we could also access the `SalesPerson` 
 
 Now your Diagram should look like below.
 
-image::tutorial/crm_transfer_relations_added.png[transfer relations]
+image::tutorial/t3-2-3.png[transfer relations]
 
 [NOTE]
 ====
@@ -94,7 +94,7 @@ Let's modify the CRUD options of `Lead` transfer object.
 . Select 'Yes' for all options.
 ****
 
-image::tutorial/crm_after_modifying_lead_to.png[crm after modifying lead to]
+image::tutorial/t3-2-3.png[crm after modifying lead to]
 
 [NOTE]
 ====
@@ -140,7 +140,7 @@ Let's add some new accesses.
 
 ****
 
-image::tutorial/crm_with_more_accesses.png[crm with more accesses]
+image::tutorial/t3-4.png[crm with more accesses]
 
 
 == Test application

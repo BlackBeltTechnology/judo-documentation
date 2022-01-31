@@ -95,7 +95,7 @@ To finish our service layer, we must change the target of the access `salesPerso
 
 After completing the above steps, your Diagram should look like this:
 
-image::tutorial/diagram_after_first_to.png[diagram after first transfer object]
+image::tutorial/t2-2.png[diagram after first transfer object]
 
 == Add More Entities and Transfer Objects
 
@@ -117,7 +117,7 @@ Now you have all the knowledge to add our last entity `Lead` to the model. The `
 
 Your Diagram now should look like the below.
 
-image::tutorial/crm_all_entities_and_transfer_objects.png[crm all attributes and transfer objects]
+image::tutorial/t2-3.png[crm all attributes and transfer objects]
 
 == Creating Graphical Representation for Multiple Elements
 
@@ -166,7 +166,7 @@ var CRM::Customer jean = new CRM::Customer(firstName = "Jean", lastName = "Dupon
 
 The final Diagram in this tutorial should look like this.
 
-image::tutorial/crm_action_added.png[crm action added]
+image::tutorial/t2-4.png[crm action added]
 
 == Test the Application
 
