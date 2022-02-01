@@ -440,3 +440,38 @@ Stateful:: Stateful flag set to false indicates that the operation does not chan
 Custom implementation:: If custom implementation is set to yes, the operation body is required to be implemented in Java. If custom implementation is set to no, the operation is implemented as JCL in the Body property of the operation.
 
 Body:: The body of the operation which shall contain a JUDO script called JCL.
+
+== Adding custom Data Types
+
+There are certain cases where the built-in Data Types are not sufficient. For example when we need to define a custom
+formatting rule for an attribute. Such kind of use-case can be an account-number, which requires special formatting
+requirements (also known as "regular expressions").
+
+=== Adding a specialized String type
+
+In the following example, we will create a custom DataType, called "AccountNumber", which will have a custom RegExp rule
+defined for it.
+
+****
+. Select the "Datatype Table" in your model
++
+image::user_guide/custom_data_type_table.png[Datatype Table]
++
+. In the top Action Bar, click on the following icon to create a "New string type"
++
+image::user_guide/custom_data_type_new_type.png[new string type]
++
+. Once the creation dialog appears, give a name to our new type, and click btn:[OK]
++
+image::user_guide/custom_data_type_create_dialogue.png[new type dialog]
++
+. Once the new type has been created, the properties of our type can be edited in the dialog below. In our current use-case
+  we  are adding the following RegExp: `^[0-9]{8}-[0-9]{8}(-[0-9]{8})?$`
++
+image::user_guide/custom_data_type_properties.png[new type dialog]
+****
+
+Once our type has been created, we can assign it to any modelled attribute where it is applicable by:
+
+- either selecting this new type when we are creating an attribute, or
+- by changing existing attribute types which were originally `string` s.
