@@ -53,6 +53,7 @@
 ** xref:tatami-ui2client:01_speed_up_development.adoc[Speeding up the development time]
 ** xref:tatami-ui2client:02_flutter_maven_plugin.adoc[Flutter Maven Plugin]
 ** xref:tatami-client-workflow-maven-plugin:index.adoc[Tatami Client Workflow maven plugin]
+** xref:tatami-ui2client:03_offline_flutter.adoc[Offline Flutter documentation]
 * xref:developer-guide/03_error_codes.adoc[Error Codes]
 
 .Administrator Guide
