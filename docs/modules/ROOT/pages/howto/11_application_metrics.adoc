@@ -128,16 +128,30 @@ _Some phases of request processing are already measured._
 ====
 
 ****
-. Measure time of generating PDF documents using injected component `MetricsCollector` if available.
+. Measure running times using injected component `MetricsCollector`. There are two ways to use the interface.
+.. Making use of the fact that the start method of the `MetricsCollector` returns an implementation of the AutoCloseable interface, measurements can be carried in link:https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html[try-with-resource] blocks. This way the measurement is automatically stopped when the control flow reaches the end of the try block. Measurements can also be nested.
 +
 [source, java]
 ----
-        try {
-            Optional.ofNullable(metricsCollector).ifPresent(mc -> mc.start(METRICS_GENERATE_PDF));
-            return pdfGenerator.generate(reportData);
-        } finally {
-            Optional.ofNullable(metricsCollector).ifPresent(mc -> mc.stop());
-        }
+  try (MetricsCancelToken outer = metricsCollector.start("outer")) {
+    try (MetricsCancelToken outer = metricsCollector.start("inner")) {
+
+    } // "inner" measurement is stopped here
+  } // "outer" measurement is stopped here
+----
+.. Even though the previous method of measurement is recommended whenever possible (to avoid start-stop mismatches), there may be some use cases when the starting and stopping needs to be dispersed across the codebase. This way a measurement should be stopped with the same key it was started with.
++
+[source, java]
+----
+  void setUp() {
+    metricsCollector.start("outer");
+    metricsCollector.start("inner");
+  }
+
+  void tearDown() {
+    metricsCollector.stop("inner");
+    metricsCollector.stop("outer");
+  }
 ----
 +
 . Install Grafana (i.e. https://hub.docker.com/r/grafana/grafana[Docker container]), create datasource and add dashboard to visualize collected data as stack.
