@@ -3,8 +3,6 @@ name: JUDO Documentation
 on:
   push:
     branches: [ develop ]
-  pull_request:
-    branches: [ develop ]
 
   workflow_dispatch:
 
