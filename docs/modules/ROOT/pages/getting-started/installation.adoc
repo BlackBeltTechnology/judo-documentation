@@ -24,6 +24,10 @@ Once you have downloaded your distribution follow the appropriate installation i
 
 == Windows executable
 
+JUDO Designer displays UI previews with Microsoft Edge WebView2. If it is not installed, either run the executable installer, or install it manually from
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section Without Webview2 installed, the preview function will not work.
+
+
 To install JUDO Designer on Windows using Self-extracting distribution:
 
 ****
@@ -103,6 +107,17 @@ To repair it, open Terminal and execute the following commands:
 ****
 
 == Linux Debian/Ubuntu
+
+The JUDO Designer displays UI previews with WebKit browser. The installer does not install any bridge / connector for it
+because different versions have different name for the library. Most of the time these installation doesn't required.
+
+To install type in terminal (Ubuntu 20.04):
+[source,bash]
+----
+sudo apt install libswt-webkit-gtk-4-jni
+sudo apt install libwebkit2gtk-4.0-37
+sudo apt install libswt-gtk-4-jni
+----
 
 To install JUDO Designer on Debian/Ubuntu using DEB distribution:
 
