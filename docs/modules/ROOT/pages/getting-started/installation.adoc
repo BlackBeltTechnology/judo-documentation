@@ -24,10 +24,9 @@ Once you have downloaded your distribution follow the appropriate installation i
 
 == Windows executable
 
-The JUDO Designer displays UI previews with Edge browser. The installer is runnung WebView2 installation when it selected.
-When it is not installed, the Preview function will not work.
-To install manually, please download and install from
-https://developer.microsoft.com/en-us/microsoft-edge/webview2/#webview-title
+JUDO Designer displays UI previews with Microsoft Edge WebView2. If it is not installed, either run the executable installer, or install it manually from
+https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section Without Webview2 installed, the preview function will not work.
+
 
 To install JUDO Designer on Windows using Self-extracting distribution:
 
