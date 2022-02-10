@@ -199,7 +199,7 @@ IMPORTANT: Do not use on production envirionment.
 *Default*:: `default`
 
 
-=== thread
+=== context
 
 *Description*:: Context implementation. 
 
@@ -210,6 +210,19 @@ IMPORTANT: Do not use on production envirionment.
 *Value type*:: string
 
 *Default*:: `thread`
+
+
+=== threadContextDsebugThreadFork
+
+*Description*:: Log debug messages when a context is forked by thread. 
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+debugThreadFork=${threadContextDebugThreadFork!"false"}
+inheritableContext=${threadInheritableContext!"true"}
 
 
 === variableProvider
