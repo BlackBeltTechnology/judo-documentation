@@ -212,7 +212,7 @@ IMPORTANT: Do not use on production envirionment.
 *Default*:: `thread`
 
 
-=== threadContextDsebugThreadFork
+=== threadContextDebugThreadFork
 
 *Description*:: Log debug messages when a context is forked by thread. 
 
