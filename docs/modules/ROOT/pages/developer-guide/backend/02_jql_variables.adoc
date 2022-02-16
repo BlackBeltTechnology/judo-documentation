@@ -1,4 +1,4 @@
-= How to use variables in JQL expression?
+= Variable usage in JQL expressions
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]
 endif::[]

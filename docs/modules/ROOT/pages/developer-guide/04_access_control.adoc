@@ -1,4 +1,4 @@
-= How to control access?
+= Access Control
 
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]
