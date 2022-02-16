@@ -13,20 +13,6 @@
 * xref:tutorial/07_ui_design.adoc[UI Design]
 * xref:tutorial/08_advanced_topics.adoc[Advanced]
 
-.HowTo
-* xref:howto/00_overview.adoc[Overview]
-* xref:howto/01_custom_data_types.adoc[How to add custom data type?]
-* xref:howto/02_jql_variables.adoc[How to use variables in JQL expression?]
-* xref:howto/03_business_fault.adoc[How to throw/check business faults?]
-* xref:howto/04_healthcheck.adoc[How to check application health?]
-* xref:howto/05_access_control.adoc[How to control access?]
-* xref:howto/06_context_variable.adoc[How to use context variables?]
-* xref:howto/07_access_token.adoc[How to get attributes from access token?]
-* xref:howto/08_logging_debugging.adoc[How to use logging and debug JUDO applications?]
-* xref:howto/09_rest_customization.adoc[How to customize REST services?]
-* xref:howto/10_custom_sequence.adoc[How to implement custom sequence type?]
-* xref:howto/11_application_metrics.adoc[How to publish application metrics/KPIs?]
-
 .Designer Guide
 * xref:user-guide/00_preface.adoc[Preface]
 * xref:user-guide/01_conceptual_model.adoc[Conceptual Model]
@@ -41,6 +27,7 @@
 ** xref:meta-psm-jql:index.adoc[JQL]
 * xref:user-guide/04_list_of_data_types.adoc[List of Data Types]
 * xref:user-guide/05_instance_and_collection_reference_function.adoc[Reference functions]
+* xref:user-guide/07_access_token.adoc[How to get attributes from access token?]
 * xref:user-guide/06_appendix.adoc[Appendix]
 
 .Developer Guide
@@ -48,6 +35,13 @@
 * xref:developer-guide/01_backend_guide.adoc[Backend]
 ** xref:developer-guide/backend/00_developing_custom_operations.adoc[Implement custom operations]
 ** xref:tatami-workflow-maven-plugin:index.adoc[Tatami Workflow Maven Plugin]
+** xref:developer-guide/backend/01_custom_data_types.adoc[Adding custom data types]
+** xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions]
+** xref:developer-guide/backend/03_business_fault.adoc[Throwing/Checking business faults]
+** xref:developer-guide/backend/04_context_variable.adoc[Context Variables]
+** xref:developer-guide/backend/05_logging_debugging.adoc[Logging and Debugging]
+** xref:developer-guide/backend/06_rest_customization.adoc[Customizing REST Services]
+** xref:developer-guide/backend/07_custom_sequence.adoc[Implementing custom sequence types]
 * xref:tatami-ui2client:index.adoc[Frontend]
 ** xref:tatami-ui2client:00_override_and_configuration.adoc[Overrides and Configuration]
 ** xref:tatami-ui2client:01_speed_up_development.adoc[Speeding up the development time]
@@ -55,6 +49,7 @@
 ** xref:tatami-client-workflow-maven-plugin:index.adoc[Tatami Client Workflow maven plugin]
 ** xref:tatami-ui2client:03_offline_flutter.adoc[Offline Flutter documentation]
 * xref:developer-guide/03_error_codes.adoc[Error Codes]
+* xref:developer-guide/04_access_control.adoc[Access Control]
 
 .Administrator Guide
 * xref:administrator-guide/00_preface.adoc[Preface]
@@ -70,6 +65,8 @@
 ** xref:administrator-guide/platform_parameters/06_filestore.adoc[Filestore]
 ** xref:administrator-guide/platform_parameters/07_other.adoc[Other]
 * xref:administrator-guide/04_schema_migration.adoc[Schema migration]
+* xref:administrator-guide/05_healthcheck.adoc[Application health-check]
+* xref:administrator-guide/06_application_metrics.adoc[Publishing application metrics/KPIs]
 
 .Release Notes
 * xref:release-notes/relnotes_2022_02_08.adoc[2022-02-08]

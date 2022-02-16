@@ -1,4 +1,4 @@
-= How to publish application metrics/KPIs?
+= Publishing application metrics/KPIs
 
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]

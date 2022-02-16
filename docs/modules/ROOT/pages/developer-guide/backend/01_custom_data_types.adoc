@@ -1,4 +1,4 @@
-= How to add custom data type?
+= Adding custom data types
 
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]

@@ -1,4 +1,4 @@
-= How to customize REST services?
+= Customizing REST Services
 
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]
