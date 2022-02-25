@@ -42,6 +42,7 @@
 ** xref:developer-guide/backend/05_logging_debugging.adoc[Logging and Debugging]
 ** xref:developer-guide/backend/06_rest_customization.adoc[Customizing REST Services]
 ** xref:developer-guide/backend/07_custom_sequence.adoc[Implementing custom sequence types]
+** xref:developer-guide/backend/08_debugging_custom_operations.adoc[Debugging custom JCL operations]
 * xref:tatami-ui2client:index.adoc[Frontend]
 ** xref:tatami-ui2client:00_override_and_configuration.adoc[Overrides and Configuration]
 ** xref:tatami-ui2client:01_speed_up_development.adoc[Speeding up the development time]

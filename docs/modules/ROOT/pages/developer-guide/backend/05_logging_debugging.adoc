@@ -5,6 +5,7 @@ include::_attributes.adoc[]
 endif::[]
 // Settings
 :idprefix:
+:experimental:
 :idseparator: -
 
 JUDO application developers can use standard Java logging and debugging tools. On overview of them can be found below.
@@ -104,7 +105,7 @@ Remote debugging gives developers the ability to diagnose unique bugs on a serve
 
 Debugger for JUDO (Apache Karaf) runtime environment can be enabled by `KARAF_DEBUG=true` environment variable so developers can connect to port `5005` (use `JAVA_DEBUG_PORT` environment variable to override port number or use `*:5005` to allow connection from any host, i.e. enable debugging JUDO in Docker container).
 
-=== Example: attach remote JVM debugger
+=== The steps of debugging
 
 ****
 . Set environment variables.
@@ -120,6 +121,22 @@ export JAVA_DEBUG_PORT=*:5005
 . Attach debugger to port `5005`.
 +
 . Add Java breakpoint and debug application
+****
+
+=== Example: attaching the debugger to a remote JVM in IntelliJ
+****
+. Click on the btn:[Add Configuration...] button in the top right corner (or select Run > Edit configurations...).
+. Click on the plus button and select `Remote JVM Debug`.
+. Name the configuration (e.g. karaf), and leave the defaults as shown below
++
+image::user_guide/karaf_debug_configuration.png[]
++
+. Click OK.
+. Start debugging with the just created configuration. A message of successful connection should be logged on the console.
++
+image::user_guide/karaf_debug_connected.png[]
++
+
 ****
 
 == JMX
