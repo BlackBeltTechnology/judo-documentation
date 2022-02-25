@@ -114,8 +114,7 @@ jobs:
         if: always()
         with:
           webhook: ${{ secrets.JUDONG_DISCORD_WEBHOOK }}
-          title: "${{ steps.message.outputs.message }}"
+          title: "Gitub action"
           description: "${{ steps.message.outputs.message }}" 
-          color: 0x0000ff
 
 
