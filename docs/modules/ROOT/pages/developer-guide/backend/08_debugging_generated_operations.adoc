@@ -1,4 +1,4 @@
-= Debugging custom JCL operations
+= Debugging operations generated from JCL scripts
 ifndef::env-site,env-github[]
 include::_attributes.adoc[]
 endif::[]
