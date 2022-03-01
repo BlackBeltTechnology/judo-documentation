@@ -1,0 +1,24 @@
+= Debugging operations generated from JCL scripts
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+
+:idseparator: -
+
+Custom operations can be defined in the application model using the JCL script language. These scripts are converted to and run as standard Java files by the runtime. This document describes how to debug these generated Java files.
+
+[NOTE]
+====
+Let's suppose we have modelled the CRM application that is described in the xref:tutorial/05_operations.adoc[tutorial], and we'd like to debug the init operation of the SalesPerson entity.
+====
+
+****
+. Generate the source code by running `mvn clean install` in the project's root directory.
+. The generated JAR file to be debugged is `model/target/classes/model/CRM-script2operation.jar`. Unzip this file to a folder (e.g. by running `unzip CRM-script2operation.jar -d Debug`).
+. Open this folder in an IDE with debug capabilities.
+. Start the application in debug mode and attach the debugger to the remote JVM (see xref:developer-guide/backend/05_logging_debugging.adoc#debugging[this section] on how to do it).
+. Set up desired breakpoints.
+. When running the custom operations in the application, the debugger should stop at the defined breakpoints.
+****
