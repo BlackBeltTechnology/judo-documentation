@@ -6,7 +6,6 @@ endif::[]
 :idprefix:
 :idseparator: -
 
-
 JUDO provides an implementation independent language for creating domain models and specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the domain model and its processing to be carried out by the system. The name of the language is JUDO Specification Language (JSL).
 
 JSL is a language providing:
@@ -49,7 +48,7 @@ JSL statements are composed from:
 * Logical and arithmetic operators
 * Names of types (entities, transfer objects, fields, actions, enumerations etc.)
 
-JSL keywords are case sensitve. In this document JSL keywords and symbols are shown in WHAT.
+JSL keywords are case sensitve.
 
 The names of JSL elements must conform to the following rules:
 
@@ -115,6 +114,7 @@ JSL allows the following “base types” for primitive specification:
 * string
 * numeric
 * date
+* time
 * timestamp
 
 The above base types cannot be used directly in domain models. However, you must define the primitive types used in your domain model. Or, you can import existing domain model primitives, for example, importing the built-in `judo::types` model.
@@ -145,7 +145,9 @@ JUDO provides the following base types for defining domain model primitives. Bas
 
 ==== String
 
-String represents a text. String constants are delimited by single or double quotes. For example `"apple"`.
+String represents a text. String constants are delimited by double quotes. For example `"apple"`.
+
+Multi-line string constats are also allowed, inside the string constants newlines or "\n" characters can be used for line breaks.
 
 To define string primitive, use the `type` keyword with `string`.
 
@@ -325,7 +327,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 
 ==== Date
 
-Date is a calendar date with no time nor time zone information. Date is delimited by backtick (```), for example `+`2020-02-18+``.
+Date is a calendar date with no time nor time zone information. Date is delimited by backtick, for example `pass:[`2020-02-18+`]`.
 
 To define date primitive, use the `type` keyword with `date`.
 
@@ -348,7 +350,7 @@ The supported operations of date are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation                          |Result  |Meaning |Example
-|`<`, `>`, `==`, `!=`, `<=`, `>=`   |Boolean |Comparison. | `pass:[`2020-02-18` > `2020-01-01`] is `true`
+|`<`, `>`, `==`, `!=`, `<=`, `>=`   |Boolean |Comparison. | `pass:[`2020-02-18` > `2020-01-01`]` is `true`
 //|`+`                              |Date    |Adds n days to the original date where n must be a day architecture unit. |
 //|`-`                              |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
 //|`Difference`                     |Measured|Returns the difference (time) between a date and another date. |
@@ -356,13 +358,54 @@ The supported operations of date are the following:
 `example::Date!now()!asString()` is `2021-03-02`
 |======================================================================
 
+
+==== Time
+
+Time represents a (local) time of day, independent of any particular day and with no time zone information.
+
+Time literals can be represented as literals using the syntax `pass:[`14:30:00`]`.
+
+The valid values of time are between `pass:[`00:00:00`]` and `pass:[`23:59:59`]`.
+
+To define date primitive, use the `type` keyword with `time`.
+
+*Syntax:*
+
+----
+type time <name>
+----
+
+where the <name> is the name of the domain model time.
+
+*Example:*
+
+----
+type time Time
+----
+
+The supported operations of date are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation                          |Result  |Meaning |Example
+|`<`, `>`, `==`, `!=`, `<=`, `>=`   |Boolean |Comparison. | `pass:[`11:30` > `10:29`]` is `true`
+|`+`                                |Time    |Adds time to the original time. If the result was greater than `23:59:59`, the result will go around and will never be greater than `3:59:59`.|
+|`-`                                |Time    |Subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`. |
+|`hoursOfTime`                      |Numeric  |Returns the hours part of time.|
+|`minutesOfTime`                    |Numeric  |Returns the minutes part of time.|
+|`secondsOfTime`                    |Numeric  |Returns the seconds part of time.|
+|`millisecondsOfTime`               |Numeric  |Returns the milliseconds part of time.|
+
+|======================================================================
+
+
 ==== Timestamp
 
 Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick ( ` ) and formatted using ISO-8601 standard, for example
-```
-+ `2020-02-18T10:11:12Z+`
-+ `2019-07-18T11:11:12+02:00+`
-```
+
+`pass:[`2020-02-18T10:11:12Z+`]`
+
+`pass:[`2019-07-18T11:11:12+02:00+`]`
 
 To define timestamp primitive, use the `type` keyword with `timestamp`.
 
@@ -379,6 +422,8 @@ where the <name> is the name of the domain model timestamp.
 ----
 type timestamp Timestamp
 ----
+
+TBD:Part creation is missing!!!
 
 [NOTE]
 ====
@@ -399,6 +444,8 @@ The supported operations of timestamp are the following:
 //|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
 //|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
+
+TBD:Part creation is missing!!!
 
 
 ==== Binary
@@ -446,7 +493,7 @@ where the <name> is the name of the enumeration, and the enumeration members are
 *Example:*
 
 ----
-type Direction {
+enum Direction {
     NORTH 1
     EAST 2
     SOUTH 3
@@ -534,7 +581,7 @@ Use the `field` keyword to specify a field within an entity.
 *Syntax:*
 
 ----
-field [required] <primtive> <name> [= <default>]
+field [required] <primitive> <name> [= <default>]
 ----
 
 or
@@ -696,7 +743,7 @@ The relation added by the `opposite-single` keyword cannot be required.
 
 === Derived field
 
-A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field is not allowed to set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
+A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
 
 Derived fields can be declared to accept variable numbers of arguments.
 
@@ -741,7 +788,8 @@ The example above defines two stored fields and a derived field. The name of the
 entity SalesPerson {
 	relation Lead[] leads
 	
-	derived leadsBetween(Integer min = 0, Integer max = 100) = \ self.leads!filter(l | l.value > min and  l.value < max)
+	derived leadsBetween(Integer min = 0, Integer max = 100) = \
+	self.leads!filter(l | l.value > min and  l.value < max)
 }
 
 entity Lead {
@@ -950,13 +998,19 @@ Navigation is the function whereby the associations of the model are read in ord
 an instance or set of instances of interest.
 The supported navigation types are the following:
 
+* `self` keyword
+
+The `self` keyword refers to the current object in an expression. The most common use of the `self` keyword is to remove ambiguity between the instance fields and parameters.
+ 
 * Instance from instance navigation: 
+
 ----
 [instance reference]->[single-valued relation]
 ----
 E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
 
 * Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
+
 ----
 [instance reference]->[multi-valued relation]
 ----
@@ -964,6 +1018,7 @@ Continuing the previous example, if `Teacher` has zero or more `Course` instance
 refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
 
 * Instance from collection navigation:
+
 ----
 [collection reference]->[single-valued relation]
 ----
@@ -971,6 +1026,7 @@ A collection of instances is returned, in which the instances are related to the
 For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self->courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
 
 * Collection from collection navigation:
+
 ----
 [collection reference]->[multi-valued relation]
 ----
@@ -1017,6 +1073,11 @@ In the case of logical values comparisons with `undefined` can never result in e
 Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self=>instances!count()`
 will evaluate to `undefined` instead of 0, when `self=>instances` is `undefined`.
 
+In arithmetic expressions, any occurrence of undefined results in an undefined value.
+
+The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
+
+Th expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
 
 === Create instance
 
@@ -1039,9 +1100,7 @@ Both statements in the above example create a Person entity instance with `name`
 
 [NOTE]
 ====
-
 When creating a new instance, all required fields and relations must be defined in the list of member values.
-
 ====
 
 To create a list of entities use the follwinf syntax.
