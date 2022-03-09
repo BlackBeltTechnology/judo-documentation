@@ -26,9 +26,9 @@
         <node-version>v14.18.1</node-version>
         <npm-version>8.1.1</npm-version>
 
-        <judo-tatami-client-version>1.1.0.20220222_214809_fe0fc744_develop</judo-tatami-client-version>
-        <judo-meta-jql-version>1.0.1.20220222_210947_183237a0_develop</judo-meta-jql-version>
-        <judo-tatami-version>1.1.0.20220222_214009_01b81a1a_develop</judo-tatami-version>
+        <judo-tatami-client-version>1.1.0.20220309_111654_708ecc80_develop</judo-tatami-client-version>
+        <judo-meta-jql-version>1.0.1.20220309_095309_255850b0_develop</judo-meta-jql-version>
+        <judo-tatami-version>1.1.0.20220309_110842_ebe5d159_develop</judo-tatami-version>
     </properties>
 
     <profiles>
