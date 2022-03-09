@@ -83,6 +83,10 @@ model customer_relationship_management
 
 To import an other model into your model, we need to use the `import` keyword which is used to access model and its types into the current model. Use import to access built-in and user-defined models into your model file. 
 
+The import statement is not transitive. Thus, if model B imports model A and model C imports model B, then model B elements of model A are not available in model C. To access elements of model A in model C, model C must also import model A. In other words, each model files must be explicitely imported to access its elements.
+
+To import an existing model, use the `import` keyword.
+
 *Syntax:*
 
 ----
@@ -100,8 +104,29 @@ If the imported model is accessed successfully, it will be made available in the
 
 * If the model name is followed by `as`, then the alias name following `as` is bound directly to the imported model.
 
+*Example:*
+
+----
+import judo::types as types
+
+entity Person {
+    field types::String name
+}
+----
+
 * If no alias is specified, the elements defined in the imported model are directly accessible, so your statements can directly refer to the imported model elements using their names.
 
+*Example:*
+
+----
+import judo::types
+
+entity Person {
+    field String name
+}
+----
+
+Notice the difference in the declaration of the `name` fields in the examples above.
 
 == Primitives
 
@@ -145,9 +170,26 @@ JUDO provides the following base types for defining domain model primitives. Bas
 
 ==== String
 
-String represents a text. String constants are delimited by double quotes. For example `"apple"`.
+String represents a text. String literals are delimited by double quotes. For example `"apple"`.
 
-Multi-line string constats are also allowed, inside the string constants newlines or "\n" characters can be used for line breaks.
+The escape sequences allow for the representation of some nongraphic characters as well as the single quote, double quote, and backslash characters in string literals.
+
+Escape seqences are the followings:
+
+----
+    \b    /* \u0008: backspace BS */
+    \t    /* \u0009: horizontal tab HT */
+    \n    /* \u000a: linefeed LF */
+    \f    /* \u000c: form feed FF */
+    \r    /* \u000d: carriage return CR */
+    \"    /* \u0022: double quote " */
+    \'    /* \u0027: single quote ' */
+    \\    /* \u005c: backslash \ */
+----
+
+In accordance with the above, multi-line string literals are allowed, inside the string literals "\n" escape sequence can be used for line breaks.
+
+In some situations, it may be inconvenient that escape sequences are interpreted differently than the rest of the string literals. To overcome these situations, use raw string literals with the "r" character before the opening double quote. For example, the string literal `r"apple\nbanana"` is a single line string. 
 
 To define string primitive, use the `type` keyword with `string`.
 
@@ -967,8 +1009,6 @@ JQL keywords are case insensitive, e.g. you can write the boolean `true` value a
 
 Expressions can be either _Data expressions_ or _Reference expressions_.
 
-Expressions use a predefined variable called `self`. The `self` variable holds a reference to the current instance of the entity type or the mapped transfer object's target entity type.
-
 [#data-expr]
 *Data expressions* represent values of data types, such as strings or integers. A data expression can be
 
@@ -981,8 +1021,8 @@ There are several built-in data types for data expressions, see their detailed e
 [NOTE]
 ====
 
-Data Types are identified only by their value.
-Any instances of a Data Type with the same value are considered to be equal instances.
+Data types are identified only by their value.
+Any instances of a data type with the same value are considered to be equal instances.
 
 ====
 
@@ -1000,56 +1040,47 @@ The supported navigation types are the following:
 
 * `self` keyword
 
-The `self` keyword refers to the current object in an expression. The most common use of the `self` keyword is to remove ambiguity between the instance fields and parameters.
+Expressions use a predefined variable called `self`. The `self` keyword refers to the current object in an expression. The most common use of the `self` keyword is to remove ambiguity between the instance fields and parameters.
  
 * Instance from instance navigation: 
 
 ----
-[instance reference]->[single-valued relation]
+[instance reference].[single-valued relation]
 ----
-E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self->teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
+E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self.teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
 
 * Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
 
 ----
-[instance reference]->[multi-valued relation]
+[instance reference].[multi-valued relation]
 ----
-Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self->teacher->courses`
+Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self.teacher.courses`
 refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
 
 * Instance from collection navigation:
 
 ----
-[collection reference]->[single-valued relation]
+[collection reference].[single-valued relation]
 ----
 A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
-For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self->courses->classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
+For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self.courses.classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
 
 * Collection from collection navigation:
 
 ----
-[collection reference]->[multi-valued relation]
+[collection reference].[multi-valued relation]
 ----
 
-Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self->courses->students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self.courses.students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
 
-[TIP]
-====
-TBD: DO WE NEED THIS???
-
-One can use `.` for all navigation parts or use different syntax depending on relation kind to allow better readability.
-
-* For one-to-many relations, the selector operator is either `=>`, or dot (`.`), e.g. `self=>items`, or `self.items`
-* For one-to-one relations, the selector operator is either `->` or dot (`.`), e.g. `items->product`, or `items.product`
-====
 
 == Functions
 
 There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
-and `self=>courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
+and `self.courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
 
 Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
-`self=>orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
+`self.orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
 
 [TIP]
 ====
@@ -1058,7 +1089,7 @@ You can chain functions as well!
 For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
 
 ----
-self=>orders!filter(order | order.price > 100)!max(order | order.discount)
+self.orders!filter(order | order.price > 100)!max(order | order.discount)
 ----
 
 ====
@@ -1070,8 +1101,8 @@ Since `undefined` is not a possible value of any data type, it is not considered
 All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
 In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<list-of-data-types,Boolean>>.
 
-Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self=>instances!count()`
-will evaluate to `undefined` instead of 0, when `self=>instances` is `undefined`.
+Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self.instances!count()`
+will evaluate to `undefined` instead of 0, when `self.instances` is `undefined`.
 
 In arithmetic expressions, any occurrence of undefined results in an undefined value.
 
