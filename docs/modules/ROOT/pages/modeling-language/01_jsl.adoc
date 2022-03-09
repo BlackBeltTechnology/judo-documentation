@@ -6,6 +6,13 @@ endif::[]
 :idprefix:
 :idseparator: -
 
+== TODO
+
+* functions shall be reviewed, there are missing ones
+* new lines between parenthesis shall be omitted
+
+== Introduction
+
 JUDO provides an implementation independent language for creating domain models and specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the domain model and its processing to be carried out by the system. The name of the language is JUDO Specification Language (JSL).
 
 JSL is a language providing:
