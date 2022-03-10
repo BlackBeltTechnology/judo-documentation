@@ -179,7 +179,7 @@ JUDO provides the following base types for defining domain model primitives. Bas
 
 String represents a text. String literals are delimited by double quotes. For example `"apple"`.
 
-The escape sequences allow for the representation of some nongraphic characters as well as the single quote, double quote, and backslash characters in string literals.
+The escape sequences allow for the representation of some nongraphic characters as well as the double quote, and backslash characters in string literals.
 
 Escape seqences are the followings:
 
