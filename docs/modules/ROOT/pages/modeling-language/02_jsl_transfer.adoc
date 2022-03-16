@@ -61,28 +61,29 @@ Transfer objects that do not have mapping field are unmapped transfer objects.
 
 === Field
 
-A transfer object may contain data descriptions called fields. A field has an associated primitve domain type, in other words, the field is a typed element. Fields cannot store multiple primitive values (that is, lists, sets), but only a single primitive value.
-
-[NOTE]
-====
-Unlike entities, a transfer object cannot have fields other than domain primitive types.
-====
+A transfer object may contain data descriptions called fields. A field has an associated domain type that can be either a primitive or other transfer object, in other words, the field is a typed element. Fields cannot store multiple primitive values (that is, lists, sets), but only a single primitive value. On the other hand, a field can contain a list of transfer object instances to store collection of values.
 
 Use the `field` keyword to specify a field within a transfer object.
 
 *Syntax:*
 
 ----
-field [required] [read-only] <primitive> <name> [= <default>]
+field [required] <primitive> <name>
 ----
 
-where <primitive> is the name of a domain model primitive and <name> is the referrable name of the field.
+or
+
+----
+field [required] <transfer>[[]] <name>
+----
+
+where <primitive> is the name of a domain model primitive, or the <transfer> is the name of a transfer object, and <name> is the referrable name of the field.
+
+The optional `[]` indicates that the field is a list of transfer object instances rather than a single reference to one transfer object.
 
 The "required" keyword means that the value of the field cannot be undefined at the time the object is validated. It does not mean that the field cannot be UNDEFINED, it can. However, if the transfer object is validated it will report fields that are required and having the value of UNDEFINED. See the validate command.
 
-The keyword `read-only` means that the value of the field can only change within the scope of the application. This means that the value of the field is not taken into account by the actions. See actions later.
-
-Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
+Unlike entities, transfer object fields do not have <default> value expression. To specify the intial value of fields, use the construct stage. See stages later.
 
 *Example:*
 
@@ -96,58 +97,135 @@ transfer PersonTransfer {
 
 The example above defines a transfer object named PersonTransfer. This transfer object has three fields. firstName and lastName are two required strings, and midName is an optional string with an empty string by default.
 
-=== Relation
+*Example:*
 
-In the same way as seen at entities, a transfer relation is an association between two transfer objects which is used to show that instances of transfer objects could be linked to each other in run-time. In run-time, an relation designates a unique and unordered set of instances of a transfer object called target transfer object.
+----
+transfer AddressTransfer {
+    field required String line1
+    field String line2
+    field String City
+    field String ZipCode
+}
 
-Transfer relations can only be unidirectional.
+transfer PersonTransfer {
+    field required AddressTransfer address
+}
+----
 
-A transfer relation can only be navigated in one direction: from the referring side to the target of the relation. Navigation means that at run-time, the owner of the relation knows the instance(s) of the target of the relation.
+The second example defines the AddressTransfer transfer object with its fields, and each PersonTransfer instance must have an AddressTransfer.
 
-Use the `relation` keyword to specify an association between two transfer objects.
+=== Derived field
+
+A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same transfer object or same set of transfer objects as the derived field type.
+
+[NOTE]
+====
+Unlike derived fields of entities, derived fields in transfer objects cannot have arguments.
+====
+
+Use the `derived` keyword to specify a derived field within a transfer object.
 
 *Syntax:*
 
 ----
-relation [required] [read-only] <transfer> <name> [[]] [= <default>]
+derived <primtive> <name> = <getter>
 ----
 
-where <transfer> is the name of a transfer object to which the relation is targeted. The <name> is used to identify the relation within the transfer object, it is commonly referred to as role name.
+or
 
-The optional `[]` indicates that the field is a list of transfer object instances rather than a single reference to one transfer object instance.
+----
+derived <transfer object>[[]] <name> = <getter>
+----
 
-The "required" keyword means that the relation cannot be undefined at the time the object is validated. It does not mean that the relation cannot be UNDEFINED, it can. However, if the transfer object is validated it will report relations that are required and having the value of UNDEFINED. See the validate command.
+where <primitive> is the name of a domain model primitive, or the <transfer object> is the name of an entity, and <name> is the referrable name of the derived field.
 
-The keyword `required` is not allowed in relations with transfer object list type.
+The optional `[]` indicates that the derived field returns a list of <transfer object> instances rather than a single reference to one <transfer object>.
+
+The <getter> expression returns the value of the derived field whenever it is reqested. See expressions later.
+
+*Example:*
+
+----
+entity Person {
+    field required String firstName
+    field required String lastName
+}
+
+transfer PersonTransfer mapped Person as person {
+	derived	String fullName = self.person.firstName + " " + \
+	                          self.person.lastName
+}
+----
+
+The example above defines two stored fields in Person entity. The name of the derived field in PersonTransfer is `fullName` and its value is calculated by concatenating the `firstName` and `lastName` fields of Person mapped entity with a space in the middle. Note the `self` keyword in the getter expression which refers to the current PersonTransfer object, which has a person mapping field.
+
+*Example:*
+
+----
+transfer SalesPersonTransfer mapped SalesPerson as salesperson {
+	derived LeadTransfer[] leads = self.salesperson.leads
+}
+
+transfer LeadTransfer mapped Lead as lead {
+    derived CustomerTransfer customer = self.lead.customer
+}
+
+transfer CustomerTransfer mapped Customer as customer {
+}
+----
+
+The example above defines two derived relations. `leads` is defined within SalesPersonTransfer and can refer to a list of LeadTransfer transfer objects that belong to a particular salesperson. `customer` transfer relation is defined within the LeadTransfer and identifies the customer who would make the purchase. 
+
+
+== Union
+
+A union is a special type to hold different type of transfer objects. A union may have any number of members, but only one member can contain a value at any given time. A union must have at least two members.
+
+Unions cannot be organized into a list.
+
+Unions can be used as relation target types or action return types.
+
+Use the `union` keyword to specify a union.
+
+*Syntax:*
+
+----
+union <name> { <member1> | <member2> [| <member3>] ... }
+----
 
 *Example:*
 
 ----
 transfer SalesPersonTransfer {
-	relation LeadTransfer[] leads
 }
 
-transfer LeadTransfer {
-	relation required CustomerTransfer customer
+transfer DeveloperTransfer {
 }
 
-transfer CustomerTransfer {
+union Employee { SalesPersonTransfer | DeveloperTransfer }
+----
+
+The example above defines the `Employee` union, which has two members. At any point of time an Employee union may hold exactly one SalesPersonTransfer or exactly one DeveloperTransfer or none of them.
+
+=== In place union
+
+Unions can be defined in the place of their use. In place unions do not have name.. 
+*Example:*
+
+----
+transfer SalesPersonTransfer {
+}
+
+transfer DeveloperTransfer {
+}
+
+transfer SalaryTransfer {
+    field Integer amount
+    relation required union { SalesPersonTransfer | DeveloperTransfer } employee
 }
 ----
 
-The example above defines two transfer relations. `leads` is defined within SalesPersonTransfer and can refer to a list of LeadTransfer trabsfer objects that belong to a particular salesperson. `customer` transfer relation is defined within the LeadTransfer and identifies the customer who would make the purchase. 
-
-== Union
-
-
-
-
-
-
-
-
-
-
+In the example above, the `employee` relation of SalaryTransfer must refer to a SalesPersonTransfer or a DeveloperTransfer transfer object.
 
 == Entity
 
