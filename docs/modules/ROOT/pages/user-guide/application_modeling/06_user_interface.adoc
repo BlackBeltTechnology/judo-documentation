@@ -1,0 +1,132 @@
+= User Interface
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+
+JUDO applications may provide graphical user interfaces (UI) if modelled in a certain way. The goal of this section is
+to explain what modeling tools can be used to create or fine-tune UI-related functionalities.
+
+[NOTE]
+====
+Most of the examples in the guides below will contain references to Transfer Objects, because it is considered as a best
+practice to define UI functionality on TOs instead of Entities.
+====
+
+== Best practices
+
+Although it's possible to define UIs based on Entities, it's considered a best practice to only expose Transfer Objects,
+and configure interfaces on them.
+
+The JUDO Designer application provides most of the controls which a modeler can use to define UIs, but end-of-day every
+bit of JUDO Frontend apps can be fine-tuned / replaced via modifications or additions in the generated codebase.
+
+== Page Types
+
+There are three different Page Types which can be modeled in JUDO:
+
+- View / Edit
+- Create
+- Table
+
+=== View/Edit Pages
+
+Based on historical experience, in most cases View and Edit Pages tend to have the same Form elements. The list of
+available actions may differ, but considering the form layout itself, they are the same.
+
+==== View Page
+- Quasi "read-only" version of a page.
+- form data can not be modified.
+- Instance-based operations are available (Actions, Functions, etc...).
+
+==== Edit Page
+- Form attributes can be modified.
+- actions are usually not available since most operations rely on a persisted object.
+
+=== Editing pages
+
+****
+. Select a Transfer Object.
++
+image::user_guide/user_interface/select_to.png[example transfer object]
++
+. In the "Properties" pane, select the "TransferObject" tab.
++
+image::user_guide/user_interface/properties_to.png[transfer object properties]
++
+. Once we switched to the appropriate tab, we should be able to observe four icons in the top-right corner of the pane.
+  We will be interested in the last three: "Go to View / Edit Page", "Go to Create Page", "Go to Table Page".
++
+image::user_guide/user_interface/properties_to_controls.png[transfer object view controls]
++
+. Clicking on any of these buttons will open up a Page editor pane in the Designer.
+****
+
+== Page Titles
+
+There are two types of page titles which can be set based on page type:
+
+- Static Label: Can be modified via translation. Available for all page types.
+- Title from Attribute: Modelers can select an attribute from the Transfer Object as a "representation" which is used as
+  the page title. Only available for View / Edit pages!
+
+[WARNING]
+====
+Not configuring Labels or Attributes as Titles will result in a page not having any title!
+====
+
+=== Setting a static Label as page title
+
+****
+. Select a Transfer Object.
+. Navigate to the Table Page editor.
++
+image::user_guide/user_interface/table_label.png[table editor]
++
+. Select the root node in the Editor.
++
+image::user_guide/user_interface/table_label_root.png[root element selection]
++
+. Switch to the "Table Page" tab in the Properties pane.
++
+image::user_guide/user_interface/table_label_properties.png[table properties]
++
+. Type in the Label which will act as a page title in the User Interface.
++
+image::user_guide/user_interface/table_label_label.png[table label as title]
+****
+
+Although we discussed the Table Page's Label in this example, every other page type behaves the same!
+
+=== Setting the Page Title from a Transfer Object Attribute
+
+[NOTE]
+====
+This functionality is only available for View / Edit pages.
+====
+
+****
+. Select a Transfer Object.
+. Navigate to the View / Edit Page editor.
++
+image::user_guide/user_interface/ve_label_goto.png[view edit editor]
++
+. Select the root node in the Editor.
++
+image::user_guide/user_interface/ve_root_node.png[root element selection]
++
+. Switch to the "View / Edit Page" tab in the Properties pane.
++
+image::user_guide/user_interface/ve_label_tab.png[page properties]
++
+. Select "Attribute" In the "title From" radio group.
++
+image::user_guide/user_interface/ve_label_from_attribute.png[attribute as title]
++
+. Select the actual attribute which would like to use as a page title.
++
+image::user_guide/user_interface/ve_label_attribute_selection.png[attribute selection]
+****
