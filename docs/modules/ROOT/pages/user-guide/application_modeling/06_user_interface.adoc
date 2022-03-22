@@ -130,3 +130,36 @@ image::user_guide/user_interface/ve_label_from_attribute.png[attribute as title]
 +
 image::user_guide/user_interface/ve_label_attribute_selection.png[attribute selection]
 ****
+
+== Make aggregated relation tables scrollable (Small Tables)
+
+The following feature modifies the generated aggregated tables in a way where they become non-pageable, but scrollable,
+and every element in the list is immediately available.
+
+The toggle is available for __Aggregated / Composited relations__ in the following page types:
+
+- Create Page
+- View / Edit Page
+
+**Example for a View / Edit aggregated table**
+
+****
+. Given the following relation:
++
+image::user_guide/user_interface/st_model_relation.png[example relation]
++
+. Select a Transfer Object which has an __aggregation__ relation (0..*), e.g.: `RootTO`
+. Navigate to the View / Edit Page editor of the Transfer Object.
+. Select the relation node in the Editor, e.g.: `CompositedTOs`.
++
+image::user_guide/user_interface/st_prop_relation.png[relation element selection]
++
+. Make sure the "Widget" tab is selected in the Properties pane.
+. Select "Yes" In the "Small Table" radio group.
++
+image::user_guide/user_interface/st_widget_props.png[widget properties]
++
+. The generated output should be a scrollable table:
++
+image::user_guide/user_interface/st_screen.png[sample]
+****
