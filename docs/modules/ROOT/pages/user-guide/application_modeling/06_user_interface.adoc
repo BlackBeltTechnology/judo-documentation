@@ -131,7 +131,7 @@ image::user_guide/user_interface/ve_label_from_attribute.png[attribute as title]
 image::user_guide/user_interface/ve_label_attribute_selection.png[attribute selection]
 ****
 
-=== Make aggregated relation tables scrollable (Small Tables)
+== Make aggregated relation tables scrollable (Small Tables)
 
 The following feature modifies the generated aggregated tables in a way where they become non-pageable, but scrollable.
 
