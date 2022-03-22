@@ -133,7 +133,8 @@ image::user_guide/user_interface/ve_label_attribute_selection.png[attribute sele
 
 == Make aggregated relation tables scrollable (Small Tables)
 
-The following feature modifies the generated aggregated tables in a way where they become non-pageable, but scrollable.
+The following feature modifies the generated aggregated tables in a way where they become non-pageable, but scrollable,
+and every element in the list is immediately available.
 
 The toggle is available for __Aggregated / Composited relations__ in the following page types:
 
