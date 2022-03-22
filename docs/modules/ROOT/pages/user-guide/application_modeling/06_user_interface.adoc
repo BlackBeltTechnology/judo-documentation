@@ -140,7 +140,7 @@ The toggle is available for __Aggregated / Composited relations__ in the followi
 - Create Page
 - View / Edit Page
 
-==== Example for a View / Edit aggregated table
+**Example for a View / Edit aggregated table**
 
 ****
 . Given the following relation:
