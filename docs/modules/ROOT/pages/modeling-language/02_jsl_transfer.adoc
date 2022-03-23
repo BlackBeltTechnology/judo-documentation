@@ -466,7 +466,7 @@ In the second example above the SalesPerson entity inherits the four fields of t
 
 ==== Override
 
-A transfer object may override inherited actions. Overriding is JSL feature that enables a transfer object to provide different implementation for an action that is already defined in its parent transfer object.
+A transfer object may override inherited actions, including life-cycle actions. Overriding is a mechanism that enables a transfer object to provide different implementation for an action that is already defined in its parent transfer object.
 
 Use the `override` keyword to override a specific action within a transfer object.
 
@@ -480,7 +480,7 @@ override <name> {
 
 where the <name> is the name of the action that will have the new <script> implementation.
 
-With the override mechanism the transfer object replaces the implementation of a method that has the same name, same return type, and the same error list as the action in the parent transfer object. The implementation of the action that is executed will be determined by the transfer object instance that is used to invoke it. If an instance of a parent transfer object is used to invoke the method, then the implementation in the parent transfer object will be executed, but if an instance of the child transfer object is used to invoke the method, then the implementation in the child transfer object will be executed. In other words, it is the type of the transfer object instance being referred to (not the type of the field or variable) that determines which version of an overridden action will be executed.
+With the override mechanism the transfer object replaces the implementation of an action that has the same name, same return type, and the same error list as the action in the parent transfer object. The <script> of the action that is executed will be determined by the transfer object instance that is used to invoke it. If an instance of a parent transfer object is used to invoke the method, then the <script> in the parent transfer object will be executed, but if an instance of the child transfer object is used to invoke the method, then the <script> in the child transfer object will be executed. In other words, it is the type of the transfer object instance being referred to (not the type of the field or variable) that determines which version of an overridden action will be executed.
 
 *Example:*
 
@@ -501,7 +501,7 @@ entity SalesPersonTransfer extends PersonTransfer {
 }
 ----
 
-In the example above the `SalesPersonTransfer` overrides the implementation of the `getLabel` method defined in `PersonTransfer`. Note that neither the return value type nor the error list is redefined.
+In the example above the `SalesPersonTransfer` overrides the implementation of the `getLabel` method defined in `PersonTransfer`. Note that neither the return value type nor the error list is redefined in the override.
 
 == Union
 
@@ -554,4 +554,27 @@ transfer SalaryTransfer {
 
 In the example above, the `employee` relation of SalaryTransfer must refer to a SalesPersonTransfer or a DeveloperTransfer transfer object.
 
+== Constraint
 
+A constraint represents some restriction related to a transfer object. A constraint is specified by a logical expression which must evaluate to a true or false. Constraint must be satisfied (i.e. evaluated to true) by a correct use of the system.
+
+Use the `constraint` keyword to specify a restriction on a transfer object. The syntax od constraint is the same as it is defined at entities.
+
+*Example:*
+
+----
+error NameIsTooShort {
+    field required String name
+}
+
+transfer Person {
+    field required String firstName
+    field required String lastName
+    field String midName = ""
+    
+    constraint self.firstName!length() + self.lastName!length() > 4 \
+    onerror NameIsTooShort(name = self.firstName + " " + self.lastName)
+}
+----
+
+Constraints defined in transfer objects are not evaluated automatically. To check a transfer object instance against its constraints, use the `validate` command. See commands later.
