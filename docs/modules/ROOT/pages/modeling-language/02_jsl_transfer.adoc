@@ -6,13 +6,13 @@ endif::[]
 :idprefix:
 :idseparator: -
 
-The service layer acts as a front-facing interface masking the underlying entity model. It can hide the complexity and the details of the entity model and provides a simpler interface to the clients of the application. In addition to hiding the complexity, the service model reduces the dependencies between the entity model and the outside world.
+The service layer acts as a front-facing interface masking the underlying entity model. It can hide the complexity and the details of the entity model and provides a simpler interface to the clients of the application. Or it can provide different views for different purposes, allowing changes in functionality without changing the underlying, often rigid data model, which is often created from very different aspects. In addition, the service model also reduces the dependence between the entity model and the outside world.
 
 The main building blocks of the service model are the service access points and the transfer objects.
 
 == Transfer object
 
-A transfer object is a container for a set of data fields, relations and derived data that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain activities such as internal consistency checking, validation and business logic.
+A transfer object is a container for a set of data fields that is transferred between the service layer and any upper layers (e.g. user interface or external system). Additionally, transfer objects may contain activities such as internal consistency checking, validation and business logic.
 
 [NOTE]
 ====
@@ -38,7 +38,7 @@ transfer PersonTransfer {
 }
 ----
 
-The example above defines an empty transfer object named PersonTransfer. This transfer object has no fields or relations.
+The example above defines an empty transfer object named PersonTransfer. This transfer object has no fields or actions.
 
 === Field
 
@@ -274,6 +274,7 @@ The <script> and the enclosing curly brackets are optional. If they do not exist
 The `throws` keyword is used to declare a list of errors that may occur during the construct action. This optional error list contains the errors that the action may throw and the caller must be prepared to handle them. If the construct action throws an error, the object will not be created.
 
 TODO: special attention must be paid to errors and rollback!
+TODO: can the rollback be solved in a `transaction` section of script? 
 
 *Example:*
 
@@ -296,6 +297,8 @@ The example above adds a construct action to the PersonTransfer transfer object.
 The last event that can occur in the life-cycle of a transfer object is the destruction. At the end of the destruction, the transfer object instance is deleted and will no longer be available. All references to the transfer object instance will be undefined.
 
 Before the transfer object instance is deleted, the system calls the `destruct` action. The destruct action is a special action that is used to delete mapped entity or invoke other closing actions. It is not allowed to return any data from a destruct action.
+
+TODO: destruct must be called explicitly!!!!
 
 A transfer object instance is deleted when using the `delete` command. The delete command recursively deletes all of its own fields. Thus, all additional transfer objects stored in the fields of that particular transfer object will also be deleted. If there is no destruct action defined for a transfer object, the `delete` command cannot be invoked for that transfer object type. If the destruct action is not defined for a field type that holds transfer objects, the delete command will fail for the holder object. 
 
@@ -332,11 +335,13 @@ The example above adds a destruct action to the PersonTransfer transfer object. 
 
 ==== Loading
 
+TODO: load reads only domain derived primitive fields, derived transfer objects shall be loaded explicitly
+
 Loading can occur any time in the life-cycle of a transfer object. Loading begins with the evaluation of the derived expressions, and the results of the evaluations are placed in the appropriate derived fields.
 
 Once the derived fields of the transfer object instance are set, the system calls the `load` action. The load action is a special action that is used to set the non-derived fields of the transfer object instance. It is not allowed to return any data from a load action, however it automatically returns the `self` variable. 
 
-Transfer object is loaded only when using the `load` command explicitly. If there is no load action defined for a transfer object, the `load` command cannot be invoked for that transfer object type. See commands later.
+Transfer object is loaded when you filter or explicitly use the `load` command. See commands later. If no load action is defined for a transfer object, the `load` command can be called, but it will only load the derived fields, if any.
 
 Use the `action` and `load` keywords to specify a load action within a transfer object.
 
@@ -402,7 +407,7 @@ transfer PersonTransfer mapped Person as person {
 }
 ----
 
-The example above adds a load action to the PersonTransfer transfer object. It sets the `fullName` field by concatenating the `firstName` and  `lastName` fields of the mapped entity.
+The example above adds a save action to the PersonTransfer transfer object. It sets sets the `firsName` and `lastName` fields of the mapped entity field in accordance with the fields of the transfer object respectively.
 
 TODO: special attention must be paid to errors and rollback!
 
@@ -412,13 +417,15 @@ TODO: special attention must be paid to errors and rollback!
 
 Inheritance is a mechanism by which more specific transfer objects incorporate structure of a more general transfer object (called parent transfer object).
 
-Transfer objects may inherit fields, derived fields, mapping field, actions and constraints from their parent transfer object. A transfer object and its parent transfer object are in IS-A relation, the transfer object can replace its parent transfer object anywhere.
+Transfer objects may inherit fields, derived fields, mapping field, actions and constraints from their parent transfer object. A transfer object and its parent transfer object are in IS-A relation, so a tranfer object can appear anywhere in the role of its parent transfer object.
 
 Inherited members of a transfer object, which were defined in the parent behave as if they were defined in the transfer object itself.
 
-A transfer object may be the parent of any number of other transfer objects, but it can have only one parent at most. A transfer object should not be inherited from itself, either directly or indirectly.
+A transfer object may be the parent of any number of other transfer objects, but it can have only one parent at most. In other words, the multiple inheritance is not supported between tranfer objects.
 
-A transfer object may override inherited actions, other inherited members (fields, derived fields and mapping field) cannot be overridden with the same name. Because mapping fields are also inherited, it is not allowed to define a mapping field in transfer objects that inherit mapping field.
+A transfer object should not be inherited from itself, either directly or indirectly.
+
+A transfer object may override inherited actions, other inherited members (fields, derived fields and mapping field) cannot be overridden with the same name. It is also not allowed to override the mapping field in transfer objects that inherit a mapping field.
 
 *Example:*
 
@@ -443,27 +450,6 @@ The SalesPersonTransfer inherits both email field and the derived fields and, in
 
 TBD: mapped entity can be narrowed in children.
 
-
-*Example:*
-
-----
-entity Person {
-    identifier required String email
-    field required String firstName
-    field required String lastName
-    field String midName = ""
-}
-
-entity abstract Employee {
-    relation Employee manager
-}
-
-entity SalesPerson extends Person, Employee {
-}
-----
-
-In the second example above the SalesPerson entity inherits the four fields of the Person entity and inherits its relationship with its manager from the Employee entity. This is an example of multiple inheritance.
-
 ==== Override
 
 A transfer object may override inherited actions, including life-cycle actions. Overriding is a mechanism that enables a transfer object to provide different implementation for an action that is already defined in its parent transfer object.
@@ -480,7 +466,7 @@ override <name> {
 
 where the <name> is the name of the action that will have the new <script> implementation.
 
-With the override mechanism the transfer object replaces the implementation of an action that has the same name, same return type, and the same error list as the action in the parent transfer object. The <script> of the action that is executed will be determined by the transfer object instance that is used to invoke it. If an instance of a parent transfer object is used to invoke the method, then the <script> in the parent transfer object will be executed, but if an instance of the child transfer object is used to invoke the method, then the <script> in the child transfer object will be executed. In other words, it is the type of the transfer object instance being referred to (not the type of the field or variable) that determines which version of an overridden action will be executed.
+With the override mechanism the transfer object replaces the implementation of an action that has the same name in the parent transfer object. The <script> of the action that is executed will be determined by the transfer object instance that is used to invoke it. If an instance of a parent transfer object is used to invoke the method, then the <script> in the parent transfer object will be executed, but if an instance of the child transfer object is used to invoke the method, then the <script> in the child transfer object will be executed. In other words, it is the type of the transfer object instance being referred to (not the type of the field or variable) that determines which version of an overridden action will be executed.
 
 *Example:*
 
@@ -505,7 +491,7 @@ In the example above the `SalesPersonTransfer` overrides the implementation of t
 
 == Union
 
-A union is a special type to hold different type of transfer objects. A union may have any number of members, but only one member can contain a value at any given time. A union must have at least two members.
+A union is a special type to hold different type of transfer objects. A union must have at least two members, but only one member can contain a value at any given time.
 
 Unions cannot be organized into a list.
 
@@ -558,7 +544,9 @@ In the example above, the `employee` relation of SalaryTransfer must refer to a 
 
 A constraint represents some restriction related to a transfer object. A constraint is specified by a logical expression which must evaluate to a true or false. Constraint must be satisfied (i.e. evaluated to true) by a correct use of the system.
 
-Use the `constraint` keyword to specify a restriction on a transfer object. The syntax od constraint is the same as it is defined at entities.
+One transfer object may contain multiple constraints that must be satisfied. The order in which the multiple constraints are evaluated is the same as the order in which the constraints in the jsl file are declared.
+
+Use the `constraint` keyword to specify a restriction on a transfer object. The syntax of constraint is the same as it is defined at entities.
 
 *Example:*
 
