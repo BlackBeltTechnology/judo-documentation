@@ -14,6 +14,7 @@ endif::[]
 * field with entity type vs relation shall be clarified
 * add lambda expression
 * expression description shall be clarified
+* difference between field and relation shall be clarified
 
 == Introduction
 
@@ -65,7 +66,8 @@ The names of JSL elements must conform to the following rules:
 
 * Names are case-sensitive.
 * A name can be an unlimited-length sequence of uppercase and lowercase English letters (A-Z, a-z), digits (0-9) and underscore characters (_).
-* A name shall have at least one character.
+* A name must have at least one character.
+* A name must not be longer than 128 characters.
 * The first character of a name shall be a letter or the underscore character.
 * The last character of a name can not be the underscore character.
 * Two subsequent underscore characters are not allowed in name.
@@ -74,7 +76,7 @@ The names of JSL elements must conform to the following rules:
 
 == Model
 
-A model is a collection of type definitions and execution (business) logic belonging to the same domain. Every model file must start with the definition of the domain model.
+A model is a collection of type definitions and execution (business) logic belonging to the same domain. Every model file must start with the definition of the model name.
 
 The `model` keyword is used to create a model in JUDO.
 
@@ -556,11 +558,11 @@ type binary Binary
 
 === Enumeration
 
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are enumerated as a pair of a literal (the name) and an integer (the ordinal). Enumeration members must have exactly one container enumeration. An enumeration member is represented with the qualified name of enumeration tagged with literal, for example `Titles#MR` or `example::Color#RED`.
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are listed as a pair of a text (the literal) and an integer (the ordinal). An enumeration member is represented with the qualified name of enumeration tagged with literal, for example `Titles#MR` or `example::Color#RED`.
 
-Enumeration members cannot be ordered by their numeric part. Numeric part is only for run-time storage and to help model restructuring and data migration.
+Enumeration members can be ordered by their ordinal. In addition, ordinals are for run-time storage and to help model restructuring and data migration.
 
-The numeric parts of the enumeration members within an enumeration must be unique. The names of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
+The ordinal parts of the enumeration members within an enumeration must be unique. The literals of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
 
 An enumeration must have at least one enumeration member.
 
@@ -570,13 +572,11 @@ To define an enumeration, use the `enum` keyword.
 
 ----
 enum <name> {
-    [<membername> <ordinal>] ...
+    [<literal> <ordinal>] ...
 }
 ----
 
-where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <membername> and <ordinal> pairs.
-
-Enumeration values can be sorted by their ordinal value.
+where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <literal> and <ordinal> pairs.
 
 *Example:*
 
