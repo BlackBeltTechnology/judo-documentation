@@ -65,13 +65,11 @@ JSL keywords are case sensitive.
 The names of JSL elements must conform to the following rules:
 
 * Names are case-sensitive.
-* A name can be an unlimited-length sequence of uppercase and lowercase English letters (A-Z, a-z), digits (0-9) and underscore characters (_).
+* Name of elements must be unique within their scope in a case-insensitive manner.
+* A name can be a sequence of uppercase and lowercase English letters (A-Z, a-z) and digits (0-9).
+* The first character of a name must be a letter.
 * A name must have at least one character.
 * A name must not be longer than 128 characters.
-* The first character of a name shall be a letter or the underscore character.
-* The last character of a name can not be the underscore character.
-* Two subsequent underscore characters are not allowed in name.
-* Name of elements must be unique within their container in a case-insensitive manner.
 
 
 == Model
@@ -89,7 +87,7 @@ model <name>
 *Example:*
 
 ----
-model customer_relationship_management
+model CustomerRelationshipManagement
 ----
 
 == Import
@@ -215,7 +213,72 @@ type string <name> max-length <length> [regex <regular expression>]
 ----
 
 where the <name> is the name of the domain model string, and the mandatory <length> specifies the maximum length of the text that can be stored. The <length> must be between 1 and 4000.
-The optional <regular expression> is a sequence of characters that specifies a pattern, that is for validation. The syntax of <regular expression> is described in Java specifiction https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html .
+
+The optional <regular expression> is a sequence of characters that specifies a pattern, that is for validation. The following tables summarize the regular expression constructs.
+
+[options="header", cols="1,2"]
+|====================
+|Characters |Matches
+|`x`        |The character x
+|`\\`       |The backslash character
+|`\n`       |The newline character 
+|`\r`       |The carriage-return character
+|`\t`       |The tab character
+|====================
+
+
+[options="header", cols="1,2"]
+|====================
+|Character classes  |Matches
+|`[abc]`            |a, b, or c
+|`[^abc]`           |Any character except a, b, or c
+|`[a-z]`            |a through z
+|`[^a-z]`           |Any character except a through z
+|`[a-zA-Z]`         |a through z or A through Z
+|====================
+
+
+[options="header", cols="1,2"]
+|====================
+|Predefined classes |Matches
+|`.`                |Any character
+|`\d`               |Digit: [0-9]
+|`\D`               |Non-digit
+|`\s`               |Whitespace character: [ \t\n\r]
+|`\S`               |Non-whitespace character
+|`\w`               |Word character: [a-zA-Z_0-9]
+|`\W`               |Non-word character
+|====================
+
+
+[options="header", cols="1,2"]
+|====================
+|Quantifiers    |Matches
+|`x?`           |x, once or not at all
+|`x*`           |x, zero or more times
+|`x+`           |x, one or more times
+|`x{n}`         |x, exactly n times
+|`x{n,m}`       |x, at least n but not more than m times
+|`x{n,}`        |x, at least n times
+|====================
+
+
+[options="header", cols="1,2"]
+|====================
+|Logical operators  |Matches
+|`xy`               |x followed by y
+|`x\|y`             |Either x or y
+|`(x)`              |x as a group
+|====================
+
+
+[options="header", cols="1,2"]
+|====================
+|Boundaries |Matches
+|`^`        |Start of line
+|`$`        |End of line
+|====================
+
 
 *Example:*
 
@@ -572,20 +635,20 @@ To define an enumeration, use the `enum` keyword.
 
 ----
 enum <name> {
-    [<literal> <ordinal>] ...
+    [<literal> = <ordinal>] ...
 }
 ----
 
-where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <literal> and <ordinal> pairs.
+where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <literal> and <ordinal> pairs using `=` between them.
 
 *Example:*
 
 ----
 enum Direction {
-    NORTH 1
-    EAST 2
-    SOUTH 3
-    WEST 4
+    NORTH = 1
+    EAST = 2
+    SOUTH = 3
+    WEST = 4
 }
 
 entity Ship {
