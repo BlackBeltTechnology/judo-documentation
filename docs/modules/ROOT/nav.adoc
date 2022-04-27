@@ -71,6 +71,7 @@
 * xref:administrator-guide/06_application_metrics.adoc[Publishing application metrics/KPIs]
 
 .Release Notes
+* xref:release-notes/relnotes_2022_04_27.adoc[2022-04-27]
 * xref:release-notes/relnotes_2022_04_05.adoc[2022-04-05]
 * xref:release-notes/relnotes_2022_03_22.adoc[2022-03-22]
 * xref:release-notes/relnotes_2022_03_09.adoc[2022-03-09]
