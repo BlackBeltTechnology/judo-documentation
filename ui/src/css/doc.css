@@ -980,66 +980,66 @@
 }
 
 /* SYNTAX HIGHLIGHT */
-.content pre .white {
+.white {
   color: white;
 }
 
-.content pre .silver {
+.silver {
   color: silver;
 }
 
-.content pre .grey {
+.grey {
   color: grey;
 }
 
-.content pre .black {
+.black {
   color: black;
 }
 
-.content pre .red {
+.red {
   color: red;
 }
 
-.content pre .maroon {
+.maroon {
   color: maroon;
 }
 
-.content pre .yellow {
+.yellow {
   color: yellow;
 }
 
-.content pre .olive {
+.olive {
   color: olive;
 }
 
-.content pre .lime {
+.lime {
   color: lime;
 }
 
-.content pre .green {
+.green {
   color: green;
 }
 
-.content pre .aqua {
+.aqua {
   color: aqua;
 }
 
-.content pre .teal {
+.teal {
   color: teal;
 }
 
-.content pre .blue {
+.blue {
   color: blue;
 }
 
-.content pre .navy {
+.navy {
   color: navy;
 }
 
-.content pre .fuchsia {
+.fuchsia {
   color: fuchsia;
 }
 
-.content pre .purple {
+.purple {
   color: purple;
 }
