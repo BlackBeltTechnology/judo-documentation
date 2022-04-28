@@ -978,3 +978,68 @@
   text-align: right;
   width: 1.5em;
 }
+
+/* SYNTAX HIGHLIGHT */
+.content pre .white {
+  color: white;
+}
+
+.content pre .silver {
+  color: silver;
+}
+
+.content pre .grey {
+  color: grey;
+}
+
+.content pre .black {
+  color: black;
+}
+
+.content pre .red {
+  color: red;
+}
+
+.content pre .maroon {
+  color: maroon;
+}
+
+.content pre .yellow {
+  color: yellow;
+}
+
+.content pre .olive {
+  color: olive;
+}
+
+.content pre .lime {
+  color: lime;
+}
+
+.content pre .green {
+  color: green;
+}
+
+.content pre .aqua {
+  color: aqua;
+}
+
+.content pre .teal {
+  color: teal;
+}
+
+.content pre .blue {
+  color: blue;
+}
+
+.content pre .navy {
+  color: navy;
+}
+
+.content pre .fuchsia {
+  color: fuchsia;
+}
+
+.content pre .purple {
+  color: purple;
+}
