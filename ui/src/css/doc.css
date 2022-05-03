@@ -1047,3 +1047,7 @@
 .content strong {
   font-weight: bold;
 }
+
+.content pre {
+  tab-size: 4;
+}
