@@ -1043,3 +1043,7 @@
 .purple {
   color: purple;
 }
+
+.content strong {
+  font-weight: bold;
+}
