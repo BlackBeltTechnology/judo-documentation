@@ -5,6 +5,7 @@ endif::[]
 // Settings
 :idprefix:
 :idseparator: -
+:icons: font
 
 == TODO
 
@@ -15,6 +16,10 @@ endif::[]
 * add lambda expression
 * expression description shall be clarified
 * difference between field and relation shall be clarified
+* float primitive type
+* numeric operators must be tested
+* millisecond in arithmetic in sql shall be tested
+* add syntax highlight to example codes
 
 == Introduction
 
@@ -32,7 +37,7 @@ This section describes the syntax of JSL, providing explanation and examples of 
 
 === Conventions
 
-The following conventions are used in the syntax description: angle brackets (< and >) indicate variable parts, brackets ([ and ]) indicate optional parts. Vertical lines (|) indicate that you must choose one alternative. Dots (...) mean that the preceding element can be repeated. All other symbols, including parentheses, should be taken literally.
+The following conventions are used in the syntax description: angle brackets (< and >) indicate variable parts, brackets ([ and ]) indicate optional parts. Vertical lines (|) indicate that you must choose one alternative. Dots (...) mean that the preceding element can be repeated. All symbols in [purple]#**bold purple**# must be taken literally (including parentheses, dots, brackets, etc.).
 
 === Overall Structure
 
@@ -44,7 +49,7 @@ Each JSL statement can be either a type definition, a simple statement (such as 
 
 JSL statements are terminated by the use of a new line. A “\” character can be placed at the end of the line to indicate that the following line is to be included as part of the same JSL statement.
 
-Statements are optionally terminated by a semicolon.
+Statements are optionally terminated by a semicolon. With semicolon, two or more statements can be placed in a single line, expressing their strong relationship (e.g. two variable settings).
 
 === Comments
 
@@ -80,8 +85,9 @@ The `model` keyword is used to create a model in JUDO.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-model <name>
+[purple]#**model**# &lt;name>
 ----
 
 *Example:*
@@ -100,8 +106,9 @@ To import an existing model, use the `import` keyword.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-import <name> [as <alias>]
+[purple]#**import**# &lt;name> &#x5B;[purple]##**as**##] &lt;alias>
 ----
 
 *Example:*
@@ -158,15 +165,18 @@ JSL allows the following “base types” for primitive specification:
 
 The above base types cannot be used directly in domain models. However, you must define the primitive types used in your domain model. Or, you can import existing domain model primitives, for example, importing the built-in `judo::types` model.
 
+The precedence order of primitive type operators are listed in chapter Expressions.
+
 To define a new domain model primitive, use the `type` keyword.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type <base type> <name> [<parameter name> <parameter value>] ...
+[purple]#**type**# &lt;basetype> &lt;name> [&lt;parameter name> &lt;parameter value>] ...
 ----
 
-where the <base type> is one of the base types defined above, the <name> is the name of the domain model primitive, and there can be an additional list of parameters for each base type. The parameter list consists of name-value pairs.
+where the <basetype> is one of the base types defined above, the <name> is the name of the domain model primitive, and there can be an additional list of parameters for each base type. The parameter list consists of name-value pairs.
 
 Parameters are constraints that restrict the use of the newly created primitive data type.
 
@@ -191,7 +201,6 @@ Escape sequences allow for the representation of some nongraphic characters as w
 Escape sequences are the followings:
 
 ----
-    \b    /* \u0008: backspace BS */
     \t    /* \u0009: horizontal tab HT */
     \n    /* \u000a: linefeed LF */
     \f    /* \u000c: form feed FF */
@@ -208,8 +217,9 @@ To define string primitive, use the `type` keyword with `string`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type string <name> max-length <length> [regex <regular expression>]
+[purple]#**type string**# &lt;name> [purple]#**max-length**# &lt;length> &#x5B;[purple]##**regex**## &lt;regular expression>]
 ----
 
 where the <name> is the name of the domain model string, and the mandatory <length> specifies the maximum length of the text that can be stored. The <length> must be between 1 and 4000.
@@ -220,10 +230,12 @@ The optional <regular expression> is a sequence of characters that specifies a p
 |====================
 |Characters |Matches
 |`x`        |The character x
-|`\\`       |The backslash character
-|`\n`       |The newline character 
-|`\r`       |The carriage-return character
+|`\uhhhh`   |The character with hexadecimal value 0xhhhh
 |`\t`       |The tab character
+|`\n`       |The newline character 
+|`\f`       |The form-feed character 
+|`\r`       |The carriage-return character
+|`\\`       |The backslash character
 |====================
 
 
@@ -285,11 +297,19 @@ The optional <regular expression> is a sequence of characters that specifies a p
 ----
 type string String max-length 128
 type string LongString max-length 1024
-type string PhoneNumber max-length 32 regex r"^(\+\d{1,2}\s)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}$"
+type string PhoneNumber max-length 32 regex r"^(\+\d{1,2}\s)?\(?\d{2,5}\)?[\s-]\d{2,4}[\s-]\d{4}$"
 ----
 
 This creates three domain model primitives. The first can store a maximum of 128 length text, the second may store texts up to 1024 characters.
-The third string may accept only phone numbers. Please note that the regular expression is specified in a raw string using the `r` prefix. 
+
+The third string may accept only phone numbers. Please note that the regular expression is specified in a raw string using the `r` prefix. In the raw string the backslash (`\`) characters of the regular expression are not escaped. If you use the regular (non-raw) string to specify regex, you must escape the backslash characters as follows.
+
+*Example:*
+
+----
+type string PhoneNumber max-length 32 regex "^(\\+\\d{1,2}\\s)?\\(?\\d{2,5}\\)?[\\s-]\\d{2,4}[\\s-]\\d{4}$"
+----
+
 
 The supported operations of string are the following:
 
@@ -325,6 +345,10 @@ The supported operations of string are the following:
 `'apple'!replace('le', 'endix')` is `'appendix'`
 |trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
 `'   apple '!trim()` is `'apple'`
+|ltrim      |String  |Returns the original string with all leading whitespace characters removed. |
+`'   apple '!ltrim()` is `'apple '`
+|rtrim      |String  |Returns the original string with all trailing whitespace characters removed. |
+`'   apple '!rtrim()` is `'   apple'`
 |======================================================================
 
 ==== Numeric
@@ -337,8 +361,9 @@ To define numeric primitive, use the `type` keyword with `numeric`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type numeric <name> precision <precision> scale <scale>
+[purple]#**type numeric**# &lt;name> [purple]#**precision**# &lt;precision> [purple]#**scale**# &lt;scale>
 ----
 
 where the <name> is the name of the domain model numeric,
@@ -349,7 +374,7 @@ the <precision> is the maximum total number of decimal digits that will be store
 
 ----
 type numeric Integer precision 9 scale 0
-type numeric Float precision 7 scale 4
+type numeric Currency precision 7 scale 2
 ----
 
 The supported operations of numeric are the following:
@@ -397,8 +422,9 @@ To define boolean primitive, use the `type` keyword with `boolean`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type boolean <name>
+[purple]#**type boolean**# &lt;name>
 ----
 
 where the <name> is the name of the domain model boolean.
@@ -458,8 +484,9 @@ To define date primitive, use the `type` keyword with `date`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type date <name>
+[purple]#**type date**# &lt;name>
 ----
 
 where the <name> is the name of the domain model date.
@@ -492,8 +519,9 @@ Time literals can be represented as literals using the following syntax.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-`<hh>:<mm>:[<ss>][.<sss>]`
+[purple]##**\`**##&lt;hh>[purple]##**:**##&lt;mm>&#x5B;[purple]##**:**##&lt;ss>&#x5B;[purple]##**.**##&lt;sss>]][purple]##**`**##
 ----
 
 where
@@ -511,17 +539,18 @@ The following examples are valid time literals.
 *Example:*
 
 ----
-23:59:59.999
-23:59:59
-23:59
+`23:59:59.999`
+`23:59:59`
+`23:59`
 ----
 
 To define date primitive, use the `type` keyword with `time`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type time <name>
+[purple]#**type time**# &lt;name>
 ----
 
 where the <name> is the name of the domain model time.
@@ -562,8 +591,9 @@ To define timestamp primitive, use the `type` keyword with `timestamp`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type timestamp <name>
+[purple]#**type timestamp**# &lt;name>
 ----
 
 where the <name> is the name of the domain model timestamp.
@@ -607,8 +637,9 @@ To define binary primitive, use the `type` keyword with `binary`.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-type binary <name>
+[purple]#**type binary**# &lt;name>
 ----
 
 where the <name> is the name of the domain model binary.
@@ -633,10 +664,11 @@ To define an enumeration, use the `enum` keyword.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-enum <name> {
-    [<literal> = <ordinal>] ...
-}
+[purple]#**enum**# &lt;name> [purple]#**{**#
+    &#x5B;&lt;literal> [purple]##**=**## &lt;ordinal>] ...
+[purple]#**}**#
 ----
 
 where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <literal> and <ordinal> pairs using `=` between them.
@@ -697,15 +729,34 @@ To define an entity, use the `entity` keyword.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-entity [abstract] <name> [extends <entity>, ...] {
+[purple]#**entity**# &#x5B;[purple]##**abstract**##] &lt;name> &#x5B;[purple]##**extends**## &lt;entity>[purple]##**,**## ...] [purple]##**{**##
     [member] ...
-}
+[purple]#**}**#
 ----
 
-where the <name> is the name of the entity, and the entity members are defined between `{` and `}`. Possible entity member definitions are provided in the next section.
+where the <name> is the name of the entity, and the entity members are defined between `{` and `}`.
 
-The `extends` keyword indicates that an entity is inherited from another entities. See the section Inheritance.
+The following table summarizes the possible entity members. Detailed explanation of possible entity member declarations are provided in the later sections.
+
+[options="header", cols="2,2,^1,^1"]
+|====================
+|Member     |Type       | List | Required
+|field      |primitive  |  | icon:check[role=green]
+|field      |entity     | icon:check[role=green]  | icon:check[role=green]
+|identifier |primitive  |  | icon:check[role=green]
+|relation   |entity     | icon:check[role=green]  | icon:check[role=green]
+|derived    |primitive  |  |
+|derived    |entity     | icon:check[role=green]  |
+|====================
+
+[NOTE]
+====
+No field can be list and required at the same time.
+====
+
+The keyword `extends` indicates that an entity is inherited from another entities. See the section Inheritance for more details.
 
 *Example:*
 
@@ -714,9 +765,7 @@ entity Person {
 }
 ----
 
-The example above defines an empty entity named Person. This entity has no fields or relations.
-
-=== Abstract
+The example above defines an empty entity named Person. This entity has no member declarations (fields or relations).
 
 An entity can be defined as an abstract using the keyword `abstract`. An abstract entity cannot be instantiated, it is intended to be inherited by other entities.
 
@@ -727,29 +776,22 @@ entity abstract Employee {
 }
 ----
 
-=== Field
+=== Primitive field
 
-An entity may contain data descriptions called fields. A field has an associated domain type that can be either a primitive or other entity, in other words, the field is a typed element. Fields cannot store multiple primitive values (that is, lists, sets), but only a single primitive value. On the other hand, a field can contain a list of entity instances to store collection of values.
+An entity can contain data descriptions called fields. A primitive field has a domain primitive type, in other words, it is a primitive typed element. Primitive fields cannot store multiple primitive values (that is, a lists), but only a single primitive value.
 
-Use the `field` keyword to specify a field within an entity.
+Use the `field` keyword to specify a primitive field within an entity.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-field [required] <primitive> <name> [= <default>]
-----
-
-or
-
-----
-field [required] <entity>[[]] <name> [= <default>]
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
 ----
 
-where <primitive> is the name of a domain model primitive, or the <entity> is the name of an entity, and <name> is the referable name of the field.
+where <primitive> is the name of a domain model primitive and <name> is the referable name of the primitive field.
 
-The optional `[]` indicates that the field is a list of entity instances rather than a single reference to one <entity>.
-
-The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
+The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field.
 
 Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
 
@@ -763,7 +805,28 @@ entity Person {
 }
 ----
 
-The example above defines an entity named Person. This entity has three fields. firstName and lastName are two required strings, and midName is an optional string with an empty string by default.
+The example above defines an entity named Person. This entity has three primitive fields. firstName and lastName are two required strings, and midName is an optional string with an empty string by default.
+
+=== Composite field
+
+A composite field, or composition, is a field member whose type is an entity. A composite field may contain a list of entity instances.
+
+Use the `field` keyword to specify a composite field within an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**=**## &lt;default>]
+----
+
+where <entity> is the name of an entity and <name> is the referable name of the composition.
+
+The optional `[]` indicates that the composite field stores a list of entity instances rather than a single <entity> instance.
+
+The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
+
+Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
 
 *Example:*
 
@@ -780,18 +843,19 @@ entity Person {
 }
 ----
 
-The second example defines the Address entity with its fields, and each Person instance must have an Address.
+The example defines the Address entity with its primitive fields, and each Person instance must have exactly one composite Address.
 
 === Identifier
 
-Identifiers are regular fields of a primitive type, but it is ensured that the value of the field for each entity instance is different (unique). Note that, the undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+Identifiers are regular primitive fields, but it is ensured that the value of the field for each entity instance is different (unique). Note that, the undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
 
 Use the `identifier` keyword to specify a unique field within an entity.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-identifier [required] <primitive> <name> [= <default>]
+[purple]#**identifier**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
 ----
 
 where <primitive> is the name of a domain model primitive and <name> is the referable name of the identifier. Not all primitive types can be used as identifiers. Only domain primitives that have the following base type can be used as identifier types:
@@ -817,7 +881,7 @@ entity Person {
 
 The example above defines `email` as a required string and serves as an identifier. This means you can find up to one Person if you know an email address. 
 
-=== Relation
+=== Unidirectional relation
 
 Relation is an association between two entities which is used to show that instances of entities could be linked to each other in run-time. In run-time, a relation designates a unique and unordered set of instances of an entity called target entity.
 
@@ -829,13 +893,14 @@ Use the `relation` keyword to specify an association between two entities.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-relation [required] <entity> <name> [[]] [opposite-name|opposite-single|opposite-many <opposite>]
+[purple]#**relation**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**opposite**## &lt;opposite>|[purple]##**opposite-add**## &lt;opposite>&#x5B;[purple]##**[]**##]]
 ----
 
 where <entity> is the name of an entity to which the relation is targeted. The <name> is used to identify the relation within the entity, it is commonly referred to as role name.
 
-The optional `[]` indicates that the relation is a list of entity instances rather than a single reference to one <entity>.
+The optional `[]` behind the <entity> indicates that the relation is a list of entity instances rather than a single reference to one <entity>.
 
 The keyword `required` means that the value of the relation must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
 
@@ -854,25 +919,31 @@ entity Customer {
 }
 ----
 
-The example above defines two uni-directional relations. `leads` is defined within SalesPerson entity and can refer to a list of Lead entities that belong to a particular salesperson. `customer` relation is defined within the Lead entity and identifies the customer who would make the purchase. 
+The example above defines two uni-directional relations. `leads` is defined within SalesPerson entity and can refer to a list of Lead entities that belong to a particular salesperson. `customer` relation is defined within the Lead entity and targets the customer who would make the purchase. 
+
+=== Bidirectional relation
 
 A bidirectional relation can be navigated in both directions. Both ends of a bidirectional relation cannot be single-required at the same time.
 
-The `opposite-name` keyword is used to link two relations to a bidirectional relation.
+The `opposite` keyword is used to link two relations to a bidirectional relation. The `opposite` keyword must be used on both sides of the bidirectional relation.
 
 *Example:*
 
 ----
 entity SalesPerson {
-	relation Lead[] leads
+	relation Lead[] leads opposite salesperson
 }
 
 entity Lead {
-	relation required SalesPerson salesperson opposite-name leads
+	relation required SalesPerson salesperson opposite leads
 }
 ----
 
-The `opposite-single` and `opposite-many` keywords are used to create a bidirectional relation and add the opposite relation to an already defined entity without changing its original definition. The `opposite-single` creates a non-required single relation, while the `opposite-many` creates a list relation in the target entity. 
+The `opposite-add` keyword with a simple <opposite> is used to create a bidirectional relation and add the opposite relation to an already defined entity without changing its original definition.
+
+The `opposite-add` keyword with an <opposite> and `[]` creates a list relation in the target entity.
+
+The example below defines two bidirectional relations. Defining the `salesperson` relation in the Lead entity also adds a list relation to the SalesPerson entity named `leads`. In addition, the relation defined in the Customer entity adds a single customer relation to the Lead entity.
 
 *Example:*
 
@@ -889,14 +960,9 @@ entity Customer {
 }
 ----
 
-The example above defines two bidirectional relations. Defining the `salesperson` relation in the Lead entity also adds a list relation to the SalesPerson entity named `leads`. In addition, the relation defined in the Customer entity adds a single customer relation to the Lead entity.
-
-[NOTE]
-====
-The relation added by the `opposite-single` keyword cannot be required.
-====
-
 === Derived field
+
+// TODO: separate prmitive and entity
 
 A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
 
@@ -906,14 +972,16 @@ Use the `derived` keyword to specify a derived field within an entity.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-derived <primitive> <name> [(<primitive>  <argument> [= <default>], ...)] = <getter>
+[purple]#**derived**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
 ----
 
 or
 
+[subs="quotes"]
 ----
-derived <entity>[[]] <name> [(<primitive> <argument> [= <default>], ...)] = <getter>
+[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
 ----
 
 where <primitive> is the name of a domain model primitive, or the <entity> is the name of an entity, and <name> is the referable name of the derived field.
@@ -1015,10 +1083,11 @@ To define an error, use the `error` keyword.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-error <name> [extends <error>] {
+[purple]#**error**# &lt;name> &#x5B;[purple]##**extends**## &lt;error>] [purple]#**{**#
     [field] ...
-}
+[purple]#**}**#
 ----
 
 where the <name> is the name of the error, and the error fields are defined between `{` and `}`.
@@ -1038,8 +1107,9 @@ Use the `field` keyword to specify a field within an error.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-field [required] <primitive> <name> [= <default>]
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
 ----
 
 where <primitive> is the name of a domain model primitive, and <name> is the referable name of the field.
@@ -1088,8 +1158,9 @@ Use the `constraint` keyword to specify a restriction on an entity.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-constraint <expression> onerror <error> ([<field> = <value>,]...)
+[purple]#**constraint**# &lt;expression> [purple]#**onerror**# &lt;error> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
 ----
 
 where <expression> is a logical expression that is evaluated after the entity is created or any of its fields are updated. <error> is the name of an error, with field assignments in parentheses.
@@ -1120,6 +1191,26 @@ Expressions use a special syntax called JQL (Judo Query Language).
 An expression is evaluated to a single value, which can be a reference, collection, etc. Newline characters are not ignored in the expressions, so to create multiline expressions use the `\` character at the end of the line.
 
 JQL keywords are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
+
+=== Operator precedence
+
+The following table summarizes the precedence of operators used in expressions.
+
+[options="header", cols="1,2"]
+|====================
+|Precedence |Operator
+|10         |`()`
+|9          |`not`
+|8          |`*`, `/`, `div`, `mod`
+|7          |`+`, `-`
+|6          |`>`, `<`, `\<=`, `>=`
+|5          |`==`, `!=`
+|4          |`and`
+|3          |`or`
+|2          |`? :`
+|1          |`=`, `+=`, `-=`
+|====================
+
 
 === Expression types
 
@@ -1235,8 +1326,9 @@ A new instance of an entity type can be created with the name of the entity or w
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-[new] <entity> [ (<list of member values>) ]
+&#x5B;[purple]##**new**##] &lt;entity> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
 ----
 
 *Example:*
@@ -1257,9 +1349,11 @@ To create a list of entities use the following syntax.
 
 *Syntax:*
 
+[subs="quotes"]
 ----
-[new] <entity> [ [new] <entity> [ (<list of member values>) ] ... ]
+&#x5B;[purple]##**new**##] &lt;entity> [purple]##**&#x5B;**##&#x5B;&lt;element>][purple]##**,**## ... [purple]##**]**##
 ----
+
 
 *Example:*
 
