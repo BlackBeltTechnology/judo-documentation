@@ -7,29 +7,28 @@ endif::[]
 :idseparator: -
 :icons: font
 
-== TODO
+////
+TODO
 
+* field keyword is optional (or not?)
 * functions shall be reviewed, there are missing ones
-* new lines between parenthesis shall be omitted
-* valid regexp expressions shall be described
-* field with entity type vs relation shall be clarified
 * add lambda expression
 * expression description shall be clarified
-* difference between field and relation shall be clarified
 * float primitive type
 * numeric operators must be tested
 * millisecond in arithmetic in sql shall be tested
 * add syntax highlight to example codes
+* add chapter cross-references
+* primitive types shall go to appendix
+* there are no domain model primitives defined by default shall be discussed more in details
+
+////
 
 == Introduction
 
-JUDO provides an implementation independent language for creating domain models and specifying processing within the context of a model. The aim of the language is to provide an unambiguous and readable definition of the domain model and its processing to be carried out by the system. The name of the language is JUDO Specification Language (JSL).
+JUDO Specification Language (JSL) is an implementation independent text-based modeling language. The overall goal of the language is to provide unambiguous and readable descriptions of different business domains and their incorporated business logic.
 
-JSL is a language providing:
-
-* Definitions of primitive types, enumerations, entities, transfer objects etc.
-* Sequential business logic
-* Access to the data described by type definitions
+Because of the accuracy of JSL, models can be run, tested, and integrated into coding projects.
 
 == JSL Syntax
 
@@ -37,7 +36,7 @@ This section describes the syntax of JSL, providing explanation and examples of 
 
 === Conventions
 
-The following conventions are used in the syntax description: angle brackets (< and >) indicate variable parts, brackets ([ and ]) indicate optional parts. Vertical lines (|) indicate that you must choose one alternative. Dots (...) mean that the preceding element can be repeated. All symbols in [purple]#**bold purple**# must be taken literally (including parentheses, dots, brackets, etc.).
+The following conventions are used in the syntax description: angle brackets (< and >) indicate variable parts, brackets ([ and ]) indicate optional parts. Vertical lines (|) indicate that you must choose one alternative. Dots (...) mean that the preceding element can be repeated. All symbols (keywords, parentheses, dots, brackets, etc.) in [purple]#**bold purple**# must be taken literally.
 
 === Overall Structure
 
@@ -55,7 +54,7 @@ Statements are optionally terminated by a semicolon. With semicolon, two or more
 
 Comments may be inserted by use of the “//” characters at any point in the line. When “//” characters are detected, the rest of the line is considered to be a comment and ignored.
 
-Multi-line comments may be created by surrounding the lines by “/\*” and “*/”. Multiline comments do not nest.
+Multi-line comments may be created by surrounding the lines by “/\*” and “*/”. Multi-line comments do not nest.
 
 === Names
 
@@ -148,9 +147,6 @@ Notice the difference in the declaration of the `name` fields in the examples ab
 
 == Primitives
 
-TODO: precedence should be added where it is necessary
-TODO: there are no domain model primitives defined by default shall be discussed more in details.
-
 In order to support JSL as a rigorous modeling formalism, the primitive data types in the model must be specified.
 
 JSL allows the following “base types” for primitive specification:
@@ -164,8 +160,6 @@ JSL allows the following “base types” for primitive specification:
 * timestamp
 
 The above base types cannot be used directly in domain models. However, you must define the primitive types used in your domain model. Or, you can import existing domain model primitives, for example, importing the built-in `judo::types` model.
-
-The precedence order of primitive type operators are listed in chapter Expressions.
 
 To define a new domain model primitive, use the `type` keyword.
 
@@ -188,11 +182,780 @@ type numeric Integer precision 9  scale 0
 type string String max-length 128
 ----
 
-=== Base types
+The <<Base types>> section provide examples of each base type and its possible constraints and operations.
 
-JUDO provides the following base types for defining domain model primitives. Base types cannot be used directly on domain models, but they serve as templates. The following sections provide examples of each base type and its possible constraints and operations.
 
-==== String
+== Enumeration
+
+An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are listed as a pair of a text (the literal) and an integer (the ordinal). An enumeration member is represented with the qualified name of enumeration tagged with literal, for example `Titles#MR` or `example::Color#RED`.
+
+Enumeration members can be ordered by their ordinal. In addition, ordinals are for run-time storage and to help model restructuring and data migration.
+
+The ordinal parts of the enumeration members within an enumeration must be unique. The literals of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
+
+An enumeration must have at least one enumeration member.
+
+To define an enumeration, use the `enum` keyword.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**enum**# &lt;name> [purple]#**{**#
+    &#x5B;&lt;literal> [purple]##**=**## &lt;ordinal>] ...
+[purple]#**}**#
+----
+
+where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <literal> and <ordinal> pairs using `=` between them.
+
+*Example:*
+
+----
+enum Direction {
+    NORTH = 1
+    EAST = 2
+    SOUTH = 3
+    WEST = 4
+}
+
+entity Ship {
+    field Direction course
+}
+----
+
+In the example above, the Ship entity has a course field that shows its current direction.
+
+The supported operations of enumeration are the following:
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operation              |Result  |Meaning |Example
+|`<`, `>`, `==`, `!=`, `\<=`, `>=`|Boolean |Comparison. Enumeration members of two different enumerations are not comparable.|
+
+* `example::Title#MRS == example::Title#MS` is `false`
+* `example::Title#MR != `example::Title#MRS` is `true`
+* `example::Title#MR == example::Color#RED` is not valid
+|`asString`             |String |Enumeration value as string.|
+`example::Title#MRS!asString()` is `MRS`
+|======================================================================
+
+[NOTE]
+====
+Persistent enumeration members are stored as numbers (ordinal), literals are resolved based on current model by JUDO runtime.
+====
+
+[WARNING]
+====
+Enumeration literals are not resolved yet by exposed services, they are represented with their ordinal values on REST interfaces.
+====
+
+
+== Entity
+
+Data model is the core part of the domain model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed.
+
+The persistent data of a domain model is stored in the form of entities. An entity type (or shortly an entity) may have identifiers, stored fields, derived fields, relations and constraints that are referred to as members of an entity.
+
+Entities in the domain model enables us to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, you can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
+
+Entities represent persistent data, independent of the underlying data storage mechanism. When modeling the business domain, the persistent data is defined in terms of entity types, their attributes and relations. Actual data is stored by creating instances of entity types. A very important aspect of entities is that they have identity, that is, all instances of an entity type have a (universally) unique identifier that never changes.
+
+To define an entity, use the `entity` keyword.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**entity**# &#x5B;[purple]##**abstract**##] &lt;name> &#x5B;[purple]##**extends**## &lt;entity>[purple]##**,**## ...] [purple]##**{**##
+    [member] ...
+[purple]#**}**#
+----
+
+where the <name> is the name of the entity, and the entity members are defined between `{` and `}`. The keyword `extends` indicates that an entity is inherited from another entities. See the section <<Inheritance>> for more details.
+
+The following table summarizes the possible entity members. Detailed explanation of possible entity member declarations are provided in the later sections.
+
+[options="header", cols="2,2,^1,^1"]
+|====================
+|Member     |Type       | List | Required
+|field      |primitive  |  | icon:check[role=green]
+|field      |entity     | icon:check[role=green]  | icon:check[role=green]
+|identifier |primitive  |  | icon:check[role=green]
+|relation   |entity     | icon:check[role=green]  | icon:check[role=green]
+|derived    |primitive  |  |
+|derived    |entity     | icon:check[role=green]  |
+|====================
+
+[NOTE]
+====
+No field can be list and required at the same time.
+====
+
+*Example:*
+
+----
+entity Person {
+}
+----
+
+The example above defines an empty entity named Person. This entity has no member declarations (fields or relations).
+
+An entity can be defined as an abstract using the keyword `abstract`. An abstract entity cannot be instantiated, it is intended to be inherited by other entities.
+
+*Example:*
+
+----
+entity abstract Employee {
+}
+----
+
+=== Primitive field
+
+An entity can contain data descriptions called fields. A primitive field has a domain primitive type, in other words, it is a primitive typed element. Primitive fields cannot store multiple primitive values (that is, a lists), but only a single primitive value.
+
+Use the `field` keyword to specify a primitive field within an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
+----
+
+where <primitive> is the name of a domain model primitive and <name> is the referable name of the primitive field.
+
+The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field.
+
+Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
+
+*Example:*
+
+----
+entity Person {
+    field required String firstName
+    field required String lastName
+    field String midName = ""
+}
+----
+
+The example above defines an entity named Person. This entity has three primitive fields. firstName and lastName are two required strings, and midName is an optional string with an empty string by default.
+
+=== Composite field
+
+A composite field, or composition, is a field member whose type is an entity. A composite field may contain a list of entity instances.
+
+[IMPORTANT]
+====
+An important feature of composite fields is that after deleting an entity, all of its composite fields are also deleted. 
+====
+
+Use the `field` keyword to specify a composite field within an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**=**## &lt;default>]
+----
+
+where <entity> is the name of an entity and <name> is the referable name of the composition.
+
+The optional `[]` indicates that the composite field stores a list of entity instances rather than a single <entity> instance.
+
+The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
+
+Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
+
+*Example:*
+
+----
+entity Address {
+    field required String line1
+    field String line2
+    field String City
+    field String ZipCode
+}
+
+entity Person {
+    field required Address address
+}
+----
+
+The example defines the Address entity with its primitive fields, and each Person instance must have exactly one composite Address.
+
+=== Identifier
+
+Identifiers are regular primitive fields, but it is ensured that the value of the field for each entity instance is different (unique). Note that, the undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
+
+Use the `identifier` keyword to specify a unique field within an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**identifier**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
+----
+
+where <primitive> is the name of a domain model primitive and <name> is the referable name of the identifier. Not all primitive types can be used as identifiers. Only domain primitives that have the following base type can be used as identifier types:
+
+* boolean
+* string
+* numeric
+* date
+* timestamp and
+* enumerations
+
+The keyword `required` means that the value of the identifier must be specified, so the value is not allowed to be UNDEFINED.
+
+Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the identifier is set according to the default value expression. See expressions later.
+
+*Example:*
+
+----
+entity Person {
+    identifier required String email
+}
+----
+
+The example above defines `email` as a required string and serves as an identifier. This means you can find up to one Person if you know an email address. 
+
+=== Unidirectional relation
+
+Relation is an association between two entities which is used to show that instances of entities could be linked to each other in run-time. In run-time, a relation designates a unique and unordered set of instances of an entity called target entity.
+
+[NOTE]
+====
+Unlike composite fields, when an entity is deleted, the entity instances referenced in its relations are NOT deleted.
+====
+
+Relations can be unidirectional or bidirectional.
+
+An unidirectional relation can only be navigated in one direction: from the referring side to the target of the relation. Navigation means that at run-time, the owner of the relation knows the instance(s) of the target of the relation.
+
+Use the `relation` keyword to specify an association between two entities.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**relation**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**opposite**## &lt;opposite>|[purple]##**opposite-add**## &lt;opposite>&#x5B;[purple]##**[]**##]]
+----
+
+where <entity> is the name of an entity to which the relation is targeted. The <name> is used to identify the relation within the entity, it is commonly referred to as role name.
+
+The optional `[]` behind the <entity> indicates that the relation is a list of entity instances rather than a single reference to one <entity>.
+
+The keyword `required` means that the value of the relation must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
+
+*Example:*
+
+----
+entity SalesPerson {
+	relation Lead[] leads
+}
+
+entity Lead {
+	relation required Customer customer
+}
+
+entity Customer {
+}
+----
+
+The example above defines two uni-directional relations. `leads` is defined within SalesPerson entity and can refer to a list of Lead entities that belong to a particular salesperson. `customer` relation is defined within the Lead entity and targets the customer who would make the purchase. 
+
+=== Bidirectional relation
+
+A bidirectional relation can be navigated in both directions. Both ends of a bidirectional relation cannot be single-required at the same time.
+
+The `opposite` keyword is used to link two relations to a bidirectional relation. The `opposite` keyword must be used on both sides of the bidirectional relation.
+
+*Example:*
+
+----
+entity SalesPerson {
+	relation Lead[] leads opposite salesperson
+}
+
+entity Lead {
+	relation required SalesPerson salesperson opposite leads
+}
+----
+
+The `opposite-add` keyword with a simple <opposite> is used to create a bidirectional relation and add the opposite relation to an already defined entity without changing its original definition.
+
+The `opposite-add` keyword with an <opposite> and `[]` creates a list relation in the target entity.
+
+The example below defines two bidirectional relations. Defining the `salesperson` relation in the Lead entity also adds a list relation to the SalesPerson entity named `leads`. In addition, the relation defined in the Customer entity adds a single customer relation to the Lead entity.
+
+*Example:*
+
+----
+entity SalesPerson {
+}
+
+entity Lead {
+	relation required SalesPerson salesperson opposite-many leads
+}
+
+entity Customer {
+	relation Lead[] leads opposite-single customer
+}
+----
+
+=== Derived field
+
+// TODO: separate prmitive and entity
+
+A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
+
+Derived fields can be declared to accept variable numbers of arguments.
+
+Use the `derived` keyword to specify a derived field within an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**derived**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
+----
+
+where <primitive> is the name of a domain model primitive, and <name> is the referable name of the derived field, or
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
+----
+
+where the <entity> is the name of an entity, and <name> is the referable name of the derived field. The optional `[]` indicates that the derived field returns a list of <entity> instances rather than a single reference to one <entity>.
+
+The <getter> expression returns the value of the derived field whenever it is requested. See expressions later.
+
+The optional comma separated list is the arguments of the getter expression. The arguments can be used in the <getter> expression. <primitive> is the type of argument which can be a domain model primitive only. <argument> is the name of the argument. Arguments can be declared with <default> values. The default values are used when the derived field is referenced by one or more missing arguments.
+
+*Example:*
+
+----
+entity Person {
+    field required String firstName
+    field required String lastName
+
+	derived	String fullName = self.firstName + " " + self.lastName
+}
+----
+
+The example above defines two stored fields and a derived field. The name of the derived field is `fullName` and its value is calculated by concatenating the `firstName` and `lastName` with a space in the middle. Note the `self` keyword in the getter expression which refers to the current Person object.
+
+*Example:*
+
+----
+entity SalesPerson {
+	relation Lead[] leads
+	
+	derived leadsBetween(Integer min = 0, Integer max = 100) = \
+	self.leads!filter(l | l.value > min and  l.value < max)
+}
+
+entity Lead {
+    field Integer value
+}
+----
+
+The second example above shows the derived field `leadsBetween`, which has two arguments (`min` and `max`). It returns the leads of a salesperson with a value between `min` and `max`. If no arguments are specified when referring to `leadsBetween`, the derived field returns leads between 0 and 100. For more details about expressions, see the chapter Expression.
+
+=== Inheritance
+
+Inheritance is a mechanism by which more specific entities incorporate structure of the more general entities (called parent entities).
+
+Entities may inherit identifiers, stored fields, derived fields, relations and entity constraints from their parent entities. An entity and its parent entity are in IS-A relation, the entity can replace its parent entity anywhere.
+
+Inherited members of an entity which were defined in the parent behave as if they were defined in the entity itself.
+
+An entity may be the parent of any number of other entities and may have any number of parents. An entity should not be inherited from itself, either directly or indirectly.
+
+An entity cannot have an inherited and a non-inherited member with the same name. Thus, overriding members is not allowed. In addition, an entity cannot inherit two members with the same name from two different parents.
+
+The `extends` keyword in the entity declarartion indicates that an entity is inherited from another entities. 
+
+*Example:*
+
+----
+entity Person {
+    identifier required String email
+    field required String firstName
+    field required String lastName
+    field String midName = ""
+}
+
+entity SalesPerson extends Person {
+    relation Person manager
+}
+----
+
+In the above example the SalesPerson entity inherits the four fields of the Person entity and defines a relation to its manager.
+
+*Example:*
+
+----
+entity Person {
+    identifier required String email
+    field required String firstName
+    field required String lastName
+    field String midName = ""
+}
+
+entity abstract Employee {
+    relation Employee manager
+}
+
+entity SalesPerson extends Person, Employee {
+}
+----
+
+In the second example above the SalesPerson entity inherits the four fields of the Person entity and inherits its relationship with its manager from the Employee entity. This is an example of multiple inheritance.
+
+== Error
+
+An error is an event that occurs during the execution of an application. If an error occurs within the application, it interrupts the normal process of program instructions, and the application must create an error description object to pass it to the external caller.
+
+Error descriptors can only contain fields of domain primitive type. Errors are usually kept simple, often only offering a few number of fields that allow information about the error to be extracted by handlers for the error.
+
+To define an error, use the `error` keyword.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**error**# &lt;name> &#x5B;[purple]##**extends**## &lt;error>] [purple]#**{**#
+    [field] ...
+[purple]#**}**#
+----
+
+where the <name> is the name of the error, and the error fields are defined between `{` and `}`.
+
+*Example:*
+
+----
+error PersonNotFound {
+}
+----
+
+The example above defines an error named EntityNotFound. This error has no fields.
+
+An error may contain data descriptions called fields. A field has an associated domain type that must be a domain model primitive. Fields cannot store multiple primitive values (that is, lists, sets), but only a single primitive value.
+
+Use the `field` keyword to specify a field within an error.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
+----
+
+where <primitive> is the name of a domain model primitive, and <name> is the referable name of the field.
+
+The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created error instance must set this field.
+
+Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the error is created, and the field is set according to the default value expression. See expressions later.
+
+*Example:*
+
+----
+error PersonNotFound {
+    field required String email
+}
+----
+
+The example above defines an error named PersonNotFound. This error has only one field. `email` is a required string that contains an email address that doesn't match any person's email address.
+
+Errors can be inherited from each other using the keyword `extends`. Inheritance of errors is the same mechanism as inheritance of entities. However, errors can only have one parent. To learn more about inheritance, read the chapter on inheriting entities.
+
+*Example:*
+
+----
+error GenericError {
+    field required Integer code
+}
+
+error PersonNotFound extends GenericError {
+    field required String email
+}
+----
+
+The example above shows an error inheritance. The `PersonNotFound` error inherits the numeric value `code` from the parent named `GenericError`.
+
+
+== Constraints and validators
+
+A constraints and validators represent some restriction related to an entity (which owns them). Both are specified by a logical expression that must be evaluated to true or false and satisfied (i.e. evaluated to true) by the correct use of the system. One entity may have multiple constraints and validators that must be satisfied.
+
+There are two important differences between constraints and validators:
+
+* moment of evaluation and
+* elements that can be used in the logical expression.
+
+The moment of evaluation differs as follows. Constraints are automatically evaluated after the business logic service is completed (i.e. when the system returns the result to the external caller). In contrast, validators are not evaluated automatically, you must use the `validate` command on the entity to evaluate all its validators.
+
+The other difference is the logical expression, where constraints cannot refer to derived fields and relations. In other words, constraint can only refer to primitive and composite fields in their logical expression.
+
+Use the `constraint` keyword to specify a constraint on an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**constraint**# &lt;expression> [purple]#**onerror**# &lt;error> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
+----
+
+Use the `validator` keyword to specify a validator on an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**validator**# &lt;expression> [purple]#**onerror**# &lt;error> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
+----
+
+where <expression> is a logical expression that is evaluated and <error> is the error that will be thrown in case of the false evaluation, with its field assignments in parentheses.
+
+*Example:*
+
+----
+error NameIsTooShort {
+    field required String name
+}
+
+entity Person {
+    field required String firstName
+    field required String lastName
+    field String midName = ""
+    
+    constraint self.firstName!length() + self.lastName!length() > 4 \
+    onerror NameIsTooShort(name = self.firstName + " " + self.lastName)
+}
+----
+
+The example above checks if a person's full name is longer than four characters. If not, it throws an error with the person's full name in its `name` field.
+
+== Expression
+
+Operators, entity members, and function calls can be combined into sequences known as expressions. Among other things, expressions are used to navigate and query a domain model. 
+
+An expression is evaluated to a value, which can be primitive value (e.g. 42 or "apple"), reference or collection.
+
+In most cases, an expression is a single-line construct, but to create multi-line expressions, use the `\` character at the end of the line and continue the expression on the next line. Another way to create multi-line expressions is to use parentheses because newline characters are ignored in parentheses.
+
+*Examples:*
+
+----
+    // it is a single line exression
+    derived String fullName = self.firstName + " " + self.lastName
+    
+    // it is a multi-line expression
+    derived String fullName = self.firstName + \
+                              " " + \
+                              self.lastName
+
+    // it is also a valid multi-line expression
+    derived String fullName = (self.firstName +
+                              " " +
+                              self.lastName)
+    
+----
+
+Keywords in expressions are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
+
+=== Operators
+
+Operators perform a function on one or two operands. Operators that require a single operand are called unary operators. Operators that require two operands are binary operators. The `+` operator is a binary operator that sums the values of the right and left operands.
+
+An operator also returns a value. The value and its type depends on the operator and the type of its operands. For example, the arithmetic operators (perform basic arithmetic operations such as addition and subtraction) return numbers. The data type returned by the arithmetic operators depends on the type of its operands: if you add two integers, you get an integer back. An operation is said to evaluate to its result.
+
+We can divide operators into these categories:
+
+* assignment (`=`,`+=`,`-=`)
+* arithmetic (`+`, `-`, `*`, `/`, `div`, `mod`, `^`)
+* relational (`==`,`!=`,`<`,`>`,`>=`,`\<=`)
+* conditional (`? :`) and
+* logical (`and`, `or`, `xor`, `implies`).
+
+The following table summarizes the precedence of operators used in expressions.
+
+[options="header", cols="1,2"]
+|====================
+|Precedence |Operator
+|10         |`()`
+|9          |`not`
+|8          |`*`, `/`, `div`, `mod`
+|7          |`+`, `-`
+|6          |`>`, `<`, `\<=`, `>=`
+|5          |`==`, `!=`
+|4          |`and`
+|3          |`or`
+|2          |`? :`
+|1          |`=`, `+=`, `-=`
+|====================
+
+
+=== Expression types
+
+
+
+Expressions can be either _Data expressions_ or _Reference expressions_.
+
+[#data-expr]
+*Data expressions* represent values of data types, such as strings or integers. A data expression can be
+
+* a literal (e.g. `'Hello world'`, `3.14`),
+* an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
+* an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
+
+There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<list-of-data-types>> section.
+
+[NOTE]
+====
+Data types are identified only by their value.
+Any instances of a data type with the same value are considered to be equal instances.
+====
+
+*Reference expressions* represent an instance or collection of instances. Reference expressions are created via
+
+* Collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* navigation, detailed in the following section.
+
+[#nav]
+=== Navigation
+
+Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
+an instance or set of instances of interest.
+The supported navigation types are the following:
+
+* `self` keyword
+
+Expressions use a predefined variable called `self`. The `self` keyword refers to the current object in an expression. The most common use of the `self` keyword is to remove ambiguity between the instance fields and parameters.
+
+[NOTE]
+====
+Using `self` in lamda expressions is not allowed.
+====
+
+* Instance from instance navigation: 
+
+----
+[instance reference].[single-valued relation]
+----
+E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self.teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
+
+* Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
+
+----
+[instance reference].[multi-valued relation]
+----
+Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self.teacher.courses`
+refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
+
+* Instance from collection navigation:
+
+----
+[collection reference].[single-valued relation]
+----
+A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
+For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self.courses.classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
+
+* Collection from collection navigation:
+
+----
+[collection reference].[multi-valued relation]
+----
+
+Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self.courses.students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+
+
+== Functions
+
+There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
+and `self.courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
+
+Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
+`self.orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
+
+[TIP]
+====
+You can chain functions as well!
+
+For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
+
+----
+self.orders!filter(order | order.price > 100)!max(order | order.discount)
+----
+
+====
+
+=== Undefined
+Attribute selectors and instance references can evaluate to `undefined`.
+Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
+
+All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<list-of-data-types,Boolean>>.
+
+Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self.instances!count()`
+will evaluate to `undefined` instead of 0, when `self.instances` is `undefined`.
+
+In arithmetic expressions, any occurrence of undefined results in an undefined value.
+
+The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
+
+Th expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
+
+=== Create instance
+
+A new instance of an entity type can be created with the name of the entity or with the optional the `new` keyword. The newly created instance can be assigned to a field.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+&#x5B;[purple]##**new**##] &lt;entity> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
+----
+
+*Example:*
+
+----
+Person(name = "John Doe", age = 20)
+new Person(name = "John Doe", age = 20)
+----
+
+Both statements in the above example create a Person entity instance with `name` and `age` fields.
+
+[NOTE]
+====
+When creating a new instance, all required fields and relations must be defined in the list of member values.
+====
+
+To create a list of entities use the following syntax.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+&#x5B;[purple]##**new**##] &lt;entity> [purple]##**&#x5B;**##&#x5B;&lt;element>][purple]##**,**## ... [purple]##**]**##
+----
+
+
+*Example:*
+
+----
+Person [Person(name = "John Doe", age = 20), Person(name = "Jane Doe", age = 19)]
+----
+
+The example above creates a list of persons with two entities in the list.
+
+== Base types
+
+=== String
 
 String represents a text. String literals are delimited by double quotes. For example `"apple"`.
 
@@ -351,9 +1114,9 @@ The supported operations of string are the following:
 `'   apple '!rtrim()` is `'   apple'`
 |======================================================================
 
-==== Numeric
+=== Numeric
 
-TODO: operation precision shall be described (e.g. target type defines)
+// TODO: operation precision shall be described (e.g. target type defines)
 
 Numeric represents a numeric value. Numeric constants are represented by digits and at most a dot (`.`) symbol that cannot be the first nor the last character. For example `10` or `3.14`.
 
@@ -414,7 +1177,7 @@ The supported operations of numeric are the following:
 `123456.789!asString()` is `123456.789`
 |======================================================================
 
-==== Boolean
+=== Boolean
 
 Boolean represents a logical value: `true` or `false`.
 
@@ -476,7 +1239,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 |`undefined`  |`undefined`
 |=====================
 
-==== Date
+=== Date
 
 Date is a calendar date with no time nor time zone information. Date is delimited by backtick, for example `pass:[`2020-02-18`]`.
 
@@ -511,7 +1274,7 @@ The supported operations of date are the following:
 |======================================================================
 
 
-==== Time
+=== Time
 
 Time represents a (local) time of day, independent of any particular day and with no time zone information.
 
@@ -577,7 +1340,7 @@ The supported operations of date are the following:
 |======================================================================
 
 
-==== Timestamp
+=== Timestamp
 
 Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick ( ` ) and formatted using ISO-8601 standard, for example
 
@@ -629,7 +1392,7 @@ The supported operations of timestamp are the following:
 TBD:Part creation is missing!!!
 
 
-==== Binary
+=== Binary
 
 The binary data type contains an unlimited number of bytes.
 
@@ -650,718 +1413,6 @@ where the <name> is the name of the domain model binary.
 type binary Binary
 ----
 
-=== Enumeration
-
-An enumeration is a primitive data type whose values are called enumeration members. Enumeration members are listed as a pair of a text (the literal) and an integer (the ordinal). An enumeration member is represented with the qualified name of enumeration tagged with literal, for example `Titles#MR` or `example::Color#RED`.
-
-Enumeration members can be ordered by their ordinal. In addition, ordinals are for run-time storage and to help model restructuring and data migration.
-
-The ordinal parts of the enumeration members within an enumeration must be unique. The literals of the enumeration members within an enumeration must be unique in case-insensitive manner. Enumeration literals are usually uppercase to improve readability.
-
-An enumeration must have at least one enumeration member.
-
-To define an enumeration, use the `enum` keyword.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**enum**# &lt;name> [purple]#**{**#
-    &#x5B;&lt;literal> [purple]##**=**## &lt;ordinal>] ...
-[purple]#**}**#
-----
-
-where the <name> is the name of the enumeration, and the enumeration members are defined between `{` and `}`. Enumeration members are defined as a list of <literal> and <ordinal> pairs using `=` between them.
-
-*Example:*
-
-----
-enum Direction {
-    NORTH = 1
-    EAST = 2
-    SOUTH = 3
-    WEST = 4
-}
-
-entity Ship {
-    field Direction course
-}
-----
-
-In the example above, the Ship entity has a course field that shows its current direction.
-
-The supported operations of enumeration are the following:
-
-[options="header",cols="1,1,6,5a"]
-|======================================================================
-|Operation              |Result  |Meaning |Example
-|`<`, `>`, `==`, `!=`, `\<=`, `>=`|Boolean |Comparison. Enumeration members of two different enumerations are not comparable.|
-
-* `example::Title#MRS == example::Title#MS` is `false`
-* `example::Title#MR != `example::Title#MRS` is `true`
-* `example::Title#MR == example::Color#RED` is not valid
-|`asString`             |String |Enumeration value as string.|
-`example::Title#MRS!asString()` is `MRS`
-|======================================================================
-
-[NOTE]
-====
-Persistent enumeration members are stored as numbers (ordinal), literals are resolved based on current model by JUDO runtime.
-====
-
-[WARNING]
-====
-Enumeration literals are not resolved yet by exposed services, they are represented with their ordinal values on REST interfaces.
-====
-
-
-== Entity
-
-Data model is the core part of the domain model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed.
-
-The persistent data of a domain model is stored in the form of entities. An entity type (or shortly an entity) may have identifiers, stored fields, derived fields, relations and constraints that are referred to as members of an entity.
-
-Entities in the domain model enables us to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, you can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
-
-Entities represent persistent data, independent of the underlying data storage mechanism. When modeling the business domain, the persistent data is defined in terms of entity types, their attributes and relations. Actual data is stored by creating instances of entity types. A very important aspect of entities is that they have identity, that is, all instances of an entity type have a (universally) unique identifier that never changes.
-
-To define an entity, use the `entity` keyword.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**entity**# &#x5B;[purple]##**abstract**##] &lt;name> &#x5B;[purple]##**extends**## &lt;entity>[purple]##**,**## ...] [purple]##**{**##
-    [member] ...
-[purple]#**}**#
-----
-
-where the <name> is the name of the entity, and the entity members are defined between `{` and `}`.
-
-The following table summarizes the possible entity members. Detailed explanation of possible entity member declarations are provided in the later sections.
-
-[options="header", cols="2,2,^1,^1"]
-|====================
-|Member     |Type       | List | Required
-|field      |primitive  |  | icon:check[role=green]
-|field      |entity     | icon:check[role=green]  | icon:check[role=green]
-|identifier |primitive  |  | icon:check[role=green]
-|relation   |entity     | icon:check[role=green]  | icon:check[role=green]
-|derived    |primitive  |  |
-|derived    |entity     | icon:check[role=green]  |
-|====================
-
-[NOTE]
-====
-No field can be list and required at the same time.
-====
-
-The keyword `extends` indicates that an entity is inherited from another entities. See the section Inheritance for more details.
-
-*Example:*
-
-----
-entity Person {
-}
-----
-
-The example above defines an empty entity named Person. This entity has no member declarations (fields or relations).
-
-An entity can be defined as an abstract using the keyword `abstract`. An abstract entity cannot be instantiated, it is intended to be inherited by other entities.
-
-*Example:*
-
-----
-entity abstract Employee {
-}
-----
-
-=== Primitive field
-
-An entity can contain data descriptions called fields. A primitive field has a domain primitive type, in other words, it is a primitive typed element. Primitive fields cannot store multiple primitive values (that is, a lists), but only a single primitive value.
-
-Use the `field` keyword to specify a primitive field within an entity.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**field**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
-----
-
-where <primitive> is the name of a domain model primitive and <name> is the referable name of the primitive field.
-
-The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field.
-
-Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
-
-*Example:*
-
-----
-entity Person {
-    field required String firstName
-    field required String lastName
-    field String midName = ""
-}
-----
-
-The example above defines an entity named Person. This entity has three primitive fields. firstName and lastName are two required strings, and midName is an optional string with an empty string by default.
-
-=== Composite field
-
-A composite field, or composition, is a field member whose type is an entity. A composite field may contain a list of entity instances.
-
-Use the `field` keyword to specify a composite field within an entity.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**field**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**=**## &lt;default>]
-----
-
-where <entity> is the name of an entity and <name> is the referable name of the composition.
-
-The optional `[]` indicates that the composite field stores a list of entity instances rather than a single <entity> instance.
-
-The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
-
-Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See expressions later.
-
-*Example:*
-
-----
-entity Address {
-    field required String line1
-    field String line2
-    field String City
-    field String ZipCode
-}
-
-entity Person {
-    field required Address address
-}
-----
-
-The example defines the Address entity with its primitive fields, and each Person instance must have exactly one composite Address.
-
-=== Identifier
-
-Identifiers are regular primitive fields, but it is ensured that the value of the field for each entity instance is different (unique). Note that, the undefined value is considered different from any value. (Undefined is also considered to be different from undefined.)
-
-Use the `identifier` keyword to specify a unique field within an entity.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**identifier**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
-----
-
-where <primitive> is the name of a domain model primitive and <name> is the referable name of the identifier. Not all primitive types can be used as identifiers. Only domain primitives that have the following base type can be used as identifier types:
-
-* boolean
-* string
-* numeric
-* date
-* timestamp and
-* enumerations
-
-The keyword `required` means that the value of the identifier must be specified, so the value is not allowed to be UNDEFINED.
-
-Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the identifier is set according to the default value expression. See expressions later.
-
-*Example:*
-
-----
-entity Person {
-    identifier required String email
-}
-----
-
-The example above defines `email` as a required string and serves as an identifier. This means you can find up to one Person if you know an email address. 
-
-=== Unidirectional relation
-
-Relation is an association between two entities which is used to show that instances of entities could be linked to each other in run-time. In run-time, a relation designates a unique and unordered set of instances of an entity called target entity.
-
-Relations can be unidirectional or bidirectional.
-
-An unidirectional relation can only be navigated in one direction: from the referring side to the target of the relation. Navigation means that at run-time, the owner of the relation knows the instance(s) of the target of the relation.
-
-Use the `relation` keyword to specify an association between two entities.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**relation**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**opposite**## &lt;opposite>|[purple]##**opposite-add**## &lt;opposite>&#x5B;[purple]##**[]**##]]
-----
-
-where <entity> is the name of an entity to which the relation is targeted. The <name> is used to identify the relation within the entity, it is commonly referred to as role name.
-
-The optional `[]` behind the <entity> indicates that the relation is a list of entity instances rather than a single reference to one <entity>.
-
-The keyword `required` means that the value of the relation must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
-
-*Example:*
-
-----
-entity SalesPerson {
-	relation Lead[] leads
-}
-
-entity Lead {
-	relation required Customer customer
-}
-
-entity Customer {
-}
-----
-
-The example above defines two uni-directional relations. `leads` is defined within SalesPerson entity and can refer to a list of Lead entities that belong to a particular salesperson. `customer` relation is defined within the Lead entity and targets the customer who would make the purchase. 
-
-=== Bidirectional relation
-
-A bidirectional relation can be navigated in both directions. Both ends of a bidirectional relation cannot be single-required at the same time.
-
-The `opposite` keyword is used to link two relations to a bidirectional relation. The `opposite` keyword must be used on both sides of the bidirectional relation.
-
-*Example:*
-
-----
-entity SalesPerson {
-	relation Lead[] leads opposite salesperson
-}
-
-entity Lead {
-	relation required SalesPerson salesperson opposite leads
-}
-----
-
-The `opposite-add` keyword with a simple <opposite> is used to create a bidirectional relation and add the opposite relation to an already defined entity without changing its original definition.
-
-The `opposite-add` keyword with an <opposite> and `[]` creates a list relation in the target entity.
-
-The example below defines two bidirectional relations. Defining the `salesperson` relation in the Lead entity also adds a list relation to the SalesPerson entity named `leads`. In addition, the relation defined in the Customer entity adds a single customer relation to the Lead entity.
-
-*Example:*
-
-----
-entity SalesPerson {
-}
-
-entity Lead {
-	relation required SalesPerson salesperson opposite-many leads
-}
-
-entity Customer {
-	relation Lead[] leads opposite-single customer
-}
-----
-
-=== Derived field
-
-// TODO: separate prmitive and entity
-
-A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
-
-Derived fields can be declared to accept variable numbers of arguments.
-
-Use the `derived` keyword to specify a derived field within an entity.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**derived**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
-----
-
-or
-
-[subs="quotes"]
-----
-[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
-----
-
-where <primitive> is the name of a domain model primitive, or the <entity> is the name of an entity, and <name> is the referable name of the derived field.
-
-The optional `[]` indicates that the derived field returns a list of <entity> instances rather than a single reference to one <entity>.
-
-The <getter> expression returns the value of the derived field whenever it is requested. See expressions later.
-
-The optional comma separated list is the arguments of the getter expression. The arguments can be used in the <getter> expression. <primitive> is the type of argument which can be a domain model primitive only. <argument> is the name of the argument. Arguments can be declared with <default> values. The default values are used when the derived field is referenced by one or more missing arguments.
-
-*Example:*
-
-----
-entity Person {
-    field required String firstName
-    field required String lastName
-
-	derived	String fullName = self.firstName + " " + self.lastName
-}
-----
-
-The example above defines two stored fields and a derived field. The name of the derived field is `fullName` and its value is calculated by concatenating the `firstName` and `lastName` with a space in the middle. Note the `self` keyword in the getter expression which refers to the current Person object.
-
-*Example:*
-
-----
-entity SalesPerson {
-	relation Lead[] leads
-	
-	derived leadsBetween(Integer min = 0, Integer max = 100) = \
-	self.leads!filter(l | l.value > min and  l.value < max)
-}
-
-entity Lead {
-    field Integer value
-}
-----
-
-The second example above shows the derived field `leadsBetween`, which has two arguments (`min` and `max`). It returns the leads of a salesperson with a value between `min` and `max`. If no arguments are specified when referring to `leadsBetween`, the derived field returns leads between 0 and 100. For more details about expressions, see the chapter Expression.
-
-=== Inheritance
-
-Inheritance is a mechanism by which more specific entities incorporate structure of the more general entities (called parent entities).
-
-Entities may inherit identifiers, stored fields, derived fields, relations and entity constraints from their parent entities. An entity and its parent entity are in IS-A relation, the entity can replace its parent entity anywhere.
-
-Inherited members of an entity which were defined in the parent behave as if they were defined in the entity itself.
-
-An entity may be the parent of any number of other entities and may have any number of parents. An entity should not be inherited from itself, either directly or indirectly.
-
-An entity cannot have an inherited and a non-inherited member with the same name. Thus, overriding members is not allowed. In addition, an entity cannot inherit two members with the same name from two different parents.
-
-The `extends` keyword in the entity declarartion indicates that an entity is inherited from another entities. 
-
-*Example:*
-
-----
-entity Person {
-    identifier required String email
-    field required String firstName
-    field required String lastName
-    field String midName = ""
-}
-
-entity SalesPerson extends Person {
-    relation Person manager
-}
-----
-
-In the above example the SalesPerson entity inherits the four fields of the Person entity and defines a relation to its manager.
-
-*Example:*
-
-----
-entity Person {
-    identifier required String email
-    field required String firstName
-    field required String lastName
-    field String midName = ""
-}
-
-entity abstract Employee {
-    relation Employee manager
-}
-
-entity SalesPerson extends Person, Employee {
-}
-----
-
-In the second example above the SalesPerson entity inherits the four fields of the Person entity and inherits its relationship with its manager from the Employee entity. This is an example of multiple inheritance.
-
-== Error
-
-An error is an event that occurs during the execution of an application. If an error occurs within the application, it interrupts the normal process of program instructions, and the application must create an error description object to pass it to the external caller.
-
-Error descriptors can only contain fields of domain primitive type. Errors are usually kept simple, often only offering a few number of fields that allow information about the error to be extracted by handlers for the error.
-
-To define an error, use the `error` keyword.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**error**# &lt;name> &#x5B;[purple]##**extends**## &lt;error>] [purple]#**{**#
-    [field] ...
-[purple]#**}**#
-----
-
-where the <name> is the name of the error, and the error fields are defined between `{` and `}`.
-
-*Example:*
-
-----
-error PersonNotFound {
-}
-----
-
-The example above defines an error named EntityNotFound. This error has no fields.
-
-An error may contain data descriptions called fields. A field has an associated domain type that must be a domain model primitive. Fields cannot store multiple primitive values (that is, lists, sets), but only a single primitive value.
-
-Use the `field` keyword to specify a field within an error.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**field**# &#x5B;[purple]##**required**##] &lt;primitive> &lt;name> &#x5B;[purple]##**=**## &lt;default>]
-----
-
-where <primitive> is the name of a domain model primitive, and <name> is the referable name of the field.
-
-The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created error instance must set this field.
-
-Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the error is created, and the field is set according to the default value expression. See expressions later.
-
-*Example:*
-
-----
-error PersonNotFound {
-    field required String email
-}
-----
-
-The example above defines an error named PersonNotFound. This error has only one field. `email` is a required string that contains an email address that doesn't match any person's email address.
-
-Errors can be inherited from each other using the keyword `extends`. Inheritance of errors is the same mechanism as inheritance of entities. However, errors can only have one parent. To learn more about inheritance, read the chapter on inheriting entities.
-
-*Example:*
-
-----
-error GenericError {
-    field required Integer code
-}
-
-error PersonNotFound extends GenericError {
-    field required String email
-}
-----
-
-The example above shows an error inheritance. The `PersonNotFound` error inherits the numeric value `code` from the parent named `GenericError`.
-
-== Constraint
-
-A constraint represents some restriction related to an element (that owns the constraint). A constraint is specified by a logical expression which must evaluate to a true or false. Constraint must be satisfied (i.e. evaluated to true) by a correct use of the system.
-
-In general, a constraint may have many different owners, but currently only entities can have constraints.
-
-One entity may contain multiple constraints that must be satisfied. The order in which the multiple constraints are evaluated is the same as the order in which the constraints in the jsl file are declared. In the case of inheritance, the constraints of parent entity are first evaluated. If an entity has more than one parent (multiple inheritance), the order of the constraint evaluation is the same as the order of the parents in the `extends` list.
-
-In general, elements may have pre-condition and/or a post-condition constraints. At present, however, only post-condition constraints can be specified.
-
-Use the `constraint` keyword to specify a restriction on an entity.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-[purple]#**constraint**# &lt;expression> [purple]#**onerror**# &lt;error> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
-----
-
-where <expression> is a logical expression that is evaluated after the entity is created or any of its fields are updated. <error> is the name of an error, with field assignments in parentheses.
-
-*Example:*
-
-----
-error NameIsTooShort {
-    field required String name
-}
-
-entity Person {
-    field required String firstName
-    field required String lastName
-    field String midName = ""
-    
-    constraint self.firstName!length() + self.lastName!length() > 4 \
-    onerror NameIsTooShort(name = self.firstName + " " + self.lastName)
-}
-----
-
-The example above checks if a person's full name is longer than four characters. If not, it throws an error with the person's full name in its `name` field.
-
-== Expression
-
-Expressions use a special syntax called JQL (Judo Query Language).
-
-An expression is evaluated to a single value, which can be a reference, collection, etc. Newline characters are not ignored in the expressions, so to create multiline expressions use the `\` character at the end of the line.
-
-JQL keywords are case insensitive, e.g. you can write the boolean `true` value as `TRUE` or `True` as well.
-
-=== Operator precedence
-
-The following table summarizes the precedence of operators used in expressions.
-
-[options="header", cols="1,2"]
-|====================
-|Precedence |Operator
-|10         |`()`
-|9          |`not`
-|8          |`*`, `/`, `div`, `mod`
-|7          |`+`, `-`
-|6          |`>`, `<`, `\<=`, `>=`
-|5          |`==`, `!=`
-|4          |`and`
-|3          |`or`
-|2          |`? :`
-|1          |`=`, `+=`, `-=`
-|====================
-
-
-=== Expression types
-
-Expressions can be either _Data expressions_ or _Reference expressions_.
-
-[#data-expr]
-*Data expressions* represent values of data types, such as strings or integers. A data expression can be
-
-* a literal (e.g. `'Hello world'`, `3.14`),
-* an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
-* an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
-
-There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<list-of-data-types>> section.
-
-[NOTE]
-====
-Data types are identified only by their value.
-Any instances of a data type with the same value are considered to be equal instances.
-====
-
-*Reference expressions* represent an instance or collection of instances. Reference expressions are created via
-
-* Collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
-* navigation, detailed in the following section.
-
-[#nav]
-=== Navigation
-
-Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
-an instance or set of instances of interest.
-The supported navigation types are the following:
-
-* `self` keyword
-
-Expressions use a predefined variable called `self`. The `self` keyword refers to the current object in an expression. The most common use of the `self` keyword is to remove ambiguity between the instance fields and parameters.
-
-[NOTE]
-====
-Using `self` in lamda expressions is not allowed.
-====
-
-* Instance from instance navigation: 
-
-----
-[instance reference].[single-valued relation]
-----
-E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self.teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
-
-* Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
-
-----
-[instance reference].[multi-valued relation]
-----
-Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self.teacher.courses`
-refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
-
-* Instance from collection navigation:
-
-----
-[collection reference].[single-valued relation]
-----
-A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
-For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self.courses.classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
-
-* Collection from collection navigation:
-
-----
-[collection reference].[multi-valued relation]
-----
-
-Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self.courses.students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
-
-
-== Functions
-
-There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
-and `self.courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
-
-Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
-`self.orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
-
-[TIP]
-====
-You can chain functions as well!
-
-For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
-
-----
-self.orders!filter(order | order.price > 100)!max(order | order.discount)
-----
-
-====
-
-=== Undefined
-Attribute selectors and instance references can evaluate to `undefined`.
-Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
-
-All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
-In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<list-of-data-types,Boolean>>.
-
-Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self.instances!count()`
-will evaluate to `undefined` instead of 0, when `self.instances` is `undefined`.
-
-In arithmetic expressions, any occurrence of undefined results in an undefined value.
-
-The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
-
-Th expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
-
-=== Create instance
-
-A new instance of an entity type can be created with the name of the entity or with the optional the `new` keyword. The newly created instance can be assigned to a field.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-&#x5B;[purple]##**new**##] &lt;entity> [purple]#**(**#&#x5B;&lt;field> [purple]##**=**## &lt;value>][purple]##**,**##...[purple]#**)**#
-----
-
-*Example:*
-
-----
-Person(name = "John Doe", age = 20)
-new Person(name = "John Doe", age = 20)
-----
-
-Both statements in the above example create a Person entity instance with `name` and `age` fields.
-
-[NOTE]
-====
-When creating a new instance, all required fields and relations must be defined in the list of member values.
-====
-
-To create a list of entities use the following syntax.
-
-*Syntax:*
-
-[subs="quotes"]
-----
-&#x5B;[purple]##**new**##] &lt;entity> [purple]##**&#x5B;**##&#x5B;&lt;element>][purple]##**,**## ... [purple]##**]**##
-----
-
-
-*Example:*
-
-----
-Person [Person(name = "John Doe", age = 20), Person(name = "Jane Doe", age = 19)]
-----
-
-The example above creates a list of persons with two entities in the list.
 
 == Built-in models
 
