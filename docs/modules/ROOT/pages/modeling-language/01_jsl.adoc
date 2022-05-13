@@ -360,7 +360,7 @@ Use the `field` keyword to specify a composite field within an entity.
 
 where <entity> is the name of an entity and <name> is the referable name of the composition.
 
-The optional `[]` indicates that the composite field stores a list of entity instances rather than a single <entity> instance.
+The optional `[]` indicates that the composite field stores a list of entity instances rather than a single <entity> instance. In other words, the cardinality of the field is a collection.
 
 The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
 
@@ -432,18 +432,18 @@ Relations can be unidirectional or bidirectional.
 
 An unidirectional relation can only be navigated in one direction: from the referring side to the target of the relation. Navigation means that at run-time, the owner of the relation knows the instance(s) of the target of the relation.
 
-Use the `relation` keyword to specify an association between two entities.
+Use the `relation` keyword to specify an association between two entities. The syntax of the unidirectional relation is as follows.
 
 *Syntax:*
 
 [subs="quotes"]
 ----
-[purple]#**relation**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**opposite**## &lt;opposite>|[purple]##**opposite-add**## &lt;opposite>&#x5B;[purple]##**[]**##]]
+[purple]#**relation**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name>
 ----
 
 where <entity> is the name of an entity to which the relation is targeted. The <name> is used to identify the relation within the entity, it is commonly referred to as role name.
 
-The optional `[]` behind the <entity> indicates that the relation is a list of entity instances rather than a single reference to one <entity>.
+The optional `[]` behind the <entity> indicates that the relation is a list of entity instances rather than a single reference to one <entity>. In other words, the cardinality of the relation is a collection.
 
 The keyword `required` means that the value of the relation must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
 
@@ -468,6 +468,15 @@ The example above defines two uni-directional relations. `leads` is defined with
 
 A bidirectional relation can be navigated in both directions. Both ends of a bidirectional relation cannot be single-required at the same time.
 
+The syntax of the bidirectional relation is an extension of unidirectional syntax.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**relation**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**opposite**## &lt;opposite>|[purple]##**opposite-add**## &lt;opposite>&#x5B;[purple]##**[]**##]]
+----
+
 The `opposite` keyword is used to link two relations to a bidirectional relation. The `opposite` keyword must be used on both sides of the bidirectional relation.
 
 *Example:*
@@ -482,9 +491,9 @@ entity Lead {
 }
 ----
 
-The `opposite-add` keyword with a simple <opposite> is used to create a bidirectional relation and add the opposite relation to an already defined entity without changing its original definition.
+The `opposite-add` keyword with a simple <opposite> is used to create a bidirectional relation and inject the opposite relation to an already defined entity without changing the original definition of the entity.
 
-The `opposite-add` keyword with an <opposite> and `[]` creates a list relation in the target entity.
+The `opposite-add` keyword with an <opposite> and `[]` injects a list relation in the target entity.
 
 The example below defines two bidirectional relations. Defining the `salesperson` relation in the Lead entity also adds a list relation to the SalesPerson entity named `leads`. In addition, the relation defined in the Customer entity adds a single customer relation to the Lead entity.
 
@@ -495,17 +504,15 @@ entity SalesPerson {
 }
 
 entity Lead {
-	relation required SalesPerson salesperson opposite-many leads
+	relation required SalesPerson salesperson opposite-add leads[]
 }
 
 entity Customer {
-	relation Lead[] leads opposite-single customer
+	relation Lead[] leads opposite-add customer
 }
 ----
 
 === Derived field
-
-// TODO: separate prmitive and entity
 
 A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
 
@@ -742,9 +749,17 @@ The example above checks if a person's full name is longer than four characters.
 
 == Expression
 
-Operators, entity members, and function calls can be combined into sequences known as expressions. Among other things, expressions are used to navigate and query a domain model. 
+Constant values, entity members, operators and function calls can be combined into sequences known as expressions. Among other things, expressions are used to navigate and query a domain model.
 
-An expression is evaluated to a value, which can be primitive value (e.g. 42 or "apple"), reference or collection.
+An expression is evaluated to a value, which can be primitive value (e.g. 42 or "apple"), entity instance or a collection of instances.
+
+*Data expressions* returns values of primitive types, such as strings or integers. A data expression can be
+
+* a literal (e.g. `'Hello world'`, `3.14`),
+* a field selector (`self.myAttribute`, `self.relation.otherAttribute`)
+* an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
+
+*Reference expressions* returns an entity instance or collection of entity instances.
 
 In most cases, an expression is a single-line construct, but to create multi-line expressions, use the `\` character at the end of the line and continue the expression on the next line. Another way to create multi-line expressions is to use parentheses because newline characters are ignored in parentheses.
 
@@ -799,116 +814,131 @@ The following table summarizes the precedence of operators used in expressions.
 |1          |`=`, `+=`, `-=`
 |====================
 
-
-=== Expression types
-
-
-
-Expressions can be either _Data expressions_ or _Reference expressions_.
-
-[#data-expr]
-*Data expressions* represent values of data types, such as strings or integers. A data expression can be
-
-* a literal (e.g. `'Hello world'`, `3.14`),
-* an attribute selector (`self.myAttribute`, `self->relation.otherAttribute`)
-* an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
-
-There are several built-in data types for data expressions, see their detailed explanation and possible operations in the <<list-of-data-types>> section.
-
-[NOTE]
-====
-Data types are identified only by their value.
-Any instances of a data type with the same value are considered to be equal instances.
-====
-
-*Reference expressions* represent an instance or collection of instances. Reference expressions are created via
-
-* Collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
-* navigation, detailed in the following section.
-
-[#nav]
 === Navigation
 
-Navigation is the function whereby the associations of the model are read in order to determine the set of instances that are linked to
-an instance or set of instances of interest.
-The supported navigation types are the following:
+Navigation is used to traverse model relations to access the instance(s) linked to an instance or set of instances.
 
-* `self` keyword
+In expressions, the `.` (dot) character is used to navigate from an instance or a collection of instances.
 
-Expressions use a predefined variable called `self`. The `self` keyword refers to the current object in an expression. The most common use of the `self` keyword is to remove ambiguity between the instance fields and parameters.
+The starting point of the navigation can be
+
+* a static collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* the predefined variable called `self`. The `self` keyword refers to the current instance in an expression.
+
+*Examples:*
+
+----
+    // a navigation starting from static collection
+    derived Person[] allOwners = cars::Car.owner
+    
+    // a navigation starting from self variable
+    derived Person owner = self.owner
+----
+
+Navigation can be chained, which means that you can navigate further from a navigation result.
+
+----
+    derived Address ownerAddress = self.owner.address
+----
+
+In the example above, we first navigate from `self` to a Person entity who is the `owner` of the car. We then proceed to the `address` of the Person.
+
+Navigation types can also be classified as follows.
+
+*Instance navigation*
+
+When navigating from a single instance, the result of the navigation depends on the cardinality of the relation being navigated.
+
+* If the cardinality of the relation being navigated is single, the navigation returns a single entity instance or an UNDEFINED value.
+
+* If the cardinality of the relation being navigated is collection, the navigation returns a collection even if there is no actual instance or there is only one instance in the collection.
+
+*Collection navigation*
+
+When navigating from an instance collection, regardless of the cardinality of relation being navigated, the result is always a collection.
+
+=== Field selection
+
+Both derived and stored field values of an entity can be read in expressions. To read a field value use the `.` (dot) character. The field selection can be chained for navigation expression. The field selection can only be chained for navigation that returns a single instance.
+
+*Examples:*
+
+----
+    derived String ownerName = self.owner.name
+----
+
+In the example above, the expression returns the owner's name.
+
+=== Built-in functions
+
+There are a number of built-in functions that are always available in expressions. To invoke a built-in function use the `!` character after a navigation or field selection.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+&lt;navigation>[purple]#**!**#&lt;function>[purple]#**()**#
+----
+
+where <navigation> is a valid navigation expression and <function> is the name of the function to be invoked.
+
+*Examples:*
+
+----
+    derived Integer count = self.courses!count()
+    derived Integer nameLength = self.owner.name!length()
+----
+
+The `self.courses!count()` will evaluate to an integer, the size of the courses collection and the expression `self.owner.name!length()` will return the length of the owner's name field (assuming it is a String type).
+
+Functions that handle individual elements in a collection use an iterator variable.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+&lt;navigation>[purple]#**!**#&lt;function>[purple]#**(**#&lt;variable> [purple]#**|**# &lt;expr>[purple]#**)**#
+----
+
+where <variable> is the name of the iterator variable that will iterate through all elements on the result of the <navigation> collection. The <expr> is an expression  that will provide the input list for the <function>.
+
+*Examples:*
+
+----
+    derived Integer averagePrice = self.orders!avg(order | order.price)
+----
+
+In the example above, we navigate to a collection orders and define a variable named `order`. Then, we read the `price` field of orders and pass this list to the `avg` built-in function. The example calculates the average price of the orders.
 
 [NOTE]
 ====
-Using `self` in lamda expressions is not allowed.
+Using `self` in iterator expressions is not allowed.
 ====
 
-* Instance from instance navigation: 
+Functions can also be chained. For example the expression below filters the orders based on their price, then return the maximum discount from these orders.
 
 ----
-[instance reference].[single-valued relation]
-----
-E.g. having a model containing `Course`, where a `Course` has zero or one `Teacher` associated, `self.teacher` is the expression in the `Course` entity type to represent the associated `Teacher` instance.
-
-* Collection from instance navigation: in a similar manner as above, for those associations that are multi-valued, the syntax is:
-
-----
-[instance reference].[multi-valued relation]
-----
-Continuing the previous example, if `Teacher` has zero or more `Course` instances the expression `self.teacher.courses`
-refers to all courses taught by the teacher of the current course represented by `self`. This kind of navigation will evaluate to a collection reference.
-
-* Instance from collection navigation:
-
-----
-[collection reference].[single-valued relation]
-----
-A collection of instances is returned, in which the instances are related to the instances in the `[collection reference]` via the `[single-valued relation]`. Note that a collection reference is returned containing no duplicates.
-For example if the `Course` entity type have a single association called `classRoom`, starting from a `Teacher` instance `self.courses.classRoom` will return the set of class rooms assigned to the courses taught by the teacher. Even if more than one courses are assigned to the same class room, the class room will appear only once in the resulting collection.
-
-* Collection from collection navigation:
-
-----
-[collection reference].[multi-valued relation]
+    self.orders!filter(order | order.price > 100)!max(order | order.discount)
 ----
 
-Similarly to instance from collection navigation, starting from a collection reference will return a collection of instances that are related to the instances in the given collection reference via the specified relation, without duplicates. For example `self.courses.students` will return all students associated to any of the courses of the current `Teacher` represented by `self`. Even if a student is signed up for many courses, the resulting set will not contain duplicates.
+Iterator variables are accessible from their definition to the end of the expression.
 
-
-== Functions
-
-There are some built-in functions for data and reference expressions, e.g. `self.description!length()` will return the length of the description attribute (assuming it is a String type),
-and `self.courses!count()` will evaluate to an integer, the size of the courses collection. For detailed description of the built-in functions for data expressions, see <<list-of-data-types>>.
-
-Those functions that handle the individual elements of a collection use an iterator variable, for example the `avg` aggregation function:
-`self.orders!avg(order | order.price)`, where the iterator name is an arbitrary name used to select the attribute. For detailed description of the built-in reference functions, see <<instance-collection-function,Instance and collection reference functions>>.
-
-[TIP]
-====
-You can chain functions as well!
-
-For example the below expression will filter the orders based on their price, then return the maximum discount from these orders.
-
-----
-self.orders!filter(order | order.price > 100)!max(order | order.discount)
-----
-
-====
+// TODO: check the scope of iterator vaiables and give some examples
 
 === Undefined
-Attribute selectors and instance references can evaluate to `undefined`.
-Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
 
-All expressions containing `undefined` _values_ will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
-In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`. For other logical expressions see <<list-of-data-types,Boolean>>.
+Field selectors and navigations can evaluate to `undefined`. Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
 
-Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`, so if any part of a navigation or function chain is `undefined`, the result will be `undefined`. For example, `self.instances!count()`
+Any expression containing `undefined` value will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+
+In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`.
+
+Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`. In other words, if any part of a navigation or function chain results `undefined`, the result of the whole navigation will be `undefined`. For example, `self.instances!count()`
 will evaluate to `undefined` instead of 0, when `self.instances` is `undefined`.
 
-In arithmetic expressions, any occurrence of undefined results in an undefined value.
+In arithmetic expressions, any occurrence of `undefined` results in an `undefined` value. The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
 
-The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
-
-Th expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
+The expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
 
 === Create instance
 
@@ -943,7 +973,6 @@ To create a list of entities use the following syntax.
 ----
 &#x5B;[purple]##**new**##] &lt;entity> [purple]##**&#x5B;**##&#x5B;&lt;element>][purple]##**,**## ... [purple]##**]**##
 ----
-
 
 *Example:*
 
