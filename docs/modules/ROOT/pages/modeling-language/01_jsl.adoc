@@ -10,6 +10,8 @@ endif::[]
 ////
 TODO
 
+* instance and collection features add tables
+
 * field keyword is optional (or not?)
 * functions shall be reviewed, there are missing ones
 * float primitive type
@@ -913,7 +915,7 @@ where <navigation> is a valid navigation expression and <function> is the name o
     derived Integer nameLength = self.owner.name!length()
 ----
 
-The `self.courses!count()` will evaluate to an integer, the size of the courses collection and the expression `self.owner.name!length()` will return the length of the owner's name field (assuming it is a String type).
+The `self.courses!count()` evaluates to an integer, the size of the courses collection and the expression `self.owner.name!length()` will return the length of the owner's name field (assuming it is a String type).
 
 Functions that handle individual elements in a collection use an iterator variable.
 
@@ -949,9 +951,12 @@ Iterator variables are accessible from their definition to the end of the expres
 
 // TODO: check the scope of iterator vaiables and give some examples
 
+The list of available functions can be found in <<Reference functions>> and <<Base types>> sections.
+
+
 === Undefined
 
-Field selectors and navigations can evaluate to `undefined`. Since `undefined` is not a possible value of any data type, it is not considered a _value_, but rather a marker (or placeholder) indicating the absence of value.
+Field selectors and navigations can evaluate to `undefined`. Since `undefined` is not a possible value of any data type, it is not considered a __value__, but rather a marker (or placeholder) indicating the absence of value.
 
 Any expression containing `undefined` value will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
 
@@ -1466,6 +1471,42 @@ where the <name> is the name of the domain model binary.
 type binary Binary
 ----
 
+== Reference functions
+
+=== Instance functions
+
+The following table summarizes the functions that can be called for entity instances.
+
+* `container(type)` evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`
+* `kindof(type)`, evaluates to `true` if the given instance is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
+* `typeof(type)` evaluates to `true` if the given instance is of type
+* `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
+* `isDefined()` - evaluates to true if the object is not UNDEFINED
+* `isUndefined()` - evaluates to true if the object is UNDEFINED
+* `memberOf(<collection>)`
+
+=== Collection functions
+
+The following table summarizes the functions that can be called for collection of entity instances.
+
+* `head(<variable name> | <selector>)`
+* `tail(<variable name> | <selector>)`
+* `any()`
+// JNG-1596 * `limit(count, offset)`
+// JNG-* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
+//`self=>products!join(p | p.productName, ', ')`
+* `count()`
+* `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
+* `asCollection(type)`
+* `contains(<object>)`
+* `filter(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
+* `exists(<variable name> | <logical expression>)` e.g. `self.orderDetails!exists(od | od.price < 10)`
+* `forAll(<variable name> | <logical expression>)` e.g. `self.orderDetails!forAll(od | od.price < 10)`
+* `empty()`
+* `min(<variable name> | <selector>)`
+* `max(<variable name> | <selector>)`
+* `avg(<variable name> | <selector>)`
+* `sum(<variable name> | <selector>)`
 
 == Built-in models
 
