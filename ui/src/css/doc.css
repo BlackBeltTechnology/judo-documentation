@@ -25,7 +25,7 @@
 .doc h5,
 .doc h6 {
   font-family: var(--heading-font-family);
-  color: var(--heading-font-color);
+  color: var(--color-judo-orange);
   font-weight: var(--heading-font-weight);
   hyphens: none;
   line-height: 1.3;
