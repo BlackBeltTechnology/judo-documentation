@@ -139,8 +139,8 @@
 .doc p code,
 .doc thead code,
 .doc .colist > table code {
-  color: var(--color-white);
-  background: var(--color-gray-70);
+  /* color: var(--color-jet-50); */
+  background: var(--color-smoke-90);
   border-radius: 0.25em;
   font-size: 0.95em;
   padding: 0.125em 0.25em;
