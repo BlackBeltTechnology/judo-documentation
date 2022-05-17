@@ -1148,6 +1148,8 @@ The supported operations of string are the following:
 * `"apple" + "tree"` is `"appletree"`
 |======================================================================
 
+Supported functions are listed in chapter <<String functions>>.
+
 === Numeric
 
 // TODO: operation precision shall be described (e.g. target type defines)
@@ -1195,6 +1197,8 @@ The supported operations of numeric are the following:
 * `9 mod 2` is `1`
 * `9 div 2` is `4`
 |======================================================================
+
+Supported functions are listed in chapter <<Numeric functions>>.
 
 === Boolean
 
@@ -1258,6 +1262,7 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 |`undefined`  |`undefined`
 |=====================
 
+
 === Date
 
 Date is a calendar date with no time nor time zone information. Date is delimited by backtick, for example `pass:[`2020-02-18`]`.
@@ -1290,6 +1295,7 @@ The supported operations of date are the following:
 //|`Difference`                     |Measured|Returns the difference (time) between a date and another date. |
 |======================================================================
 
+Supported functions are listed in chapter <<Date functions>>.
 
 === Time
 
