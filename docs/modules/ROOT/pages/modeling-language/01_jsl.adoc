@@ -1430,8 +1430,6 @@ type binary Binary
 === String functions
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**length**() : numeric`
 |Returns the length of the string.
@@ -1439,8 +1437,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**first**(n) : string`
 |Returns the first n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
@@ -1448,8 +1444,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**last**(n) : string`
 |Returns the last n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
@@ -1457,8 +1451,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**position**(subs) : numeric`
 |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1.
@@ -1466,8 +1458,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**substring**(position, length) : string`
 |Returns the substring starting from position in the given length. The position of the first character is 1.
@@ -1475,8 +1465,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**lowerCase**() : string`
 |Returns the original string with all alphabetic characters in lowercase.
@@ -1484,8 +1472,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**upperCase**() : string`
 |Returns the original string with all alphabetic characters in uppercase.
@@ -1493,8 +1479,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**matches**(pattern) : boolean`
 |Returns `true` if the string matches a given regular expression pattern, `false` otherwise.
@@ -1502,8 +1486,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**like**(pattern) : boolean`
 |Returns `true` if the string matches a given pattern (according to SQL LIKE syntax), `false` otherwise. TODO: how is this related to string type regexp?
@@ -1511,8 +1493,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**replace**(from, to) : string`
 |Returns a string where all substrings of the original string are replaced with a string.
@@ -1520,8 +1500,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**trim**() : string`
 |Returns the original string with all leading and trailing whitespace characters removed.
@@ -1529,8 +1507,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**ltrim**() : string`
 |Returns the original string with all leading whitespace characters removed.
@@ -1538,8 +1514,6 @@ type binary Binary
 |======================================================================
 
 [options="header",grid="none"]
-[.highlight-header-single-column]
-[%autowidth]
 |======================================================================
 |`**rtrim**() : string`
 |Returns the original string with all trailing whitespace characters removed.
