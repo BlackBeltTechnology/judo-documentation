@@ -11,6 +11,7 @@ endif::[]
 TODO
 
 * instance and collection features add tables
+* case-sensitive (==) and case-insensitive (<,>) comparsion of strings shall be reviewed
 
 * field keyword is optional (or not?)
 * functions shall be reviewed, there are missing ones
@@ -1145,31 +1146,6 @@ The supported operations of string are the following:
 * `"Apple" > "plum"` is `false`
 |`+`       |String  |Concatenates two strings into a single string result. |
 * `"apple" + "tree"` is `"appletree"`
-|length    |Numeric |Returns the length of the string. |
-`'apple'!length()` is `5`
-|first     |String  |Returns the first n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.|
-`'apple'!first(2)` is `'ap'`
-|last      |String  |Returns the last n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.|
-`'apple'!last(1)'` is `'e'`
-|position  |Numeric |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1. |
-`'apple'!position('p')` is `2`
-|substring | String | Returns the substring starting from position in the given length. The position of the first character is 1. | `apple'!substring(2,3)` is `ppl`
-|lowerCase |String  |Returns the original string with all alphabetic characters in lowercase. |
-`'ApPlE'!lowerCase()` is `'apple'`
-|upperCase |String  |Returns the original string with all alphabetic characters in uppercase. |
-`'ApPlE'!upperCase()` is `'APPLE'`
-|matches   |Boolean |Returns `true` if the string matches a given regular expression pattern, `false` otherwise. |
-`'apple'!matches('.*pl.')` is `true`
-|like   |Boolean |Returns `true` if the string matches a given pattern (according to SQL LIKE syntax), `false` otherwise. TODO: how is this related to string type regexp? |
-`'apple'!like('%pl_')` is `true`
-|replace   |String  |Returns a string where all substrings of the original string are replaced with a string. |
-`'apple'!replace('le', 'endix')` is `'appendix'`
-|trim      |String  |Returns the original string with all leading and trailing whitespace characters removed. |
-`'   apple '!trim()` is `'apple'`
-|ltrim      |String  |Returns the original string with all leading whitespace characters removed. |
-`'   apple '!ltrim()` is `'apple '`
-|rtrim      |String  |Returns the original string with all trailing whitespace characters removed. |
-`'   apple '!rtrim()` is `'   apple'`
 |======================================================================
 
 === Numeric
@@ -1218,21 +1194,6 @@ The supported operations of numeric are the following:
 |`mod`, `div`           |Numeric |Integer arithmetic operations, scale of both arguments must be 0. |
 * `9 mod 2` is `1`
 * `9 div 2` is `4`
-|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
-* `1.23!round()` is `1`
-* `7.89!round()` is `8`
-* `2.50!round()` is `3`
-* `-2.5!round()` is `-3`
-* `-1.23!round()` is `-1`
-* `-7.89!round()` is `-8`
-* `5!round()` is not valid
-|`floor`                |Numeric |Numeric operation that gives the largest integer that is less than or equal to the argument.| TODO
-|`ceil`                |Numeric |Numeric operation that gives the smallest integer that is greater than or equal to the argument.| TODO
-|`abs`                 |Numeric |Numeric operation that gives the absolute value of the argument. | TODO
-|`-`                   |Numeric |Opposite of a given value.|
-`5 + -5` is `0`
-|`asString`            |String |Numeric value as string.|
-`123456.789!asString()` is `123456.789`
 |======================================================================
 
 === Boolean
@@ -1327,8 +1288,6 @@ The supported operations of date are the following:
 //|`+`                              |Date    |Adds n days to the original date where n must be a day architecture unit. |
 //|`-`                              |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
 //|`Difference`                     |Measured|Returns the difference (time) between a date and another date. |
-|`asString`                         |String  |Date value as string.|
-`example::Date!now()!asString()` is `2021-03-02`
 |======================================================================
 
 
@@ -1390,11 +1349,6 @@ The supported operations of date are the following:
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`   |Boolean |Comparison. | `pass:[`11:30` > `10:29`]` is `true`
 |`+`                                |Time    |Adds time to the original time. If the result was greater than `23:59:59`, the result will go around and will never be greater than `3:59:59`.|
 |`-`                                |Time    |Subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`. |
-|`hoursOfTime`                      |Numeric  |Returns the hours part of time.|
-|`minutesOfTime`                    |Numeric  |Returns the minutes part of time.|
-|`secondsOfTime`                    |Numeric  |Returns the seconds part of time.|
-|`millisecondsOfTime`               |Numeric  |Returns the milliseconds part of time.|
-
 |======================================================================
 
 
@@ -1471,9 +1425,150 @@ where the <name> is the name of the domain model binary.
 type binary Binary
 ----
 
-== Reference functions
+== Functions
+
+=== String functions
+
+[options="header",grid="none"]
+|======================================================================
+|`**length**() : numeric`
+|Returns the length of the string.
+|Example: `'apple'!length()` is `5`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**first**(n) : string`
+|Returns the first n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
+|Example: `'apple'!first(2)` is `'ap'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**last**(n) : string`
+|Returns the last n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
+|Example: `'apple'!last(1)'` is `'e'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**position**(subs) : numeric`
+|Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1.
+|Example: `'apple'!position('p')` is `2`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**substring**(position, length) : string`
+|Returns the substring starting from position in the given length. The position of the first character is 1.
+|Example: `apple'!substring(2,3)` is `ppl`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**lowerCase**() : string`
+|Returns the original string with all alphabetic characters in lowercase.
+|Example: `'ApPlE'!lowerCase()` is `'apple'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**upperCase**() : string`
+|Returns the original string with all alphabetic characters in uppercase.
+|Example: `'ApPlE'!upperCase()` is `'APPLE'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**matches**(pattern) : boolean`
+|Returns `true` if the string matches a given regular expression pattern, `false` otherwise.
+|Example: `'apple'!matches('.*pl.')` is `true`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**like**(pattern) : boolean`
+|Returns `true` if the string matches a given pattern (according to SQL LIKE syntax), `false` otherwise. TODO: how is this related to string type regexp?
+|Example: `'apple'!like('%pl_')` is `true`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**replace**(from, to) : string`
+|Returns a string where all substrings of the original string are replaced with a string.
+|Example: `'apple'!replace('le', 'endix')` is `'appendix'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**trim**() : string`
+|Returns the original string with all leading and trailing whitespace characters removed.
+|Example: `'   apple '!trim()` is `'apple'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**ltrim**() : string`
+|Returns the original string with all leading whitespace characters removed.
+|Example: `'   apple '!ltrim()` is `'apple '`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`**rtrim**() : string`
+|Returns the original string with all trailing whitespace characters removed.
+|Example: `'   apple '!rtrim()` is `'   apple'`
+|======================================================================
+
+
+=== Numeric functions
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Function               |Result  |Meaning |Example
+|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
+* `1.23!round()` is `1`
+* `7.89!round()` is `8`
+* `2.50!round()` is `3`
+* `-2.5!round()` is `-3`
+* `-1.23!round()` is `-1`
+* `-7.89!round()` is `-8`
+* `5!round()` is not valid
+|`floor`                |Numeric |Numeric operation that gives the largest integer that is less than or equal to the argument.| TODO
+|`ceil`                |Numeric |Numeric operation that gives the smallest integer that is greater than or equal to the argument.| TODO
+|`abs`                 |Numeric |Numeric operation that gives the absolute value of the argument. | TODO
+|`asString`            |String |Numeric value as string.|
+`123456.789!asString()` is `123456.789`
+|======================================================================
+
+=== Date functions
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Function                           |Result  |Meaning |Example
+|`asString`                         |String  |Date value as string.|
+`example::Date!now()!asString()` is `2021-03-02`
+|======================================================================
+
+=== Time functions
+
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Function                           |Result  |Meaning |Example
+|`hoursOfTime`                      |Numeric  |Returns the hours part of time.|
+|`minutesOfTime`                    |Numeric  |Returns the minutes part of time.|
+|`secondsOfTime`                    |Numeric  |Returns the seconds part of time.|
+|`millisecondsOfTime`               |Numeric  |Returns the milliseconds part of time.|
+
+|======================================================================
+
+=== Timestamp functions
+
+There are no timestamp functions.
+
 
 === Instance functions
+
 
 The following table summarizes the functions that can be called for entity instances.
 
@@ -1487,26 +1582,50 @@ The following table summarizes the functions that can be called for entity insta
 
 === Collection functions
 
-The following table summarizes the functions that can be called for collection of entity instances.
+`**head**(<variable name> | <selector>)`
 
-* `head(<variable name> | <selector>)`
-* `tail(<variable name> | <selector>)`
-* `any()`
-// JNG-1596 * `limit(count, offset)`
-// JNG-* `join(<variable name> | <selector>, <delimiter>)` - Evaluates to a string, where the given selection is concatenated using delimiter e.g.
-//`self=>products!join(p | p.productName, ', ')`
-* `count()`
-* `sort(<variable name> | <selector> [ASC|DESC])` - Evaluates to a sorted collection, e.g. `self=>products!sort(p | p.unitPrice, p.productName DESC)`
-* `asCollection(type)`
-* `contains(<object>)`
-* `filter(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
-* `exists(<variable name> | <logical expression>)` e.g. `self.orderDetails!exists(od | od.price < 10)`
-* `forAll(<variable name> | <logical expression>)` e.g. `self.orderDetails!forAll(od | od.price < 10)`
-* `empty()`
-* `min(<variable name> | <selector>)`
-* `max(<variable name> | <selector>)`
-* `avg(<variable name> | <selector>)`
-* `sum(<variable name> | <selector>)`
+Returns the first element of a collection.
+
+`**tail**(<variable name> | <selector>)`
+
+Returns the last element of a collection.
+
+`**any**()`
+
+Returns an arbitrary element of a collection.
+
+`**limit**(count, offset)`
+
+`**join**(<variable name> | <selector>, <delimiter>)`
+
+Evaluates to a string, where the given selection is concatenated using delimiter e.g.
+`self.products!join(p | p.productName, ', ')`
+
+`**count**()`
+
+`**sort**(<variable name> | <selector> [ASC|DESC])`
+
+Evaluates to a sorted collection, e.g. `self.products!sort(p | p.unitPrice, p.productName DESC)`
+
+`**asCollection**(type)`
+
+`**contains**(<object>)`
+
+`**filter**(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
+
+`**exists**(<variable name> | <logical expression>)` e.g. `self.orderDetails!exists(od | od.price < 10)`
+
+`**forAll**(<variable name> | <logical expression>)` e.g. `self.orderDetails!forAll(od | od.price < 10)`
+
+`**empty**()`
+
+`**min**(<variable name> | <selector>)`
+
+`**max**(<variable name> | <selector>)`
+
+`**avg**(<variable name> | <selector>)`
+
+`**sum**(<variable name> | <selector>)`
 
 == Built-in models
 
