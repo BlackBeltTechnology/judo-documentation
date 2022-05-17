@@ -140,7 +140,7 @@
 .doc thead code,
 .doc .colist > table code {
   /* color: var(--color-jet-50); */
-  background: var(--color-smoke-90);
+  background: var(--color-smoke-70);
   border-radius: 0.25em;
   font-size: 0.95em;
   padding: 0.125em 0.25em;
@@ -301,6 +301,10 @@
 }
 
 .doc .halign-center {
+  text-align: center;
+}
+
+.doc .halign-center .tableblock {
   text-align: center;
 }
 
@@ -590,6 +594,26 @@
   text-align: left;
 }
 
+.doc table.highlight-header-single-column thead tr th {
+  background-color: var(--color-smoke-70);
+}
+
+.doc table.highlight-header-single-column colgroup col {
+  width: 100vw;
+}
+
+.doc table.highlight-header thead tr th {
+  background-color: var(--color-smoke-70);
+}
+
+.doc table.highlight-header thead tr th code {
+  background-color: inherit;
+}
+
+.doc table.full-width-column colgroup col {
+  width: 100vw;
+}
+
 .doc .imageblock .title {
   margin-top: 0.5rem;
   padding-bottom: 0;
@@ -702,6 +726,15 @@
   display: block;
   overflow-x: auto;
   padding: 0.75rem;
+  font-size: 13px;
+}
+
+@media screen and (max-width: 768px) {
+  .doc pre.highlight code,
+  .doc .listingblock pre:not(.highlight),
+  .doc .literalblock pre {
+    font-size: 14px;
+  }
 }
 
 .doc pre.highlight {
