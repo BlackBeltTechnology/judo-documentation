@@ -6,6 +6,8 @@ endif::[]
 :idprefix:
 :idseparator: -
 :icons: font
+:KW: [purple]##**
+:KWE: **##
 
 ////
 TODO
@@ -256,7 +258,7 @@ Enumeration literals are not resolved yet by exposed services, they are represen
 
 Data model is the core part of the domain model that captures the real-world business entities and business rules that determine how data can be created, stored, and changed.
 
-The persistent data of a domain model is stored in the form of entities. An entity type (or shortly an entity) may have identifiers, stored fields, derived fields, relations and constraints that are referred to as members of an entity.
+The persistent data of a domain model is stored in the form of entities. An entity type (or shortly an entity) may have identifiers, stored fields, derived fields, relations and constraints that are referred to as members of an entity. See section <<Members>>.
 
 Entities in the domain model enables us to work with data in the form of domain-specific objects and properties, such as customers and customer addresses, without having to concern themselves with the underlying database tables and columns where this data is stored. With entities, you can work at a higher level of abstraction when they deal with data, and can create and maintain applications with less code than in traditional applications.
 
@@ -280,24 +282,6 @@ To define an entity, use the `entity` keyword.
 
 where the <name> is the name of the entity, and the entity members are defined between `{` and `}`. The keyword `extends` indicates that an entity is inherited from another entities. See the section <<Inheritance>> for more details.
 
-The following table summarizes the possible entity members. Detailed explanation of possible entity member declarations are provided in the later sections.
-
-[options="header", cols="2,2,^1,^1"]
-|====================
-|Member     |Type       | List | Required
-|field      |primitive  |  | icon:check[role=green]
-|field      |entity     | icon:check[role=green]  | icon:check[role=green]
-|identifier |primitive  |  | icon:check[role=green]
-|relation   |entity     | icon:check[role=green]  | icon:check[role=green]
-|derived    |primitive  |  |
-|derived    |entity     | icon:check[role=green]  |
-|====================
-
-[NOTE]
-====
-No field can be list and required at the same time.
-====
-
 *Example:*
 
 ----
@@ -315,6 +299,28 @@ An entity can be defined as an abstract using the keyword `abstract`. An abstrac
 entity abstract Employee {
 }
 ----
+
+== Members
+
+// TODO: describe members more in details
+
+The following table summarizes the possible entity members. Detailed explanation of possible entity member declarations are provided in the later sections.
+
+[options="header", cols="2,2,^1,^1"]
+|====================
+|Member     |Type       | List | Required
+|field      |primitive  |  | icon:check[role=green]
+|field      |entity     | icon:check[role=green]  | icon:check[role=green]
+|identifier |primitive  |  | icon:check[role=green]
+|relation   |entity     | icon:check[role=green]  | icon:check[role=green]
+|derived    |primitive  |  |
+|derived    |entity     | icon:check[role=green]  |
+|====================
+
+[NOTE]
+====
+No field can be list and required at the same time.
+====
 
 === Primitive field
 
@@ -667,11 +673,11 @@ where the <name> is the name of the error, and the error fields are defined betw
 *Example:*
 
 ----
-error PersonNotFound {
+error GenericError {
 }
 ----
 
-The example above defines an error named EntityNotFound. This error has no fields.
+The example above defines an error named GenericError. This error has no fields.
 
 An error may contain data descriptions called fields. A field has an associated domain type that must be a domain model primitive. Fields cannot store multiple primitive values (that is, lists, sets), but only a single primitive value.
 
@@ -729,7 +735,7 @@ A constraints and validators represent some restriction related to an entity (wh
 There are two important differences between constraints and validators:
 
 * moment of evaluation and
-* elements that can be used in the logical expression.
+* elements that can be used in their logical expression.
 
 The moment of evaluation differs as follows. Constraints are automatically evaluated after the business logic service is completed (i.e. when the system returns the result to the external caller). In contrast, validators are not evaluated automatically, you must use the `validate` command on the entity to evaluate all its validators.
 
@@ -793,7 +799,7 @@ In most cases, an expression is a single-line construct, but to create multi-lin
 *Examples:*
 
 ----
-    // it is a single line exression
+    // it is a single line expression
     derived String fullName = self.firstName + " " + self.lastName
     
     // it is a multi-line expression
@@ -952,7 +958,64 @@ Iterator variables are accessible from their definition to the end of the expres
 
 // TODO: check the scope of iterator vaiables and give some examples
 
-The list of available functions can be found in <<Reference functions>> and <<Base types>> sections.
+The list of available functions can be found in section <<Functions>>.
+
+=== External variables
+
+Some expressions require dynamic values that are provided by the surrounding environment and cannot be "wired" to the model as a constant, e.g. current time or OS environment variables. Variables of this type are referred to as external variables.
+
+External variables can be accessed from the model using a category and key pair that are evaluated at runtime.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+&lt;primitive>[purple]##**!getVariable**##(&lt;category>[purple]##**,**## &lt;key>[purple]##**)**##
+----
+
+where <primitive> is a domain primitive that defines the type of the returned value. The valid <category> and <key> pairs a listed in the table below.
+
+[NOTE]
+====
+Domain primitive constraints are evaluated when “getVariable” is called. If the return value does not meet the primitive constraints, an error occurs.
+====
+
+[options="header",cols="2a,3a,6a"]
+|==================================================
+|Category     |Key                     |Description
+|`SYSTEM`     |`current_date`
+|Returns the current date.
+
+`Date!getVariable("SYSTEM", "current_date")`
+
+Shortcut: `Date!now()`
+
+
+|`SYSTEM`     |`current_timestamp`
+|Returns the current time.
+
+`Timestamp!getVariable("SYSTEM", "current_timestamp")`
+
+Shortcut: `Timestamp!now()`
+
+|`SYSTEM`     |`current_time`
+|Returns the current time.
+
+`Time!getVariable("SYSTEM", "current_time")`
+
+Shortcut: `Time!now()`
+
+|`ENVIRONMENT`|_any_
+|Returns an OS environment variable.
+
+* path for the current working directory: `String!getVariable("ENVIRONMENT", "PWD")`
+
+* UID of running OS user: `Integer!getVariable("ENVIRONMENT", "UID")`
+|`SEQUENCE`   |_sequence name_
+|Returns next value of a given sequence. If the sequence does not already exist, it creates the sequence and returns the first sequence value.
+
+* Get next *Order* number: `Long!getVariable("SEQUENCE", "Order")`
+|==================================================
 
 
 === Undefined
@@ -969,6 +1032,8 @@ will evaluate to `undefined` instead of 0, when `self.instances` is `undefined`.
 In arithmetic expressions, any occurrence of `undefined` results in an `undefined` value. The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
 
 The expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
+
+To check if a field or relation is undefined use the `isDefined()` or `isUndefined()` functions. See <<Any type functions>>.
 
 === Create instance
 
@@ -1262,6 +1327,8 @@ JUDO provides for a specialized three-valued logic. The truth tables JUDO uses f
 |`undefined`  |`undefined`
 |=====================
 
+Supported functions are listed in chapter <<Boolean functions>>.
+
 
 === Date
 
@@ -1357,6 +1424,7 @@ The supported operations of date are the following:
 |`-`                                |Time    |Subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`. |
 |======================================================================
 
+Supported functions are listed in chapter <<Time functions>>.
 
 === Timestamp
 
@@ -1409,6 +1477,7 @@ The supported operations of timestamp are the following:
 
 TBD:Part creation is missing!!!
 
+Supported functions are listed in chapter <<Timestamp functions>>.
 
 === Binary
 
@@ -1431,97 +1500,126 @@ where the <name> is the name of the domain model binary.
 type binary Binary
 ----
 
+Supported functions are listed in chapter <<Binary functions>>.
+
 == Functions
+
+=== Any type functions
+
+Any type functions can be applied for any type or instance.
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**isDefined()**# : boolean`
+|Evaluates to true if the value exists.
+// | TODO examples
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**isUndefined()**# : boolean`
+|Evaluates to true if the value does not exist, e.g. it is undefined.
+// | TODO examples
+|======================================================================
+
 
 === String functions
 
 [options="header",grid="none"]
 |======================================================================
-|`**length**() : numeric`
+|`[purple]#**length()**# : numeric`
 |Returns the length of the string.
 |Example: `'apple'!length()` is `5`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**first**(n) : string`
+|`[purple]#**first(**#<n>[purple]##**)**## : string`
 |Returns the first n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
 |Example: `'apple'!first(2)` is `'ap'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**last**(n) : string`
+|`[purple]#**last(**#<n>[purple]##**)**## : string`
 |Returns the last n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
 |Example: `'apple'!last(1)'` is `'e'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**position**(subs) : numeric`
+|`[purple]#**position(**#<subs>[purple]##**)**## : numeric`
 |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1.
 |Example: `'apple'!position('p')` is `2`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**substring**(position, length) : string`
+|`[purple]#**substring(**#<position>[purple]##**,**## <length>[purple]##**)**## : string`
 |Returns the substring starting from position in the given length. The position of the first character is 1.
 |Example: `apple'!substring(2,3)` is `ppl`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**lowerCase**() : string`
+|`[purple]#**lowerCase()**# : string`
+| TODO: should be lower() and upper()
 |Returns the original string with all alphabetic characters in lowercase.
 |Example: `'ApPlE'!lowerCase()` is `'apple'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**upperCase**() : string`
+|`[purple]#**upperCase()**# : string`
 |Returns the original string with all alphabetic characters in uppercase.
 |Example: `'ApPlE'!upperCase()` is `'APPLE'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**matches**(pattern) : boolean`
+|`[purple]#**matches(**#<pattern>[purple]##**)**## : boolean`
 |Returns `true` if the string matches a given regular expression pattern, `false` otherwise.
 |Example: `'apple'!matches('.*pl.')` is `true`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**like**(pattern) : boolean`
+|`[purple]#**like(**#<pattern>[purple]##**)**## : boolean`
 |Returns `true` if the string matches a given pattern (according to SQL LIKE syntax), `false` otherwise. TODO: how is this related to string type regexp?
 |Example: `'apple'!like('%pl_')` is `true`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**replace**(from, to) : string`
+|`[purple]#**ilike(**#<pattern>[purple]##**)**## : boolean`
+|TODO: what is this? Found in implementation.
+|Example: TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**replace(**#<from>[purple]##**,**## <to>[purple]##**)**## : string`
 |Returns a string where all substrings of the original string are replaced with a string.
 |Example: `'apple'!replace('le', 'endix')` is `'appendix'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**trim**() : string`
+|`[purple]#**trim()**# : string`
 |Returns the original string with all leading and trailing whitespace characters removed.
 |Example: `'   apple '!trim()` is `'apple'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**ltrim**() : string`
+|`[purple]#**ltrim()**# : string`
 |Returns the original string with all leading whitespace characters removed.
 |Example: `'   apple '!ltrim()` is `'apple '`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`**rtrim**() : string`
+|`[purple]#**rtrim()**# : string`
 |Returns the original string with all trailing whitespace characters removed.
 |Example: `'   apple '!rtrim()` is `'   apple'`
 |======================================================================
@@ -1529,109 +1627,276 @@ type binary Binary
 
 === Numeric functions
 
-[options="header",cols="1,1,6,5a"]
+TODO: only round found in jql implemenation
+
+[options="header",grid="none"]
 |======================================================================
-|Function               |Result  |Meaning |Example
-|`round`                |Numeric |Numeric operation that can used only on non-integer numbers and resulting the round integer value.|
-* `1.23!round()` is `1`
-* `7.89!round()` is `8`
-* `2.50!round()` is `3`
-* `-2.5!round()` is `-3`
-* `-1.23!round()` is `-1`
-* `-7.89!round()` is `-8`
-* `5!round()` is not valid
-|`floor`                |Numeric |Numeric operation that gives the largest integer that is less than or equal to the argument.| TODO
-|`ceil`                |Numeric |Numeric operation that gives the smallest integer that is greater than or equal to the argument.| TODO
-|`abs`                 |Numeric |Numeric operation that gives the absolute value of the argument. | TODO
-|`asString`            |String |Numeric value as string.|
-`123456.789!asString()` is `123456.789`
+|`[purple]#**round()**# : numeric`
+|Numeric operation that can used only on non-integer numbers and resulting the round integer value.
+|Example:
+|`1.23!round()` is `1`
+|`7.89!round()` is `8`
+|`2.50!round()` is `3`
+|`-2.5!round()` is `-3`
+|`-1.23!round()` is `-1`
+|`-7.89!round()` is `-8`
+|`5!round()` is not valid (TBD)
 |======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**floor()**# : numeric`
+|Numeric operation that gives the largest integer that is less than or equal to the argument.
+// | TODO example
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**ceil()**# : numeric`
+|Numeric operation that gives the smallest integer that is greater than or equal to the argument.
+// | TODO example
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**abs()**# : numeric`
+|Numeric operation that gives the absolute value of the argument.
+// | TODO example
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|Numeric value as string.
+|Example: `123456.789!asString()` is `"123456.789"`
+|======================================================================
+
+=== Boolean functions
+
+There are no boolean functions.
 
 === Date functions
 
-[options="header",cols="1,1,6,5a"]
+[options="header",grid="none"]
 |======================================================================
-|Function                           |Result  |Meaning |Example
-|`asString`                         |String  |Date value as string.|
-`example::Date!now()!asString()` is `2021-03-02`
+|`[purple]#**asString()**# : string`
+|Date value as string.
+|Example: `example::Date!now()!asString()` is `"2021-03-02"`
 |======================================================================
 
 === Time functions
 
-[options="header",cols="1,1,6,5a"]
+[options="header",grid="none"]
 |======================================================================
-|Function                           |Result  |Meaning |Example
-|`hoursOfTime`                      |Numeric  |Returns the hours part of time.|
-|`minutesOfTime`                    |Numeric  |Returns the minutes part of time.|
-|`secondsOfTime`                    |Numeric  |Returns the seconds part of time.|
-|`millisecondsOfTime`               |Numeric  |Returns the milliseconds part of time.|
+|`[purple]#**hoursOfTime()**# : numeric`
+|Returns the hours part of time.
+// | TODO examples
+|======================================================================
 
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**minutesOfTime()**# : numeric`
+|Returns the minutes part of time.
+// | TODO examples
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**secondsOfTime()**# : numeric`
+|Returns the seconds part of time.
+// | TODO examples
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**millisecondsOfTime()**# : numeric`
+|Returns the milliseconds part of time.
+// | TODO examples
 |======================================================================
 
 === Timestamp functions
 
 There are no timestamp functions.
 
+=== Binary functions
+
+There are no binary functions.
+
 
 === Instance functions
 
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**container(**#<type>[purple]##**)**## : instance`
+|Evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`.
+// | TODO examples
+|======================================================================
 
-The following table summarizes the functions that can be called for entity instances.
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**kindof(**#<type>[purple]##**)**## : boolean`
+|Evaluates to `true` if the given instance is or a descendant of type.
+|Example: `self.field!kindof(Lib::MyType)`
+|======================================================================
 
-* `container(type)` evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`
-* `kindof(type)`, evaluates to `true` if the given instance is or a descendant of type e.g. `self.field!kindof(Lib::MyType)`
-* `typeof(type)` evaluates to `true` if the given instance is of type
-* `asType(type)` evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
-* `isDefined()` - evaluates to true if the object is not UNDEFINED
-* `isUndefined()` - evaluates to true if the object is UNDEFINED
-* `memberOf(<collection>)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**typeof(**#<type>[purple]##**)**## : boolean`
+|Evaluates to `true` if the given instance is of type.
+// | TODO examples
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asType(**#<type>[purple]##**)**## : instance`
+|Evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
+// | TODO examples
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**memberOf(**#<collection>[purple]##**)**## : boolean`
+|TODO: it is defined as collection function in the implementation
+// | TODO examples
+|======================================================================
 
 === Collection functions
 
-`**head**(<variable name> | <selector>)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**head(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : instance`
+|Returns the first element of a collection.
+// | TODO examples
+|======================================================================
 
-Returns the first element of a collection.
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**heads(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : collection`
+|TODO: head could return a collection and any() shall be used for select only one
+// | TODO examples
+|======================================================================
 
-`**tail**(<variable name> | <selector>)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : instance`
+|Returns the last element of a collection.
+// | TODO examples
+|======================================================================
 
-Returns the last element of a collection.
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**tails(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : collection`
+|TODO
+// | TODO examples
+|======================================================================
 
-`**any**()`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**any(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : instance`
+|Returns an arbitrary element of a collection.
+// | TODO examples
+|======================================================================
 
-Returns an arbitrary element of a collection.
+[options="header",grid="none"]
+|======================================================================
+|`[purple]##**limit(**##count[purple]##**,**## offset[purple]##**)**## : collection`
+|TODO
+// | TODO examples
+|======================================================================
 
-`**limit**(count, offset)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : string`
+|Evaluates to a string, where the given selection is concatenated using delimiter.
+|Example: `self.products!join(p \| p.productName, ', ')`
+|======================================================================
 
-`**join**(<variable name> | <selector>, <delimiter>)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**count()**# : numeric`
+|TODO
+// |TODO: examples
+|======================================================================
 
-Evaluates to a string, where the given selection is concatenated using delimiter e.g.
-`self.products!join(p | p.productName, ', ')`
+// TODO: sortAsc, sortDesc with only one selector (for multisort chain the functions) 
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**sort(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
+|Evaluates to a sorted collection.
+|Example:
+|`self.products!sort(p \| p.unitPrice)`
+|`self.products!sort(p \| p.unitPrice DESC, p.productName DESC)`
+|======================================================================
 
-`**count**()`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asCollection(**#<type>[purple]##**)**## : collection`
+|TODO
+// |Example: TODO
+|======================================================================
 
-`**sort**(<variable name> | <selector> [ASC|DESC])`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**contains(**#<instance>[purple]##**)**## : boolean`
+|TODO
+// |Example: TODO
+|======================================================================
 
-Evaluates to a sorted collection, e.g. `self.products!sort(p | p.unitPrice, p.productName DESC)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**filter(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : collection`
+|TODO
+|Example: `self.orderDetails!filter(od \| od.price < 10)`
+|======================================================================
 
-`**asCollection**(type)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**exists(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
+|TODO
+|Example: `self.orderDetails!exists(od \| od.price < 10)`
+|======================================================================
 
-`**contains**(<object>)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**forAll(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : ???`
+|TODO
+|Example: `self.orderDetails!forAll(od | od.price < 10)`
+|======================================================================
 
-`**filter**(<variable name> | <logical expression>)` e.g. `self.orderDetails!filter(od | od.price < 10)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**empty()**# : ???`
+|TODO
+// |TODO Example: 
+|======================================================================
 
-`**exists**(<variable name> | <logical expression>)` e.g. `self.orderDetails!exists(od | od.price < 10)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**min(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
+|TODO
+// |TODO Example: 
+|======================================================================
 
-`**forAll**(<variable name> | <logical expression>)` e.g. `self.orderDetails!forAll(od | od.price < 10)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**max(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
+|TODO
+// |TODO Example: 
+|======================================================================
 
-`**empty**()`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**avg(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
+|TODO
+// |TODO Example: 
+|======================================================================
 
-`**min**(<variable name> | <selector>)`
-
-`**max**(<variable name> | <selector>)`
-
-`**avg**(<variable name> | <selector>)`
-
-`**sum**(<variable name> | <selector>)`
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**sum(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
+|TODO
+// |TODO Example: 
+|======================================================================
 
 == Built-in models
 
