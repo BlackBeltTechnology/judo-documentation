@@ -1374,7 +1374,7 @@ Supported functions are listed in chapter <<Date functions>>.
 
 // precision shall be seconds
 
-Time represents a (local) time of day, independent of any particular day and with no time zone information.
+Time represents the time of day, independent of any particular day and with no time zone information.
 
 Time literals can be represented as literals using the following syntax.
 
@@ -1382,7 +1382,7 @@ Time literals can be represented as literals using the following syntax.
 
 [subs="quotes"]
 ----
-[purple]##**\`**##&lt;hh>[purple]##**:**##&lt;mm>&#x5B;[purple]##**:**##&lt;ss>&#x5B;[purple]##**.**##&lt;sss>]][purple]##**`**##
+[purple]##**\`**##&lt;hh>[purple]##**:**##&lt;mm>&#x5B;[purple]##**:**##&lt;ss>][purple]##**`**##
 ----
 
 where
@@ -1390,7 +1390,6 @@ where
 * <hh> refers to a zero-padded hour between 00 and 23,
 * <mm> refers to a zero-padded minute between 00 and 59,
 * <ss> refers to a zero-padded second between 00 and 59,
-* <sss> refers to the fraction of seconds between 0 and 999,
 * the surrounding backticks are required.
 
 The valid values of time are between `pass:[`00:00:00`]` and `pass:[`23:59:59`]`.
@@ -1427,8 +1426,6 @@ The supported operations of date are the following:
 |======================================================================
 |Operation                          |Result  |Meaning |Example
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`   |Boolean |Comparison. | `pass:[`11:30` > `10:29`]` is `true`
-|`+`                                |Time    |Adds time to the original time. If the result was greater than `23:59:59`, the result will go around and will never be greater than `3:59:59`.|
-|`-`                                |Time    |Subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`. |
 |======================================================================
 
 Supported functions are listed in chapter <<Time functions>>.
@@ -1570,7 +1567,7 @@ Any type functions can be applied for any type or instance.
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**lowerCase()**# : string`
+|`[purple]#**lowercase()**# : string`
 | TODO: should be lower() and upper()
 |Returns the original string with all alphabetic characters in lowercase.
 |Example: `'ApPlE'!lowerCase()` is `'apple'`
@@ -1578,7 +1575,7 @@ Any type functions can be applied for any type or instance.
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**upperCase()**# : string`
+|`[purple]#**uppercase()**# : string`
 |Returns the original string with all alphabetic characters in uppercase.
 |Example: `'ApPlE'!upperCase()` is `'APPLE'`
 |======================================================================
@@ -1709,37 +1706,23 @@ TODO: only round found in jql implemenation
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**asString()**# : string`
-|Date value as string.
-|Example: `example::Date!now()!asString()` is `"2021-03-02"`
-|======================================================================
-
-[options="header",grid="none"]
-|======================================================================
 |`[purple]#**year()**# : numeric`
-|TODO
-|TODO
+|Returns the year part of date.
+|Example: `&#x60;2021-03-02&#x60;!year()` is `2021`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**month()**# : numeric`
-|TODO
-|TODO
+|Returns the month part of date.
+|Example: `&#x60;2021-03-02&#x60;!month()` is `3`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**day()**# : numeric`
-|TODO
-|TODO
-|======================================================================
-
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**now()**# : date`
-|TODO
-|TODO
+|Returns the day part of date.
+|Example: `&#x60;2021-03-02&#x60;!day()` is `2`
 |======================================================================
 
 [options="header",grid="none"]
@@ -1749,6 +1732,14 @@ TODO: only round found in jql implemenation
 |TODO
 |======================================================================
 
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|Date value as string.
+|Example: `&#x60;2021-03-02&#x60;!asString()` is `"2021-03-02"`
+|======================================================================
+
+////
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**addDays(<days>)**# : date`
@@ -1762,35 +1753,29 @@ TODO: only round found in jql implemenation
 |TODO: result could be negative
 |TODO
 |======================================================================
+////
 
 === Time functions
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**hour()**# : numeric`
-|Returns the hours part of time.
-|Example: `&#x60;23:15:59&#x60;!hours()` is `23`
+|Returns the hour part of time.
+|Example: `&#x60;23:15:59&#x60;!hour()` is `23`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**minute()**# : numeric`
-|Returns the minutes part of time.
-|Example: `&#x60;23:15:59&#x60;!minutes()` is `15`
+|Returns the minute part of time.
+|Example: `&#x60;23:15:59&#x60;!minute()` is `15`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**second()**# : numeric`
-|Returns the seconds part of time.
-|Example: `&#x60;23:15:59&#x60;!seconds()` is `59`
-|======================================================================
-
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**now()**# : time`
-|TODO
-|TODO
+|Returns the second part of time.
+|Example: `&#x60;23:15:59&#x60;!second()` is `59`
 |======================================================================
 
 [options="header",grid="none"]
@@ -1802,39 +1787,47 @@ TODO: only round found in jql implemenation
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**of(<seconds>)**# : time`
-|TODO: static
-|TODO
-|======================================================================
-
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**asSeconds()**# : numeric`
-|TODO: could be negative
-|TODO
-|======================================================================
-
-
-[options="header",grid="none"]
-|======================================================================
 |`[purple]#**asString()**# : string`
 |Time value as string.
 |Example: `&#x60;23:15:59&#x60;!asString()` is `"23:15:59"`
 |======================================================================
 
+////
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**addSeconds(<seconds>)**# : time`
+|Adds duration expressed in seconds to the original time. If the result was greater than `23:59:59`, the result will go around and will never be greater than `23:59:59`.
+If <seconds> is less the 0 it subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**diffSeconds(<time>)**# : numeric`
+|TODO: result could be negative
+|TODO
+|======================================================================
+////
+
 === Timestamp functions
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**date(<locale>)**# : date`
+|`[purple]#**date(**#[<timezone>][purple]#**)**# : date`
 |TODO
 |TODO
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**time(<locale>)**# : time`
+|`[purple]#**time(**#[<timezone>][purple]#**)**# : time`
 |TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**of(**#<date>[purple]##**,**##<time>&#x5B;[purple]##**,**##<timezone>][purple]##**)**## : timestamp`
+|TODO: static
 |TODO
 |======================================================================
 
@@ -1847,15 +1840,8 @@ TODO: only round found in jql implemenation
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**of(<millisecond>)**# : timestamp`
+|`[purple]#**of(**#<millisecond>[purple]##**)**## : timestamp`
 |TODO: static, sets milliseconds elapsed from epoch
-|TODO
-|======================================================================
-
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**of(<date>, <time>, <msecs>, <tz>)**# : timestamp`
-|TODO: static
 |TODO
 |======================================================================
 
