@@ -12,7 +12,7 @@ endif::[]
 ////
 TODO
 
-* instance and collection features add tables
+* remove JUDO word
 * case-sensitive (==) and case-insensitive (<,>) comparsion of strings shall be reviewed
 
 * field keyword is optional (or not?)
@@ -302,25 +302,29 @@ entity abstract Employee {
 
 == Members
 
-// TODO: describe members more in details
+An entity can encapsulate fields, identifiers, relations and derived fields. The following table summarizes the possible entity members and their available modifiers. There are two types of modifiers:
 
-The following table summarizes the possible entity members. Detailed explanation of possible entity member declarations are provided in the later sections.
+* The _list_ modifier means that the field returns a list of values rather than a single value of its type.
 
-[options="header", cols="2,2,^1,^1"]
+* The _required_ modifier means that the return value of the member must be specified, so the value is not allowed to be undefined.
+
+[options="header", cols="2,^1,^1"]
 |====================
-|Member     |Type       | List | Required
-|field      |primitive  |  | icon:check[role=green]
-|field      |entity     | icon:check[role=green]  | icon:check[role=green]
-|identifier |primitive  |  | icon:check[role=green]
-|relation   |entity     | icon:check[role=green]  | icon:check[role=green]
-|derived    |primitive  |  |
-|derived    |entity     | icon:check[role=green]  |
+|Member       | List | Required
+|primitive field      |  | icon:check[role=green]
+|primitive identifier |  | icon:check[role=green]
+|primitive derived    |  |
+|entity field         | icon:check[role=green]  | icon:check[role=green]
+|entity derived       | icon:check[role=green]  |
+|entity relation      | icon:check[role=green]  | icon:check[role=green]
 |====================
 
 [NOTE]
 ====
 No field can be list and required at the same time.
 ====
+
+Detailed explanation of entity member declarations are provided in the later sections.
 
 === Primitive field
 
@@ -612,7 +616,7 @@ An entity may be the parent of any number of other entities and may have any num
 
 An entity cannot have an inherited and a non-inherited member with the same name. Thus, overriding members is not allowed. In addition, an entity cannot inherit two members with the same name from two different parents.
 
-The `extends` keyword in the entity declarartion indicates that an entity is inherited from another entities. 
+The `extends` keyword in the entity declaration indicates that an entity is inherited from another entities. 
 
 *Example:*
 
@@ -1198,11 +1202,11 @@ type string PhoneNumber max-length 32 regex "^(\\+\\d{1,2}\\s)?\\(?\\d{2,5}\\)?[
 ----
 
 
-The supported operations of string are the following:
+The supported operators of string are the following:
 
 [options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation |Result  |Meaning |Example
+|Operator |Result  |Meaning |Example
 |`==`       |Boolean |Case-sensitive comparison. |
 * `"apple" == "apple"` is `true`
 * `"Apple" == "apple"` is `false`
@@ -1241,11 +1245,11 @@ type numeric Integer precision 9 scale 0
 type numeric Currency precision 7 scale 2
 ----
 
-The supported operations of numeric are the following:
+The supported operators of numeric are the following:
 
 [options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Result  |Meaning |Example
+|Operator              |Result  |Meaning |Example
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`    |Boolean |Comparison. |
 * `-1 < 10` is `true`
 * `-1 > 0` is `false`
@@ -1286,20 +1290,22 @@ where the <name> is the name of the domain model boolean.
 type boolean Boolean
 ----
 
-The supported operations of boolean are the following:
+The supported operators of boolean are the following:
 
-[options="header"]
-|========================================
-|Keyword   |Meaning
-|`not`     |logical negation
-|`and`     |logical and
-|`or`      |inclusive logical or
-|`xor`     |exclusive logical or
-|`implies` |logical material implication
-|========================================
+[options="header",cols="1,1,6,5a"]
+|======================================================================
+|Operator  |Result  |Meaning |Example
+|`not`     |boolean |logical negation | `not true` is `false`
+|`and`     |boolean |logical AND | `true and false` is `false`
+|`or`      |boolean |inclusive logical OR | `true and false` is `true`
+|`xor`     |boolean |exclusive logical OR | `true and true` is `false`
+|`implies` |boolean |logical material implication | `true implies false` is `false`
+|`? :`     |<any>   |conditional branching
+|`true ? "A" : "B"` is `"A"`
 
-`asString()` operation returns logical value as String: `true` or `false`.
-// ? operator should be in expression
+`false ? "A" : "B"` is `"B"`
+
+|======================================================================
 
 // IN operator should be in expression
 
@@ -1366,6 +1372,8 @@ Supported functions are listed in chapter <<Date functions>>.
 
 === Time
 
+// precision shall be seconds
+
 Time represents a (local) time of day, independent of any particular day and with no time zone information.
 
 Time literals can be represented as literals using the following syntax.
@@ -1392,7 +1400,6 @@ The following examples are valid time literals.
 *Example:*
 
 ----
-`23:59:59.999`
 `23:59:59`
 `23:59`
 ----
@@ -1504,6 +1511,8 @@ Supported functions are listed in chapter <<Binary functions>>.
 
 == Functions
 
+TODO: all functions return undefined for undefined call
+
 === Any type functions
 
 Any type functions can be applied for any type or instance.
@@ -1511,24 +1520,23 @@ Any type functions can be applied for any type or instance.
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**isDefined()**# : boolean`
-|Evaluates to true if the value exists.
-// | TODO examples
+|Evaluates to true if the value exists. TODO: note, that it is not allowed to use for collections.
+|Example: `"apple"!isDefined()` is `true`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**isUndefined()**# : boolean`
-|Evaluates to true if the value does not exist, e.g. it is undefined.
-// | TODO examples
+|Evaluates to true if the value does not exist, e.g. it is undefined. TODO: note, that it is not allowed to use for collections.
+|Example: `"apple"!isUndefined()` is `false`
 |======================================================================
-
 
 === String functions
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**length()**# : numeric`
-|Returns the length of the string.
+|Returns the length of the string. Returns undefined if the string is undefined.
 |Example: `'apple'!length()` is `5`
 |======================================================================
 
@@ -1577,8 +1585,15 @@ Any type functions can be applied for any type or instance.
 
 [options="header",grid="none"]
 |======================================================================
+|`[purple]#**capitalize()**# : string`
+|Returns a string with the first letter capitalized and all other characters lowercased.
+|Example: `'apPlE'!capitalize()` is `'Apple'`
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
 |`[purple]#**matches(**#<pattern>[purple]##**)**## : boolean`
-|Returns `true` if the string matches a given regular expression pattern, `false` otherwise.
+|Returns `true` if the string matches a given regular expression pattern, `false` otherwise. TODO: check the regular expression in this document.
 |Example: `'apple'!matches('.*pl.')` is `true`
 |======================================================================
 
@@ -1634,34 +1649,44 @@ TODO: only round found in jql implemenation
 |`[purple]#**round()**# : numeric`
 |Numeric operation that can used only on non-integer numbers and resulting the round integer value.
 |Example:
+// TODO: 1!round() is changed, it was not valid before
+|`1!round()` is `1`
 |`1.23!round()` is `1`
 |`7.89!round()` is `8`
 |`2.50!round()` is `3`
 |`-2.5!round()` is `-3`
 |`-1.23!round()` is `-1`
 |`-7.89!round()` is `-8`
-|`5!round()` is not valid (TBD)
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**floor()**# : numeric`
 |Numeric operation that gives the largest integer that is less than or equal to the argument.
-// | TODO example
+|Example:
+|`1!floor()` is `1`
+|`2.9!floor()` is `2`
+|`-2.9!floor()` is `-3`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**ceil()**# : numeric`
 |Numeric operation that gives the smallest integer that is greater than or equal to the argument.
-// | TODO example
+|Example:
+|`1!ceil()` is `1`
+|`2.9!ceil()` is `3`
+|`-2.9!ceil()` is `-2`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**abs()**# : numeric`
 |Numeric operation that gives the absolute value of the argument.
-// | TODO example
+|Example:
+|`1!abs()` is `1`
+|`2.9!abs()` is `2.9`
+|`-3!abs()` is `3`
 |======================================================================
 
 [options="header",grid="none"]
@@ -1673,7 +1698,12 @@ TODO: only round found in jql implemenation
 
 === Boolean functions
 
-There are no boolean functions.
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|Boolean value as string.
+|Example: `true!asString()` is `"true"`
+|======================================================================
 
 === Date functions
 
@@ -1684,46 +1714,171 @@ There are no boolean functions.
 |Example: `example::Date!now()!asString()` is `"2021-03-02"`
 |======================================================================
 
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**year()**# : numeric`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**month()**# : numeric`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**day()**# : numeric`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**now()**# : date`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**of(<year>, <month>, <day>)**# : date`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**addDays(<days>)**# : date`
+|TODO: could be negative
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**diffDays(<date>)**# : numeric`
+|TODO: result could be negative
+|TODO
+|======================================================================
+
 === Time functions
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**hoursOfTime()**# : numeric`
+|`[purple]#**hour()**# : numeric`
 |Returns the hours part of time.
-// | TODO examples
+|Example: `&#x60;23:15:59&#x60;!hours()` is `23`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**minutesOfTime()**# : numeric`
+|`[purple]#**minute()**# : numeric`
 |Returns the minutes part of time.
-// | TODO examples
+|Example: `&#x60;23:15:59&#x60;!minutes()` is `15`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**secondsOfTime()**# : numeric`
+|`[purple]#**second()**# : numeric`
 |Returns the seconds part of time.
-// | TODO examples
+|Example: `&#x60;23:15:59&#x60;!seconds()` is `59`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**millisecondsOfTime()**# : numeric`
-|Returns the milliseconds part of time.
-// | TODO examples
+|`[purple]#**now()**# : time`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**of(<hour>, <minute>, <second>)**# : time`
+|TODO: static
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**of(<seconds>)**# : time`
+|TODO: static
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asSeconds()**# : numeric`
+|TODO: could be negative
+|TODO
+|======================================================================
+
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|Time value as string.
+|Example: `&#x60;23:15:59&#x60;!asString()` is `"23:15:59"`
 |======================================================================
 
 === Timestamp functions
 
-There are no timestamp functions.
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**date(<locale>)**# : date`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**time(<locale>)**# : time`
+|TODO
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asMilliseconds()**# : numeric`
+|TODO: returns milliseconds elapsed from epoch
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**of(<millisecond>)**# : timestamp`
+|TODO: static, sets milliseconds elapsed from epoch
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**of(<date>, <time>, <msecs>, <tz>)**# : timestamp`
+|TODO: static
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|TODO: returns always UTC
+|TODO
+|======================================================================
 
 === Binary functions
 
 There are no binary functions.
-
+TODO: mime type, length etc shall be checked
 
 === Instance functions
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|TODO
+|TODO
+|======================================================================
 
 [options="header",grid="none"]
 |======================================================================
@@ -1764,35 +1919,50 @@ There are no binary functions.
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**head(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : instance`
+|`[purple]#**asString()**# : string`
+|TODO
+|TODO
+|======================================================================
+
+////
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**head(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : instance`
 |Returns the first element of a collection.
 // | TODO examples
 |======================================================================
 
+////
+
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**heads(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : collection`
-|TODO: head could return a collection and any() shall be used for select only one
+|`[purple]#**heads(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
+|Returns a collection containing the first elements of the collection 
 // | TODO examples
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : instance`
-|Returns the last element of a collection.
+|`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : instance`
+|TODO: Returns the none-heads elements of a collection.
 // | TODO examples
 |======================================================================
 
+////
+
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**tails(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : collection`
+|`[purple]#**tails(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |TODO
 // | TODO examples
 |======================================================================
 
+////
+
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**any(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : instance`
+|`[purple]#**any()**# : instance`
 |Returns an arbitrary element of a collection.
 // | TODO examples
 |======================================================================
