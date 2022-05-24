@@ -803,18 +803,18 @@ In most cases, an expression is a single-line construct, but to create multi-lin
 *Examples:*
 
 ----
-    // it is a single line expression
-    derived String fullName = self.firstName + " " + self.lastName
+// it is a single line expression
+derived String fullName = self.firstName + " " + self.lastName
     
-    // it is a multi-line expression
-    derived String fullName = self.firstName + \
-                              " " + \
-                              self.lastName
+// it is a multi-line expression
+derived String fullName = self.firstName + \
+                          " " + \
+                          self.lastName
 
-    // it is also a valid multi-line expression
-    derived String fullName = (self.firstName +
-                              " " +
-                              self.lastName)
+// it is also a valid multi-line expression
+derived String fullName = (self.firstName +
+                          " " +
+                          self.lastName)
     
 ----
 
@@ -865,17 +865,17 @@ The starting point of the navigation can be
 *Examples:*
 
 ----
-    // a navigation starting from static collection
-    derived Person[] allOwners = cars::Car.owner
+// a navigation starting from static collection
+derived Person[] allOwners = cars::Car.owner
     
-    // a navigation starting from self variable
-    derived Person owner = self.owner
+// a navigation starting from self variable
+derived Person owner = self.owner
 ----
 
 Navigation can be chained, which means that you can navigate further from a navigation result.
 
 ----
-    derived Address ownerAddress = self.owner.address
+derived Address ownerAddress = self.owner.address
 ----
 
 In the example above, we first navigate from `self` to a Person entity who is the `owner` of the car. We then proceed to the `address` of the Person.
@@ -901,32 +901,51 @@ Both derived and stored field values of an entity can be read in expressions. To
 *Examples:*
 
 ----
-    derived String ownerName = self.owner.name
+derived String ownerName = self.owner.name
 ----
 
 In the example above, the expression returns the owner's name.
 
 === Built-in functions
 
-There are a number of built-in functions that are always available in expressions. To invoke a built-in function use the `!` character after a navigation or field selection.
+There are a number of built-in functions that are always available in expressions. To invoke a built-in function use the `!` character after a navigation, field or type selection.
 
 *Syntax:*
 
 [subs="quotes"]
 ----
-&lt;navigation>[purple]#**!**#&lt;function>[purple]#**()**#
+&lt;navigation>[purple]#**!**#&lt;function>[purple]#**(**#&#x5B;&lt;parameter>][purple]##**,**##...[purple]#**)**#
 ----
 
-where <navigation> is a valid navigation expression and <function> is the name of the function to be invoked.
+where <navigation> is a valid navigation expression and <function> is the name of the function to be invoked. After the function name, the input parameters of the function are in parentheses.
 
 *Examples:*
 
 ----
-    derived Integer count = self.courses!count()
-    derived Integer nameLength = self.owner.name!length()
+derived Integer count = self.courses!count()
+derived Integer nameLength = self.owner.name!length()
 ----
 
 The `self.courses!count()` evaluates to an integer, the size of the courses collection and the expression `self.owner.name!length()` will return the length of the owner's name field (assuming it is a String type).
+
+A special group of functions is __static functions__. Static functions are invoked on types rather than on instances or collections.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+&lt;type>[purple]#**!**#&lt;function>[purple]#**(**#&#x5B;&lt;parameter>][purple]##**,**##...[purple]#**)**#
+----
+
+where <type> is a valid domain model primitive and <function> is the name of the function to be invoked. After the function name, the input parameters of the function are in parentheses.
+
+*Example:*
+
+----
+field Time tm = Time!of(23,59,59)
+----
+
+The above example sets the `tm` field to `&#x60;23:59:59&#x60;` as default value.
 
 Functions that handle individual elements in a collection use an iterator variable.
 
@@ -942,7 +961,7 @@ where <variable> is the name of the iterator variable that will iterate through 
 *Examples:*
 
 ----
-    derived Integer averagePrice = self.orders!avg(order | order.price)
+derived Integer averagePrice = self.orders!avg(order | order.price)
 ----
 
 In the example above, we navigate to a collection orders and define a variable named `order`. Then, we read the `price` field of orders and pass this list to the `avg` built-in function. The example calculates the average price of the orders.
@@ -955,7 +974,7 @@ Using `self` in iterator expressions is not allowed.
 Functions can also be chained. For example the expression below filters the orders based on their price, then return the maximum discount from these orders.
 
 ----
-    self.orders!filter(order | order.price > 100)!max(order | order.discount)
+self.orders!filter(order | order.price > 100)!max(order | order.discount)
 ----
 
 Iterator variables are accessible from their definition to the end of the expression.
@@ -1012,28 +1031,29 @@ Shortcut: `Time!now()`
 |`ENVIRONMENT`|_any_
 |Returns an OS environment variable.
 
-* path for the current working directory: `String!getVariable("ENVIRONMENT", "PWD")`
+Path for the current working directory: `String!getVariable("ENVIRONMENT", "PWD")`
 
-* UID of running OS user: `Integer!getVariable("ENVIRONMENT", "UID")`
+UID of running OS user: `Integer!getVariable("ENVIRONMENT", "UID")`
 |`SEQUENCE`   |_sequence name_
 |Returns next value of a given sequence. If the sequence does not already exist, it creates the sequence and returns the first sequence value.
 
-* Get next *Order* number: `Long!getVariable("SEQUENCE", "Order")`
+Get next Order number: `Long!getVariable("SEQUENCE", "Order")`
 |==================================================
 
 
 === Undefined
 
-Field selectors and navigations can evaluate to `undefined`. Since `undefined` is not a possible value of any data type, it is not considered a __value__, but rather a marker (or placeholder) indicating the absence of value.
+Field selectors and navigations can evaluate to undefined. Since undefined is not a possible value of any data type, it is not considered a __value__, but rather a marker (or placeholder) indicating the absence of value.
 
-Any expression containing `undefined` value will also evaluate to `undefined`, e.g. `self.optionalAttribute + 2` will result `undefined` if `self.optionalAttribute` is not set.
+Any expression containing undefined value will also evaluate to undefined, e.g. `self.optionalAttribute + 2` will result undefined if `self.optionalAttribute` is not set.
 
-In the case of logical values comparisons with `undefined` can never result in either true or false, but always in a third logical result, `undefined`.
+In the case of logical values comparisons with undefined can never result in either true or false, but always in a third logical result, undefined.
 
-Navigations from `undefined` references and functions applied on `undefined` references will also result in `undefined`. In other words, if any part of a navigation or function chain results `undefined`, the result of the whole navigation will be `undefined`. For example, `self.instances!count()`
-will evaluate to `undefined` instead of 0, when `self.instances` is `undefined`.
+Navigations from undefined references will also result in undefined. In other words, if any part of a navigation or function chain results undefined, the result of the whole navigation will be undefined. For example, `self.instances.other` will evaluate to undefined, when `self.instances` is undefined.
 
-In arithmetic expressions, any occurrence of `undefined` results in an `undefined` value. The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
+Functions applied on undefined references will also result in undefined. For example, `self.instances!count()` will evaluate to undefined instead of 0, when `self.instances` is undefined. The only exceptions are the `isDefined()` and `isUndefined()` functions. `self.name!isDefined()` will evaluate to `false` if `self.name` is undefined, and `self.name!isUndefined()` will evaluate to `false` if `self.name` is undefined.
+
+In arithmetic expressions, any occurrence of undefined results in an undefined value. The expression `self.a + self.b` results in undefined if `self.a` or `self.b` is undefined.
 
 The expression `self.firstName + " " + self.lastName` results in an undefined string if `self.firstName` or `self.lastName` is undefined.
 
@@ -1092,12 +1112,12 @@ Escape sequences allow for the representation of some nongraphic characters as w
 Escape sequences are the followings:
 
 ----
-    \t    /* \u0009: horizontal tab HT */
-    \n    /* \u000a: linefeed LF */
-    \f    /* \u000c: form feed FF */
-    \r    /* \u000d: carriage return CR */
-    \"    /* \u0022: double quote " */
-    \\    /* \u005c: backslash \ */
+\t    /* \u0009: horizontal tab HT */
+\n    /* \u000a: linefeed LF */
+\f    /* \u000c: form feed FF */
+\r    /* \u000d: carriage return CR */
+\"    /* \u0022: double quote " */
+\\    /* \u005c: backslash \ */
 ----
 
 In accordance with the above, multi-line string literals are allowed, inside the string literals "\n" escape sequence can be used for line breaks. The new line character is not allowed in string literals.
@@ -1372,8 +1392,6 @@ Supported functions are listed in chapter <<Date functions>>.
 
 === Time
 
-// precision shall be seconds
-
 Time represents the time of day, independent of any particular day and with no time zone information.
 
 Time literals can be represented as literals using the following syntax.
@@ -1403,7 +1421,7 @@ The following examples are valid time literals.
 `23:59`
 ----
 
-To define date primitive, use the `type` keyword with `time`.
+To define time primitive, use the `type` keyword with `time`.
 
 *Syntax:*
 
@@ -1425,7 +1443,7 @@ The supported operations of date are the following:
 [options="header",cols="1,1,6,5a"]
 |======================================================================
 |Operation                          |Result  |Meaning |Example
-|`<`, `>`, `==`, `!=`, `\<=`, `>=`   |Boolean |Comparison. | `pass:[`11:30` > `10:29`]` is `true`
+|`<`, `>`, `==`, `!=`, `\<=`, `>=`  |Boolean |Comparison. | `pass:[`11:30` > `10:29`]` is `true`
 |======================================================================
 
 Supported functions are listed in chapter <<Time functions>>.
@@ -1508,23 +1526,21 @@ Supported functions are listed in chapter <<Binary functions>>.
 
 == Functions
 
-TODO: all functions return undefined for undefined call
-
 === Any type functions
 
-Any type functions can be applied for any type or instance.
+Any type functions can be applied to any type or instance except collections.
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**isDefined()**# : boolean`
-|Evaluates to true if the value exists. TODO: note, that it is not allowed to use for collections.
+|Evaluates to true if the value exists. Note, that `isDefined()` cannot be used for collections.
 |Example: `"apple"!isDefined()` is `true`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**isUndefined()**# : boolean`
-|Evaluates to true if the value does not exist, e.g. it is undefined. TODO: note, that it is not allowed to use for collections.
+|Evaluates to true if the value does not exist, e.g. it is undefined. Note, that `isUndefined()` cannot be used for collections.
 |Example: `"apple"!isUndefined()` is `false`
 |======================================================================
 
@@ -1567,17 +1583,16 @@ Any type functions can be applied for any type or instance.
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**lowercase()**# : string`
-| TODO: should be lower() and upper()
+|`[purple]#**lower()**# : string`
 |Returns the original string with all alphabetic characters in lowercase.
-|Example: `'ApPlE'!lowerCase()` is `'apple'`
+|Example: `'ApPlE'!lower()` is `'apple'`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**uppercase()**# : string`
+|`[purple]#**upper()**# : string`
 |Returns the original string with all alphabetic characters in uppercase.
-|Example: `'ApPlE'!upperCase()` is `'APPLE'`
+|Example: `'ApPlE'!upper()` is `'APPLE'`
 |======================================================================
 
 [options="header",grid="none"]
@@ -1727,7 +1742,7 @@ TODO: only round found in jql implemenation
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**of(<year>, <month>, <day>)**# : date`
+|`[purple]#**of(**#<year>[purple]##**,**## <month>[purple]##**,**## <day>[purple]##**)**## : date`
 |TODO
 |TODO
 |======================================================================
@@ -1738,22 +1753,6 @@ TODO: only round found in jql implemenation
 |Date value as string.
 |Example: `&#x60;2021-03-02&#x60;!asString()` is `"2021-03-02"`
 |======================================================================
-
-////
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**addDays(<days>)**# : date`
-|TODO: could be negative
-|TODO
-|======================================================================
-
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**diffDays(<date>)**# : numeric`
-|TODO: result could be negative
-|TODO
-|======================================================================
-////
 
 === Time functions
 
@@ -1780,9 +1779,11 @@ TODO: only round found in jql implemenation
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**of(<hour>, <minute>, <second>)**# : time`
-|TODO: static
-|TODO
+|`[purple]#**of(**#<hour>[purple]##**,**## <minute>[purple]##**,**## <second>[purple]##**)**## : time`
+|Static function, constructs a time value from the numeric parameters <hour>, <minute> and <second>. If any parameter is less than 0, the result will be undefined. If <hour> is greater than 23, or <minute> or <second> is greater than 59, it gives an undefined result. Only the whole part of the input parameters is taken into account.  
+|Example:
+|`Time!of(13,45,00)` is `&#x60;13:45:00&#x60;`
+|`Time!of(13.1,45.1,00.1)` is `&#x60;13:45:00&#x60;`
 |======================================================================
 
 [options="header",grid="none"]
@@ -1813,7 +1814,7 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**date(**#[<timezone>][purple]#**)**# : date`
-|TODO
+|`+01:45` literal in DSL
 |TODO
 |======================================================================
 
@@ -1826,8 +1827,8 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**of(**#<date>[purple]##**,**##<time>&#x5B;[purple]##**,**##<timezone>][purple]##**)**## : timestamp`
-|TODO: static
+|`[purple]#**of(**#<date>[purple]##**,**## <time> &#x5B;[purple]##**,**##<timezone>][purple]##**)**## : timestamp`
+|TODO: static, time and tz are optional
 |TODO
 |======================================================================
 
@@ -1840,9 +1841,51 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**of(**#<millisecond>[purple]##**)**## : timestamp`
+|`[purple]#**fromMilliseconds(**#<millisecond>[purple]##**)**## : timestamp`
 |TODO: static, sets milliseconds elapsed from epoch
 |TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusMilliseconds(<milliseconds>)**# : timestamp`
+|Adds duration expressed in milliseconds to the original time. If <milliseconds> is less than 0 it subtracts duration from the original time.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusSeconds(<seconds>)**# : timestamp`
+|Adds duration expressed in seconds to the original time. If <seconds> is less than 0 it subtracts duration from the original time.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusMinutes(<minutes>)**# : timestamp`
+|Adds duration expressed in minutes to the original time. If <minutes> is less than 0 it subtracts duration from the original time.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusHours(<hours>)**# : timestamp`
+|Adds duration expressed in hours to the original time. If <hours> is less than 0 it subtracts duration from the original time.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusDays(<days>)**# : timestamp`
+|Adds duration expressed in days to the original time. If <days> is less than 0 it subtracts duration from the original time.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusMonths(<months>)**# : timestamp`
+|Adds duration expressed in months to the original time. If the result date is invalid, the function sets the day to the last valid day of the month. If the If <months> is less than 0 it subtracts duration from the original time.
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**plusYears(<years>)**# : timestamp`
+|Adds duration expressed in years to the original time. If <years> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none"]
@@ -1854,6 +1897,27 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 
 === Binary functions
 
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**mimeType()**# : <string>`
+|TODO: returns milliseconds elapsed from epoch
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**size()**# : <numeric>`
+|TODO: returns size in bytes
+|TODO
+|======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**filename()**# : <numeric>`
+|TODO: returns the original name of the uploaded file
+|TODO
+|======================================================================
+
 There are no binary functions.
 TODO: mime type, length etc shall be checked
 
@@ -1862,20 +1926,20 @@ TODO: mime type, length etc shall be checked
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**asString()**# : string`
-|TODO
+|Returns the type and the unique identifier of the instance in the followinf format: <type>@<uid> 
 |TODO
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**container(**#<type>[purple]##**)**## : instance`
-|Evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`.
+|Evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`. <type> is a type literal.
 // | TODO examples
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**kindof(**#<type>[purple]##**)**## : boolean`
+|`[purple]#**kindOf(**#<type>[purple]##**)**## : boolean`
 |Evaluates to `true` if the given instance is or a descendant of type.
 |Example: `self.field!kindof(Lib::MyType)`
 |======================================================================
@@ -1906,7 +1970,7 @@ TODO: mime type, length etc shall be checked
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**asString()**# : string`
-|TODO
+|Returns the type and the unique identifier of the instance in the following format: <type>@<uid>, <type>@<uid> ...
 |TODO
 |======================================================================
 
@@ -1923,14 +1987,14 @@ TODO: mime type, length etc shall be checked
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**heads(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
+|`[purple]#**head(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |Returns a collection containing the first elements of the collection 
 // | TODO examples
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : instance`
+|`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |TODO: Returns the none-heads elements of a collection.
 // | TODO examples
 |======================================================================
@@ -1953,19 +2017,16 @@ TODO: mime type, length etc shall be checked
 // | TODO examples
 |======================================================================
 
+////
+Not implemented!
+
 [options="header",grid="none"]
 |======================================================================
 |`[purple]##**limit(**##count[purple]##**,**## offset[purple]##**)**## : collection`
 |TODO
 // | TODO examples
 |======================================================================
-
-[options="header",grid="none"]
-|======================================================================
-|`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : string`
-|Evaluates to a string, where the given selection is concatenated using delimiter.
-|Example: `self.products!join(p \| p.productName, ', ')`
-|======================================================================
+////
 
 [options="header",grid="none"]
 |======================================================================
@@ -1987,7 +2048,7 @@ TODO: mime type, length etc shall be checked
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**asCollection(**#<type>[purple]##**)**## : collection`
-|TODO
+|Filters the collection according to type and returns a collection of the parameter type.
 // |Example: TODO
 |======================================================================
 
@@ -2007,29 +2068,31 @@ TODO: mime type, length etc shall be checked
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**exists(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
-|TODO
+|`[purple]#**anyTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
+|Returns true if the logical expression is true for any element in the collection.
 |Example: `self.orderDetails!exists(od \| od.price < 10)`
 |======================================================================
 
 [options="header",grid="none"]
 |======================================================================
-|`[purple]#**forAll(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : ???`
-|TODO
+|`[purple]#**allTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
+|Returns true if the logical expression is true for all the collection elements.
 |Example: `self.orderDetails!forAll(od | od.price < 10)`
 |======================================================================
 
+////
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**empty()**# : ???`
 |TODO
 // |TODO Example: 
 |======================================================================
+////
 
 [options="header",grid="none"]
 |======================================================================
 |`[purple]#**min(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
-|TODO
+|works only for numeric
 // |TODO Example: 
 |======================================================================
 
@@ -2053,6 +2116,14 @@ TODO: mime type, length etc shall be checked
 |TODO
 // |TODO Example: 
 |======================================================================
+
+[options="header",grid="none"]
+|======================================================================
+|`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**,**## <delimitier>[purple]##**)**## : string`
+|Evaluates to a string, where the given selection is concatenated using delimiter.
+|Example: `self.products!join(p \| p.productName, ', ')`
+|======================================================================
+
 
 == Built-in models
 
