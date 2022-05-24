@@ -300,6 +300,14 @@ entity abstract Employee {
 }
 ----
 
+=== Reference
+
+// TDOD
+
+=== Collection
+
+// TODO
+
 == Members
 
 An entity can encapsulate fields, identifiers, relations and derived fields. The following table summarizes the possible entity members and their available modifiers. There are two types of modifiers:
@@ -1377,11 +1385,11 @@ where the <name> is the name of the domain model date.
 type date Date
 ----
 
-The supported operations of date are the following:
+The supported operators of date are the following:
 
 [options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation                          |Result  |Meaning |Example
+|Operator                          |Result  |Meaning |Example
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`   |Boolean |Comparison. | `pass:[`2020-02-18` > `2020-01-01`]` is `true`
 //|`+`                              |Date    |Adds n days to the original date where n must be a day architecture unit. |
 //|`-`                              |Date    |Subtracts n days from the original date where n must be a day architecture unit. |
@@ -1438,11 +1446,11 @@ where the <name> is the name of the domain model time.
 type time Time
 ----
 
-The supported operations of date are the following:
+The supported operators of date are the following:
 
 [options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation                          |Result  |Meaning |Example
+|Operator                          |Result  |Meaning |Example
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`  |Boolean |Comparison. | `pass:[`11:30` > `10:29`]` is `true`
 |======================================================================
 
@@ -1450,7 +1458,9 @@ Supported functions are listed in chapter <<Time functions>>.
 
 === Timestamp
 
-Timestamp is a value identifying when a certain event occurred or when a certain event will occur. Timestamp is delimited by backtick ( ` ) and formatted using ISO-8601 standard, for example
+Timestamp is a value identifying when a certain event occurred or when a certain event will occur. The accuracy of the timestamp is in milliseconds, which is used for comparison.
+
+Timestamp is surrounded by backticks ( ` ) and formatted using ISO-8601 standard, for example
 
 `pass:[`2020-02-18T10:11:12Z`]`
 
@@ -1475,20 +1485,32 @@ where the <name> is the name of the domain model timestamp.
 type timestamp Timestamp
 ----
 
-TBD: Part creation is missing!!!
+Some timestamp functions may expect time zone information as input. Use the following format to specify the time zone:
 
-[NOTE]
-====
-Timestamp without time zone is invalid.
-====
+*Syntax:*
 
-Timestamps have an attribute defining base unit (i.e. millisecond, second) that is used by comparisons and persistence. The possible base units are the following: *nanosecond*, *microsecond*, *millisecond*, *second*, *minute*, *hour*, *day*, *week*.
+[subs="quotes"]
+----
+[purple]##**\`**##&#x5B;[purple]##**+**##|[purple]##**-**##]&lt;hh>[purple]##**:**##&lt;mm>[purple]##**`**##
+----
 
-The supported operations of timestamp are the following:
+where
+
+* <hh> refers to a zero-padded hour between 00 and 23,
+* <mm> refers to a zero-padded minute between 00 and 59,
+* the surrounding backticks are required.
+
+*Example:*
+
+----
+`+02:00`
+----
+
+The supported operators of timestamp are the following:
 
 [options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation                          |Result    |Meaning |Example
+|Operator                          |Result    |Meaning |Example
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`    |Boolean   |Comparison |
 * `pass:[`2020-02-18T10:11:12Z` != `2020-02-18T00:00:00Z`]` is `true`
 * `pass:[`2020-02-18T09:11:12Z` == `2020-02-18T10:11:12+01:00`] is `true`
@@ -1496,8 +1518,6 @@ The supported operations of timestamp are the following:
 //|`-`                                |Timestamp |Subtracts duration from the original timestamp where duration must be a measured (time). |
 //|`Difference`                       |Measured  |Returns the difference (time) between a timestamp and an other timestamp. |
 |======================================================================
-
-TBD:Part creation is missing!!!
 
 Supported functions are listed in chapter <<Timestamp functions>>.
 
@@ -1530,14 +1550,14 @@ Supported functions are listed in chapter <<Binary functions>>.
 
 Any type functions can be applied to any type or instance except collections.
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**isDefined()**# : boolean`
 |Evaluates to true if the value exists. Note, that `isDefined()` cannot be used for collections.
 |Example: `"apple"!isDefined()` is `true`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**isUndefined()**# : boolean`
 |Evaluates to true if the value does not exist, e.g. it is undefined. Note, that `isUndefined()` cannot be used for collections.
@@ -1546,122 +1566,127 @@ Any type functions can be applied to any type or instance except collections.
 
 === String functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**length()**# : numeric`
-|Returns the length of the string. Returns undefined if the string is undefined.
-|Example: `'apple'!length()` is `5`
+|Returns the length of the string.
+|Example: `"apple"!length()` is `5`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**first(**#<n>[purple]##**)**## : string`
 |Returns the first n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
-|Example: `'apple'!first(2)` is `'ap'`
+|Example: `"apple"!first(2)` is `"ap"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**last(**#<n>[purple]##**)**## : string`
 |Returns the last n characters of the original string, or the original string if its size is less than n. If n is less than 1, returns an empty string.
-|Example: `'apple'!last(1)'` is `'e'`
+|Example: `"apple"!last(1)` is `"e"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**position(**#<subs>[purple]##**)**## : numeric`
 |Returns the position of the first occurrence of a substring in the original string, or 0 if the original string does not contain the substring. Position of the first character is 1.
 |Example: `'apple'!position('p')` is `2`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**substring(**#<position>[purple]##**,**## <length>[purple]##**)**## : string`
 |Returns the substring starting from position in the given length. The position of the first character is 1.
 |Example: `apple'!substring(2,3)` is `ppl`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**lower()**# : string`
 |Returns the original string with all alphabetic characters in lowercase.
-|Example: `'ApPlE'!lower()` is `'apple'`
+|Example: `"ApPlE"!lower()` is `"apple"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**upper()**# : string`
 |Returns the original string with all alphabetic characters in uppercase.
-|Example: `'ApPlE'!upper()` is `'APPLE'`
+|Example: `"ApPlE"!upper()` is `"APPLE"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**capitalize()**# : string`
 |Returns a string with the first letter capitalized and all other characters lowercased.
-|Example: `'apPlE'!capitalize()` is `'Apple'`
+|Example: `"apPlE"!capitalize()` is `"Apple"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**matches(**#<pattern>[purple]##**)**## : boolean`
-|Returns `true` if the string matches a given regular expression pattern, `false` otherwise. TODO: check the regular expression in this document.
-|Example: `'apple'!matches('.*pl.')` is `true`
+|Returns `true` if the string matches a given regular expression pattern, `false` otherwise. A detailed description of the regular expression can be found in the <<String>> section.
+|Example: `"apple"!matches(r".*pl.")` is `true`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**like(**#<pattern>[purple]##**)**## : boolean`
-|Returns `true` if the string matches a given pattern (according to SQL LIKE syntax), `false` otherwise. TODO: how is this related to string type regexp?
-|Example: `'apple'!like('%pl_')` is `true`
+|Returns `true` if the string matches a given <pattern>, `false` otherwise. There are two wildcards used in the <pattern>:
+
+* percent sign (%)
+
+* underscore (_)
+
+The percent sign represents zero, one, or multiple numbers or characters. The underscore represents a single number or character. These symbols can be used in combinations.
+
+If either of these two signs is not used in the <pattern>, then the function acts like the equals operator.
+|Example: `"apple"!like("%pl_")` is `true`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**ilike(**#<pattern>[purple]##**)**## : boolean`
-|TODO: what is this? Found in implementation.
-|Example: TODO
+|Same as like(), but the pattern matching is case insensitive.
+|Example: `"apPLe"!like("_pple")` is `true`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**replace(**#<from>[purple]##**,**## <to>[purple]##**)**## : string`
 |Returns a string where all substrings of the original string are replaced with a string.
-|Example: `'apple'!replace('le', 'endix')` is `'appendix'`
+|Example: `"apple"!replace("le", "endix")` is `"appendix"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**trim()**# : string`
 |Returns the original string with all leading and trailing whitespace characters removed.
-|Example: `'   apple '!trim()` is `'apple'`
+|Example: `"   apple   "!trim()` is `"apple"`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**ltrim()**# : string`
 |Returns the original string with all leading whitespace characters removed.
-|Example: `'   apple '!ltrim()` is `'apple '`
+|Example: `"   apple   "!ltrim()` is `"apple  "`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**rtrim()**# : string`
 |Returns the original string with all trailing whitespace characters removed.
-|Example: `'   apple '!rtrim()` is `'   apple'`
+|Example: `"   apple   "!rtrim()` is `"   apple"`
 |======================================================================
 
 
 === Numeric functions
 
-TODO: only round found in jql implemenation
-
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**round()**# : numeric`
-|Numeric operation that can used only on non-integer numbers and resulting the round integer value.
+|Returns the closest integer.
 |Example:
-// TODO: 1!round() is changed, it was not valid before
 |`1!round()` is `1`
 |`1.23!round()` is `1`
 |`7.89!round()` is `8`
@@ -1671,37 +1696,37 @@ TODO: only round found in jql implemenation
 |`-7.89!round()` is `-8`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**floor()**# : numeric`
-|Numeric operation that gives the largest integer that is less than or equal to the argument.
+|Returns the largest integer that is less than or equal to the argument.
 |Example:
 |`1!floor()` is `1`
 |`2.9!floor()` is `2`
 |`-2.9!floor()` is `-3`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**ceil()**# : numeric`
-|Numeric operation that gives the smallest integer that is greater than or equal to the argument.
+|Returns the smallest integer that is greater than or equal to the argument.
 |Example:
 |`1!ceil()` is `1`
 |`2.9!ceil()` is `3`
 |`-2.9!ceil()` is `-2`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**abs()**# : numeric`
-|Numeric operation that gives the absolute value of the argument.
+|Returns the absolute value of the argument.
 |Example:
 |`1!abs()` is `1`
 |`2.9!abs()` is `2.9`
 |`-3!abs()` is `3`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Numeric value as string.
@@ -1710,7 +1735,7 @@ TODO: only round found in jql implemenation
 
 === Boolean functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Boolean value as string.
@@ -1719,35 +1744,37 @@ TODO: only round found in jql implemenation
 
 === Date functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**year()**# : numeric`
 |Returns the year part of date.
 |Example: `&#x60;2021-03-02&#x60;!year()` is `2021`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**month()**# : numeric`
 |Returns the month part of date.
 |Example: `&#x60;2021-03-02&#x60;!month()` is `3`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**day()**# : numeric`
 |Returns the day part of date.
 |Example: `&#x60;2021-03-02&#x60;!day()` is `2`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**of(**#<year>[purple]##**,**## <month>[purple]##**,**## <day>[purple]##**)**## : date`
-|TODO
-|TODO
+|Static function, constructs a date value from the numeric parameters <year>, <month> and <day>. If any parameter is less than 1, the result will be undefined. If <month> is greater than 12, or <day> is greater than the last day of the month, it gives an undefined result. Only the whole part of the input parameters is taken into account.  
+|Example:
+|`Date!of(2011,1,28)` is `&#x60;2012-01-28&#x60;`
+|`Date!of(2011.1,1.1,28.1)` is `&#x60;2012-01-28&#x60;`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Date value as string.
@@ -1756,28 +1783,28 @@ TODO: only round found in jql implemenation
 
 === Time functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**hour()**# : numeric`
 |Returns the hour part of time.
 |Example: `&#x60;23:15:59&#x60;!hour()` is `23`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**minute()**# : numeric`
 |Returns the minute part of time.
 |Example: `&#x60;23:15:59&#x60;!minute()` is `15`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**second()**# : numeric`
 |Returns the second part of time.
 |Example: `&#x60;23:15:59&#x60;!second()` is `59`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**of(**#<hour>[purple]##**,**## <minute>[purple]##**,**## <second>[purple]##**)**## : time`
 |Static function, constructs a time value from the numeric parameters <hour>, <minute> and <second>. If any parameter is less than 0, the result will be undefined. If <hour> is greater than 23, or <minute> or <second> is greater than 59, it gives an undefined result. Only the whole part of the input parameters is taken into account.  
@@ -1786,7 +1813,7 @@ TODO: only round found in jql implemenation
 |`Time!of(13.1,45.1,00.1)` is `&#x60;13:45:00&#x60;`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Time value as string.
@@ -1794,14 +1821,14 @@ TODO: only round found in jql implemenation
 |======================================================================
 
 ////
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**addSeconds(<seconds>)**# : time`
 |Adds duration expressed in seconds to the original time. If the result was greater than `23:59:59`, the result will go around and will never be greater than `23:59:59`.
 If <seconds> is less the 0 it subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**diffSeconds(<time>)**# : numeric`
 |TODO: result could be negative
@@ -1811,84 +1838,90 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 
 === Timestamp functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**date(**#[<timezone>][purple]#**)**# : date`
-|`+01:45` literal in DSL
-|TODO
+|Returns the date part of the timestamp. The optional <timezone> specifies the timezone in which the date should be interpreted. If the <timezone> is not specified, it returns the UTC date.
+|Example:
+|`&#x60;2019-07-18T01:11:12Z&#x60;!date()` is `&#x60;2019-07-18&#x60;`
+|`&#x60;2019-07-18T01:11:12+02:00&#x60;!date()` is `&#x60;2019-07-17&#x60;`
+|`&#x60;2019-07-18T01:11:12+02:00&#x60;!date(&#x60;+02:00&#x60;)` is `&#x60;2019-07-18&#x60;`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**time(**#[<timezone>][purple]#**)**# : time`
-|TODO
-|TODO
+|Returns the time part of the timestamp. The optional <timezone> specifies the timezone in which the date should be interpreted. If the <timezone> is not specified, it returns the UTC time.
+|Example:
+|`&#x60;2019-07-18T01:11:12Z&#x60;!time()` is `&#x60;11:11:12&#x60;`
+|`&#x60;2019-07-18T01:11:12+02:00&#x60;!time()` is `&#x60;23:11:12&#x60;`
+|`&#x60;2019-07-18T01:11:12+02:00&#x60;!time(&#x60;+02:00&#x60;)` is `&#x60;01:11:12&#x60;`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**of(**#<date>[purple]##**,**## <time> &#x5B;[purple]##**,**##<timezone>][purple]##**)**## : timestamp`
 |TODO: static, time and tz are optional
 |TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asMilliseconds()**# : numeric`
 |TODO: returns milliseconds elapsed from epoch
 |TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**fromMilliseconds(**#<millisecond>[purple]##**)**## : timestamp`
 |TODO: static, sets milliseconds elapsed from epoch
 |TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusMilliseconds(<milliseconds>)**# : timestamp`
 |Adds duration expressed in milliseconds to the original time. If <milliseconds> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusSeconds(<seconds>)**# : timestamp`
 |Adds duration expressed in seconds to the original time. If <seconds> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusMinutes(<minutes>)**# : timestamp`
 |Adds duration expressed in minutes to the original time. If <minutes> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusHours(<hours>)**# : timestamp`
 |Adds duration expressed in hours to the original time. If <hours> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusDays(<days>)**# : timestamp`
 |Adds duration expressed in days to the original time. If <days> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusMonths(<months>)**# : timestamp`
 |Adds duration expressed in months to the original time. If the result date is invalid, the function sets the day to the last valid day of the month. If the If <months> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**plusYears(<years>)**# : timestamp`
 |Adds duration expressed in years to the original time. If <years> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |TODO: returns always UTC
@@ -1897,21 +1930,21 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 
 === Binary functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**mimeType()**# : <string>`
 |TODO: returns milliseconds elapsed from epoch
 |TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**size()**# : <numeric>`
 |TODO: returns size in bytes
 |TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**filename()**# : <numeric>`
 |TODO: returns the original name of the uploaded file
@@ -1923,42 +1956,42 @@ TODO: mime type, length etc shall be checked
 
 === Instance functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Returns the type and the unique identifier of the instance in the followinf format: <type>@<uid> 
 |TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**container(**#<type>[purple]##**)**## : instance`
 |Evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`. <type> is a type literal.
 // | TODO examples
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**kindOf(**#<type>[purple]##**)**## : boolean`
 |Evaluates to `true` if the given instance is or a descendant of type.
 |Example: `self.field!kindof(Lib::MyType)`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**typeof(**#<type>[purple]##**)**## : boolean`
 |Evaluates to `true` if the given instance is of type.
 // | TODO examples
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asType(**#<type>[purple]##**)**## : instance`
 |Evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
 // | TODO examples
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**memberOf(**#<collection>[purple]##**)**## : boolean`
 |TODO: it is defined as collection function in the implementation
@@ -1967,7 +2000,7 @@ TODO: mime type, length etc shall be checked
 
 === Collection functions
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Returns the type and the unique identifier of the instance in the following format: <type>@<uid>, <type>@<uid> ...
@@ -1976,7 +2009,7 @@ TODO: mime type, length etc shall be checked
 
 ////
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**head(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : instance`
 |Returns the first element of a collection.
@@ -1985,14 +2018,14 @@ TODO: mime type, length etc shall be checked
 
 ////
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**head(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |Returns a collection containing the first elements of the collection 
 // | TODO examples
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |TODO: Returns the none-heads elements of a collection.
@@ -2001,7 +2034,7 @@ TODO: mime type, length etc shall be checked
 
 ////
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**tails(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |TODO
@@ -2010,7 +2043,7 @@ TODO: mime type, length etc shall be checked
 
 ////
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**any()**# : instance`
 |Returns an arbitrary element of a collection.
@@ -2020,7 +2053,7 @@ TODO: mime type, length etc shall be checked
 ////
 Not implemented!
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]##**limit(**##count[purple]##**,**## offset[purple]##**)**## : collection`
 |TODO
@@ -2028,7 +2061,7 @@ Not implemented!
 |======================================================================
 ////
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**count()**# : numeric`
 |TODO
@@ -2036,7 +2069,7 @@ Not implemented!
 |======================================================================
 
 // TODO: sortAsc, sortDesc with only one selector (for multisort chain the functions) 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**sort(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
 |Evaluates to a sorted collection.
@@ -2045,35 +2078,35 @@ Not implemented!
 |`self.products!sort(p \| p.unitPrice DESC, p.productName DESC)`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asCollection(**#<type>[purple]##**)**## : collection`
 |Filters the collection according to type and returns a collection of the parameter type.
 // |Example: TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**contains(**#<instance>[purple]##**)**## : boolean`
 |TODO
 // |Example: TODO
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**filter(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : collection`
 |TODO
 |Example: `self.orderDetails!filter(od \| od.price < 10)`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**anyTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
 |Returns true if the logical expression is true for any element in the collection.
 |Example: `self.orderDetails!exists(od \| od.price < 10)`
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**allTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
 |Returns true if the logical expression is true for all the collection elements.
@@ -2081,7 +2114,7 @@ Not implemented!
 |======================================================================
 
 ////
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**empty()**# : ???`
 |TODO
@@ -2089,35 +2122,35 @@ Not implemented!
 |======================================================================
 ////
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**min(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
 |works only for numeric
 // |TODO Example: 
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**max(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
 |TODO
 // |TODO Example: 
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**avg(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
 |TODO
 // |TODO Example: 
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**sum(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
 |TODO
 // |TODO Example: 
 |======================================================================
 
-[options="header",grid="none"]
+[options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**,**## <delimitier>[purple]##**)**## : string`
 |Evaluates to a string, where the given selection is concatenated using delimiter.
