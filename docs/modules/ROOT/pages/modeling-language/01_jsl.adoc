@@ -1992,15 +1992,15 @@ There are no binary functions.
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**head(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
-|Returns a collection containing the first elements of the collection 
-// | TODO examples
+|First, it sorts the given collection by the list of selectors, and then it returns a collection containing the first elements. If there is more than one element in the first place, all elements in the first place will be included in the result.
+// | TODO examples, and table
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**tail(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
-|TODO: Returns the none-heads elements of a collection.
-// | TODO examples
+|First, it sorts the given collection by the list of selectors, and then it returns a collection containing all of the non-first elements. If there is more than one element in the first place, all elements in the first place will be omitted from the result.
+// | TODO examples, and table
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
