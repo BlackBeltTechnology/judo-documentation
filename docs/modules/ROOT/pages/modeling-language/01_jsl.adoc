@@ -1546,6 +1546,8 @@ Supported functions are listed in chapter <<Binary functions>>.
 
 == Functions
 
+// TODO: use "given" expression in descriptions
+
 === Any type functions
 
 Any type functions can be applied to any type or instance except collections.
@@ -1768,16 +1770,15 @@ If either of these two signs is not used in the <pattern>, then the function act
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**of(**#<year>[purple]##**,**## <month>[purple]##**,**## <day>[purple]##**)**## : date`
-|Static function, constructs a date value from the numeric parameters <year>, <month> and <day>. If any parameter is less than 1, the result will be undefined. If <month> is greater than 12, or <day> is greater than the last day of the month, it gives an undefined result. Only the whole part of the input parameters is taken into account.  
-|Example:
-|`Date!of(2011,1,28)` is `&#x60;2012-01-28&#x60;`
-|`Date!of(2011.1,1.1,28.1)` is `&#x60;2012-01-28&#x60;`
+|Static function, constructs a date value from the numeric parameters <year>, <month> and <day>. If any of the parameters is not integer, the result will be undefined. If any parameter is less than 1, the result will be undefined. If <month> is greater than 12, or <day> is greater than the last day of the month, it gives an undefined result.
+
+|Example: `Date!of(2011,1,28)` is `&#x60;2011-01-28&#x60;`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
-|Date value as string.
+|Date value as string according to the ISO-8601 standard.
 |Example: `&#x60;2021-03-02&#x60;!asString()` is `"2021-03-02"`
 |======================================================================
 
@@ -1807,76 +1808,58 @@ If either of these two signs is not used in the <pattern>, then the function act
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**of(**#<hour>[purple]##**,**## <minute>[purple]##**,**## <second>[purple]##**)**## : time`
-|Static function, constructs a time value from the numeric parameters <hour>, <minute> and <second>. If any parameter is less than 0, the result will be undefined. If <hour> is greater than 23, or <minute> or <second> is greater than 59, it gives an undefined result. Only the whole part of the input parameters is taken into account.  
-|Example:
-|`Time!of(13,45,00)` is `&#x60;13:45:00&#x60;`
-|`Time!of(13.1,45.1,00.1)` is `&#x60;13:45:00&#x60;`
+|Static function, constructs a time value from the numeric parameters <hour>, <minute> and <second>. If any of the parameters is not integer, the result will be undefined. If any parameter is less than 0, the result will be undefined. If <hour> is greater than 23, or <minute> or <second> is greater than 59, it gives an undefined result.
+|Example: `Time!of(13,45,00)` is `&#x60;13:45:00&#x60;`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
-|Time value as string.
+|Time value as string according to the ISO-8601 standard.
 |Example: `&#x60;23:15:59&#x60;!asString()` is `"23:15:59"`
 |======================================================================
-
-////
-[options="header",grid="none",cols="1a"]
-|======================================================================
-|`[purple]#**addSeconds(<seconds>)**# : time`
-|Adds duration expressed in seconds to the original time. If the result was greater than `23:59:59`, the result will go around and will never be greater than `23:59:59`.
-If <seconds> is less the 0 it subtracts time from the original time. If the result was less than `00:00:00`, the result will go around and will never be less than `00:00:00`.
-|======================================================================
-
-[options="header",grid="none",cols="1a"]
-|======================================================================
-|`[purple]#**diffSeconds(<time>)**# : numeric`
-|TODO: result could be negative
-|TODO
-|======================================================================
-////
 
 === Timestamp functions
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**date(**#[<timezone>][purple]#**)**# : date`
-|Returns the date part of the timestamp. The optional <timezone> specifies the timezone in which the date should be interpreted. If the <timezone> is not specified, it returns the UTC date.
+|`[purple]#**date()**# : date`
+|Returns the date part of the timestamp in UTC+0 timezone.
 |Example:
 |`&#x60;2019-07-18T01:11:12Z&#x60;!date()` is `&#x60;2019-07-18&#x60;`
 |`&#x60;2019-07-18T01:11:12+02:00&#x60;!date()` is `&#x60;2019-07-17&#x60;`
-|`&#x60;2019-07-18T01:11:12+02:00&#x60;!date(&#x60;+02:00&#x60;)` is `&#x60;2019-07-18&#x60;`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**time(**#[<timezone>][purple]#**)**# : time`
-|Returns the time part of the timestamp. The optional <timezone> specifies the timezone in which the date should be interpreted. If the <timezone> is not specified, it returns the UTC time.
+|`[purple]#**time()**# : time`
+|Returns the time part of the timestamp in UTC+0 timezone.
 |Example:
-|`&#x60;2019-07-18T01:11:12Z&#x60;!time()` is `&#x60;11:11:12&#x60;`
+|`&#x60;2019-07-18T01:11:12Z&#x60;!time()` is `&#x60;01:11:12&#x60;`
 |`&#x60;2019-07-18T01:11:12+02:00&#x60;!time()` is `&#x60;23:11:12&#x60;`
-|`&#x60;2019-07-18T01:11:12+02:00&#x60;!time(&#x60;+02:00&#x60;)` is `&#x60;01:11:12&#x60;`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**of(**#<date>[purple]##**,**## <time> &#x5B;[purple]##**,**##<timezone>][purple]##**)**## : timestamp`
-|TODO: static, time and tz are optional
-|TODO
+|`[purple]#**of(**#<date> &#x5B;[purple]##**,**##<time>])**## : timestamp`
+|Static function, constructs a timestamp value from the parameters <date> and <time>, where <date> is a date primitive and <time> is a time primitive. The <time> parameter is optional, if <time> is omitted the time part of the timestamp will be set to `&#x60;00:00:00&#x60;`.
+|Example:
+|`Timestamp!of(&#x60;2021-02-28&#x60;,&#x60;10:30:01&#x60;)` is `&#x60;2021-02-28T10:30:01Z&#x60;`
+|`Timestamp!of(&#x60;2021-02-28&#x60;)` is `&#x60;2021-02-28T00:00:00Z&#x60;`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asMilliseconds()**# : numeric`
-|TODO: returns milliseconds elapsed from epoch
-|TODO
+|Returns the timestamp in milliseconds from 1970-01-01T00:00:00Z.
+|Example: `&#x60;1970-01-01T00:01:00Z&#x60;!asMilliseconds()` is `60000`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**fromMilliseconds(**#<millisecond>[purple]##**)**## : timestamp`
-|TODO: static, sets milliseconds elapsed from epoch
-|TODO
+|Static function, creates a timestamp and sets the value in millisconds from 1970-01-01T00:00:00Z.
+|Example: `Timestamp!fromMilliseconds(60000)` is `&#x60;1970-01-01T00:01:00Z&#x60;`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
@@ -1924,12 +1907,15 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
-|TODO: returns always UTC
-|TODO
+|Timestamp value as string according to the ISO-8601 standard.
+|Example: `&#x60;2019-07-18T01:11:12Z&#x60;!asString()` is `"2019-07-18T01:11:12Z"`
 |======================================================================
 
 === Binary functions
 
+There are no binary functions.
+
+////
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**mimeType()**# : <string>`
@@ -1950,51 +1936,48 @@ If <seconds> is less the 0 it subtracts time from the original time. If the resu
 |TODO: returns the original name of the uploaded file
 |TODO
 |======================================================================
-
-There are no binary functions.
-TODO: mime type, length etc shall be checked
+////
 
 === Instance functions
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
-|Returns the type and the unique identifier of the instance in the followinf format: <type>@<uid> 
-|TODO
+|Returns the type and the unique identifier of the instance in the following format: <type>@<uid> 
+|Example: `person!asString()` is `"CRM::Person@123e4567-e89b-12d3-a456-426614174000"`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**container(**#<type>[purple]##**)**## : instance`
-|Evaluates to the container of the instance when it is part of a container, which type is `type`, otherwise `undefined`. <type> is a type literal.
-// | TODO examples
+|`[purple]#**typeOf(**#<type>[purple]##**)**## : boolean`
+|Evaluates to `true` if the given instance conforms to the <type> but not any subtype of the <type>.  That is, an instance of <type> and not an instance of any subtype of <type>.
+|Example: `self.field!typeOf(Lib::MyType)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**kindOf(**#<type>[purple]##**)**## : boolean`
-|Evaluates to `true` if the given instance is or a descendant of type.
-|Example: `self.field!kindof(Lib::MyType)`
+|Evaluates to `true` if the given instance conforms to the <type>. That is, an instance of <type> or an instance of any subtype of <type>.
+|Example: `self.field!kindOf(Lib::MyType)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**typeof(**#<type>[purple]##**)**## : boolean`
-|Evaluates to `true` if the given instance is of type.
-// | TODO examples
+|`[purple]#**container(**#<type>[purple]##**)**## : instance`
+|Returns the container of the instance if that matches the given <type>. Type matching works according to the `typeOf()` function.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asType(**#<type>[purple]##**)**## : instance`
-|Evaluates to the operand if its type is the same as given, otherwise evaluates as `undefined`.
-// | TODO examples
+|Evaluates to the <type> if the type of the given instance matches to <type>, otherwise evaluates as `undefined`. Type matching works according to the `kindOf()` function.
+|Example: `self.field!asType(Lib::MySubType)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**memberOf(**#<collection>[purple]##**)**## : boolean`
-|TODO: it is defined as collection function in the implementation
+|Indicates if the <collection> contains the given instance.
 // | TODO examples
 |======================================================================
 
@@ -2004,19 +1987,8 @@ TODO: mime type, length etc shall be checked
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Returns the type and the unique identifier of the instance in the following format: <type>@<uid>, <type>@<uid> ...
-|TODO
+|Example: `persons!asString()` is `"CRM::Person@123e4567-e89b-12d3-a456-426614174000, CRM::Person@0b69be87-3911-4994-b4c6-afdbe11a97be"`
 |======================================================================
-
-////
-
-[options="header",grid="none",cols="1a"]
-|======================================================================
-|`[purple]#**head(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : instance`
-|Returns the first element of a collection.
-// | TODO examples
-|======================================================================
-
-////
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
@@ -2032,17 +2004,6 @@ TODO: mime type, length etc shall be checked
 // | TODO examples
 |======================================================================
 
-////
-
-[options="header",grid="none",cols="1a"]
-|======================================================================
-|`[purple]#**tails(**#<variable name> [purple]##**\|**## <selector> &#x5B;[purple]##**ASC**##\|[purple]##**DESC**##][purple]##**,**## ...[purple]##**)**## : collection`
-|TODO
-// | TODO examples
-|======================================================================
-
-////
-
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**any()**# : instance`
@@ -2050,21 +2011,10 @@ TODO: mime type, length etc shall be checked
 // | TODO examples
 |======================================================================
 
-////
-Not implemented!
-
-[options="header",grid="none",cols="1a"]
-|======================================================================
-|`[purple]##**limit(**##count[purple]##**,**## offset[purple]##**)**## : collection`
-|TODO
-// | TODO examples
-|======================================================================
-////
-
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**count()**# : numeric`
-|TODO
+|Returns the number of elements of a collection.
 // |TODO: examples
 |======================================================================
 
@@ -2081,21 +2031,20 @@ Not implemented!
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asCollection(**#<type>[purple]##**)**## : collection`
-|Filters the collection according to type and returns a collection of the parameter type.
+|Filters the collection according to type and returns a collection of the parameter type. Members of the collection that are not of that type are not included in the result.
 // |Example: TODO
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**contains(**#<instance>[purple]##**)**## : boolean`
-|TODO
-// |Example: TODO
+|Indicates if the given collection contains the given <instance>.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**filter(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : collection`
-|TODO
+|Filters the collection according to the <logical expression> and returns a collection. Members of the collection that do not match the logical expression are not included in the result.
 |Example: `self.orderDetails!filter(od \| od.price < 10)`
 |======================================================================
 
@@ -2103,17 +2052,18 @@ Not implemented!
 |======================================================================
 |`[purple]#**anyTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
 |Returns true if the logical expression is true for any element in the collection.
-|Example: `self.orderDetails!exists(od \| od.price < 10)`
+|Example: `self.orderDetails!anyTrue(od \| od.price < 10)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**allTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
 |Returns true if the logical expression is true for all the collection elements.
-|Example: `self.orderDetails!forAll(od | od.price < 10)`
+|Example: `self.orderDetails!allTrue(od \| od.price < 10)`
 |======================================================================
 
 ////
+TODO: what is this?
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**empty()**# : ???`
@@ -2125,29 +2075,29 @@ Not implemented!
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**min(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
-|works only for numeric
-// |TODO Example: 
+|Returns the minimum value of the set of values selected by the <selector>.
+|Example: `self.orderDetails!min(od \| od.price)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**max(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
-|TODO
-// |TODO Example: 
+|Returns the maximum value of the set of values selected by the <selector>.
+|Example: `self.orderDetails!max(od \| od.price)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**avg(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
-|TODO
-// |TODO Example: 
+|Returns the average of the set of values selected by the <selector>.
+|Example: `self.orderDetails!avg(od \| od.price)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**sum(**#<variable name> [purple]##**\|**## <selector>[purple]##**)**## : numeric`
-|TODO
-// |TODO Example: 
+|Returns the sum of the set of values selected by the <selector>.
+|Example: `self.orderDetails!sum(od \| od.price)`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
