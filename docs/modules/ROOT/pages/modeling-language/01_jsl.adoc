@@ -12,11 +12,10 @@ endif::[]
 ////
 TODO
 
-* remove JUDO word
+* remove judo word from judo::types ???
 * case-sensitive (==) and case-insensitive (<,>) comparsion of strings shall be reviewed
 
 * field keyword is optional (or not?)
-* functions shall be reviewed, there are missing ones
 * float primitive type
 * numeric operators must be tested
 * millisecond in arithmetic in sql shall be tested
@@ -83,7 +82,7 @@ The names of JSL domain elements must conform to the following rules:
 
 A model is a collection of type definitions and execution (business) logic belonging to the same domain. Every model file must start with the definition of the model name.
 
-The `model` keyword is used to create a model in JUDO.
+The `model` keyword is used to create a model.
 
 *Syntax:*
 
@@ -1335,9 +1334,9 @@ The supported operators of boolean are the following:
 
 |======================================================================
 
-// IN operator should be in expression
+// TODO: IN operator should be in expression
 
-JUDO provides for a specialized three-valued logic. The truth tables JUDO uses for AND, OR, and NOT correspond to the Kleene three-valued logic.
+Besides true and false, the result of logical expressions can also be undefined. This three-valued logic is a consequence of supporting undefined to mark absent data. If a logical expression contains an undefined value, the result is calculated according to the Kleene three-valued logic. The truth table of the three-valued logic is as follows:
 
 [options="header"]
 |=============================================================================================
@@ -1970,7 +1969,7 @@ There are no binary functions.
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asType(**#<type>[purple]##**)**## : instance`
-|Evaluates to the <type> if the type of the given instance matches to <type>, otherwise evaluates as `undefined`. Type matching works according to the `kindOf()` function.
+|Returns the given instance as the <type> if the type of the given instance matches to <type>, otherwise evaluates as `undefined`. In other words, the function "casts" the instance. Type matching works according to the `kindOf()` function.
 |Example: `self.field!asType(Lib::MySubType)`
 |======================================================================
 
