@@ -267,7 +267,7 @@ Entities represent persistent data, independent of the underlying data storage m
 
 [NOTE]
 ====
-An important aspect of entities is that they have identity, that is, all instances of an entity instance have a (universally) unique identifier that never changes. This unique identifier is not accessible in JSL and should not be confused with identifiers that can be defined for entities in JSL.
+An important aspect of entities is that they have identity, that is, all instances of an entity have a (universally) unique identifier that never changes. This unique identifier is not accessible in JSL and should not be confused with identifier members that can be defined for entities in JSL.
 ====
 
 To define an entity, use the `entity` keyword.
