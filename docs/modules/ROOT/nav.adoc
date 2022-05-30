@@ -13,6 +13,10 @@
 * xref:tutorial/07_ui_design.adoc[UI Design]
 * xref:tutorial/08_advanced_topics.adoc[Advanced]
 
+.Modeling Language
+* xref:modeling-language/01_jsl.adoc[Entity Model]
+* xref:modeling-language/02_jsl_transfer.adoc[Transfer Model]
+
 .Designer Guide
 * xref:user-guide/00_preface.adoc[Preface]
 * xref:user-guide/01_conceptual_model.adoc[Conceptual Model]
