@@ -12,6 +12,8 @@ endif::[]
 ////
 TODO
 
+* plantUML pictures
+* optimistic locking
 * remove judo word from judo::types ???
 * case-sensitive (==) and case-insensitive (<,>) comparsion of strings shall be reviewed
 
@@ -301,15 +303,21 @@ entity abstract Employee {
 
 === Reference
 
-// TDOD
+Before explaining the entity members in detail we need to understand the reference variables (or simple references) and collections. When a new entity instance is created, its space is reserved in the persistent storage. To access an entity instance, we need a pointer element. This pointer is called a reference, which simply points to the entity instance (which is created in persistent storage).
+
+Reference variables do not have to point to an entity, or in other words references can be undefined. If no default value set for a reference, it will have an undefined value.
+
+When you pass a reference value to another reference, the references will point to the same entity instance. If you delete the entity instance through one of the references, both references will have an undefined value. 
 
 === Collection
 
-// TODO
+A collection contains a set of (entity) references. Collections always contain unique references, which means that there are no two references in a collection that point to the same entity. Collections always keep their members sorted, which means that after sorting a collection, subsequent iterations access the members of the collection in the same order.
+
+Collections cannot be undefined, but collections can be empty. A collection cannot contain undefined reference. Once an entity instance is deleted, references to it are deleted from all collections.
 
 == Members
 
-An entity can encapsulate fields, identifiers, relations and derived fields. The following table summarizes the possible entity members and their available modifiers. There are two types of modifiers:
+An entity can encapsulate fields, identifiers, relations and derived fields. The following table summarizes the possible entity members and their available modifiers. There are two types of member modifiers:
 
 * The _list_ modifier means that the field returns a list of values rather than a single value of its type.
 
@@ -375,7 +383,8 @@ A composite field, or composition, is a field member whose type is an entity. A 
 
 [IMPORTANT]
 ====
-An important feature of composite fields is that after deleting an entity, all of its composite fields are also deleted. 
+An important feature of composite fields is that after deleting an entity, all of its composite fields are also deleted. Composite fields can also be thought of as entities that are not created within the shared space of the persistent storage, but within the holding entity.
+
 ====
 
 Use the `field` keyword to specify a composite field within an entity.
@@ -935,6 +944,8 @@ derived Integer nameLength = self.owner.name!length()
 
 The `self.courses!count()` evaluates to an integer, the size of the courses collection and the expression `self.owner.name!length()` will return the length of the owner's name field (assuming it is a String type).
 
+==== Static functions
+
 A special group of functions is __static functions__. Static functions are invoked on types rather than on instances or collections.
 
 *Syntax:*
@@ -954,6 +965,8 @@ field Time tm = Time!of(23,59,59)
 
 The above example sets the `tm` field to `&#x60;23:59:59&#x60;` as default value.
 
+==== Iterator functions
+
 Functions that handle individual elements in a collection use an iterator variable.
 
 *Syntax:*
@@ -965,28 +978,23 @@ Functions that handle individual elements in a collection use an iterator variab
 
 where <variable> is the name of the iterator variable that will iterate through all elements on the result of the <navigation> collection. The <expr> is an expression  that will provide the input list for the <function>.
 
+Iterator variables are only accessible in parentheses where they have been defined. In other words, the scope of the iterator variable is limited to after the `|` (pipe) character. If the iterator expression contains another iterator function, the iterator variable of the embedding iterator function is not accessible within the embedded iterator function.
+
+Using `self` in iterator expressions is not allowed.
+
 *Examples:*
 
 ----
 derived Integer averagePrice = self.orders!avg(order | order.price)
 ----
 
-In the example above, we navigate to a collection orders and define a variable named `order`. Then, we read the `price` field of orders and pass this list to the `avg` built-in function. The example calculates the average price of the orders.
-
-[NOTE]
-====
-Using `self` in iterator expressions is not allowed.
-====
+In the example above, we navigate to a collection orders and define an iterator variable named `order`. Then, we read the `price` field of orders and pass this list to the `avg` built-in function. The example calculates the average price of the orders.
 
 Functions can also be chained. For example the expression below filters the orders based on their price, then return the maximum discount from these orders.
 
 ----
 self.orders!filter(order | order.price > 100)!max(order | order.discount)
 ----
-
-Iterator variables are accessible from their definition to the end of the expression.
-
-// TODO: check the scope of iterator vaiables and give some examples
 
 The list of available functions can be found in section <<Functions>>.
 
