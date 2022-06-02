@@ -36,7 +36,7 @@ Because of the accuracy of JSL, models can be run, tested, and integrated into c
 ====
 All concepts and rules described in this document are valid in JSL.
 
-See the JUDO java documentation for APIs and programming concepts. 
+See the JUDO Java documentation for APIs and programming concepts. 
 ====
 
 == JSL Syntax
