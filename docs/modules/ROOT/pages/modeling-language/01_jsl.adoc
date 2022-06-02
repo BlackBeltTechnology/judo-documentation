@@ -32,6 +32,13 @@ JUDO Specification Language (JSL) is an implementation independent text-based mo
 
 Because of the accuracy of JSL, models can be run, tested, and integrated into coding projects.
 
+[WARNING]
+====
+All concepts and rules described in this document are valid in JSL.
+
+See the JUDO java documentation for APIs and programming concepts. 
+====
+
 == JSL Syntax
 
 This section describes the common elements of JSL syntax.
@@ -227,19 +234,19 @@ entity Ship {
 
 In the example above, the Ship entity has a course field that shows its current direction.
 
-The supported operations of enumeration are the following:
+The supported operators of enumeration are the following:
 
 [options="header",cols="1,1,6,5a"]
 |======================================================================
-|Operation              |Result  |Meaning |Example
+|Operator              |Result  |Meaning |Example
 |`<`, `>`, `==`, `!=`, `\<=`, `>=`|Boolean |Comparison. Enumeration members of two different enumerations are not comparable.|
 
 * `example::Title#MRS == example::Title#MS` is `false`
 * `example::Title#MR != `example::Title#MRS` is `true`
 * `example::Title#MR == example::Color#RED` is not valid
-|`asString`             |String |Enumeration value as string.|
-`example::Title#MRS!asString()` is `MRS`
 |======================================================================
+
+Supported functions are listed in chapter <<Enumeration functions>>.
 
 ////
 [NOTE]
@@ -299,9 +306,10 @@ entity abstract Employee {
 }
 ----
 
-=== Reference
+Before explaining the entity members in detail we need to understand the reference variables (or simple references) and collections.
 
-Before explaining the entity members in detail we need to understand the reference variables (or simple references) and collections. When a new entity instance is created, its space is reserved in the persistent storage. To access an entity instance, we need a pointer element. This pointer is called a reference, which simply points to the entity instance (which is created in persistent storage).
+=== Reference
+When a new entity instance is created, its space is reserved in the persistent storage. To access an entity instance, we need a pointer element. This pointer is called a reference, which simply points to the entity instance (which is created in persistent storage).
 
 Reference variables do not have to point to an entity, or in other words references can be undefined. If no default value set for a reference, it will have an undefined value.
 
@@ -562,15 +570,13 @@ entity Customer {
 
 A derived field is a kind of field that provides a flexible mechanism to read its value. The value of a derived field can not set, in other words derived fields are read only. However, derived fields can be used as if they are ordinary fields, but they have a special expressions called getter expression. The getter expression is used to return the value of the derived field. The getter expression must return the same type or same entity or same set of entities as the derived field type.
 
-Derived fields can be declared to accept variable numbers of arguments.
-
 Use the `derived` keyword to specify a derived field within an entity.
 
 *Syntax:*
 
 [subs="quotes"]
 ----
-[purple]#**derived**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
+[purple]#**derived**# &lt;primitive> &lt;name> [purple]##**=**## &lt;getter>
 ----
 
 where <primitive> is the name of a domain model primitive, and <name> is the referable name of the derived field, or
@@ -579,14 +585,12 @@ where <primitive> is the name of a domain model primitive, and <name> is the ref
 
 [subs="quotes"]
 ----
-[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=**## &lt;getter>
+[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> [purple]##**=**## &lt;getter>
 ----
 
 where the <entity> is the name of an entity, and <name> is the referable name of the derived field. The optional `[]` indicates that the derived field returns a list of <entity> instances rather than a single reference to one <entity>.
 
 The <getter> expression returns the value of the derived field whenever it is requested. See <<Expression>> later.
-
-The optional comma separated list is the arguments of the getter expression. The arguments can be used in the <getter> expression. <primitive> is the type of argument which can be a domain model primitive only. <argument> is the name of the argument. Arguments can be declared with <default> values. The default values are used when the derived field is referenced by one or more missing arguments.
 
 *Example:*
 
@@ -607,8 +611,7 @@ The example above defines two stored fields and a derived field. The name of the
 entity SalesPerson {
 	relation Lead[] leads
 	
-	derived leadsBetween(Integer min = 0, Integer max = 100) = \
-	self.leads!filter(l | l.value > min and  l.value < max)
+	derived Lead topLead = self.leads!head(l | l.value DESC)!any()
 }
 
 entity Lead {
@@ -616,9 +619,9 @@ entity Lead {
 }
 ----
 
-The second example above shows the derived field `leadsBetween`, which has two arguments (`min` and `max`). It returns the leads of a salesperson with a value between `min` and `max`. If no arguments are specified when referring to `leadsBetween`, the derived field returns leads between 0 and 100. For more details about expressions, see the chapter <<Expression>>.
+In the second example the `topLead` derived returns the highest value lead.
 
-=== Inheritance
+== Inheritance
 
 Inheritance is a mechanism by which more specific entities incorporate structure of the more general entities (called parent entities).
 
@@ -669,7 +672,91 @@ entity SalesPerson extends Person, Employee {
 
 In the second example above the SalesPerson entity inherits the four fields of the Person entity and inherits its relationship with its manager from the Employee entity. This is an example of multiple inheritance.
 
+== Query
+
+A query is a request that retrieves a primitive or entities. Each query has a return type, a name and a query expression, which is used to return value. The query expression must return the same type or same entity or same set of entities as the query type.
+
+Queries can be declared to accept variable numbers of arguments.
+
+There are two types of queries
+
+* _instance query_ and
+* _static query_
+
+=== Instance query
+
+Instance queries are declared within the scope of an entity. The entity that contains the query can be referred to as `self` in the query expression.
+
+Use the `query` keyword to specify a query within an entity.
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**query**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=**## &lt;expression>
+----
+
+where <primitive> is the name of a domain model primitive that will be returned, and <name> is the referable name of the query, or
+
+*Syntax:*
+
+[subs="quotes"]
+----
+[purple]#**query**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=**## &lt;expression>
+----
+
+where the <entity> is the name of an entity that will be returned, and <name> is the referable name of the query. The optional `[]` indicates that the query returns a list of <entity> instances rather than a single reference to one <entity>.
+
+The <expression> calculates the return value of the query whenever it is requested. See <<Expression>> later.
+
+The optional comma separated list is the arguments of the <expression>. The arguments can be used in the <expression>. <primitive> is the type of argument which can be a domain model primitive only. <argument> is the name of the argument. Arguments can be declared with <default> values. The default values are used when the query is executed by one or more missing arguments.
+
+*Example:*
+
+----
+entity SalesPerson {
+	relation Lead[] leads
+	
+	query leadsBetween(Integer min = 0, Integer max = 100) = \
+	    self.leads!filter(l | l.value > min and  l.value < max)
+}
+
+entity Lead {
+    field Integer value
+}
+----
+
+The example above shows the query `leadsBetween`, which has two arguments (`min` and `max`). It returns the leads of a salesperson with a value between `min` and `max`. If no arguments are specified when executing `leadsBetween`, the query returns leads between 0 and 100. For more details about expressions, see the chapter <<Expression>>.
+
+=== Static query
+
+Static queries are very similar to instance queries, but static queries are within the scope of the model, not the scope of the entity. Thus, static queries cannot use `self` variable.
+
+The syntax of the static query declaration is the same as the syntax of the instance query declaration.
+
+*Example:*
+
+----
+entity SalesPerson {
+	relation Lead[] leads
+}
+
+entity Lead {
+    field Integer value
+}
+
+query leadsBetween(Integer min = 0, Integer max = 100) = \
+    Salesperson.leads!filter(l | l.value > min and  l.value < max)
+----
+
+The example above shows the static query `leadsBetween`, which has two arguments (`min` and `max`). It returns the leads of of all salespersons with a value between `min` and `max`.
+
 == Error
+
+[NOTE]
+====
+In the current release, error definitions are not used in JSL. However, the Java API can use error definitions.
+====
 
 An error is an event that occurs during the execution of an application. If an error occurs within the application, it interrupts the normal process of program instructions, and the application must create an error description object to pass it to the external caller.
 
@@ -745,8 +832,11 @@ error PersonNotFound extends GenericError {
 
 The example above shows an error inheritance. The `PersonNotFound` error inherits the numeric value `code` from the parent named `GenericError`.
 
+////
 
 == Constraints and validators
+
+// next release
 
 A constraints and validators represent some restriction related to an entity (which owns them). Both are specified by a logical expression that must be evaluated to true or false and satisfied (i.e. evaluated to true) by the correct use of the system. One entity may have multiple constraints and validators that must be satisfied.
 
@@ -798,15 +888,17 @@ entity Person {
 
 The example above checks if a person's full name is longer than four characters. If not, it throws an error with the person's full name in its `name` field.
 
+////
+
 == Expression
 
-Constant values, entity members, operators and function calls can be combined into sequences known as expressions. Among other things, expressions are used to navigate and query a domain model.
+Constant values, entity members, operators, query executions and function calls can be combined into sequences known as expressions. Among other things, expressions are used to navigate and query a domain model.
 
 An expression is evaluated to a value, which can be primitive value (e.g. 42 or "apple"), entity instance or a collection of instances.
 
 *Data expressions* returns values of primitive types, such as strings or integers. A data expression can be
 
-* a literal (e.g. `'Hello world'`, `3.14`),
+* a literal (e.g. `"Hello world"`, `3.14`),
 * a field selector (`self.myAttribute`, `self.relation.otherAttribute`)
 * an expression containing other data expressions and operators, such as `2 + 4 * self.myIntegerAttribute`
 
@@ -842,7 +934,8 @@ An operator also returns a value. The value and its type depends on the operator
 
 We can divide operators into these categories:
 
-* assignment (`=`,`+=`,`-=`)
+// * assignment (`=`,`+=`,`-=`)
+* assignment (`=`)
 * arithmetic (`+`, `-`, `*`, `/`, `div`, `mod`, `^`)
 * relational (`==`,`!=`,`<`,`>`,`>=`,`\<=`)
 * conditional (`? :`) and
@@ -862,7 +955,8 @@ The following table summarizes the precedence of operators used in expressions.
 |4          |`and`
 |3          |`or`
 |2          |`? :`
-|1          |`=`, `+=`, `-=`
+// |1          |`=`, `+=`, `-=`
+|1          |`=`
 |====================
 
 === Navigation
@@ -874,6 +968,7 @@ In expressions, the `.` (dot) character is used to navigate from an instance or 
 The starting point of the navigation can be
 
 * a static collection of references using the syntax `model::entities::MyEntity`, which means all instances of the entity type `model::entities::MyEntity`, or
+* a static query execution using the syntax `model::entities::MyQuery()`, which means all entity instances returned by the query `model::entities::MyQuery`
 * the predefined variable called `self`. The `self` keyword refers to the current instance in an expression.
 
 *Examples:*
@@ -919,6 +1014,18 @@ derived String ownerName = self.owner.name
 ----
 
 In the example above, the expression returns the owner's name.
+
+=== Query execution
+
+Static and instance queries can be used in expressions. To execute an instance query use the `.` (dot) character before the query name and append the arguments in parentheses. To execute a static query use its name as a navigation starting point and append the arguments in parentheses. If you do not pass arguments to a query append parentheses with no arguments between them.
+
+Query arguments can be literals only (e.g. `121`, `"apple"`, `true` etc.).
+
+*Examples:*
+
+----
+derived Customer[] havingLeadsBetween0and10 = self.leadsBetween(min = 0, max = 10).customer
+----
 
 === Built-in functions
 
@@ -1072,7 +1179,11 @@ The expression `self.firstName + " " + self.lastName` results in an undefined st
 
 To check if a field or relation is undefined use the `isDefined()` or `isUndefined()` functions. See <<Any type functions>>.
 
+////
+
 === Create instance
+
+// next release
 
 A new instance of an entity type can be created with the name of the entity or with the optional the `new` keyword. The newly created instance can be assigned to a field.
 
@@ -1113,6 +1224,8 @@ Person [Person(name = "John Doe", age = 20), Person(name = "Jane Doe", age = 19)
 ----
 
 The example above creates a list of persons with two entities in the list.
+
+////
 
 == Base types
 
@@ -1943,14 +2056,26 @@ There are no binary functions.
 |======================================================================
 ////
 
+=== Enumeration functions
+
+[options="header",grid="none",cols="1a"]
+|======================================================================
+|`[purple]#**asString()**# : string`
+|Enumeration literal as string.
+|Example: `Title#MRS!asString()` is `"MRS"`
+|======================================================================
+
 === Instance functions
 
+////
+Makes sense in JCL only.
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Returns the type and the unique identifier of the instance in the following format: <type>@<uid> 
 |Example: `person!asString()` is `"CRM::Person@123e4567-e89b-12d3-a456-426614174000"`
 |======================================================================
+////
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
@@ -1988,12 +2113,14 @@ There are no binary functions.
 
 === Collection functions
 
+////
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**asString()**# : string`
 |Returns the type and the unique identifier of the instance in the following format: <type>@<uid>, <type>@<uid> ...
 |Example: `persons!asString()` is `"CRM::Person@123e4567-e89b-12d3-a456-426614174000, CRM::Person@0b69be87-3911-4994-b4c6-afdbe11a97be"`
 |======================================================================
+////
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
@@ -2023,6 +2150,7 @@ There are no binary functions.
 // |TODO: examples
 |======================================================================
 
+////
 // TODO: sortAsc, sortDesc with only one selector (for multisort chain the functions) 
 [options="header",grid="none",cols="1a"]
 |======================================================================
@@ -2032,6 +2160,7 @@ There are no binary functions.
 |`self.products!sort(p \| p.unitPrice)`
 |`self.products!sort(p \| p.unitPrice DESC, p.productName DESC)`
 |======================================================================
+////
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
@@ -2053,6 +2182,7 @@ There are no binary functions.
 |Example: `self.orderDetails!filter(od \| od.price < 10)`
 |======================================================================
 
+// "exists" in previous version
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**anyTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
@@ -2060,6 +2190,7 @@ There are no binary functions.
 |Example: `self.orderDetails!anyTrue(od \| od.price < 10)`
 |======================================================================
 
+// "forAll" in previous version 
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**allTrue(**#<variable name> [purple]##**\|**## <logical expression>[purple]##**)**## : boolean`
@@ -2105,13 +2236,14 @@ TODO: what is this?
 |Example: `self.orderDetails!sum(od \| od.price)`
 |======================================================================
 
+////
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**,**## <delimitier>[purple]##**)**## : string`
 |Evaluates to a string, where the given selection is concatenated using delimiter.
 |Example: `self.products!join(p \| p.productName, ', ')`
 |======================================================================
-
+////
 
 == Built-in models
 
