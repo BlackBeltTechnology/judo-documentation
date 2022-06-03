@@ -390,7 +390,6 @@ A composite field, or composition, is a field member whose type is an entity. A 
 [IMPORTANT]
 ====
 An important feature of composite fields is that after deleting an entity, all of its composite fields are also deleted. Composite fields can also be thought of as entities that are not created within the shared space of the persistent storage, but within the holding entity.
-
 ====
 
 Use the `field` keyword to specify a composite field within an entity.
@@ -576,7 +575,7 @@ Use the `derived` keyword to specify a derived field within an entity.
 
 [subs="quotes"]
 ----
-[purple]#**derived**# &lt;primitive> &lt;name> [purple]##**=**## &lt;getter>
+[purple]#**derived**# &lt;primitive> &lt;name> [purple]##**=>**## &lt;getter>
 ----
 
 where <primitive> is the name of a domain model primitive, and <name> is the referable name of the derived field, or
@@ -585,12 +584,17 @@ where <primitive> is the name of a domain model primitive, and <name> is the ref
 
 [subs="quotes"]
 ----
-[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> [purple]##**=**## &lt;getter>
+[purple]#**derived**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> [purple]##**=>**## &lt;getter>
 ----
 
 where the <entity> is the name of an entity, and <name> is the referable name of the derived field. The optional `[]` indicates that the derived field returns a list of <entity> instances rather than a single reference to one <entity>.
 
 The <getter> expression returns the value of the derived field whenever it is requested. See <<Expression>> later.
+
+[NOTE]
+====
+Note that the derived members do not use the assignment operator (=) but the arrow operator (\=>) to set the value.
+====
 
 *Example:*
 
@@ -599,7 +603,7 @@ entity Person {
     field required String firstName
     field required String lastName
 
-	derived	String fullName = self.firstName + " " + self.lastName
+	derived	String fullName => self.firstName + " " + self.lastName
 }
 ----
 
@@ -611,7 +615,7 @@ The example above defines two stored fields and a derived field. The name of the
 entity SalesPerson {
 	relation Lead[] leads
 	
-	derived Lead topLead = self.leads!head(l | l.value DESC)!any()
+	derived Lead topLead => self.leads!head(l | l.value DESC)!any()
 }
 
 entity Lead {
@@ -693,7 +697,7 @@ Use the `query` keyword to specify a query within an entity.
 
 [subs="quotes"]
 ----
-[purple]#**query**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=**## &lt;expression>
+[purple]#**query**# &lt;primitive> &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##,## ...[purple]##**)**##] [purple]##**=>**## &lt;expression>
 ----
 
 where <primitive> is the name of a domain model primitive that will be returned, and <name> is the referable name of the query, or
@@ -702,12 +706,17 @@ where <primitive> is the name of a domain model primitive that will be returned,
 
 [subs="quotes"]
 ----
-[purple]#**query**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=**## &lt;expression>
+[purple]#**query**# &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**(**##&lt;primitive> &lt;argument> &#x5B;[purple]##**=**## &lt;default>][purple]##**,**## ...[purple]##**)**##] [purple]##**=>**## &lt;expression>
 ----
 
 where the <entity> is the name of an entity that will be returned, and <name> is the referable name of the query. The optional `[]` indicates that the query returns a list of <entity> instances rather than a single reference to one <entity>.
 
 The <expression> calculates the return value of the query whenever it is requested. See <<Expression>> later.
+
+[NOTE]
+====
+Note that queries do not use the assignment operator (=) but the arrow operator (\=>) to set the value.
+====
 
 The optional comma separated list is the arguments of the <expression>. The arguments can be used in the <expression>. <primitive> is the type of argument which can be a domain model primitive only. <argument> is the name of the argument. Arguments can be declared with <default> values. The default values are used when the query is executed by one or more missing arguments.
 
@@ -717,7 +726,7 @@ The optional comma separated list is the arguments of the <expression>. The argu
 entity SalesPerson {
 	relation Lead[] leads
 	
-	query leadsBetween(Integer min = 0, Integer max = 100) = \
+	query leadsBetween(Integer min = 0, Integer max = 100) => \
 	    self.leads!filter(l | l.value > min and  l.value < max)
 }
 
@@ -745,7 +754,7 @@ entity Lead {
     field Integer value
 }
 
-query leadsBetween(Integer min = 0, Integer max = 100) = \
+query leadsBetween(Integer min = 0, Integer max = 100) => \
     Salesperson.leads!filter(l | l.value > min and  l.value < max)
 ----
 
@@ -910,15 +919,15 @@ In most cases, an expression is a single-line construct, but to create multi-lin
 
 ----
 // it is a single line expression
-derived String fullName = self.firstName + " " + self.lastName
+derived String fullName => self.firstName + " " + self.lastName
     
 // it is a multi-line expression
-derived String fullName = self.firstName + \
+derived String fullName => self.firstName + \
                           " " + \
                           self.lastName
 
 // it is also a valid multi-line expression
-derived String fullName = (self.firstName +
+derived String fullName => (self.firstName +
                           " " +
                           self.lastName)
     
@@ -975,16 +984,16 @@ The starting point of the navigation can be
 
 ----
 // a navigation starting from static collection
-derived Person[] allOwners = cars::Car.owner
+derived Person[] allOwners => cars::Car.owner
     
 // a navigation starting from self variable
-derived Person owner = self.owner
+derived Person owner => self.owner
 ----
 
 Navigation can be chained, which means that you can navigate further from a navigation result.
 
 ----
-derived Address ownerAddress = self.owner.address
+derived Address ownerAddress => self.owner.address
 ----
 
 In the example above, we first navigate from `self` to a Person entity who is the `owner` of the car. We then proceed to the `address` of the Person.
@@ -1010,7 +1019,7 @@ Both derived and stored field values of an entity can be read in expressions. To
 *Examples:*
 
 ----
-derived String ownerName = self.owner.name
+derived String ownerName => self.owner.name
 ----
 
 In the example above, the expression returns the owner's name.
@@ -1024,8 +1033,10 @@ Query arguments can be literals only (e.g. `121`, `"apple"`, `true` etc.).
 *Examples:*
 
 ----
-derived Customer[] havingLeadsBetween0and10 = self.leadsBetween(min = 0, max = 10).customer
+derived Customer[] havingLeadsBetween0and10 => self.leadsBetween(min = 0, max = 10).customer
 ----
+
+In the example above, the `leadsBetween` query is executed with two arguments.
 
 === Built-in functions
 
@@ -1043,8 +1054,8 @@ where <navigation> is a valid navigation expression and <function> is the name o
 *Examples:*
 
 ----
-derived Integer count = self.courses!count()
-derived Integer nameLength = self.owner.name!length()
+derived Integer count => self.courses!count()
+derived Integer nameLength => self.owner.name!length()
 ----
 
 The `self.courses!count()` evaluates to an integer, the size of the courses collection and the expression `self.owner.name!length()` will return the length of the owner's name field (assuming it is a String type).
@@ -1090,7 +1101,7 @@ Using `self` in iterator expressions is not allowed.
 *Examples:*
 
 ----
-derived Integer averagePrice = self.orders!avg(order | order.price)
+derived Integer averagePrice => self.orders!avg(order | order.price)
 ----
 
 In the example above, we navigate to a collection orders and define an iterator variable named `order`. Then, we read the `price` field of orders and pass this list to the `avg` built-in function. The example calculates the average price of the orders.
