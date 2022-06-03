@@ -678,9 +678,9 @@ In the second example above the SalesPerson entity inherits the four fields of t
 
 == Query
 
-A query is a request that retrieves a primitive or entities. Each query has a return type, a name and a query expression, which is used to return value. The query expression must return the same type or same entity or same set of entities as the query type.
+A query is a request that retrieves a primitive or entities. Each query has a return type, a name and a query expression, which is used to calculate the return value. The query expression must return the same type or same entity or same set of entities as the query type.
 
-Queries can be declared to accept variable numbers of arguments.
+There are two main differences between queries and derived members. Queries can have arguments, and queries are not executed automatically when an entity is referenced (so the values are not calculated immediately), but their value is calculated only when the query name is referenced.
 
 There are two types of queries
 
