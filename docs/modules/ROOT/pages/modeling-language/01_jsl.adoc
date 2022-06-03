@@ -726,7 +726,7 @@ The optional comma separated list is the arguments of the <expression>. The argu
 entity SalesPerson {
 	relation Lead[] leads
 	
-	query leadsBetween(Integer min = 0, Integer max = 100) => \
+	query Lead[] leadsBetween(Integer min = 0, Integer max = 100) => \
 	    self.leads!filter(l | l.value > min and  l.value < max)
 }
 
@@ -754,7 +754,7 @@ entity Lead {
     field Integer value
 }
 
-query leadsBetween(Integer min = 0, Integer max = 100) => \
+query Lead[] leadsBetween(Integer min = 0, Integer max = 100) => \
     Salesperson.leads!filter(l | l.value > min and  l.value < max)
 ----
 
