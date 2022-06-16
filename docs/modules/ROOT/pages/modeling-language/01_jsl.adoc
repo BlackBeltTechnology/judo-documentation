@@ -1779,7 +1779,7 @@ If either of these two signs is not used in the <pattern>, then the function act
 |======================================================================
 |`[purple]#**ilike(**#<pattern>[purple]##**)**## : boolean`
 |Same as like(), but the pattern matching is case insensitive.
-|Example: `"apPLe"!like("_pple")` is `true`
+|Example: `"apPLe"!ilike("_pple")` is `true`
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
@@ -1987,7 +1987,7 @@ If either of these two signs is not used in the <pattern>, then the function act
 [options="header",grid="none",cols="1a"]
 |======================================================================
 |`[purple]#**fromMilliseconds(**#<millisecond>[purple]##**)**## : timestamp`
-|Static function, creates a timestamp and sets the value in millisconds from 1970-01-01T00:00:00Z.
+|Static function, creates a timestamp and sets the value in milliseconds from 1970-01-01T00:00:00Z.
 |Example: `Timestamp!fromMilliseconds(60000)` is `&#x60;1970-01-01T00:01:00Z&#x60;`
 |======================================================================
 
@@ -2250,7 +2250,7 @@ TODO: what is this?
 ////
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**,**## <delimitier>[purple]##**)**## : string`
+|`[purple]#**join(**#<variable name> [purple]##**\|**## <selector>[purple]##**,**## <delimiter>[purple]##**)**## : string`
 |Evaluates to a string, where the given selection is concatenated using delimiter.
 |Example: `self.products!join(p \| p.productName, ', ')`
 |======================================================================
