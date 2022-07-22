@@ -1978,7 +1978,7 @@ If either of these two signs is not used in the <pattern>, then the function act
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**of(**#<date> &#x5B;[purple]##**,**##<time>])**## : timestamp`
+|`[purple]#**of(**#<date> &#x5B;[purple]##**,**##<time>][purple]##**)**## : timestamp`
 |Static function, constructs a timestamp value from the parameters <date> and <time>, where <date> is a date primitive and <time> is a time primitive. The <time> parameter is optional, if <time> is omitted the time part of the timestamp will be set to `&#x60;00:00:00&#x60;`.
 |Example:
 |`Timestamp!of(&#x60;2021-02-28&#x60;,&#x60;10:30:01&#x60;)` is `&#x60;2021-02-28T10:30:01Z&#x60;`
@@ -2001,43 +2001,43 @@ If either of these two signs is not used in the <pattern>, then the function act
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusMilliseconds(<milliseconds>)**# : timestamp`
+|`[purple]#**plusMilliseconds(**#<milliseconds>[purple]##**)**## : timestamp`
 |Adds duration expressed in milliseconds to the original time. If <milliseconds> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusSeconds(<seconds>)**# : timestamp`
+|`[purple]#**plusSeconds(**#<seconds>[purple]##**)**## : timestamp`
 |Adds duration expressed in seconds to the original time. If <seconds> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusMinutes(<minutes>)**# : timestamp`
+|`[purple]#**plusMinutes(**#<minutes>[purple]##**)**## : timestamp`
 |Adds duration expressed in minutes to the original time. If <minutes> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusHours(<hours>)**# : timestamp`
+|`[purple]#**plusHours(**#<hours>[purple]##**)**## : timestamp`
 |Adds duration expressed in hours to the original time. If <hours> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusDays(<days>)**# : timestamp`
+|`[purple]#**plusDays(**#<days>[purple]##**)**## : timestamp`
 |Adds duration expressed in days to the original time. If <days> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusMonths(<months>)**# : timestamp`
+|`[purple]#**plusMonths(**#<months>[purple]##**)**## : timestamp`
 |Adds duration expressed in months to the original time. If the result date is invalid, the function sets the day to the last valid day of the month. If the If <months> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
 [options="header",grid="none",cols="1a"]
 |======================================================================
-|`[purple]#**plusYears(<years>)**# : timestamp`
+|`[purple]#**plusYears(**#<years>[purple]##**)**## : timestamp`
 |Adds duration expressed in years to the original time. If <years> is less than 0 it subtracts duration from the original time.
 |======================================================================
 
