@@ -178,10 +178,26 @@ In the getter expressions of transfer objects the `self` keyword cannot be used.
 
 TBD: `self` can be used in getter of transfer objects and person mapping field shall be referenced as `self.person`. This solution allows to refer the transfer object's own fields in its getter expressions.
 
+
+transfer SalesPersonTransfer mapped SalesPerson as salesperson {
+	derived LeadTransfer[] leads = salesperson.leads
+}
+
+transfer LeadTransfer mapped Lead as lead {
+    derived CustomerTransfer customer = lead.customer
+}
+
+transfer CustomerTransfer mapped Customer as customer {
+}
+
+
 *Example:*
 
 ----
 entity SalesPerson {
+    field String firstName
+    field String lastName
+    
 	relation Lead[] leads
 }
 
@@ -193,14 +209,13 @@ entity Customer {
 }
 
 transfer SalesPersonTransfer mapped SalesPerson as salesperson {
-	derived LeadTransfer[] leads = salesperson.leads
-}
+    // field String firstName
+    // field String lastName
 
-transfer LeadTransfer mapped Lead as lead {
-    derived CustomerTransfer customer = lead.customer
-}
+    derived String name => salesperson.firstName + " " + salesPerson.lastName
+    derived CustomerTransfer[] leads => salesperson.leads
 
-transfer CustomerTransfer mapped Customer as customer {
+    query CustomerTransfer[] customers() => salesperson.leads.customer
 }
 ----
 
