@@ -176,10 +176,10 @@ To define a new domain model primitive, use the `type` keyword.
 
 [subs="quotes"]
 ----
-[purple]#**type**# &lt;basetype> &lt;name> [&lt;parameter name> &lt;parameter value>] ...
+[purple]#**type**# &lt;basetype> &lt;name> &#x5B; [purple]#**(**#&lt;parameter name> [purple]#**=**# &lt;parameter value>][purple]#**,**# ...[purple]#**)**# ]
 ----
 
-where the <basetype> is one of the base types defined above, the <name> is the name of the domain model primitive, and there can be an additional list of parameters for each base type. The parameter list consists of name-value pairs.
+where the <basetype> is one of the base types defined above, the <name> is the name of the domain model primitive, and there can be an additional list of parameters for each base type. The optional comma-separated parameter list consists of name-value pairs, using `=` between name and value.
 
 Parameters are constraints that restrict the use of the newly created primitive data type.
 
@@ -187,8 +187,8 @@ Parameters are constraints that restrict the use of the newly created primitive 
 
 ----
 type boolean Boolean
-type numeric Integer precision 9  scale 0
-type string String max-length 128
+type numeric Integer(precision = 9, scale = 0)
+type string String(max-length = 128)
 ----
 
 The <<Base types>> section provide examples of each base type and its possible constraints and operations.
@@ -396,9 +396,15 @@ Use the `field` keyword to specify a composite field within an entity.
 
 *Syntax:*
 
+////
 [subs="quotes"]
 ----
 [purple]#**field**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name> &#x5B;[purple]##**=**## &lt;default>]
+----
+////
+[subs="quotes"]
+----
+[purple]#**field**# &#x5B;[purple]##**required**##] &lt;entity>&#x5B;[purple]##**[]**##] &lt;name>
 ----
 
 where <entity> is the name of an entity and <name> is the referable name of the composition.
@@ -407,12 +413,14 @@ The optional `[]` indicates that the composite field stores a list of entity ins
 
 The keyword `required` means that the value of the field must be specified, so the value is not allowed to be UNDEFINED. Each newly created entity instance must set this field. The keyword `required` is not allowed in fields with an entity list type.
 
+////
 Optionally, a <default> value can be specified as an expression. The <default> value expression is evaluated when a new instance of the entity is created, and the field is set according to the default value expression. See <<Expression>> later.
 
 [NOTE]
 ====
 The `self` variable cannot be used in default expressions. 
 ====
+////
 
 *Example:*
 
@@ -755,7 +763,7 @@ entity Lead {
 }
 
 query Lead[] leadsBetween(Integer min = 0, Integer max = 100) => \
-    Salesperson.leads!filter(l | l.value > min and  l.value < max)
+    SalesPerson.leads!filter(l | l.value > min and  l.value < max)
 ----
 
 The example above shows the static query `leadsBetween`, which has two arguments (`min` and `max`). It returns the leads of of all salespersons with a value between `min` and `max`.
@@ -1267,7 +1275,7 @@ To define string primitive, use the `type` keyword with `string`.
 
 [subs="quotes"]
 ----
-[purple]#**type string**# &lt;name> [purple]#**max-length**# &lt;length> &#x5B;[purple]##**regex**## &lt;regular expression>]
+[purple]#**type string**# &lt;name> [purple]#**(max-length =**# &lt;length> &#x5B;[purple]##**, regex =**## &lt;regular expression>][purple]#**)**#
 ----
 
 where the <name> is the name of the domain model string, and the mandatory <length> specifies the maximum length of the text that can be stored. The <length> must be between 1 and 4000.
@@ -1343,9 +1351,9 @@ The optional <regular expression> is a sequence of characters that specifies a p
 *Example:*
 
 ----
-type string String max-length 128
-type string LongString max-length 1024
-type string PhoneNumber max-length 32 regex r"^(\+\d{1,2}\s)?\(?\d{2,5}\)?[\s-]\d{2,4}[\s-]\d{4}$"
+type string String(max-length = 128)
+type string LongString(max-length = 1024)
+type string PhoneNumber(max-length = 32, regex = r"^(\+\d{1,2}\s)?\(?\d{2,5}\)?[\s-]\d{2,4}[\s-]\d{4}$")
 ----
 
 This creates three domain model primitives. The first can store a maximum of 128 length text, the second may store texts up to 1024 characters.
@@ -1355,7 +1363,7 @@ The third string may accept only phone numbers. Please note that the regular exp
 *Example:*
 
 ----
-type string PhoneNumber max-length 32 regex "^(\\+\\d{1,2}\\s)?\\(?\\d{2,5}\\)?[\\s-]\\d{2,4}[\\s-]\\d{4}$"
+type string PhoneNumber (max-length = 32, regex = "^(\\+\\d{1,2}\\s)?\\(?\\d{2,5}\\)?[\\s-]\\d{2,4}[\\s-]\\d{4}$")
 ----
 
 
@@ -1388,7 +1396,7 @@ To define numeric primitive, use the `type` keyword with `numeric`.
 
 [subs="quotes"]
 ----
-[purple]#**type numeric**# &lt;name> [purple]#**precision**# &lt;precision> [purple]#**scale**# &lt;scale>
+[purple]#**type numeric**# &lt;name> [purple]#**(precision =**# &lt;precision>[purple]#**, scale =**# &lt;scale>[purple]#**)**#
 ----
 
 where the <name> is the name of the domain model numeric,
@@ -1398,8 +1406,8 @@ the <precision> is the maximum total number of decimal digits that will be store
 *Example:*
 
 ----
-type numeric Integer precision 9 scale 0
-type numeric Currency precision 7 scale 2
+type numeric Integer(precision = 9, scale = 0)
+type numeric Currency(precision = 7, scale 2)
 ----
 
 The supported operators of numeric are the following:
