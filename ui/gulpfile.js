@@ -17,7 +17,7 @@ const serverConfig = { host: '0.0.0.0', port: 5252, livereload }
 const task = require('./gulp.d/tasks')
 const glob = {
   all: [srcDir, previewSrcDir],
-  css: `${srcDir}/css/**/*.css`,
+  css: [`${srcDir}/css/**/*.css`],
   js: ['gulpfile.js', 'gulp.d/**/*.js', `${srcDir}/{helpers,js}/**/*.js`],
 }
 
@@ -30,7 +30,7 @@ const cleanTask = createTask({
 const lintCssTask = createTask({
   name: 'lint:css',
   desc: 'Lint the CSS source files using stylelint (standard config)',
-  call: task.lintCss(glob.css),
+  call: task.lintCss([...glob.css, `!${srcDir}/css/font-awesome/**`]),
 })
 
 const lintJsTask = createTask({
@@ -61,9 +61,19 @@ const buildTask = createTask({
   ),
 })
 
+const copyFontawesomeTask = createTask({
+  name: 'copy-fontawesome',
+  desc: 'copy sources',
+  call: series(
+    task.copy(`${srcDir}/css/font-awesome/*`, `${destDir}/css/font-awesome`),
+    task.copy(`${srcDir}/css/font-awesome/fonts/*`, `${destDir}/css/fonts`)
+  ),
+  // call: src(`${srcDir}/css/font-awesome/**/*`, { base: srcDir }).pipe(dest(`${destDir}/css/font-awesome/**/*`)),
+})
+
 const bundleBuildTask = createTask({
   name: 'bundle:build',
-  call: series(cleanTask, lintTask, buildTask),
+  call: series(cleanTask, lintTask, buildTask, copyFontawesomeTask),
 })
 
 const bundlePackTask = createTask({

@@ -25,7 +25,7 @@
 .doc h5,
 .doc h6 {
   font-family: var(--heading-font-family);
-  color: var(--heading-font-color);
+  color: var(--color-judo-orange);
   font-weight: var(--heading-font-weight);
   hyphens: none;
   line-height: 1.3;
@@ -139,10 +139,10 @@
 .doc p code,
 .doc thead code,
 .doc .colist > table code {
-  color: var(--color-white);
-  background: var(--color-gray-70);
+  /* color: var(--color-jet-50); */
+  background: var(--color-smoke-70);
   border-radius: 0.25em;
-  font-size: 0.95em;
+  font-size: 0.9em;
   padding: 0.125em 0.25em;
 }
 
@@ -152,7 +152,7 @@
 }
 
 .doc pre {
-  font-size: calc(16 / var(--rem-base) * 1rem);
+  font-size: calc(14 / var(--rem-base) * 1rem);
   line-height: 1.5;
   margin: 0;
 }
@@ -301,6 +301,10 @@
 }
 
 .doc .halign-center {
+  text-align: center;
+}
+
+.doc .halign-center .tableblock {
   text-align: center;
 }
 
@@ -590,6 +594,19 @@
   text-align: left;
 }
 
+.doc table.tableblock thead tr th {
+  background-color: var(--pre-background);
+  width: 100vw !important;
+}
+
+.doc table.highlight-header-single-column colgroup col {
+  width: 100vw;
+}
+
+.doc table.tableblock thead tr th code {
+  background-color: inherit;
+}
+
 .doc .imageblock .title {
   margin-top: 0.5rem;
   padding-bottom: 0;
@@ -702,6 +719,14 @@
   display: block;
   overflow-x: auto;
   padding: 0.75rem;
+}
+
+@media screen and (max-width: 768px) {
+  .doc pre.highlight code,
+  .doc .listingblock pre:not(.highlight),
+  .doc .literalblock pre {
+    font-size: 14px;
+  }
 }
 
 .doc pre.highlight {
@@ -977,4 +1002,77 @@
   margin-left: -2em;
   text-align: right;
   width: 1.5em;
+}
+
+/* SYNTAX HIGHLIGHT */
+.white {
+  color: white;
+}
+
+.silver {
+  color: silver;
+}
+
+.grey {
+  color: grey;
+}
+
+.black {
+  color: black;
+}
+
+.red {
+  color: red;
+}
+
+.maroon {
+  color: maroon;
+}
+
+.yellow {
+  color: yellow;
+}
+
+.olive {
+  color: olive;
+}
+
+.lime {
+  color: lime;
+}
+
+.green {
+  color: green;
+}
+
+.aqua {
+  color: aqua;
+}
+
+.teal {
+  color: teal;
+}
+
+.blue {
+  color: blue;
+}
+
+.navy {
+  color: navy;
+}
+
+.fuchsia {
+  color: fuchsia;
+}
+
+.purple {
+  color: purple;
+}
+
+.content strong {
+  font-weight: bold;
+}
+
+.content pre {
+  tab-size: 4;
 }
