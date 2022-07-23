@@ -72,6 +72,52 @@ IMPORTANT: Do not use on production envirionment.
 
 *Default*:: `true`
 
+
+=== enableMinLengthValidation
+
+*Description*:: Enable min length validations defined by (primitive) data types.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== enableMaxLengthValidation
+
+*Description*:: Enable max length validations defined by (primitive) data types.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== enablePatternValidation
+
+*Description*:: Enable regexp pattern validations defined by (primitive) data types.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== enablePrecisionValidation
+
+*Description*:: Enable precision pattern validations defined by (primitive) data types.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+=== enableRangeValidation
+
+*Description*:: Enable range validations. It validate the request is suitable for the defined range validation.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
 == Metrics
 
 === metricsEnabled
