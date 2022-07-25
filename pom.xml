@@ -29,6 +29,7 @@
         <judo-tatami-client-version>1.1.0.20220629_164627_f9c586c6_develop</judo-tatami-client-version>
         <judo-meta-jql-version>1.0.1.20220629_123627_2802d30e_develop</judo-meta-jql-version>
         <judo-tatami-version>1.1.0.20220629_164040_0dc5452d_develop</judo-tatami-version>
+        <judo-meta-jsl-version>1.0.0.20220725_154938_7924dd40_develop</judo-meta-jsl-version>
     </properties>
 
     <profiles>
@@ -53,6 +54,21 @@
                             <scmVersionType>tag</scmVersionType>
                         </configuration>
                         <executions>
+                            <execution>
+                                <id>download_judo_meta_jsl</id>
+                                <goals>
+                                    <goal>checkout</goal>
+                                </goals>
+                                <phase>generate-sources</phase>
+                                <configuration>
+                                    <checkoutDirectory>${git-cache-dir}/judo-meta-jsl</checkoutDirectory>
+                                    <connectionUrl>scm:git:${git-host}/judo-meta-jsl.git</connectionUrl>
+                                    <includes>
+                                        docs/**
+                                    </includes>
+                                    <scmVersion>v${judo-meta-jsl-version}</scmVersion>
+                                </configuration>
+                            </execution>
                             <execution>
                                 <id>download_judo_tatami_client</id>
                                 <goals>
@@ -110,6 +126,21 @@
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>${maven-resources-plugin-version}</version>
                 <executions>
+                    <execution>
+                        <id>copy-meta-jsl-resources</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${basedir}/docs/modules/meta-jsl</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${git-cache-dir}/judo-meta-jsl/docs</directory>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>copy-frontend-resources</id>
                         <phase>generate-resources</phase>

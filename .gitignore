@@ -6,3 +6,5 @@ node
 **/*.log
 target
 .git-cache
+docs/modules/*
+!docs/modules/ROOT
