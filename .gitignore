@@ -8,3 +8,4 @@ target
 .git-cache
 docs/modules/*
 !docs/modules/ROOT
+gcp-token.json
