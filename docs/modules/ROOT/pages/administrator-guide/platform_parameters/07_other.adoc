@@ -118,6 +118,16 @@ IMPORTANT: Do not use on production envirionment.
 *Default*:: `true`
 
 
+=== enableAttributeUniqueValidation
+
+*Description*:: Enable identifier attribute uniqueness validations. It validate there is no duplication in value for attribute.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
+
+
 == Metrics
 
 === metricsEnabled

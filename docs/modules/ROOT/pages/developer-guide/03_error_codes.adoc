@@ -146,6 +146,13 @@ endif::[]
   | Invalid reference.
   | Reference is not accepted because of range expression defined for the given relation.
 | 400
+  | IDENTIFIER_ATTRIBUTE_UNIQUENESS_VIOLATION
+  |
+* feature: fully qualified name of attribute
+* value: attribute value
+  | Identifier attribute is not unique.
+  | The value is not accepted, because the attribute is marked as identifier and the same value is already presented in other instance.
+| 400
   | INVALID_QUERY_MASK
   |
 * message: parser error message
