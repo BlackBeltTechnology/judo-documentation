@@ -1,0 +1,159 @@
+Versions
+--------
+
+|=======================
+| JUDO Designer       | 1.0.0.20221006_181643_2a8af914_develop
+| JUDO Platform       | 2.0.1.20221006_180456_b7da438f_develop
+| JUDO Tatami         | 1.1.0.20221006_175159_06db9d1e_develop
+| JUDO Tatami Client  | 1.1.0.20221006_175904_93d01e57_develop
+| JUDO Services       | 1.1.0.20221006_175856_fd6a4102_develop
+| JUDO DAO API        | 1.0.3.20220930_100653_2b31acaa_develop
+| JUDO Dispatcher API | 1.0.3.20220926_012329_fb44a05f_develop
+| JUDO SDK Common     | 1.0.2.20221006_173904_714f26de_develop
+| JUDO RDBMS Schema   | 1.0.0.20221006_174755_3dff4d0c_develop
+| JUDO Architect      | 1.0.0.20221006_164956_adfcb633_develop
+|=======================
+
+Download Designer
+-----------------
+
+Version: 1.0.0.20221006_181643_2a8af914_develop
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-macosx.cocoa.x86_64.tar.gz[MacOS Intel] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-macosx.cocoa.aarch64.tar.gz[MacOS Apple Silicon] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-linux.gtk.x86_64.tar.gz[Linux x86_64] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-linux.gtk.aarch64.tar.gz[Linux Arm64] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-linux.gtk.x86_64_all.deb[Linux Debian/Ubuntu x86_64] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-linux.gtk.aarch64_all.deb[Linux Debian/Ubuntu Arm64] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-win32.win32.x86_64.zip[Windows ZIP] |
+https://nexus.judo.technology/repository/p2/judo-epp-designer/1.0.0.20221006_181643_2a8af914_develop/judo-designer_1.0.0.20221006_181643_2a8af914_develop-win32.win32.x86_64.exe[Windows Installer] |
+
+Download Architect
+------------------
+
+Version: 1.0.0.20221006_164956_adfcb633_develop
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-macosx.cocoa.x86_64.tar.gz[MacOS Intel] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-macosx.cocoa.aarch64.tar.gz[MacOS Apple Silicon] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-linux.gtk.x86_64.tar.gz[Linux x86_64] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-linux.gtk.aarch64.tar.gz[Linux Arm64] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-linux.gtk.x86_64_all.deb[Linux Debian/Ubuntu x86_64] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-linux.gtk.aarch64_all.deb[Linux Debian/Ubuntu Arm64] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-win32.win32.x86_64.zip[Windows ZIP] |
+https://nexus.judo.technology/repository/p2/judo-epp-architect/1.0.0.20221006_164956_adfcb633_develop/judo-architect_1.0.0.20221006_164956_adfcb633_develop-win32.win32.x86_64.exe[Windows Installer] |
+
+JUDO Eclipse development plugin site
+------------------------------------
+Version: 1.0.0.20221006_181650_a5373e3e_develop
+
+The JUDO Architect does not contain any JUDO meta models or JQL / JCL plugins. This update site contains all required artifacts which are used to build Eclipse Designer.
+To install plugins open `Install new Software` window and in update site add `https://nexus.judo.technology/repository/p2/judo-eclipse-development/1.0.0.20221006_181650_a5373e3e_develop`/ 
+To update a previously installed version, set the update site URL to the desired one and update the plugin.
+
+JUDO Modules
+------------
+
+|=======================
+| Name | GitHUB | Version
+| judo-versions | https://github.com/BlackbeltTechnology/judo-versions[BlackbeltTechnology/judo-versions] | https://github.com/BlackbeltTechnology/judo-versions/releases/tag/v1.0.0.20221006_183743_eacecb10_develop[1.0.0.20221006_183743_eacecb10_develop^]
+| karaf-features | https://github.com/BlackbeltTechnology/karaf-features[BlackbeltTechnology/karaf-features] | https://github.com/BlackbeltTechnology/karaf-features/releases/tag/v2.0.0[2.0.0^]
+| p2-swagger | https://github.com/BlackbeltTechnology/p2-swagger[BlackbeltTechnology/p2-swagger] | https://github.com/BlackbeltTechnology/p2-swagger/releases/tag/v1.0.4.20220922_010205_ad4c41cf_develop[1.0.4.20220922_010205_ad4c41cf_develop^]
+| osgi-utils | https://github.com/BlackbeltTechnology/osgi-utils[BlackbeltTechnology/osgi-utils] | https://github.com/BlackbeltTechnology/osgi-utils/releases/tag/v1.1.1.20220926_225906_2390bae2_develop[1.1.1.20220926_225906_2390bae2_develop^]
+| osgi-configuration-mapper | https://github.com/BlackbeltTechnology/osgi-configuration-mapper[BlackbeltTechnology/osgi-configuration-mapper] | https://github.com/BlackbeltTechnology/osgi-configuration-mapper/releases/tag/v1.0.1.20220328_111239_bdc5eb7a_develop[1.0.1.20220328_111239_bdc5eb7a_develop^]
+| structured-map-proxy | https://github.com/BlackbeltTechnology/structured-map-proxy[BlackbeltTechnology/structured-map-proxy] | https://github.com/BlackbeltTechnology/structured-map-proxy/releases/tag/v1.2.1.20220927_090501_89bce74f_develop[1.2.1.20220927_090501_89bce74f_develop^]
+| karaf-jasypt-support | https://github.com/BlackbeltTechnology/karaf-jasypt-support[BlackbeltTechnology/karaf-jasypt-support] | https://github.com/BlackbeltTechnology/karaf-jasypt-support/releases/tag/v3.1.8.develop_4[3.1.8.develop_4^]
+| mapper | https://github.com/BlackbeltTechnology/mapper[BlackbeltTechnology/mapper] | https://github.com/BlackbeltTechnology/mapper/releases/tag/v1.0.4.20220927_072413_239dbbd8_develop[1.0.4.20220927_072413_239dbbd8_develop^]
+| osgi-encryption | https://github.com/BlackbeltTechnology/osgi-encryption[BlackbeltTechnology/osgi-encryption] | https://github.com/BlackbeltTechnology/osgi-encryption/releases/tag/v1.2.0_develop-75[1.2.0_develop-75^]
+| osgi-liquibase | https://github.com/BlackbeltTechnology/osgi-liquibase[BlackbeltTechnology/osgi-liquibase] | https://github.com/BlackbeltTechnology/osgi-liquibase/releases/tag/v1.3.0.20220926_214421_bcfd474c_develop[1.3.0.20220926_214421_bcfd474c_develop^]
+| osgi-filestore | https://github.com/BlackbeltTechnology/osgi-filestore[BlackbeltTechnology/osgi-filestore] | https://github.com/BlackbeltTechnology/osgi-filestore/releases/tag/v1.3.1.20221005_230706_7812eafc_develop[1.3.1.20221005_230706_7812eafc_develop^]
+| osgi-i18n | https://github.com/BlackbeltTechnology/osgi-i18n[BlackbeltTechnology/osgi-i18n] | https://github.com/BlackbeltTechnology/osgi-i18n/releases/tag/v1.0.1[1.0.1^]
+| osgi-validator | https://github.com/BlackbeltTechnology/osgi-validator[BlackbeltTechnology/osgi-validator] | https://github.com/BlackbeltTechnology/osgi-validator/releases/tag/v1.0.1[1.0.1^]
+| solr-osgi | https://github.com/BlackbeltTechnology/solr-osgi[BlackbeltTechnology/solr-osgi] | https://github.com/BlackbeltTechnology/solr-osgi/releases/tag/v1.0.2[1.0.2^]
+| cxf-jaxrs-application-manager | https://github.com/BlackbeltTechnology/cxf-jaxrs-application-manager[BlackbeltTechnology/cxf-jaxrs-application-manager] | https://github.com/BlackbeltTechnology/cxf-jaxrs-application-manager/releases/tag/v0.7.1.20220301_152701_1df46756_develop[0.7.1.20220301_152701_1df46756_develop^]
+| judo-meta-asm | https://github.com/BlackbeltTechnology/judo-meta-asm[BlackbeltTechnology/judo-meta-asm] | https://github.com/BlackbeltTechnology/judo-meta-asm/releases/tag/v1.1.2.20221006_173554_3d80808b_develop[1.1.2.20221006_173554_3d80808b_develop^]
+| judo-meta-esm | https://github.com/BlackbeltTechnology/judo-meta-esm[BlackbeltTechnology/judo-meta-esm] | https://github.com/BlackbeltTechnology/judo-meta-esm/releases/tag/v1.1.1.20221006_164951_f616a248_develop[1.1.1.20221006_164951_f616a248_develop^]
+| judo-meta-expression | https://github.com/BlackbeltTechnology/judo-meta-expression[BlackbeltTechnology/judo-meta-expression] | https://github.com/BlackbeltTechnology/judo-meta-expression/releases/tag/v1.0.2.20221006_173741_d75341cf_develop[1.0.2.20221006_173741_d75341cf_develop^]
+| judo-meta-jql | https://github.com/BlackbeltTechnology/judo-meta-psm-jql[BlackbeltTechnology/judo-meta-psm-jql] | https://github.com/BlackbeltTechnology/judo-meta-psm-jql/releases/tag/v1.0.2.20221006_173421_98f7c2f3_develop[1.0.2.20221006_173421_98f7c2f3_develop^]
+| judo-meta-liquibase | https://github.com/BlackbeltTechnology/judo-meta-liquibase[BlackbeltTechnology/judo-meta-liquibase] | https://github.com/BlackbeltTechnology/judo-meta-liquibase/releases/tag/v1.0.1.20221006_170739_642ebbda_develop[1.0.1.20221006_170739_642ebbda_develop^]
+| judo-meta-measure | https://github.com/BlackbeltTechnology/judo-meta-measure[BlackbeltTechnology/judo-meta-measure] | https://github.com/BlackbeltTechnology/judo-meta-measure/releases/tag/v1.0.1.20221006_173431_e6b82cd6_develop[1.0.1.20221006_173431_e6b82cd6_develop^]
+| judo-meta-openapi | https://github.com/BlackbeltTechnology/judo-meta-openapi[BlackbeltTechnology/judo-meta-openapi] | https://github.com/BlackbeltTechnology/judo-meta-openapi/releases/tag/v1.0.1.20221006_173440_be71772a_develop[1.0.1.20221006_173440_be71772a_develop^]
+| judo-meta-psm | https://github.com/BlackbeltTechnology/judo-meta-psm[BlackbeltTechnology/judo-meta-psm] | https://github.com/BlackbeltTechnology/judo-meta-psm/releases/tag/v1.2.2.20221006_173533_751cb8b0_develop[1.2.2.20221006_173533_751cb8b0_develop^]
+| judo-meta-rdbms | https://github.com/BlackbeltTechnology/judo-meta-rdbms[BlackbeltTechnology/judo-meta-rdbms] | https://github.com/BlackbeltTechnology/judo-meta-rdbms/releases/tag/v1.0.1.20221006_173508_36b41f9d_develop[1.0.1.20221006_173508_36b41f9d_develop^]
+| judo-tatami-core | https://github.com/BlackbeltTechnology/judo-tatami-core[BlackbeltTechnology/judo-tatami-core] | https://github.com/BlackbeltTechnology/judo-tatami-core/releases/tag/v1.1.1.20221005_231455_b8991e0d_develop[1.1.1.20221005_231455_b8991e0d_develop^]
+| judo-tatami | https://github.com/BlackbeltTechnology/judo-tatami[BlackbeltTechnology/judo-tatami] | https://github.com/BlackbeltTechnology/judo-tatami/releases/tag/v1.1.0.20221006_175159_06db9d1e_develop[1.1.0.20221006_175159_06db9d1e_develop^]
+| judo-tatami-client | https://github.com/BlackbeltTechnology/judo-tatami-client[BlackbeltTechnology/judo-tatami-client] | https://github.com/BlackbeltTechnology/judo-tatami-client/releases/tag/v1.1.0.20221006_175904_93d01e57_develop[1.1.0.20221006_175904_93d01e57_develop^]
+| judo-platform | https://github.com/BlackbeltTechnology/judo-platform[BlackbeltTechnology/judo-platform] | https://github.com/BlackbeltTechnology/judo-platform/releases/tag/v2.0.1.20221006_180456_b7da438f_develop[2.0.1.20221006_180456_b7da438f_develop^]
+| eclipse-emfatic | https://github.com/BlackbeltTechnology/eclipse-emfatic[BlackbeltTechnology/eclipse-emfatic] | https://github.com/BlackbeltTechnology/eclipse-emfatic/releases/tag/v0.8.0.20191112_153041_a2de5f0_develop[0.8.0.20191112_153041_a2de5f0_develop^]
+| epsilon-runtime | https://github.com/BlackbeltTechnology/epsilon-runtime[BlackbeltTechnology/epsilon-runtime] | https://github.com/BlackbeltTechnology/epsilon-runtime/releases/tag/v1.5.1.20221005_230707_b5e4278d_develop[1.5.1.20221005_230707_b5e4278d_develop^]
+| epsilon-maven-plugin | https://github.com/BlackbeltTechnology/epsilon-maven-plugin[BlackbeltTechnology/epsilon-maven-plugin] | https://github.com/BlackbeltTechnology/epsilon-maven-plugin/releases/tag/v1.2.0[1.2.0^]
+| judo-documentation | https://github.com/BlackbeltTechnology/judo-documentation[BlackbeltTechnology/judo-documentation] | https://github.com/BlackbeltTechnology/judo-documentation/releases/tag/v1.0.20221006_181128_08bbe2b9_develop[1.0.20221006_181128_08bbe2b9_develop^]
+| emf-genmodel-generator | https://github.com/BlackbeltTechnology/emf-genmodel-generator[BlackbeltTechnology/emf-genmodel-generator] | https://github.com/BlackbeltTechnology/emf-genmodel-generator/releases/tag/v1.1.1.20220930_100337_62864061_develop[1.1.1.20220930_100337_62864061_develop^]
+| epsilon-runtime-eclipse | https://github.com/BlackbeltTechnology/epsilon-runtime-eclipse[BlackbeltTechnology/epsilon-runtime-eclipse] | https://github.com/BlackbeltTechnology/epsilon-runtime-eclipse/releases/tag/v1.5.1.20221006_154059_5880e34f_develop[1.5.1.20221006_154059_5880e34f_develop^]
+| judo-epp-architect | https://github.com/BlackbeltTechnology/judo-epp-architect[BlackbeltTechnology/judo-epp-architect] | https://github.com/BlackbeltTechnology/judo-epp-architect/releases/tag/v1.0.0.20221006_164956_adfcb633_develop[1.0.0.20221006_164956_adfcb633_develop^]
+| judo-epp-common | https://github.com/BlackbeltTechnology/judo-epp-common[BlackbeltTechnology/judo-epp-common] | https://github.com/BlackbeltTechnology/judo-epp-common/releases/tag/v4.23.2.20220923_134801_d39d5940_develop[4.23.2.20220923_134801_d39d5940_develop^]
+| judo-epp-designer | https://github.com/BlackbeltTechnology/judo-epp-designer[BlackbeltTechnology/judo-epp-designer] | https://github.com/BlackbeltTechnology/judo-epp-designer/releases/tag/v1.0.0.20221006_181643_2a8af914_develop[1.0.0.20221006_181643_2a8af914_develop^]
+| judo-genmodel-generator | https://github.com/BlackbeltTechnology/judo-genmodel-generator[BlackbeltTechnology/judo-genmodel-generator] | https://github.com/BlackbeltTechnology/judo-genmodel-generator/releases/tag/v1.1.2.20221005_230703_6a1653f3_develop[1.1.2.20221005_230703_6a1653f3_develop^]
+| judo-rdbms-schema | https://github.com/BlackbeltTechnology/judo-rdbms-schema[BlackbeltTechnology/judo-rdbms-schema] | https://github.com/BlackbeltTechnology/judo-rdbms-schema/releases/tag/v1.0.0.20221006_174755_3dff4d0c_develop[1.0.0.20221006_174755_3dff4d0c_develop^]
+| judo-services | https://github.com/BlackbeltTechnology/judo-services[BlackbeltTechnology/judo-services] | https://github.com/BlackbeltTechnology/judo-services/releases/tag/v1.1.0.20221006_175856_fd6a4102_develop[1.1.0.20221006_175856_fd6a4102_develop^]
+| judo-meta-jcl | https://github.com/BlackbeltTechnology/judo-meta-jcl[BlackbeltTechnology/judo-meta-jcl] | https://github.com/BlackbeltTechnology/judo-meta-jcl/releases/tag/v1.0.2.20221006_173750_e2cb0177_develop[1.0.2.20221006_173750_e2cb0177_develop^]
+| judo-meta-script | https://github.com/BlackbeltTechnology/judo-meta-script[BlackbeltTechnology/judo-meta-script] | https://github.com/BlackbeltTechnology/judo-meta-script/releases/tag/v1.0.2.20221006_174414_fc76582e_develop[1.0.2.20221006_174414_fc76582e_develop^]
+| judo-dao-api | https://github.com/BlackbeltTechnology/judo-dao-api[BlackbeltTechnology/judo-dao-api] | https://github.com/BlackbeltTechnology/judo-dao-api/releases/tag/v1.0.3.20220930_100653_2b31acaa_develop[1.0.3.20220930_100653_2b31acaa_develop^]
+| judo-sdk-common | https://github.com/BlackbeltTechnology/judo-sdk-common[BlackbeltTechnology/judo-sdk-common] | https://github.com/BlackbeltTechnology/judo-sdk-common/releases/tag/v1.0.2.20221006_173904_714f26de_develop[1.0.2.20221006_173904_714f26de_develop^]
+| judo-script-codegen | https://github.com/BlackbeltTechnology/judo-script-codegen[BlackbeltTechnology/judo-script-codegen] | https://github.com/BlackbeltTechnology/judo-script-codegen/releases/tag/v1.1.0.20221006_174953_de8ea3a7_develop[1.1.0.20221006_174953_de8ea3a7_develop^]
+| judo-jql-ide-eclipse | https://github.com/BlackbeltTechnology/judo-jql-ide-eclipse[BlackbeltTechnology/judo-jql-ide-eclipse] | https://github.com/BlackbeltTechnology/judo-jql-ide-eclipse/releases/tag/v1.1.0.20221006_174343_822e167b_develop[1.1.0.20221006_174343_822e167b_develop^]
+| judo-eclipse-zulu-jdk | https://github.com/BlackbeltTechnology/judo-eclipse-zulu-jdk[BlackbeltTechnology/judo-eclipse-zulu-jdk] | https://github.com/BlackbeltTechnology/judo-eclipse-zulu-jdk/releases/tag/v11.0.16.20220923_132706_abe61764_develop[11.0.16.20220923_132706_abe61764_develop^]
+| judo-jcl-ide-eclipse | https://github.com/BlackbeltTechnology/judo-jcl-ide-eclipse[BlackbeltTechnology/judo-jcl-ide-eclipse] | https://github.com/BlackbeltTechnology/judo-jcl-ide-eclipse/releases/tag/v1.1.0.20221006_174946_e881855f_develop[1.1.0.20221006_174946_e881855f_develop^]
+| judo-application-listener | https://github.com/BlackbeltTechnology/judo-application-listener[BlackbeltTechnology/judo-application-listener] | https://github.com/BlackbeltTechnology/judo-application-listener/releases/tag/v1.0.0.20221006_173906_e0b47482_develop[1.0.0.20221006_173906_e0b47482_develop^]
+| judo-dispatcher-api | https://github.com/BlackbeltTechnology/judo-dispatcher-api[BlackbeltTechnology/judo-dispatcher-api] | https://github.com/BlackbeltTechnology/judo-dispatcher-api/releases/tag/v1.0.3.20220926_012329_fb44a05f_develop[1.0.3.20220926_012329_fb44a05f_develop^]
+| judo-operation-utils | https://github.com/BlackbeltTechnology/judo-operation-utils[BlackbeltTechnology/judo-operation-utils] | https://github.com/BlackbeltTechnology/judo-operation-utils/releases/tag/v1.1.1.20221006_173911_a0609163_develop[1.1.1.20221006_173911_a0609163_develop^]
+| judo-eclipse-development | https://github.com/BlackbeltTechnology/judo-eclipse-development[BlackbeltTechnology/judo-eclipse-development] | https://github.com/BlackbeltTechnology/judo-eclipse-development/releases/tag/v1.0.0.20221006_181650_a5373e3e_develop[1.0.0.20221006_181650_a5373e3e_develop^]
+| judo-meta-query | https://github.com/BlackbeltTechnology/judo-meta-query[BlackbeltTechnology/judo-meta-query] | https://github.com/BlackbeltTechnology/judo-meta-query/releases/tag/v1.0.1.20221006_173449_c1b25070_develop[1.0.1.20221006_173449_c1b25070_develop^]
+| judo-meta-ui | https://github.com/BlackbeltTechnology/judo-meta-ui[BlackbeltTechnology/judo-meta-ui] | https://github.com/BlackbeltTechnology/judo-meta-ui/releases/tag/v1.0.1.20221006_173459_61386617_develop[1.0.1.20221006_173459_61386617_develop^]
+| openapi-generator-cxf-jaxrs-client-osgi-ds | https://github.com/BlackbeltTechnology/openapi-generator-cxf-jaxrs-client-osgi-ds[BlackbeltTechnology/openapi-generator-cxf-jaxrs-client-osgi-ds] | https://github.com/BlackbeltTechnology/openapi-generator-cxf-jaxrs-client-osgi-ds/releases/tag/v1.0.2.20220328_091847_6047b67c_develop[1.0.2.20220328_091847_6047b67c_develop^]
+| flutter-maven-plugin | https://github.com/BlackbeltTechnology/flutter-maven-plugin[BlackbeltTechnology/flutter-maven-plugin] | https://github.com/BlackbeltTechnology/flutter-maven-plugin/releases/tag/v1.0.2.20220326_002737_efc0629e_develop[1.0.2.20220326_002737_efc0629e_develop^]
+| judo-maven-plugin | https://github.com/BlackbeltTechnology/judo-maven-plugin[BlackbeltTechnology/judo-maven-plugin] | https://github.com/BlackbeltTechnology/judo-maven-plugin/releases/tag/v1.0.1.20220926_215244_de09e88d_develop[1.0.1.20220926_215244_de09e88d_develop^]
+| osgi-asciidoc-converter | https://github.com/BlackbeltTechnology/osgi-asciidoc-converter[BlackbeltTechnology/osgi-asciidoc-converter] | https://github.com/BlackbeltTechnology/osgi-asciidoc-converter/releases/tag/v1.1.0.20220223_154704_01ea7bff_develop[1.1.0.20220223_154704_01ea7bff_develop^]
+| osgi-email | https://github.com/BlackbeltTechnology/osgi-email[BlackbeltTechnology/osgi-email] | https://github.com/BlackbeltTechnology/osgi-email/releases/tag/v1.0.1.20220915_164055_d214c191_develop[1.0.1.20220915_164055_d214c191_develop^]
+| judo-esm-ui-preview | https://github.com/BlackbeltTechnology/judo-esm-ui-preview[BlackbeltTechnology/judo-esm-ui-preview] | https://github.com/BlackbeltTechnology/judo-esm-ui-preview/releases/tag/v1.0.0.20221006_181231_8ad8300e_develop[1.0.0.20221006_181231_8ad8300e_develop^]
+| judo-tatami-p2 | https://github.com/BlackbeltTechnology/judo-tatami-p2[BlackbeltTechnology/judo-tatami-p2] | https://github.com/BlackbeltTechnology/judo-tatami-p2/releases/tag/v1.0.0.20221006_181130_573af790_develop[1.0.0.20221006_181130_573af790_develop^]
+| jetty-metrics | https://github.com/BlackbeltTechnology/jetty-metrics[BlackbeltTechnology/jetty-metrics] | https://github.com/BlackbeltTechnology/jetty-metrics/releases/tag/v1.0.0.20221005_002503_9bdbe593_develop[1.0.0.20221005_002503_9bdbe593_develop^]
+| judo-meta-keycloak | https://github.com/BlackbeltTechnology/judo-meta-keycloak[BlackbeltTechnology/judo-meta-keycloak] | https://github.com/BlackbeltTechnology/judo-meta-keycloak/releases/tag/v1.0.1.20221006_170747_088fdf3e_develop[1.0.1.20221006_170747_088fdf3e_develop^]
+| judo-tatami-tests | https://github.com/BlackbeltTechnology/judo-tatami-tests[BlackbeltTechnology/judo-tatami-tests] | https://github.com/BlackbeltTechnology/judo-tatami-tests/releases/tag/v1.0.0.20221006_181415_f56856d0_develop[1.0.0.20221006_181415_f56856d0_develop^]
+| judo-meta-jsl | https://github.com/BlackbeltTechnology/judo-meta-jsl[BlackbeltTechnology/judo-meta-jsl] | https://github.com/BlackbeltTechnology/judo-meta-jsl/releases/tag/v1.0.1.20221006_173518_8909ebbc_develop[1.0.1.20221006_173518_8909ebbc_develop^]
+| judo-esm-archetype | https://github.com/BlackbeltTechnology/judo-esm-archetype[BlackbeltTechnology/judo-esm-archetype] | https://github.com/BlackbeltTechnology/judo-esm-archetype/releases/tag/v1.0.0.20221006_170727_4a982b40_develop[1.0.0.20221006_170727_4a982b40_develop^]
+| judo-esm-fullstack-project-archetype | https://github.com/BlackbeltTechnology/judo-esm-fullstack-project-archetype[BlackbeltTechnology/judo-esm-fullstack-project-archetype] | https://github.com/BlackbeltTechnology/judo-esm-fullstack-project-archetype/releases/tag/v1.0.0.20221006_181320_57441dca_develop[1.0.0.20221006_181320_57441dca_develop^]
+| judo-tatami-jsl | https://github.com/BlackbeltTechnology/judo-tatami-jsl[BlackbeltTechnology/judo-tatami-jsl] | https://github.com/BlackbeltTechnology/judo-tatami-jsl/releases/tag/v1.1.2.20221006_174752_51b4283c_develop[1.1.2.20221006_174752_51b4283c_develop^]
+| judo-jsl-vscode | https://github.com/BlackbeltTechnology/judo-jsl-vscode[BlackbeltTechnology/judo-jsl-vscode] | https://github.com/BlackbeltTechnology/judo-jsl-vscode/releases/tag/v1.0.1.20221006_174016_12e2b8e0_develop[1.0.1.20221006_174016_12e2b8e0_develop^]
+| java-embedded-compiler | https://github.com/BlackbeltTechnology/java-embedded-compiler[BlackbeltTechnology/java-embedded-compiler] | https://github.com/BlackbeltTechnology/java-embedded-compiler/releases/tag/v1.1.0.20220927_074518_c3713ba6_develop[1.1.0.20220927_074518_c3713ba6_develop^]
+| judo-meta-expression-asm | https://github.com/BlackbeltTechnology/judo-meta-expression-asm[BlackbeltTechnology/judo-meta-expression-asm] | https://github.com/BlackbeltTechnology/judo-meta-expression-asm/releases/tag/v1.0.2.20221006_174131_d34e78e3_develop[1.0.2.20221006_174131_d34e78e3_develop^]
+| judo-meta-expression-psm | https://github.com/BlackbeltTechnology/judo-meta-expression-psm[BlackbeltTechnology/judo-meta-expression-psm] | https://github.com/BlackbeltTechnology/judo-meta-expression-psm/releases/tag/v1.0.2.20221006_174142_9074a4d6_develop[1.0.2.20221006_174142_9074a4d6_develop^]
+| judo-meta-expression-esm | https://github.com/BlackbeltTechnology/judo-meta-expression-esm[BlackbeltTechnology/judo-meta-expression-esm] | https://github.com/BlackbeltTechnology/judo-meta-expression-esm/releases/tag/v1.0.2.20221006_174125_028f7247_develop[1.0.2.20221006_174125_028f7247_develop^]
+| judo-tatami-base | https://github.com/BlackbeltTechnology/judo-tatami-base[BlackbeltTechnology/judo-tatami-base] | https://github.com/BlackbeltTechnology/judo-tatami-base/releases/tag/v1.1.2.20221006_174404_abcc97cc_develop[1.1.2.20221006_174404_abcc97cc_develop^]
+| judo-runtime-core | https://github.com/BlackbeltTechnology/judo-runtime-core[BlackbeltTechnology/judo-runtime-core] | https://github.com/BlackbeltTechnology/judo-runtime-core/releases/tag/v1.0.3.20221006_174748_17fd6f59_develop[1.0.3.20221006_174748_17fd6f59_develop^]
+| judo-runtime-core-jsl | https://github.com/BlackbeltTechnology/judo-runtime-core-jsl[BlackbeltTechnology/judo-runtime-core-jsl] | https://github.com/BlackbeltTechnology/judo-runtime-core-jsl/releases/tag/v1.0.1.20221006_175149_cd3f7459_develop[1.0.1.20221006_175149_cd3f7459_develop^]
+| judo-runtime-core-esm-itest | https://github.com/BlackbeltTechnology/judo-runtime-core-esm-itest[BlackbeltTechnology/judo-runtime-core-esm-itest] | https://github.com/BlackbeltTechnology/judo-runtime-core-esm-itest/releases/tag/v1.0.0.20221006_175859_0d1b9f46_develop[1.0.0.20221006_175859_0d1b9f46_develop^]
+| judo-jsl-springboot-parent | https://github.com/BlackbeltTechnology/judo-jsl-springboot-parent[BlackbeltTechnology/judo-jsl-springboot-parent] | https://github.com/BlackbeltTechnology/judo-jsl-springboot-parent/releases/tag/v1.0.1.20221006_175155_428a56cd_develop[1.0.1.20221006_175155_428a56cd_develop^]
+| judo-jsl-springboot-archetype | https://github.com/BlackbeltTechnology/judo-jsl-springboot-archetype[BlackbeltTechnology/judo-jsl-springboot-archetype] | https://github.com/BlackbeltTechnology/judo-jsl-springboot-archetype/releases/tag/v1.0.1.20221006_175234_84f99423_develop[1.0.1.20221006_175234_84f99423_develop^]
+| judo-jsl-archetype | https://github.com/BlackbeltTechnology/judo-jsl-archetype[BlackbeltTechnology/judo-jsl-archetype] | https://github.com/BlackbeltTechnology/judo-jsl-archetype/releases/tag/v1.0.0.20221006_174010_35ceaf15_develop[1.0.0.20221006_174010_35ceaf15_develop^]
+| judo-misc-p2 | https://github.com/BlackbeltTechnology/judo-misc-p2[BlackbeltTechnology/judo-misc-p2] | https://github.com/BlackbeltTechnology/judo-misc-p2/releases/tag/v1.0.1.20220923_065334_96df90c8_develop[1.0.1.20220923_065334_96df90c8_develop^]
+|=======================
+Changelog
+---------
+
+[options="header"]
+
+|=======================
+| ID | Type | Summary | Status | Notes
+| https://blackbelt.atlassian.net/browse/JNG-2834[JNG-2834^] | Story | Add checksum for tatami / tatami-client artifacts | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3335[JNG-3335^] | Sub-task | openapi-generator-cxf-jaxrs-client-osgi-ds | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3438[JNG-3438^] | Sub-task | [TBD] Start date should not be later then the finish date | To Do | 
+| https://blackbelt.atlassian.net/browse/JNG-3483[JNG-3483^] | Bug | Fix numeric data type column name alignment | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3793[JNG-3793^] | Story | Support new functions defined in JSL documentation | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3795[JNG-3795^] | Sub-task | Support capitalize on strings | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3834[JNG-3834^] | Task | Release Community packages to Maven Central | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3950[JNG-3950^] | Story | Model name declaration with "::" in doc | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-3989[JNG-3989^] | Bug | Uniqueness violation error is not visible to user | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-4014[JNG-4014^] | Task | Removing unneccessary dependencies from. judo-meta-expression | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-4030[JNG-4030^] | Story | Semicolon is a must at the end of the lines | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-4082[JNG-4082^] | Sub-task | Connect to JSL | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-4086[JNG-4086^] | Bug | '+' is missing in unary operators, wrong number terminal | Done | 
+| https://blackbelt.atlassian.net/browse/JNG-4089[JNG-4089^] | Task | Fix SpEl warnings for generators | To Do | 
+|=======================
