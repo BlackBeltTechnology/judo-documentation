@@ -81,6 +81,21 @@ does not match the system cannot start to avoid data corruption.
 
 *Default*:: With in memory database it is `true`, with persistent database it is `false` by default
 
+== Data source factory settings
+
+=== managedDatasourceFactory
+
+*Description*:: DataSource factory to use. The dataSource is wrapped around that type of JTA transaction manager. When `transx` is selected Transx JTA transaction manager is used. `none` means
+transaction handled by JDBC datasource
+
+*Options*::
+- `none`
+- `transx`
+
+*Value type*:: string
+
+*Default*:: `transx`
+
 
 == Narayana transaction manager settings
 
@@ -275,7 +290,7 @@ Narayana transaction manager is used by default.
 
 == Transx settings
 
-When dbPoolType is 'transx' or managedDatasourceFactory is 'transx',
+When rdbmsDbPoolType is 'transx' or managedDatasourceFactory is 'transx',
 the following settings can be set. Transx is used by managedDataSourceFactory by default. It
 allows to use JTA TransactionManager and UserTransactions.
 
