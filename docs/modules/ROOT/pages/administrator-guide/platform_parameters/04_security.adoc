@@ -79,7 +79,9 @@ endif::[]
 
 === keycloakAuthServerUrl
 
-*Description*:: Keycloak server URL for authentication
+*Description*:: Keycloak server URL for authentication. It is used for backend to
+connect keycloak instance to manage realms and provide client information over ~meta.
+To set public client URL, you can set inside keycloak's realm settings. See: https://www.keycloak.org/server/hostname
 
 *Default*:: http://localhost:8080/auth
 
