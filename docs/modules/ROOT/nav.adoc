@@ -48,6 +48,8 @@
 ** xref:developer-guide/backend/06_rest_customization.adoc[Customizing REST Services]
 ** xref:developer-guide/backend/07_custom_sequence.adoc[Implementing custom sequence types]
 ** xref:developer-guide/backend/08_debugging_generated_operations.adoc[Debugging generated operations]
+** xref:developer-guide/backend/09_define_custom_application_parameters.adoc [Define custom application parameters]
+
 * xref:tatami-ui2client:frontend.adoc[Frontend]
 ** xref:tatami-ui2client:00_override_and_configuration.adoc[Overrides and Configuration]
 ** xref:tatami-ui2client:01_speed_up_development.adoc[Speeding up the development time]

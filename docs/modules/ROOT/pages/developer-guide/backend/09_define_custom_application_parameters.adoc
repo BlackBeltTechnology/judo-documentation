@@ -1,0 +1,157 @@
+= Define custom application parameters
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+
+:idseparator: -
+
+Custom application parameters can be defined as PLATFORM parameters.
+To define application parameters https://github.com/BlackBeltTechnology/osgi-configuration-mapper[OSGi Configuration Mapper] is used.
+
+
+== _Example_: define application level configuration service
+
+When application parameters have to be defined which can be consumed by other services,
+the best way to generate a `ApplicationConfiguration` service.
+
+=== Create application configuration context
+
+For every application any number of configuration context can be created.
+In this example the context is 'myapp-config`
+
+Put the configuration to `karaf-features/src/main/feature/feature.xml`
+or put a file with the content to `configset-myapp-config.cfg` to deploy
+directory.
+
+[source]
+----
+<config name="configset-myapp-config">
+    templatePath=/myapp-config-templates
+    envPrefix=MY_APP_
+    variableScopePreference=osgi,environment,system
+    appEnv=dev
+    mypropDev=My DEV Prop from feature
+</config>
+----
+
+It will register a config service which scans `myapp-config-templates` directory
+inside all the bundles (JAR files) for `*.template`. When
+a template found, register it as a configuration PID with the name of file without extension.
+So if you put a file inside `src/main/resources/myapp-config-templates/ApplicationConfiguration.template`
+it registers a configuration PID with `ApplicationConfiguration` which properties
+are the templated values of the given template.
+In the template you can use environment or system variable defined variables,
+for example: `MY_APP_PROP_NAME` can be referenced as `propName`.
+
+
+=== Create configuration template
+
+Create a file in your app project in `src/main/resources/myapp-config-templates/`
+named `ApplicationConfiguration.template`.
+
+In OSGi every service have a PID, which is same as the class fully qualified name.
+In this file the properties can be defined as normal Java properties. It is templated with freemarker.
+With this solution you can define conditional based property sets.
+The freemarker variables can be defined as Environment, System and application parameter.
+
+[source]
+----
+<#if (appEnv!"") == "dev">
+myprop=${ mypropDev ! "My DEV Prop"}
+</#if>
+<#if (appEnv!"") == "qa">
+myprop=${ mypropQa ! "My QA Prop"}
+</#if>
+----
+
+[NOTE]
+====
+The `appEnv` can be defined as `MY_APPLICATION_CONFIG_APP_ENV` or `-DappEnv`
+
+The `myPropDev` can be defined as `MY_APPLICATION_CONFIG_MY_PROP_DEV` or `-DmyPropDev`
+
+In this example when `appEnv` is defined with value "dev", on that case `myPropDev` (MY_APPLICATION_CONFIG_MY_PROP_DEV) is
+set to 'myprop` value or 'My QA Prop' when value is not defined.
+
+====
+
+=== Define `ApplicationConfig` service
+
+[source,java]
+----
+@Component
+@Service
+public class ApplicationConfig {
+    // Reference to OSGi Config Admin service.
+    @OsgiService
+    @Inject
+    private ConfigurationAdmin configAdmin;
+
+    /**
+     * Parses a PID configuration via Config Admin.
+     *
+     * @return The configuration held by the PID.
+     */
+    private Configuration getConfig() {
+        // Return value.
+        Configuration configuration;
+
+        try {
+            configuration = configAdmin.getConfiguration("ApplicationConfiguration"); // --1--
+        } catch (IOException e) {
+            throw new RuntimeException("Could not parse PID: ", e);
+        }
+        return configuration;
+    }
+
+    /**
+     * Return the value from the config's dictionary or null
+     *
+     * @param key The name of the key
+     * @return The configuration value held by the PID via key.
+     */
+    private Object get(String key) {
+        Configuration config = getConfig();
+        if (config == null) {
+            return defaultValue;
+        }
+        Dictionary<?, ?> props = config.getProperties();
+        if (props == null) {
+            return defaultValue;
+        }
+        return props.get(key);
+    }
+
+    /**
+     * Return the value from the config's dictionary or given
+     * default value.
+     *
+     * @param key The name of the key
+     * @param defaultValue When config or key not found default value returns.
+     * @return The configuration value held by the PID via key.
+     */
+    public String getString(String key, String defaultValue) {
+        Object value = get(key);
+        if (config == null) {
+            return defaultValue;
+        }
+        if (value instanceof String) {
+            return (String) value;
+        }
+    }
+
+    /**
+     *
+     * @param defaultValue Default value when property key is not set
+     * @return the property or defaultValue
+     */
+    public String getMyProp(String defaultValue) {
+        return getString("myprop", defaultValue);
+    }
+}
+----
+
+<1> The defined PID name is `ApplicationConfiguration`. Some config / service have to register this config.
+
