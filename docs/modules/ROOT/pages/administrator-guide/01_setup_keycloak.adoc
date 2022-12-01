@@ -6,7 +6,7 @@ endif::[]
 :idprefix:
 :idseparator: -
 
-JUDO using keylcloak for authentication by default. To develop it's mandatory to set it up.
+JUDO using keycloak for authentication by default. To develop it's mandatory to set it up.
 
 ## Run keycloak in docker
 
