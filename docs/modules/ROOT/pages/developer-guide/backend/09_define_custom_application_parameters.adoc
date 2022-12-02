@@ -14,7 +14,7 @@ To define application parameters https://github.com/BlackBeltTechnology/osgi-con
 == _Example_: define application level configuration service
 
 When application parameters have to be defined which can be consumed by other services,
-the best way to generate a `ApplicationConfiguration` service.
+the best way is to generate a `ApplicationConfiguration` service.
 
 === Create application configuration context
 
