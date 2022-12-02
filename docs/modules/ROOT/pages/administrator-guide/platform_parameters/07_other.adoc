@@ -168,7 +168,7 @@ IMPORTANT: Do not use on production envirionment.
 
 *Value type*:: boolean
 
-*Default*:: `false`
+*Default*:: `true`
 
 === requiredStringValidatorOption
 
