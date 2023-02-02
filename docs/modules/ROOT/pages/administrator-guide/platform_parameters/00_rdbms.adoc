@@ -64,13 +64,14 @@ endif::[]
 
 *Options*::
 
+- `none`
 - `hikari`
 - `dbcp2`
 - `transx`
 
 *Value type*:: string
 
-*Default*:: `` (not set)
+*Default*:: `hikari`
 
 === rdbmsIgnoreVersionCheck
 
@@ -94,7 +95,7 @@ transaction handled by JDBC datasource
 
 *Value type*:: string
 
-*Default*:: `transx`
+*Default*:: `none`
 
 
 == Narayana transaction manager settings
