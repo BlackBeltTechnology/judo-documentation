@@ -66,7 +66,7 @@ IMPORTANT: Do not use on production envirionment.
 
 === applicationBannerEnabled
 
-*Description*:: When application is ready when it set, colored ansi art with the model name is displayed.
+*Description*:: When the application is ready, a colored ansi art with the model name will be displayed.
 
 *Value type*:: boolean
 
@@ -77,8 +77,8 @@ IMPORTANT: Do not use on production envirionment.
 
 *Description*:: When `applicationBannerEnabled`, the banner is displayed randomly from the given coma separated font list.
 The available  fonts can be selected from https://github.com/BlackBeltTechnology/Bannersnatch/tree/develop/src/main/resources[Bannersnatch
-font files]. The names the font's file names without any path reference.
-When you wnt to use fixed font give one font in fonts.
+font files]. The names must be the file names of the fonts without any path reference.
+If you would like to use a fixed font, just provide a single font in fonts.
 
 *Value type*:: string
 
@@ -87,20 +87,20 @@ When you wnt to use fixed font give one font in fonts.
 
 === applicationBannerHslStart
 
-*Description*:: The start color of banner text from up to down. It is tree part value defined
-color model - hue, saturation, lightness. Coma separated list of values in the range `0..1`.
-Example: red - `0,1,0.5`. When not set random color is used.
+*Description*:: The start color of banner text from up to down. The parameter value consists of 3 numbers separated by
+comma: hue, saturation and lightness each in the range of 0..1.
+Example: red - `0,1,0.5`. Random color is used if parameter is not set.
 
 *Value type*:: string
 
 *Default*:: `` (not set) - random color is used
 
 
-=== applicationBannerHslStart
+=== applicationBannerHslEnd
 
-*Description*:: The end color of banner text from up to down. It is tree part value defined
-color model - hue, saturation, lightness. Coma separated list of values in the range `0..1`.
-Example: red - `0,1,0.5`. When not set random color is used.
+*Description*:: The end color of banner text from up to down. The parameter value consists of 3 numbers separated by
+comma: hue, saturation and lightness each in the range of 0..1.
+Example: red - `0,1,0.5`. Random color is used if parameter is not set.
 
 *Value type*:: string
 
