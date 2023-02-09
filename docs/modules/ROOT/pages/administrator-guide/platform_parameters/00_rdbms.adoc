@@ -801,3 +801,32 @@ False means that the pool behaves as a FIFO queue - connections are taken from t
 *Value type*:: boolean
 
 *Default*:: `false`
+
+
+=== databaseRetryMaxAttempts
+
+*Description*:: Maximum number of attempts to connect database.
+
+*Value type*:: integer
+
+*Default*:: `1000`
+
+
+=== databaseRetryWaitDuration
+
+*Description*:: Duration wait milliseconds between retry attempts to connect database. With
+the exponential backoff the inital wait duration
+
+*Value type*:: integer
+
+*Default*:: `1000`
+
+
+=== databaseRetryExponentialBackoff
+
+*Description*:: Use exponential backoff to connect database.
+
+*Value type*:: boolean
+
+*Default*:: `true`
+
