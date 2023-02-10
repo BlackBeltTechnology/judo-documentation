@@ -86,7 +86,8 @@ jobs:
           path: build/
           parent: false
           destination: judo-documentation
-
+          concurrency: 10
+          
       - name: create-json
         uses: jsdaniell/create-json@1.1.2
         with:
