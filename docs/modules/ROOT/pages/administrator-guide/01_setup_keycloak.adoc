@@ -8,30 +8,34 @@ endif::[]
 
 JUDO using keycloak for authentication by default. To develop it's mandatory to set it up.
 
-## Run keycloak in docker
+## Run keycloak legacy in docker
 
 ```
 docker run -p 8080:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=judo quay.io/keycloak/keycloak:12.0.1
 ```
 
-## Run keycloak-x in docker
+## Run keycloak (quarkus) in docker
 
-Keycloak-X is a cloud-native version of keycloak. It have better startup time and memory footprint.
+Querkus based keycloak is a cloud-native version of keycloak. It have better startup time and memory footprint.
 
-To use with JUDO, the configured JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL can be set, because Keycloak-X does not use /auth context path at means have to change JUDO auth server URL parameter. To work default locally executed keycloak-X 
+To use with JUDO, the configured JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL can be set, because Keycloak (from version 17) does not use /auth context path at means have to change JUDO auth server URL parameter.
+To work with locally executed keycloak <17 or set --http-relative-path /auth as keycloak command.
 
 
 ```
 export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080
 ```
 
-To start keycloak-x
+To start keycloak >17 in develop mode
 
 ```
-docker run --name keycloak -p 8080:8080 \
-    -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=judo \
-    quay.io/keycloak/keycloak-x \
-    --auto-config --http-enabled=true 
+docker run -d \
+     --name keycloak \
+     -e KEYCLOAK_ADMIN=admin \
+     -e KEYCLOAK_ADMIN_PASSWORD=judo \
+     -p $KEYCLOAK_PORT:$KEYCLOAK_PORT \
+     -it quay.io/keycloak/keycloak:latest \
+     start-dev --http-port=$KEYCLOAK_PORT --http-relative-path /auth
 ```
 
 ## Run keycloak as OS process
@@ -70,11 +74,20 @@ $ tar -xvzf keycloak-{project_version}.tar.gz
 IMPORTANT: To work the defined port (8080), admin user (admin) and password (admin) have to be set as environment variable (or configset entry).
 
 
+### Public access of keycloak:
+
+When keycloak run in reverse proxy, the public accessible URL for frontend clients can be different as server
+URL. Means serverUrl is an URL where JUDO instance can access keycloak locally. The `/~meta` URL in JUDO deliver
+some important configurations for frontend. To be correct the internal URL have to be replaced a public one.
+It can be defined with `JUDO_PLATFORM_KEYCLOAK_PUBLIC_SERVER_URL` variable.
+
 ### Set keycloak server parameters:
 
 
 ```
 export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080/auth
+export JUDO_PLATFORM_KEYCLOAK_PUBLIC_SERVER_URL=https://auth.domain.com/auth
+
 export JUDO_PLATFORM_KEYCLOAK_USER=admin
 export JUDO_PLATFORM_KEYCLOAK_PASSWORD=judo
 ```
