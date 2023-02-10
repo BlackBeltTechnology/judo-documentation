@@ -95,6 +95,7 @@ jobs:
 
       - name: set mainfile in bucket
         run: |-
+          export OPENSSL_CONF=/dev/null
           gcloud auth activate-service-account --key-file=gcp-token.json
           gsutil web set -m index.html gs://judo-documentation
 
