@@ -96,7 +96,7 @@ jobs:
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v1'
         with:
-          version: '= 297.0.1'
+          version: '>= 363.0.0'
 
       - name: set mainfile in bucket
         run: |-
