@@ -86,7 +86,7 @@ See: https://www.keycloak.org/server/hostname
 
 *Default*:: http://localhost:8080/auth
 
-=== keycloakPublicUrl
+=== keycloakAuthPublicUrl
 
 *Description*:: Keycloak public URL for authentication when defined.
 It is used for provide client information over `~meta` and all provided server UrL uses public URL.

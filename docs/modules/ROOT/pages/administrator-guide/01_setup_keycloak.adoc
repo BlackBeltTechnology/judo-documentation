@@ -79,14 +79,14 @@ IMPORTANT: To work the defined port (8080), admin user (admin) and password (adm
 When keycloak run in reverse proxy, the public accessible URL for frontend clients can be different as server
 URL. Means serverUrl is an URL where JUDO instance can access keycloak locally. The `/~meta` URL in JUDO deliver
 some important configurations for frontend. To be correct the internal URL have to be replaced a public one.
-It can be defined with `JUDO_PLATFORM_KEYCLOAK_PUBLIC_SERVER_URL` variable.
+It can be defined with `JUDO_PLATFORM_KEYCLOAK_AUTH_PUBLIC_URL` variable.
 
 ### Set keycloak server parameters:
 
 
 ```
 export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080/auth
-export JUDO_PLATFORM_KEYCLOAK_PUBLIC_SERVER_URL=https://auth.domain.com/auth
+export JUDO_PLATFORM_KEYCLOAK_AUTH_PUBLIC_URL=https://auth.domain.com/auth
 
 export JUDO_PLATFORM_KEYCLOAK_USER=admin
 export JUDO_PLATFORM_KEYCLOAK_PASSWORD=judo
