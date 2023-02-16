@@ -8,30 +8,31 @@ endif::[]
 
 JUDO using keycloak for authentication by default. To develop it's mandatory to set it up.
 
-## Run keycloak in docker
+## Run keycloak legacy in docker
 
 ```
 docker run -p 8080:8080 -e KEYCLOAK_USER=admin -e KEYCLOAK_PASSWORD=judo quay.io/keycloak/keycloak:12.0.1
 ```
 
-## Run keycloak-x in docker
+## Run keycloak (quarkus) in docker
 
-Keycloak-X is a cloud-native version of keycloak. It have better startup time and memory footprint.
-
-To use with JUDO, the configured JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL can be set, because Keycloak-X does not use /auth context path at means have to change JUDO auth server URL parameter. To work default locally executed keycloak-X 
+Quarkus based keycloak is a cloud-native version of keycloak. It have better startup time and memory footprint.
 
 
-```
-export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080
-```
+IMPORTANT: Keycloak from version 17 does not use /auth context path by default.
+To use with JUDO, the `JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL` have to be set to point keycloak's root
+or Keycloak's `--http-relative-path` command parameter have to be set to `/auth`.
 
-To start keycloak-x
+To start keycloak >17 in develop mode
 
 ```
-docker run --name keycloak -p 8080:8080 \
-    -e KEYCLOAK_ADMIN=admin -e KEYCLOAK_ADMIN_PASSWORD=judo \
-    quay.io/keycloak/keycloak-x \
-    --auto-config --http-enabled=true 
+docker run -d \
+     --name keycloak \
+     -e KEYCLOAK_ADMIN=admin \
+     -e KEYCLOAK_ADMIN_PASSWORD=judo \
+     -p $KEYCLOAK_PORT:$KEYCLOAK_PORT \
+     -it quay.io/keycloak/keycloak:latest \
+     start-dev --http-port=$KEYCLOAK_PORT --http-relative-path /auth
 ```
 
 ## Run keycloak as OS process
@@ -70,11 +71,69 @@ $ tar -xvzf keycloak-{project_version}.tar.gz
 IMPORTANT: To work the defined port (8080), admin user (admin) and password (admin) have to be set as environment variable (or configset entry).
 
 
+### Public access of keycloak:
+
+When keycloak run in reverse proxy, the public accessible URL for frontend clients can be different as server
+URL. Means serverUrl is an URL where JUDO instance can access keycloak locally. The `/~meta` URL in JUDO deliver
+some important configurations for frontend. To be correct the internal URL have to be replaced a public one.
+It can be defined with `JUDO_PLATFORM_KEYCLOAK_AUTH_PUBLIC_URL` variable.
+
 ### Set keycloak server parameters:
 
 
 ```
 export JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://localhost:8080/auth
+export JUDO_PLATFORM_KEYCLOAK_AUTH_PUBLIC_URL=https://auth.domain.com/auth
+
 export JUDO_PLATFORM_KEYCLOAK_USER=admin
 export JUDO_PLATFORM_KEYCLOAK_PASSWORD=judo
 ```
+
+
+Example of a simple compose:
+
+
+[source, yaml]
+----
+version: '3'
+services:
+  proxy:
+    restart: unless-stopped
+    image: traefik:v2.9.7
+    command: --providers.docker=true
+    ports:
+      - "80:80"
+    labels:
+      - "traefik.http.routers.proxy.rule=Host(`proxy.traefik.me`)"
+      - "traefik.http.services.proxy.loadbalancer.server.port=8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  auth:
+    image: quay.io/keycloak/keycloak:latest
+    labels:
+      - "traefik.http.routers.auth.rule=Host(`auth.traefik.me`)"
+      - "traefik.http.services.auth.loadbalancer.server.port=8080"
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=judo
+    command:
+      - start-dev
+      - --hostname-url http://auth.traefik.me
+      - --http-port 8080
+
+  app:
+    image: edemokracia-application:latest
+    labels:
+      - "traefik.http.routers.app.rule=Host(`app.traefik.me`)"
+      - "traefik.http.services.app.loadbalancer.server.port=8181"
+    environment:
+      - EXTRA_JAVA_OPTS=-Xms1024m -Xmx1024m -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8
+      - JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET=tJ0lt0h9X2WvVydp4SoDIahBdBcctMxlTn6UJ1xTbQYltBF//qPLmyZPU6X02ETnsP/X7G3IDhGttNXISwyi1uJk5haBj3MI88baDxckmOKpAd6Fy93KSZJgPoGuICD0bPYKeXMSSqEKypt4NkY0NiNL2aLVwL3UDCWHsWQsCfk=
+      - JUDO_PLATFORM_KEYCLOAK_DEFAULT_PASSWORD_POLICY=SAME_USERNAME
+      - JUDO_PLATFORM_LOG_SMTP_SERVER=true
+      - JUDO_PLATFORM_FILESTORE=rdbms
+      - JUDO_PLATFORM_KEYCLOAK_AUTH_SERVER_URL=http://auth:8080
+      - JUDO_PLATFORM_KEYCLOAK_AUTH_PUBLIC_URL=http://auth.traefik.me
+      - JUDO_PLATFORM_MARK_SELECTED_RANGE_ITEMS=true
+----
