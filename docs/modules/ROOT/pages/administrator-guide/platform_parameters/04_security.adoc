@@ -80,7 +80,7 @@ endif::[]
 === keycloakAuthServerUrl
 
 *Description*:: Keycloak server URL for authentication. It is used for backend to
-connect keycloak instance to manage realms and provide client information over `/~meta`.
+connect keycloak instance to manage realms and provide client access URL information over `/~meta`.
 To set public client URL, you can set inside keycloak's realm settings or with `keycloakPublicUrl` parameter.
 See: https://www.keycloak.org/server/hostname
 
@@ -89,7 +89,8 @@ See: https://www.keycloak.org/server/hostname
 === keycloakAuthPublicUrl
 
 *Description*:: Keycloak public URL for authentication when defined.
-It is used for provide client information over `~meta` and all provided server UrL uses public URL.
+It is used for provide client access information over `~meta` service. In that service the public URL will be
+used instead of internal one which is defined in `keycloakAuthServerUrl`
 
 *Default*:: none
 
