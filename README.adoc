@@ -44,3 +44,4 @@ https://blackbelt.atlassian.net/wiki/spaces/JUDO/pages/3474128897/JUDO+Documenta
 ## Karaf integration
 
 Depends on `pax-war` feature!
+
