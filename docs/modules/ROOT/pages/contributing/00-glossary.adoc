@@ -1,0 +1,48 @@
+= Glossary
+
+This section defines some useful terms, expressions and acronyms because the documentation uses them, so knowing their meaning is important for understanding the documentation.
+
+[options="header", cols="1,2"]
+|===
+|Term / Expression / Acronym | Definition / Description
+
+|[#document-section]*Document section*
+|A section in a JUDO document that start with a heading paragraph.
+
+|[#feature]*Feature*
+|A _feature_ can be any functional or non-functional requirement, or any behavioural description that defines how JUDO should work.
+
+|[#judo-reqprefix]*judo-reqprefix*
+|This is an asciidoc element attribute. You can use this attribute
+
+|[#judo-req]*judo-req*
+|See: xref:#judo-requirement[judo-requirement]
+
+|[#judo-requirement]*judo-requirement*
+|This is an asciidoc element attribute. You can use this attribute to mark a document section as a requirement that defines a JUDO xref:#feature[feature]. You can use this attribute only header element, other case it will be skipped.
+
+|[#metadata]*Metadata of document*
+|In practice this is an asciidoc document attribute, that doesn't appear directly in the document, but it can be used indirectly, or it can control or influence any process of document generalisation or any CI/CD process.
+
+|*REQ*
+|**REQ**uirement +
+This abbreviation is the prefix of the requirement identifier.
+
+|[#requirement]*Requirement*
+|In JUDO context the requirement and the xref:#feature[feature] are synonyms each other.
+
+|*Requirement annotation* +
+`@Requirement`
+| With this annotation we can create the connection between the test case and the requirements.
+
+|*Requirement processor*
+|TODO
+
+|[#tcs]*TC*
+a|**T**est **C**ase +
+This abbreviation is the prefix of the test case identifier.
+
+|*Test Case annotation* +
+`@TestCase`
+|With this annotation you can add a test case identifier to a test operation. You can annotate with one test case identifier only one test operation.
+|===
