@@ -127,6 +127,81 @@ The `@TestCase` annotation to add the identifier. This annotation has a mandator
 @TestCase("TC013")
 ----
 
+=== Test case example
+
+Below you can see a full test case example with the javadoc and the necessary annotations.
+
+[source,java]
+----
+/**
+ * Verify the !getVariable(“SEQUENCE“, “key”) function calls.
+ *
+ * @prerequisites The model runtime is empty. The "Order" and "Other" sequences have not been called before.
+ *
+ * @type Behaviour
+ *
+ * @jslModel modelTC013.jsl
+ *
+ * @scenario
+ *  . Parse (and/or build) the model.
+ *
+ *  . The result of the model parsing (and/or building) is successful.
+ *
+ *  . Create an Sequences entity instance (s1) with the default values.
+ *
+ *  . Check the values of the following fields of the new entity instance (s1).
+ *      * f1 != f2
+ *      * f3 == f1 or f3 == f2
+ *
+ *  . Create an Sequences entity instance (s2) with the default values.
+ *
+ *  . Check the following statements.
+ *      * s1.f1 < s2.f1
+ *      * s1.f2 < s2.f2
+ *      * s1.f3 < s2.f3
+ *
+ *  . The test is passed if all steps have been completed with the specified results.
+ */
+@Test
+@TestCase("TC013")
+@Requirement(reqs = {
+        "REQ-SYNT-001",
+        "REQ-SYNT-002",
+        "REQ-SYNT-003",
+        "REQ-SYNT-004",
+        "REQ-TYPE-001",
+        "REQ-TYPE-005",
+        "REQ-MDL-001",
+        "REQ-MDL-003",
+        "REQ-ENT-001",
+        "REQ-ENT-002",
+        "REQ-EXPR-001",
+        "REQ-EXPR-002",
+        "REQ-EXPR-006",
+        "REQ-EXPR-007",
+        "REQ-EXPR-009",
+        "REQ-EXPR-012"
+})
+void testGetVariableSequence() {
+    Sequences s1 = sequencesDao.create(
+            Sequences
+                    .builder()
+                    .build()
+    );
+    assertTrue(s1.getF1().orElseThrow() != s1.getF2().orElseThrow());
+    assertTrue(s1.getF3().orElseThrow() == s1.getF1().orElseThrow());
+    assertTrue(s1.getF3().orElseThrow() == s1.getF2().orElseThrow());
+    Sequences s2 = sequencesDao.create(
+            Sequences
+                    .builder()
+                    .build()
+    );
+    assertTrue(s1.getF1().orElseThrow() < s2.getF1().orElseThrow());
+    assertTrue(s1.getF2().orElseThrow() < s2.getF2().orElseThrow());
+    assertTrue(s1.getF3().orElseThrow() < s2.getF3().orElseThrow());
+}
+----
+
 == Modify an existing test case
 
 If you modify an existing test case you need to consider that the modification adds or removes one or more requirement, or change their aspects (+,-). Or need to modify the goals or any other properties of the tests. If yes, you will also need to modify the javadoc of the test case.
