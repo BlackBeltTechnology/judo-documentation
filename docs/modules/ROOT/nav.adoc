@@ -14,8 +14,13 @@
 * xref:tutorial/08_advanced_topics.adoc[Advanced]
 
 .Modeling Language
-* xref:meta-jsl:00_jsl.adoc[Entity Model]
-* xref:meta-jsl:00_jsl_transfer.adoc[Transfer Model]
+* xref:meta-jsl:01_intro.adoc[Introduction]
+* xref:meta-jsl:02_syntax.adoc[Syntax]
+* xref:meta-jsl:03_model.adoc[Model]
+* xref:meta-jsl:04_types.adoc[Types]
+* xref:meta-jsl:05_entity.adoc[Entity]
+* xref:meta-jsl:06_expression.adoc[Expression]
+* xref:meta-jsl:07_service.adoc[Service]
 
 .Designer Guide
 * xref:user-guide/00_preface.adoc[Preface]
