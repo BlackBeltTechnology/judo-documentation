@@ -1,18 +1,22 @@
+antora:
+  extensions:
+  - '@antora/lunr-extension'
+
 site:
   title: JUDO
-  url: https://documentation.judo.technology
+  url: https://internal-documentation.judo.technology
   start_page: ROOT:getting-started/introduction.adoc
 
 content:
   sources:
   - url: .
     branches: HEAD
+    version: true
     start_path: docs
 
 ui:
   bundle:
     url: ./ui/build/ui-bundle.zip
-  supplemental_files: ./antora-lunr-ui
 
 output: 
   clean: true
