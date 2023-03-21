@@ -33,10 +33,12 @@ This abbreviation is the prefix of the requirement identifier.
 
 |*Requirement annotation* +
 `@Requirement`
-| With this annotation we can create the connection between the test case and the requirements.
+| With this annotation we can create the connection between the test case and the requirements. This annotation is in the judo-requirement-report GitHub project within the judo-requirement-report-annotation submodule. +
+FQN: hu.blackbelt.judo.requirement.report.annotation.Requirement
 
 |*Requirement processor*
-|TODO
+a|Requirement processor is responsible for process the @Requirement and @TestCase annotations. The processor is in the judo-requirement-report GitHub project within the judo-requirement-report-processor submodule. +
+FQN: `hu.blackbelt.judo.requirement.report.processor.RequirementProcessor`
 
 |[#tcs]*TC*
 a|**T**est **C**ase +
@@ -44,5 +46,6 @@ This abbreviation is the prefix of the test case identifier.
 
 |*Test Case annotation* +
 `@TestCase`
-|With this annotation you can add a test case identifier to a test operation. You can annotate with one test case identifier only one test operation.
+|With this annotation you can add a test case identifier to a test operation. You can annotate with one test case identifier only one test operation. This annotation is in the judo-requirement-report GitHub project within the judo-requirement-report-annotation submodule. +
+FQN: hu.blackbelt.judo.requirement.report.annotation.TestCase
 |===
