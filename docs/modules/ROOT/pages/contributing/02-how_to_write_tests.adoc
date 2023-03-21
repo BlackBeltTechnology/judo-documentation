@@ -10,7 +10,7 @@ In the JUDO project the person who defines or implement a test case have to use 
 
 === Add javadoc information.
 
-When you create a new test case, you need to identify what is the goal of the test case and which requirements will be verified by it. Moreover, it is necessary other useful information for example prerequisite or precondition of the test case, or what JSL model need to use, etc. Most of this information you can write in a javadoc section. Above, you can see the javadoc template that you can use when implements or defines a test case. The template includes the explanations of the properties. Feel free to use the CTRL+c and CTRL+v (copy and paste) keyword combinations.
+When you create a new test case, you need to identify what is the goal of the test case and which requirements will be verified by it. Moreover, if it is necessary, add other useful information for example prerequisite or precondition of the test case, or what JSL model need to use, etc. Most of this information you can write in a javadoc section. Above, you can see the javadoc template that you can use when implements or defines a test case. The template includes the explanations of the properties.
 
 [source,java]
 ----
@@ -27,31 +27,26 @@ When you create a new test case, you need to identify what is the goal of the te
  *  'Behaviour' means that the test case generate the SDK of a JSL model, and do something via the generated SDK.
  *  For example, it creates one ore more entity instance, and checks their attributes.
  *
- * @others
- *  TODO Write here any other instructions or information, that is necessary or important
+ * @others TODO Write here any other instructions or information, that is necessary or important
  *  to implement the test case. This is an optional property.
  *
- * @jslModel
- *  TODO Write here a JSL model, that is used by the test case. You can write here the
+ * @jslModel TODO Write here a JSL model, that is used by the test case. You can write here the
  *  complete JSL model, or the file name that contains the model. If the body of the
  *  test case explicit contains the JSL model, delete this property.
  *
- * @positiveRequirements
- *  Write here the requirement identifiers that are positively checked by this test case.
+ * @positiveRequirements TODO Write here the requirement identifiers that are positively checked by this test case.
  *  The identifiers must be separated by commas (,).
  *  This is an optional property if the test case is already implemented. Because the
  *  contained identifiers move into the @Requirement annotation.
  *
- * @negativeRequirements
- *  Write here the requirement identifiers that are negatively checked by this test case.
+ * @negativeRequirements TODO Write here the requirement identifiers that are negatively checked by this test case.
  *  The identifiers must be separated by commas (,).
  *  This is an optional property if it doesn't contain any requirement identifier,
  *  delete it. An already implemented test case, all requirement id need to copy to
  *  the @Requirement annotation. If it contains at least one requirement identifier
  *  don't delete this property.
  *
- * @scenario
- *  TODO Write here the steps of this test in informal way. This will be an ordered list.
+ * @scenario TODO Write here the steps of this test in informal way. This will be an ordered list.
  *  This is a useful property but you can move this section as comment into the body of
  *  test case.
  */
@@ -96,7 +91,7 @@ As you can see, the javadoc contains lot of important information. Below you can
 
 === Add requirement annotation
 
-After the implementation of a test case the verified requirement identifiers need to connect to this test case. For creating this connection we have to use the @Requirement annotation. If you use the @Requirement annotation you have to put into at least one requirement identifier. Otherwise, the Requirement processor is going to report the error in the requirement-report.csv.
+After the implementation of a test case the verified requirement identifiers need to connect to this test case. For creating this connection we have to use the @Requirement annotation. If you use the link:00-glossary.adoc#requirement-annotation[@hu.blackbelt.judo.requirement.report.annotation.Requirement] annotation you have to put into at least one requirement identifier. Otherwise, the Requirement processor is going to report the error in the requirement-report.csv.
 
 [source,java]
 ----
@@ -120,7 +115,7 @@ The test case identifier format is the following: `TC<unique-number>`, where the
 
 Example: `TC001`
 
-The `@TestCase` annotation to add the identifier. This annotation has a mandatory string type parameter that represents the test case identifier.
+The link:00-glossary.adoc#requirement-annotation[@hu.blackbelt.judo.requirement.report.annotation.TestCase] annotation to add the identifier. This annotation has a mandatory string type parameter that represents the test case identifier.
 
 [source,java]
 ----
@@ -204,13 +199,13 @@ void testGetVariableSequence() {
 
 == Modify an existing test case
 
-If you modify an existing test case you need to consider that the modification adds or removes one or more requirement, or change their aspects (+,-). Or need to modify the goals or any other properties of the tests. If yes, you will also need to modify the javadoc of the test case.
+If you modify an existing test case you need to consider that the modification adds or removes one or more requirement, or changes their aspects (+,-). You might need to modify the goals or any other properties of the tests in which case you will also need to modify the javadoc of the test case.
 
 [IMPORTANT]
 ====
 If you need to change the goal of the test case, the better solution instead of the modification is that you add a new test case. And if the old one is no longer needed, you can delete it.
 
-The finger thumb rule is that modifying a test case if and only if it is wrong or if in the JUDO was any syntactical change.
+The general rule of thumb is to modify a test case only if it is incorrect or if any syntactic changes were made in JUDO.
 ====
 
-If you have decided that you need to modify a test case won't forget update the javadoc and the @Requirement annotation.
+If you have decided that you need to modify a test case don't forget update the javadoc and the @Requirement annotation.

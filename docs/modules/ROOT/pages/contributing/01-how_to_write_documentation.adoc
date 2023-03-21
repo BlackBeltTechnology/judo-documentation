@@ -4,7 +4,7 @@ Here is defined and described what you have to do when you add a new feature (e.
 
 == How to add a new feature or requirement
 
-This section describes how you can add new feature to the JUDO framework. This may be an addition function into an existing domain (e.g.: adding a new string function: trim), or a totally new feature domain (e.g.: transfer objects). In the first case enough xref:#newsection[to modify an existing adoc file], and the second case you necessary xref:#newadoc[to add a new adoc file].
+This section describes how you can add new feature to the JUDO framework. This may be an addition function into an existing domain (e.g.: adding a new string function: trim), or a totally new feature domain (e.g.: transfer objects). In the first case it is enough xref:#newsection[to modify an existing adoc file], and the second case it is necessary xref:#newadoc[to add a new adoc file].
 
 [#newadoc]
 === Adding new adoc file
@@ -99,6 +99,6 @@ If you changed any existing feature / requirement you have a little additional t
 
 If you have modified any requirement you will need to update the related test cases, or add new test cases. See the xref:02-how_to_write_tests.adoc[How to write tests] document for the practical details.
 
-In the build process of the test modules created two csv files in the target/classes folder. One of them the _requirements-report.csv_ which contains all test case and the related requirement identifiers. You can search the requirement identifier (that you modified) in this csv file, and you will find the name of the test methods and their test case identifiers. With this information you can find easily what test case should review.
+In the build process of the test modules two csv files are created in the target/classes folder. One of them is the _requirements-report.csv_ which contains all test case and the related requirement identifiers. You can search the requirement identifier (that you modified) in this csv file, and you will find the name of the test methods and their test case identifiers. With this information you can easily find which test cases should be reviewed.
 
 If the link:https://blackbelt.atlassian.net/browse/JNG-4650[JNG-4650] ticket will be done, this process will be even easier.
