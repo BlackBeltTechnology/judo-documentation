@@ -14,8 +14,8 @@
 * xref:tutorial/08_advanced_topics.adoc[Advanced]
 
 .Modeling Language
-* xref:meta-jsl:01_jsl.adoc[Entity Model]
-* xref:meta-jsl:02_jsl_transfer.adoc[Transfer Model]
+* xref:meta-jsl:00_jsl.adoc[Entity Model]
+* xref:meta-jsl:00_jsl_transfer.adoc[Transfer Model]
 
 .Designer Guide
 * xref:user-guide/00_preface.adoc[Preface]
@@ -27,7 +27,7 @@
 ** xref:user-guide/application_modeling/02_service_model.adoc[Service Model]
 ** xref:user-guide/application_modeling/03_expressions.adoc[Expressions]
 ** xref:user-guide/application_modeling/04_jcl.adoc[JCL]
-** xref:meta-psm-jql:index.adoc[JQL]
+** xref:meta-jql:index.adoc[JQL]
 ** xref:user-guide/application_modeling/05_transfer_object_lifecycle.adoc[Transfer Object]
 ** xref:user-guide/application_modeling/06_user_interface.adoc[User Interface]
 * xref:user-guide/04_list_of_data_types.adoc[List of Data Types]
@@ -39,7 +39,7 @@
 * xref:developer-guide/00_preface.adoc[Preface]
 * xref:developer-guide/01_backend_guide.adoc[Backend]
 ** xref:developer-guide/backend/00_developing_custom_operations.adoc[Implement custom operations]
-** xref:tatami-workflow-maven-plugin:index.adoc[Tatami Workflow Maven Plugin]
+** xref:tatami-workflow-maven-plugin-docs:index.adoc[Tatami Workflow Maven Plugin]
 ** xref:developer-guide/backend/01_custom_data_types.adoc[Adding custom data types]
 ** xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions]
 ** xref:developer-guide/backend/03_business_fault.adoc[Throwing/Checking business faults]
@@ -48,14 +48,14 @@
 ** xref:developer-guide/backend/06_rest_customization.adoc[Customizing REST Services]
 ** xref:developer-guide/backend/07_custom_sequence.adoc[Implementing custom sequence types]
 ** xref:developer-guide/backend/08_debugging_generated_operations.adoc[Debugging generated operations]
-** xref:developer-guide/backend/09_define_custom_application_parameters.adoc [Define custom application parameters]
+** xref:developer-guide/backend/09_define_custom_application_parameters.adoc[Define custom application parameters]
 
-* xref:tatami-ui2client:frontend.adoc[Frontend]
-** xref:tatami-ui2client:00_override_and_configuration.adoc[Overrides and Configuration]
-** xref:tatami-ui2client:01_speed_up_development.adoc[Speeding up the development time]
-** xref:tatami-ui2client:02_flutter_maven_plugin.adoc[Flutter Maven Plugin]
-** xref:tatami-client-workflow-maven-plugin:index.adoc[Tatami Client Workflow maven plugin]
-** xref:tatami-ui2client:03_offline_flutter.adoc[Offline Flutter documentation]
+* xref:tatami-ui2client-docs:frontend.adoc[Frontend]
+** xref:tatami-ui2client-docs:00_override_and_configuration.adoc[Overrides and Configuration]
+** xref:tatami-ui2client-docs:01_speed_up_development.adoc[Speeding up the development time]
+** xref:tatami-ui2client-docs:02_flutter_maven_plugin.adoc[Flutter Maven Plugin]
+** xref:tatami-client-workflow-maven-plugin-docs:index.adoc[Tatami Client Workflow maven plugin]
+** xref:tatami-ui2client-docs:03_offline_flutter.adoc[Offline Flutter documentation]
 * xref:developer-guide/03_error_codes.adoc[Error Codes]
 * xref:developer-guide/04_access_control.adoc[Access Control]
 
