@@ -1,0 +1,211 @@
+= How to write tests
+
+Here is defined and described what is the test writing methodology. If you add a new test, you have to follow these directions. This document doesn't deal what and how need to test and to write a test case. This document describes what are the mandatory administrating elements of a test case that are very important from the quality assurance point of view.
+
+== Create new test case
+
+In some case, the person who defines the test case, and the person who implements it are different. In this case, documentation must be provided for the test case that contains every necessary information for the person who will implement the test case. The documentation is also useful if someone needs to modify the test case, or needs to understand the aim or the logic of the test case. For example, the test is failed.
+
+In the JUDO project the person who defines or implement a test case have to use the following mandatory and should use following optional elements.
+
+=== Add javadoc information.
+
+When you create a new test case, you need to identify what is the goal of the test case and which requirements will be verified by it. Moreover, if it is necessary, add other useful information for example prerequisite or precondition of the test case, or what JSL model need to use, etc. Most of this information you can write in a javadoc section. Above, you can see the javadoc template that you can use when implements or defines a test case. The template includes the explanations of the properties.
+
+[source,java]
+----
+/**
+ * This is a test specification template. Write here a short sentence that describes
+ * the goal of the test.
+ *
+ * @prerequisites TODO Write here what are the prerequisites for starting this test case.
+ *  If there isn't anything, use the 'Nothing' word.
+ *  For example: "The XXX environment variable value is 'lorem ipsum'" OR "Nothing"
+ *
+ * @type TODO Use one of the following both words 'Static' or 'Behaviour'.
+ *  'Static' means that the test case parsing a JSL model and check the result of the parsing.
+ *  'Behaviour' means that the test case generate the SDK of a JSL model, and do something via the generated SDK.
+ *  For example, it creates one ore more entity instance, and checks their attributes.
+ *
+ * @others TODO Write here any other instructions or information, that is necessary or important
+ *  to implement the test case. This is an optional property.
+ *
+ * @jslModel TODO Write here a JSL model, that is used by the test case. You can write here the
+ *  complete JSL model, or the file name that contains the model. If the body of the
+ *  test case explicit contains the JSL model, delete this property.
+ *
+ * @positiveRequirements TODO Write here the requirement identifiers that are positively checked by this test case.
+ *  The identifiers must be separated by commas (,).
+ *  This is an optional property if the test case is already implemented. Because the
+ *  contained identifiers move into the @Requirement annotation.
+ *
+ * @negativeRequirements TODO Write here the requirement identifiers that are negatively checked by this test case.
+ *  The identifiers must be separated by commas (,).
+ *  This is an optional property if it doesn't contain any requirement identifier,
+ *  delete it. An already implemented test case, all requirement id need to copy to
+ *  the @Requirement annotation. If it contains at least one requirement identifier
+ *  don't delete this property.
+ *
+ * @scenario TODO Write here the steps of this test in informal way. This will be an ordered list.
+ *  This is a useful property but you can move this section as comment into the body of
+ *  test case.
+ */
+----
+
+If an optional part isn't necessary, because it doesn't contain any useful information, delete it.
+
+As you can see, the javadoc contains lot of important information. Below you can see an example.
+
+[source,java]
+----
+/**
+ * With all judo-types primitives, except the String, test the !getVariables(“ENVIRONMENT“, “key”) that read the key environment variable that's value isn't convertable to the usaged type.
+ *
+ * @prerequisites The following environment variables and their values have to be set as you see below:
+ *  * JUDO_ENV_XXX = "xxxx"
+ *
+ * @type Behaviour
+ *
+ * @negativeRequirements REQ-EXPR-009
+ *
+ * @scenario
+ *  . Parse (and/or build) the model.
+ *
+ *  . The result of the model parsing (and/or building) is successful.
+ *
+ *  . Create an EnvVarBool entity instance with the default values. The creation process will fail with an exception.
+ *
+ *  . Create an EnvVarDate entity instance with the default values. The creation process will fail with an exception.
+ *
+ *  . Create an EnvVarTime entity instance with the default values. The creation process will fail with an exception.
+ *
+ *  . Create an EnvVarTimestamp entity instance with the default values. The creation process will fail with an exception.
+ *
+ *  . Create an EnvVarInteger entity instance with the default values. The creation process will fail with an exception.
+ *
+ *  . Create an EnvVarLong entity instance with the default values. The creation process will fail with an exception.
+ *
+ *  . The test is passed if all steps have been completed with the specified results.
+ */
+----
+
+=== Add requirement annotation
+
+After the implementation of a test case the verified requirement identifiers need to connect to this test case. For creating this connection we have to use the @Requirement annotation. If you use the link:00-glossary.adoc#requirement-annotation[@hu.blackbelt.judo.requirement.report.annotation.Requirement] annotation you have to put into at least one requirement identifier. Otherwise, the Requirement processor is going to report the error in the requirement-report.csv.
+
+[source,java]
+----
+@Requirement(reqs = {
+        "REQ-ENT-004",
+        "REQ-ENT-005",
+        "REQ-EXPR-003"
+})
+public void test() {
+...
+}
+----
+
+As you can see, you can attach more than one requirement identifier. Now, we cannot indicate which requirement is being tested positively or negatively. But if the link:https://blackbelt.atlassian.net/browse/JNG-4651[JNG-4651] will be done, this feature will be also available.
+
+=== Add test case identifier
+
+You can add a test case identifier that must be unique in the whole JUDO project. This identifier is a short identifier of the test case. It is useful if somebody needs to create a report of the test cases or wants to find any related information.
+
+The test case identifier format is the following: `TC<unique-number>`, where the `<unique-number>` is a three-digit number. Therefore, if the number less than 100, it must be extended with one or two `0` prefix characters.
+
+Example: `TC001`
+
+The link:00-glossary.adoc#requirement-annotation[@hu.blackbelt.judo.requirement.report.annotation.TestCase] annotation to add the identifier. This annotation has a mandatory string type parameter that represents the test case identifier.
+
+[source,java]
+----
+@TestCase("TC013")
+----
+
+=== Test case example
+
+Below you can see a full test case example with the javadoc and the necessary annotations.
+
+[source,java]
+----
+/**
+ * Verify the !getVariable(“SEQUENCE“, “key”) function calls.
+ *
+ * @prerequisites The model runtime is empty. The "Order" and "Other" sequences have not been called before.
+ *
+ * @type Behaviour
+ *
+ * @jslModel modelTC013.jsl
+ *
+ * @scenario
+ *  . Parse (and/or build) the model.
+ *
+ *  . The result of the model parsing (and/or building) is successful.
+ *
+ *  . Create an Sequences entity instance (s1) with the default values.
+ *
+ *  . Check the values of the following fields of the new entity instance (s1).
+ *      * f1 != f2
+ *      * f3 == f1 or f3 == f2
+ *
+ *  . Create an Sequences entity instance (s2) with the default values.
+ *
+ *  . Check the following statements.
+ *      * s1.f1 < s2.f1
+ *      * s1.f2 < s2.f2
+ *      * s1.f3 < s2.f3
+ *
+ *  . The test is passed if all steps have been completed with the specified results.
+ */
+@Test
+@TestCase("TC013")
+@Requirement(reqs = {
+        "REQ-SYNT-001",
+        "REQ-SYNT-002",
+        "REQ-SYNT-003",
+        "REQ-SYNT-004",
+        "REQ-TYPE-001",
+        "REQ-TYPE-005",
+        "REQ-MDL-001",
+        "REQ-MDL-003",
+        "REQ-ENT-001",
+        "REQ-ENT-002",
+        "REQ-EXPR-001",
+        "REQ-EXPR-002",
+        "REQ-EXPR-006",
+        "REQ-EXPR-007",
+        "REQ-EXPR-009",
+        "REQ-EXPR-012"
+})
+void testGetVariableSequence() {
+    Sequences s1 = sequencesDao.create(
+            Sequences
+                    .builder()
+                    .build()
+    );
+    assertTrue(s1.getF1().orElseThrow() != s1.getF2().orElseThrow());
+    assertTrue(s1.getF3().orElseThrow() == s1.getF1().orElseThrow());
+    assertTrue(s1.getF3().orElseThrow() == s1.getF2().orElseThrow());
+    Sequences s2 = sequencesDao.create(
+            Sequences
+                    .builder()
+                    .build()
+    );
+    assertTrue(s1.getF1().orElseThrow() < s2.getF1().orElseThrow());
+    assertTrue(s1.getF2().orElseThrow() < s2.getF2().orElseThrow());
+    assertTrue(s1.getF3().orElseThrow() < s2.getF3().orElseThrow());
+}
+----
+
+== Modify an existing test case
+
+If you modify an existing test case you need to consider that the modification adds or removes one or more requirement, or changes their aspects (+,-). You might need to modify the goals or any other properties of the tests in which case you will also need to modify the javadoc of the test case.
+
+[IMPORTANT]
+====
+If you need to change the goal of the test case, the better solution instead of the modification is that you add a new test case. And if the old one is no longer needed, you can delete it.
+
+The general rule of thumb is to modify a test case only if it is incorrect or if any syntactic changes were made in JUDO.
+====
+
+If you have decided that you need to modify a test case don't forget update the javadoc and the @Requirement annotation.
