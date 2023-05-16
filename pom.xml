@@ -61,7 +61,6 @@
                             <directory>${basedir}/docs/modules/meta-jql</directory>
                             <directory>${basedir}/docs/modules/tatami-client-workflow-maven-plugin-docs</directory>
                             <directory>${basedir}/docs/modules/tatami-jsl</directory>
-                            <directory>${basedir}/docs/modules/tatami-ui2client-docs</directory>
                             <directory>${basedir}/docs/modules/tatami-workflow-maven-plugin-docs</directory>
                         </fileset>
                     </filesets>
@@ -98,12 +97,6 @@
                                     <artifactId>hu.blackbelt.judo.tatami.workflow.maven.plugin.docs</artifactId>
                                     <version>${judo-tatami-version}</version>
                                     <outputDirectory>${basedir}/docs/modules/tatami-workflow-maven-plugin-docs</outputDirectory>
-                                </artifactItem>
-                                <artifactItem>
-                                    <groupId>hu.blackbelt.judo.tatami</groupId>
-                                    <artifactId>judo-tatami-ui2client-docs</artifactId>
-                                    <version>${judo-tatami-client-version}</version>
-                                    <outputDirectory>${basedir}/docs/modules/tatami-ui2client-docs</outputDirectory>
                                 </artifactItem>
                                 <artifactItem>
                                     <groupId>hu.blackbelt.judo.tatami</groupId>
