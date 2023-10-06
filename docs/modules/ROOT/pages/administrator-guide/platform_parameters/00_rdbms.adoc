@@ -830,3 +830,20 @@ the exponential backoff the inital wait duration
 
 *Default*:: `true`
 
+=== floatingPointTypeMaxPrecision
+
+*Description*:: Sets the maximum precision of the floating point type.
+
+*Value type*:: integer
+
+*Default*:: `15`
+
+
+=== floatingPointTypeMaxScale
+
+*Description*:: Sets the maximum scale of the floating point type.
+
+*Value type*:: integer
+
+*Default*:: `4`
+
