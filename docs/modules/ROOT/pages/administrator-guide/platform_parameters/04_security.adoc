@@ -282,7 +282,7 @@ Configuration parameters for CORS support (https://www.moesif.com/blog/technical
 
 *Value type*:: (comma-separated) string
 
-*Default*:: `X-Exchange-Id,X-Fault,X-Judo-Count`
+*Default*:: `Content-Disposition,X-Exchange-Id,X-Fault,X-Judo-Count`
 
 === corsMaxAge
 
