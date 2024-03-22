@@ -467,4 +467,14 @@ Example: red - `0,1,0.5`. Random color is used if parameter is not set.
 *Default*:: `false`
 
 
+==== cxfLogException
+
+*Description*:: Logs original exception of Client / Business errors
+
+*Value type*:: boolean
+
+*Default*:: `false`
+
+
+
 
