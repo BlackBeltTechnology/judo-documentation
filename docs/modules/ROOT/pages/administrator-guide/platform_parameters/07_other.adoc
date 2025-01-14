@@ -33,6 +33,16 @@ This parameters usaually haven't been changed. Change when the project need some
 
 *Value type*:: integer
 
+*Default:* `1000`
+
+=== daoMaximumRecursionCount
+
+*Description*:: This parameter sets the maximum allowable depth for recursive calls
+
+*Value type*:: integer
+
+*Default:* `3`
+
 === markSelectedRangeItems
 
 *Description*:: Mark items that are already referenced by range operation calls.
