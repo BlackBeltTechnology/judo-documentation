@@ -814,8 +814,8 @@ False means that the pool behaves as a FIFO queue - connections are taken from t
 
 === databaseRetryWaitDuration
 
-*Description*:: Duration wait milliseconds between retry attempts to connect database. With
-the exponential backoff the inital wait duration
+*Description*:: Duration wait milliseconds between retry attempts to connect database.
+If exponential backoff is enabled, the wait duration increases exponentially.
 
 *Value type*:: integer
 
@@ -830,3 +830,30 @@ the exponential backoff the inital wait duration
 
 *Default*:: `true`
 
+
+=== schemaRetryMaxAttempts
+
+*Description*:: Maximum number of attempts to wait for an identical schema.
+
+*Value type*:: integer
+
+*Default*:: `1000`
+
+
+=== schemaRetryWaitDuration
+
+*Description*:: Duration wait milliseconds between retry attempts to wait for an identical schema.
+If exponential backoff is enabled, the wait duration increases exponentially.
+
+*Value type*:: integer
+
+*Default*:: `1000`
+
+
+=== schemaRetryExponentialBackoff
+
+*Description*:: Use exponential backoff to wait for an identical schema.
+
+*Value type*:: boolean
+
+*Default*:: `true`
