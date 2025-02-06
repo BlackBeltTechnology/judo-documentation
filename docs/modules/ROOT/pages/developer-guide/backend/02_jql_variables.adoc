@@ -31,6 +31,7 @@ This table contains variables provided by JUDO platform:
 
 * path for the current working directory: `String!getVariable('ENVIRONMENT', 'PWD')`
 * UID of running OS user: `Integer!getVariable('ENVIRONMENT', 'UID')`
+|`REQUEST`    |_any_                   |Get request variable from HTTP Header or URL Parameter|
 |`ACTOR`      |_claim name_            |Get claim of current actor |
 |`PRINCIPAL`  |_access token attribute_|Get attribute from access token |Examples:
 
