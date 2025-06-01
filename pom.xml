@@ -12,8 +12,8 @@
         <revision>1.0.0-SNAPSHOT</revision>
         <maven>3.9.4</maven>
 
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
 
         <frontend-maven-plugin-version>1.12.0</frontend-maven-plugin-version>
         <maven-clean-plugin-version>3.2.0</maven-clean-plugin-version>
@@ -23,11 +23,11 @@
         <node-version>v18.12.1</node-version>
         <npm-version>9.1.1</npm-version>
 
-        <judo-tatami-client-version>1.1.0.20250430_041453_b2065956_develop</judo-tatami-client-version>
-        <judo-meta-jql-version>1.0.4.20250222_040637_1cddfa73_develop</judo-meta-jql-version>
-        <judo-tatami-version>1.1.0.20250604_041920_bd4e78af_develop</judo-tatami-version>
-        <judo-meta-jsl-version>1.0.3.20250313_012736_9ca52b8c_develop</judo-meta-jsl-version>
-        <judo-tatami-jsl-version>1.1.4.20250603_042002_f66237f7_develop</judo-tatami-jsl-version>
+        <judo-tatami-client-version>1.1.0-SNAPSHOT</judo-tatami-client-version>
+        <judo-meta-jql-version>1.0.4-SNAPSHOT</judo-meta-jql-version>
+        <judo-tatami-version>1.1.0-SNAPSHOT</judo-tatami-version>
+        <judo-meta-jsl-version>1.0.3-SNAPSHOT</judo-meta-jsl-version>
+        <judo-tatami-jsl-version>1.1.4-SNAPSHOT</judo-tatami-jsl-version>
     </properties>
 
     <dependencies>
