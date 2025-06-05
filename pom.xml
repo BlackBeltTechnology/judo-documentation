@@ -23,11 +23,11 @@
         <node-version>v18.12.1</node-version>
         <npm-version>9.1.1</npm-version>
 
-        <judo-tatami-client-version>1.1.0.20250604_202159_1e0d8b02_feature_JNG_6310_UpdateEpsilon</judo-tatami-client-version>
-        <judo-meta-jql-version>1.0.4.20250604_124601_c0e586a3_feature_JNG_6310_UpdateEpsilon</judo-meta-jql-version>
-        <judo-tatami-version>1.1.0.20250604_203622_1d805906_feature_JNG_6310_UpdateEpsilon</judo-tatami-version>
-        <judo-meta-jsl-version>1.0.3.20250604_200642_5668c8d9_feature_JNG_6310_UpdateEpsilon</judo-meta-jsl-version>
-        <judo-tatami-jsl-version>1.1.4.20250604_203755_ff6be6ac_feature_JNG_6310_UpdateEpsilon</judo-tatami-jsl-version>
+        <judo-tatami-client-version>1.1.0.20250605_175621_9abb76ec_feature_JNG_6310_UpdateEpsilon</judo-tatami-client-version>
+        <judo-meta-jql-version>1.0.4.20250605_174424_b1a524b1_feature_JNG_6310_UpdateEpsilon</judo-meta-jql-version>
+        <judo-tatami-version>1.1.0.20250605_181119_c263432a_feature_JNG_6310_UpdateEpsilon</judo-tatami-version>
+        <judo-meta-jsl-version>1.0.3.20250605_174431_7a7f2cda_feature_JNG_6310_UpdateEpsilon</judo-meta-jsl-version>
+        <judo-tatami-jsl-version>1.1.4.20250605_181050_ea653ac7_feature_JNG_6310_UpdateEpsilon</judo-tatami-jsl-version>
     </properties>
 
     <dependencies>
