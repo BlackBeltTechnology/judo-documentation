@@ -11,7 +11,9 @@ This section contains configuration options for filestore and binary attributes.
 
 == Filestore
 
-=== filestore
+=== General settings
+
+==== filestore
 
 *Description*:: Filestore provider
 
@@ -19,12 +21,13 @@ This section contains configuration options for filestore and binary attributes.
 
 - `filesystem`
 - `rdbms`
+- `s3`
 
 *Value type*:: string
 
 *Default*:: _not set_
 
-=== filestoreTokenExpiry
+==== filestoreTokenExpiry
 
 *Description*:: Filestore token expiry (minutes, 0 = no expiry).
 
@@ -32,7 +35,7 @@ This section contains configuration options for filestore and binary attributes.
 
 *Default*:: `0`
 
-=== uploadMaxSize
+==== uploadMaxSize
 
 *Description*:: Default maximum upload size (used to restrict both request and single file sizes). It is used if no upload size is speficied by the given binary type.
 
@@ -40,7 +43,7 @@ This section contains configuration options for filestore and binary attributes.
 
 *Default*:: `52428800`
 
-=== slowUploadDelay
+==== slowUploadDelay
 
 *Description*:: Slow uploads delay (millisec).
 
@@ -48,7 +51,7 @@ This section contains configuration options for filestore and binary attributes.
 
 *Default*:: `0`
 
-=== uploadNoDataTimeout
+==== uploadNoDataTimeout
 
 *Description*:: No data timeout on upload (in millisec).
 
@@ -56,10 +59,54 @@ This section contains configuration options for filestore and binary attributes.
 
 *Default*:: `20000`
 
-=== filestoreDirectory
+=== Filesystem settings
+
+==== filestoreDirectory
 
 *Description*:: Directory used by filestore (if provider is `filesystem`).
 
 *Value type*:: string
 
 *Default*:: _not set (`$HOME/file-store` used)_
+
+=== S3 settings
+
+==== s3Bucket
+
+*Description*:: S3 bucket name.
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+==== s3Region
+
+*Description*:: S3 region.
+
+*Value type*:: string
+
+*Default*:: `us-east-1`
+
+==== s3AccessKey
+
+*Description*:: S3 access key.
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+==== s3SecretKey
+
+*Description*:: S3 secret key.
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+==== s3Endpoint
+
+*Description*:: S3 endpoint URL (for MinIO/custom S3).
+
+*Value type*:: string
+
+*Default*:: _not set_
