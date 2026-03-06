@@ -19,31 +19,6 @@ This parameters usaually haven't been changed. Change when the project need some
 *Default*:: `true`
 
 
-=== acceptableClients
-
-*Description*:: Additional Keycloak client IDs accepted by the backend, mapped to actor types.
-By default, only tokens whose `azp` (authorized party) claim matches an actor type FQN are accepted.
-This parameter allows additional Keycloak clients (e.g., mobile apps, admin tools) to authenticate against specific actor types.
-Client IDs can use either dashes or dots — dashes are automatically converted to dots internally.
-
-*Format*:: `ActorTypeFQN=client1,client2;OtherActorFQN=client3`
-
-*Environment variable*:: `JUDO_PLATFORM_ACCEPTABLE_CLIENTS`
-
-*Example*::
-+
-```
-JUDO_PLATFORM_ACCEPTABLE_CLIENTS=MyModel.UserActor=frontend-app,mobile-app;MyModel.AdminActor=admin-tool
-```
-
-IMPORTANT: Each client ID must be mapped to exactly one actor type. If the same client ID appears in multiple actor type mappings,
-the application will fail to start with an `IllegalArgumentException`.
-
-*Value type*:: string
-
-*Default*:: `` (empty - only actor FQN-based client resolution is used)
-
-
 === defaultZoneId
 
 *Description*:: Set Default zone ID used by current timestamp/current date
