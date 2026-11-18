@@ -124,7 +124,7 @@ var CRM::Lead lead5 = new CRM::Lead(salesPerson = edward, customer = jean, value
 
 [NOTE]
 ====
-For more information on authentication check ....
+For more information on authentication check xref:user-guide/07_access_token.adoc[How to get attributes from access token] in the Designer Guide.
 ====
 
 == Test the Application
@@ -177,7 +177,7 @@ image::tutorial/crm_user_customers.png[crm user customer]
 
 == Test application
 
-Save the model then start the application as described in Tutorial 1.
+Save the model then start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1].
 
 == Conclusion
 

@@ -114,7 +114,7 @@ image::tutorial/salesperson_entity_full.png[salesperson entity full]
 
 [NOTE]
 ====
-Learn more about the properties of attributes in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+Learn more about the properties of attributes in xref:tutorial/08_advanced_topics.adoc[Tutorial 8].
 ====
 
 == Create the Graphical User Interface
@@ -137,7 +137,7 @@ image::tutorial/salesperson_add_features_dialog.png[salesperson add features dia
 
 [NOTE]
 ====
-Read more about designing the user interface in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+Read more about designing the user interface in xref:tutorial/07_ui_design.adoc[Tutorial 7].
 ====
 
 == Add an Actor
@@ -192,9 +192,10 @@ You may notice that there are notations above and below the name of the access. 
 
 [NOTE]
 ====
-When you add a new access to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/08_advanced_topics.adoc[Tutorial 7].
+When you add a new access to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/07_ui_design.adoc[Tutorial 7].
 ====
 
+[#start-the-application]
 == Start the Application
 
 First, save your CRM project.
@@ -205,15 +206,77 @@ You can save the project by pressing kbd:[Ctrl+S] or selecting menu:File[Save].
 If you want to save all open projects, press kbd:[Shift+Ctrl+S] or select menu:File[Save All].
 ****
 
-Now, we are ready to test the first version of our CRM model.
+Now, we are ready to test the first version of our CRM model. Every JUDO project contains a command-line script called `judo.sh` that builds, starts and stops the application.
+
+[IMPORTANT]
+====
+Before you build the application for the first time, make sure that
+
+* Docker is installed and running on your computer,
+* you are working on Linux or macOS (Windows with WSL2 may work, but it is not tested),
+* your `~/.m2/settings.xml` file contains the credentials of the `crm-distribution` repository:
++
+[source,xml]
+----
+<server>
+    <id>crm-distribution</id>
+    <username>YOURUSER</username>
+    <password>YOURPASS</password>
+</server>
+----
+====
 
 ****
-. ...
+. Open a terminal in the directory of the `CRM` project. By default, JUDO Designer creates it in your workspace at `~/judo-designer-workspace/CRM`.
++
+----
+cd ~/judo-designer-workspace/CRM
+----
++
+. Generate the application. You have to run this command every time you add a new actor to the model, like the `Manager` actor in this tutorial:
++
+----
+./judo.sh generate
+----
++
+. Build the application:
++
+----
+./judo.sh build
+----
++
+If the build stops with checksum errors, for example after you changed the model, run the build with the `-i` (ignore checksum) option instead:
++
+----
+./judo.sh build -i
+----
++
+. Start the application. This also starts the database and the Keycloak authentication server:
++
+----
+./judo.sh start
+----
++
+. Open http://localhost:8181 in your browser. The CRM application appears.
 
-. ...
-
-. ...
+. When you have finished testing, stop the application, the database and Keycloak:
++
+----
+./judo.sh stop
+----
 ****
+
+[TIP]
+====
+After you change the model, save it, then rebuild and restart the application. The commands of `judo.sh` can be chained:
+
+----
+./judo.sh stop
+./judo.sh build start
+----
+
+Run `./judo.sh` without arguments to list all commands and options.
+====
 
 == Test the Application
 

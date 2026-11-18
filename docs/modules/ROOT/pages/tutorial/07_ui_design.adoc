@@ -1,11 +1,177 @@
 = Tutorial 7
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:experimental:
+:idseparator: -
+
+Since Tutorial 1 you have been generating the graphical user interface of the CRM application with "Add features to all representations". The generated pages already work, but they show every feature with its model name, in the order the features were added. In this tutorial you will learn how to fine-tune the user interface of the application.
+
+Every transfer object has three pages:
+
+* the _View / Edit page_ shows a single instance and lets the user modify it,
+* the _Create page_ is the form used to create a new instance,
+* the _Table page_ lists multiple instances.
+
+Each page has its own page editor in JUDO Designer.
+
+[NOTE]
+====
+It is a best practice to define the user interface on transfer objects, not on entities. Read more about modeling user interfaces in xref:user-guide/application_modeling/06_user_interface.adoc[User Interface] in the Designer Guide.
+====
 
 == Widgets
 
+The page editor shows a page as a tree. The root node is the page itself, and every attribute, relation and operation shown on the page is a _widget_ under it. When you select a widget, its properties appear on the Widget tab of the Properties view:
+
+* Label: the text displayed for the widget,
+* Icon name: the icon displayed next to the widget,
+* Enabled by and Hidden by: Boolean attributes that control when the widget can be edited or seen.
+
+Let's give the fields of the `Lead` page more readable labels.
+
+****
+. Select the `Lead` transfer object on the Diagram, then select the TransferObject tab in the Properties view.
+
+. In the top right corner of the Properties view click the "Go to View / Edit Page" icon. The View / Edit page editor of `Lead` opens.
++
+// SCREENSHOT: t07-go-to-page-icons.png — TransferObject tab of Lead with the Go to View / Edit Page, Create Page and Table Page icons
++
+. Select the `probability` widget in the editor, then select the Widget tab in the Properties view.
+
+. Change the Label to `Probability (%)`.
++
+// SCREENSHOT: t07-widget-label.png — Widget tab of the probability widget with the label Probability (%)
++
+. In the same way, change the Label of the `date` widget to `Expected closing date`.
+
+. Save the model.
+****
+
 == Containers
+
+Widgets are arranged on the page by _containers_. A container is a group of widgets that lays them out either horizontally (marked with `(H)` in the editor) or vertically (marked with `(V)`). Containers can also be nested, so you can build complex layouts from simple groups.
+
+Let's split the `Lead` page into two groups: the deal itself and the parties involved in it.
+
+****
+. In the View / Edit page editor of `Lead`, right-click the root node and add a new group. Name it `Deal`.
+// VERIFY: exact menu path for adding a group (container) to a page in the current designer
++
+. Drag the `value`, `probability`, `date` and `closed` widgets into the `Deal` group.
+
+. Add a second group named `Parties` and drag the `salesPerson` and `customer` widgets into it.
+
+. Select the `Deal` group and set its direction to vertical on the Layout tab of the Properties view.
+// VERIFY: where the horizontal/vertical direction of a group is set
++
+// SCREENSHOT: t07-lead-containers.png — View / Edit page editor of Lead with the Deal and Parties groups
++
+. Save the model.
+****
 
 == View
 
+The _View / Edit page_ shows the data of a single instance. In view mode the data cannot be modified, but the operations of the instance can be called. In edit mode the user can modify the attributes and relations of the instance.
+
+By default the View / Edit page has no meaningful title. Let's display the last name of the `SalesPerson` as the title of its page.
+
+****
+. Select the `SalesPerson` transfer object and open its View / Edit page editor.
+
+. Select the root node of the editor and select the "View / Edit Page" tab in the Properties view.
+
+. Select "Attribute" in the "Title from" radio group, then select the `lastName` attribute.
++
+// SCREENSHOT: t07-view-title-from-attribute.png — View / Edit Page tab of SalesPerson with Title from set to the lastName attribute
++
+. Save the model.
+****
+
+[WARNING]
+====
+If you configure neither a label nor an attribute as title, the page will not have a title.
+====
+
 == Form
 
+The _Create page_ is the form that is displayed when the user creates a new instance. New `Leads` are always open, so the `closed` checkbox is not needed when a `Lead` is created. Let's remove it from the form and give the page a title.
+
+****
+. Select the `Lead` transfer object and click the "Go to Create Page" icon on its TransferObject tab.
+
+. Select the `closed` widget in the editor and delete it.
+// VERIFY: how a widget is removed from the Create page (Delete key or context menu)
++
+. Select the root node, select the "Create Page" tab in the Properties view, and enter `New Lead` as Label.
++
+// SCREENSHOT: t07-create-page.png — Create page editor of Lead without the closed widget and with the label New Lead
++
+. Save the model.
+****
+
 == Table
+
+The _Table page_ lists the instances of a transfer object. Its widgets are the columns of the table.
+
+Let's give the table of `SalesPersons` a title and a more readable column header.
+
+****
+. Select the `SalesPerson` transfer object and click the "Go to Table Page" icon on its TransferObject tab.
+
+. Select the root node, select the "Table Page" tab in the Properties view, and enter `Sales Team` as Label.
+
+. Select the `successRate` widget, select the Widget tab, and change its Label to `Success rate`.
++
+// SCREENSHOT: t07-table-page.png — Table page editor of SalesPerson with the Sales Team label and the Success rate column
++
+. Save the model.
+****
+
+== Menu Items
+
+When you add an access to an actor, a menu item is generated for it, and its text is derived from the name of the access. Let's rename the `salesPersons` menu item of the `Manager`.
+
+****
+. Open the `Manager Diagram` and select the `salesPersons` access.
+
+. In the Properties view change the label of the access to `Sales Team`.
+// VERIFY: which property of an access sets the menu item label, and whether menu items can be reordered
++
+// SCREENSHOT: t07-menu-item-label.png — Properties of the salesPersons access with the label Sales Team
++
+. Save the model.
+****
+
+== Test the Application
+
+Start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1], and check your changes:
+
+****
+. The menu item of the `SalesPersons` reads `Sales Team`, and the table has the title `Sales Team` and the column `Success rate`.
++
+// SCREENSHOT: t07-sales-team-table.png — Sales Team table in the browser
++
+. Open a `SalesPerson`: the page title is the last name of the `SalesPerson`.
+
+. Open a `Lead`: its fields are arranged in the `Deal` and `Parties` groups and have the new labels.
++
+// SCREENSHOT: t07-lead-view.png — Lead view page in the browser with the Deal and Parties groups
++
+. Create a new `Lead`: the form has the title `New Lead` and no `closed` checkbox.
+****
+
+== Conclusion
+
+Great work, you finished Tutorial 7.
+
+You have learned
+
+* how to open the page editors of a transfer object,
+* how to change the labels of widgets,
+* how to arrange widgets in containers,
+* how to set the title of View / Edit, Create and Table pages,
+* how to remove a widget from a page,
+* how to rename menu items.

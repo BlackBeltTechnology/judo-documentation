@@ -96,7 +96,7 @@ The newly added features do not have visual representations yet, so let's add th
 
 == Test application
 
-Save the model then start the application as described in Tutorial 1.
+Save the model then start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1].
 
 == Conclusion
 
