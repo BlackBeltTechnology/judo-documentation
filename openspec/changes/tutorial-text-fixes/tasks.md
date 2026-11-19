@@ -7,7 +7,7 @@
 
 ## 2. Cross-references
 
-- [x] 2.1 In `01_create_a_project.adoc` retarget UI-design and menu-item links to `xref:tutorial/07_ui_design.adoc[Tutorial 7]` and relabel the attribute-properties link `xref:tutorial/08_advanced_topics.adoc[Tutorial 8]`; verify `grep -rn '08_advanced_topics.adoc\[Tutorial 7\]' docs/` returns nothing
+- [x] 2.1 In `01_create_a_project.adoc` retarget the UI-design link to `xref:tutorial/07_ui_design.adoc[Tutorial 7]`, remove the menu-item link (Tutorial 7 has no Menu Items section; NOTE keeps "When you add a new access to the model, a menu item is generated for the GUI.") and relabel the attribute-properties link `xref:tutorial/08_advanced_topics.adoc[Tutorial 8]`; verify `grep -rn '08_advanced_topics.adoc\[Tutorial 7\]' docs/` and `grep -n '07_ui_design' 01_create_a_project.adoc` return only line 140
 - [x] 2.2 Turn "start the application as described in Tutorial 1" in `03_create_relations.adoc`, `04_create_derived_features.adoc`, `06_authentication.adoc` into `xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1]`; verify the links land on the section in the built site
 
 ## 3. Image cleanup

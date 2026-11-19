@@ -39,8 +39,8 @@ Every place in the tutorial marked for a screenshot SHALL show an image captured
 - **THEN** no `// SCREENSHOT:` marker remains and every `image::` target exists in the tutorial image directory
 
 #### Scenario: New image naming
-- **WHEN** a screenshot is added for a previously marked step in Tutorial NN
-- **THEN** its file is named `tNN-<slug>.png`
+- **WHEN** a screenshot is added for a previously marked step in Tutorial NN that has no existing image
+- **THEN** its file is named `tNN-<slug>.png`; a marker that names an existing image is fulfilled by overwriting that file in place
 
 ### Requirement: Existing screenshots keep their place and name
 Existing tutorial screenshots SHALL remain unchanged unless explicitly flagged for replacement; a replaced screenshot SHALL keep its existing file name so published image URLs stay valid.
@@ -51,7 +51,7 @@ Existing tutorial screenshots SHALL remain unchanged unless explicitly flagged f
 
 #### Scenario: Image flagged for replacement
 - **WHEN** an existing image is marked `replace` and a new capture is supplied
-- **THEN** the file is overwritten in place under the same name and its references stay unchanged
+- **THEN** the file is overwritten in place under the same name and, once the capture is in, the page references it with the same `image::tutorial/<name>` target as before
 
 ### Requirement: Overview states the verified designer version
 The Tutorial Overview SHALL state the JUDO Designer version against which the tutorial steps were verified.
@@ -65,4 +65,4 @@ Every tutorial image SHALL have alt text describing what it shows in the context
 
 #### Scenario: Screen-reader user
 - **WHEN** a screen reader announces a tutorial image
-- **THEN** the alt text describes that image's content (e.g. "Run menu with Run application highlighted"), not a generic or copied label
+- **THEN** the alt text describes that image's content (e.g. "Widget tab of the probability widget with the label Probability (%)"), not a generic or copied label

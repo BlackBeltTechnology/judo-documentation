@@ -8,7 +8,7 @@ Captured with: JUDO Designer `1.0.0.20260511+120204+af596708+develop` (Eclipse 4
 
 **Capture conventions:** same designer window size and theme for all shots; PNG; crop to the relevant area (full window only for overview shots); no personal data in titles or paths.
 
-**Totals:** 76 rows — 21 new, 55 keep (incl. repeats of the same file).
+**Totals:** 71 rows — 16 new, 6 replace, 49 keep (incl. repeats of the same file).
 
 
 ## Tutorial 1 — `01_create_a_project.adoc`
@@ -94,29 +94,29 @@ Zip at chapter end: `crm-tutorial-04.zip`
 | 3 | 64 | Add an Operation | keep | `crm_action_set_inactive_added.png` | current alt: "crm action added" |
 | 4 | 79 | Add a Mapped Operation | keep | `crm_mapped_action_set_inactive_added.png` | current alt: "crm action added" |
 | 5 | 124 | Unmapped Transfer Objects | **new** | `t05-transfer-object-palette.png` | Transfer object group of the Palette with the Transfer object tool highlighted |
-| 6 | 146 | Unmapped Transfer Objects | **new** | `t05-unmapped-tos.png` | Service package with the LeadReassignment and LeadSummary unmapped transfer objects and the newSalesPerson relation |
-| 7 | 169 | Operation Inputs | **new** | `t05-new-input-dialog.png` | New input dialog with LeadReassignment selected as target and cardinality 1..1 |
-| 8 | 183 | Operation Inputs | **new** | `t05-reassign-leads.png` | SalesPerson transfer object with the reassignLeads action |
-| 9 | 214 | Operation Outputs | **new** | `t05-lead-summary.png` | Diagram with the leadSummary function in the SalesPerson transfer object and its output LeadSummary |
-| 10 | 225 | Test the Application | **new** | `t05-lead-summary-result.png` | Result of the leadSummary function for Jordan Belfort |
-| 11 | 229 | Test the Application | **new** | `t05-reassign-leads-input.png` | Input form of reassignLeads with Willy Loman selected |
+| 6 | 145 | Unmapped Transfer Objects | **new** | `t05-unmapped-tos.png` | Service package with the LeadReassignment and LeadSummary unmapped transfer objects and the newSalesPerson relation |
+| 7 | 185 | Operation Inputs | **new** | `t05-reassign-leads.png` | SalesPerson entity and SalesPerson transfer object with the reassignLeads action |
+| 8 | 215 | Operation Outputs | **new** | `t05-lead-summary.png` | Diagram with the leadSummary function in the SalesPerson entity and transfer object and its output LeadSummary |
+| 9 | 226 | Test the Application | **new** | `t05-lead-summary-result.png` | Result of the leadSummary function for Jordan Belfort |
 
 Zip at chapter end: `crm-tutorial-05.zip`
 
 
 ## Tutorial 6 — `06_authentication.adoc`
 
+Tutorial 6 keeps its authentication logic and is applied to the Tutorial 5 end state; nothing is removed from the `SalesPerson Diagram`, so it also shows `LeadReassignment`, `LeadSummary` and the `reassignLeads`/`leadSummary` operations. All diagram shots are re-taken from this state (`replace`, same file names). The `image::` references of the `replace` rows are taken out of the page and replaced by `// SCREENSHOT:` markers (same file names) until the new captures arrive; the old files stay in `images/tutorial/` and are overwritten in place. Flip the others to `replace` if they look different too.
+
 | # | Line | Section | Status | File | What it shows |
 |---|---|---|---|---|---|
-| 1 | 36 |  | keep | `crm_diagrams.png` | current alt: "crm diagrams" |
-| 2 | 40 |  | keep | `crm_new_diagram.png` | current alt: "crm new diagram" |
-| 3 | 58 | Principal and Realm Settings | keep | `email_attribute.png` | current alt: "email attribute" |
-| 4 | 73 | Principal and Realm Settings | keep | `crm_principal_properties.png` | current alt: "crm principal properties" |
-| 5 | 80 | Principal and Realm Settings | keep | `crm_principal.png` | current alt: "crm principal" |
-| 6 | 104 | Adding new Accesses | keep | `crm_derived_access_1.png` | current alt: "crm derived access" |
-| 7 | 134 | Test the Application | keep | `crm_login.png` | current alt: "crm login" |
-| 8 | 158 | New Accesses | keep | `crm_user_leads.png` | current alt: "crm user leads" |
-| 9 | 176 | New Accesses | keep | `crm_user_customers.png` | current alt: "crm user customer" |
+| 1 | 36 |  | keep | `crm_diagrams.png` | Model Explorer with `Manager Diagram` and `SalesPerson Diagram` |
+| 2 | 40 |  | **replace** | `crm_new_diagram.png` | SalesPerson Diagram (with the Tutorial 5 additions) and the new `User` actor in the `Service` package |
+| 3 | 58 | Principal and Realm Settings | **replace** | `email_attribute.png` | `email` identifier on the `SalesPerson` entity and its mapping in the `SalesPerson` transfer object |
+| 4 | 73 | Principal and Realm Settings | keep | `crm_principal_properties.png` | Realm tab of `User`: CRMSALESPERSON, claim `CRM::Service::SalesPerson.email : EMAIL` |
+| 5 | 80 | Principal and Realm Settings | **replace** | `crm_principal.png` | Principal from `User` to the `SalesPerson` transfer object |
+| 6 | 104 | Adding new Accesses | **replace** | `crm_derived_access_1.png` | Derived access from `User` to the `SalesPerson` transfer object |
+| 7 | 134 | Test the Application | keep | `crm_login.png` | Login page |
+| 8 | 158 | New Accesses | **replace** | `crm_user_leads.png` | `leads` access from `User` to the `Lead` transfer object |
+| 9 | 176 | New Accesses | **replace** | `crm_user_customers.png` | `customers` access from `User` to the `Customer` transfer object |
 
 Zip at chapter end: `crm-tutorial-06.zip`
 
@@ -125,15 +125,12 @@ Zip at chapter end: `crm-tutorial-06.zip`
 
 | # | Line | Section | Status | File | What it shows |
 |---|---|---|---|---|---|
-| 1 | 40 | Widgets | **new** | `t07-go-to-page-icons.png` | TransferObject tab of Lead with the Go to View / Edit Page, Create Page and Table Page icons |
-| 2 | 46 | Widgets | **new** | `t07-widget-label.png` | Widget tab of the probability widget with the label Probability (%) |
-| 3 | 70 | Containers | **new** | `t07-lead-containers.png` | View / Edit page editor of Lead with the Deal and Parties groups |
-| 4 | 88 | View | **new** | `t07-view-title-from-attribute.png` | View / Edit Page tab of SalesPerson with Title from set to the lastName attribute |
-| 5 | 110 | Form | **new** | `t07-create-page.png` | Create page editor of Lead without the closed widget and with the label New Lead |
-| 6 | 128 | Table | **new** | `t07-table-page.png` | Table page editor of SalesPerson with the Sales Team label and the Success rate column |
-| 7 | 143 | Menu Items | **new** | `t07-menu-item-label.png` | Properties of the salesPersons access with the label Sales Team |
-| 8 | 155 | Test the Application | **new** | `t07-sales-team-table.png` | Sales Team table in the browser |
-| 9 | 161 | Test the Application | **new** | `t07-lead-view.png` | Lead view page in the browser with the Deal and Parties groups |
+| 1 | 43 | Widgets | **new** | `t07-widget-label.png` | Widget tab of the probability widget with the label Probability (%) |
+| 2 | 67 | Containers | **new** | `t07-lead-containers.png` | View / Edit page editor of Lead with the Deal and Parties groups |
+| 3 | 85 | View | **new** | `t07-view-title-from-attribute.png` | View / Edit Page tab of SalesPerson with Title from set to the lastName attribute |
+| 4 | 123 | Table | **new** | `t07-table-page.png` | Table page editor of SalesPerson with the Sales Team label and the Success rate column |
+| 5 | 135 | Test the Application | **new** | `t07-sales-team-table.png` | Sales Team table in the browser |
+| 6 | 141 | Test the Application | **new** | `t07-lead-view.png` | Lead view page in the browser with the Deal and Parties groups |
 
 Zip at chapter end: `crm-tutorial-07.zip`
 
@@ -144,9 +141,9 @@ Zip at chapter end: `crm-tutorial-07.zip`
 |---|---|---|---|---|---|
 | 1 | 34 | More on CRUD Settings | **new** | `t08-access-crud-tab.png` | CRUD tab of the customers access with Delete is allowed set to No |
 | 2 | 75 | Attribute Properties | **new** | `t08-identifier-error.png` | Error message shown when saving a SalesPerson with an email that already exists |
-| 3 | 85 | Custom Data Types | **new** | `t08-datatype-table.png` | Model Explorer with the Datatype Table of the CRM model selected |
-| 4 | 97 | Custom Data Types | **new** | `t08-email-type-properties.png` | Properties of the Email type with the types package and the regular expression |
-| 5 | 119 | Test the Application | **new** | `t08-email-validation.png` | SalesPerson create form rejecting the value not-an-email |
+| 3 | 93 | Custom Data Types | **new** | `t08-datatype-table.png` | Model Explorer with the Datatype Table of the CRM model selected |
+| 4 | 105 | Custom Data Types | **new** | `t08-company-email-type-properties.png` | Properties of the CompanyEmail type with the types package, max length 255 and the regular expression |
+| 5 | 138 | Test the Application | **new** | `t08-email-validation.png` | SalesPerson Form page rejecting the value willy@example.com |
 
 Zip at chapter end: `crm-tutorial-08.zip`
 

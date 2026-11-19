@@ -9,9 +9,13 @@ Every heading in Tutorials 1–8 SHALL be followed by explanatory prose and, whe
 - **WHEN** a reader opens Tutorial 5
 - **THEN** "Unmapped Transfer Objects", "Operation Inputs" and "Operation Outputs" each explain the concept and walk through adding it to the CRM model
 
+#### Scenario: Tutorial 5 operations are mapped from the entity
+- **WHEN** a reader follows "Operation Inputs" and "Operation Outputs"
+- **THEN** `reassignLeads` and `leadSummary` are created as INSTANCE operations on the `SalesPerson` entity and mapped to the `SalesPerson` transfer object, and the members of `LeadReassignment` and `LeadSummary` are transient
+
 #### Scenario: Tutorial 7 UI design
 - **WHEN** a reader opens Tutorial 7
-- **THEN** Widgets, Containers, View, Form, Table and Menu Items sections each contain prose and a procedure applied to a CRM transfer object
+- **THEN** Widgets, Containers, View, Form and Table sections each contain prose and a procedure applied to a CRM transfer object
 
 #### Scenario: Tutorial 8 advanced topics
 - **WHEN** a reader opens Tutorial 8
@@ -34,6 +38,10 @@ Each chapter's procedures SHALL start from the final model state of the previous
 #### Scenario: Chapter continuity
 - **WHEN** a reader completes Tutorial N (N = 5, 7, 8) starting from the end state of Tutorial N−1
 - **THEN** the model validates, the application starts, and the chapter's "Test the Application" steps succeed
+
+#### Scenario: Tutorial 6 starts from the new Tutorial 5 end state
+- **WHEN** a reader starts Tutorial 6 with the Tutorial 5 end state (including `LeadReassignment`, `LeadSummary`, `reassignLeads`, `leadSummary`)
+- **THEN** the steps and the re-taken screenshots match what the reader sees (including the Tutorial 5 additions on the `SalesPerson Diagram`), the model validates, and the `User` application starts
 
 #### Scenario: Chapter closure
 - **WHEN** a reader finishes Tutorial 5, 7 or 8

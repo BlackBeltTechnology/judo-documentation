@@ -20,17 +20,17 @@
 
 ## 4. Tutorials 5–6
 
-- [ ] 4.1 Tutorial 5: partial (`prev-chapter 4`), fulfil markers from `tutorial-fill-empty-chapters`, overwrite `replace` images, alt text, export `crm-tutorial-05.zip`; verify same way
-- [ ] 4.2 Tutorial 6: partial (`prev-chapter 5`), add `new`/overwrite `replace` images, alt text, wording, export `crm-tutorial-06.zip`; verify login works with the zip's model
+- [ ] 4.1 Tutorial 5: partial (`prev-chapter 4`), fulfil the 5 markers from `tutorial-fill-empty-chapters`, overwrite `replace` images, alt text, wording (incl. the `// VERIFY:` items at 05:166/05:180 if not already resolved), export `crm-tutorial-05.zip`; verify same way
+- [ ] 4.2 Tutorial 6: partial (`prev-chapter 5`), overwrite the 6 `replace` diagram images in place (re-taken from the Tutorial 5 end state, see shot list) and turn their `// SCREENSHOT:` markers back into `image::tutorial/<same name>` references, alt text, wording, export `crm-tutorial-06.zip`; verify login works with the zip's model
 
 ## 5. Tutorials 7–8
 
-- [ ] 5.1 Tutorial 7: add partial (`prev-chapter 6`), fulfil all markers, export `crm-tutorial-07.zip`; verify same way
-- [ ] 5.2 Tutorial 8: add partial (`prev-chapter 7`), fulfil all markers, export `crm-tutorial-08.zip`, add finished-project download at the end of the Conclusion; verify the end link resolves and the zip starts
+- [ ] 5.1 Tutorial 7: add partial (`prev-chapter 6`), fulfil the 6 markers, alt text, wording (incl. `// VERIFY:` 07:37/58/65/103), export `crm-tutorial-07.zip`; verify same way
+- [ ] 5.2 Tutorial 8: add partial (`prev-chapter 7`), fulfil the 5 markers, alt text, wording (incl. `// VERIFY:` 08:66/88/91/110/117), export `crm-tutorial-08.zip`, add finished-project download at the end of the Conclusion; verify the end link resolves and the zip starts
 
 ## 6. Integration check
 
-- [ ] 6.1 Scan tutorial sources: zero `// SCREENSHOT:` markers, every `image::tutorial/` target exists, every image added by this change matches `t[0-9][0-9]-*.png`, no existing image renamed/deleted (`git diff --diff-filter=DR` empty for `images/tutorial/`), no unreferenced files, no duplicate alt text; verify via one script run
+- [ ] 6.1 Scan tutorial sources: zero `// SCREENSHOT:` and zero `// VERIFY:` comments, every `image::tutorial/` target exists, every newly added image matches `t[0-9][0-9]-*.png` (the 6 Tutorial 6 `replace` files keep their names), no existing image renamed/deleted (`git diff --diff-filter=DR` empty for `images/tutorial/`), no unreferenced files, no duplicate alt text; verify via one script run
 - [ ] 6.2 Run `npm run generate`; verify no missing image/attachment/xref warnings and spot-check downloads in `build/`
 - [ ] 6.3 Report added repo size of `attachments/` + `images/tutorial/`; verify it is acceptable to the user
 - [ ] 6.4 Update directory `AGENTS.md` rows for new/changed dirs (`attachments/tutorial`, `partials/tutorial`, tutorial pages) per DOX closeout; verify rows exist

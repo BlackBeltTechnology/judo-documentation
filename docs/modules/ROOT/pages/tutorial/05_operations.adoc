@@ -136,7 +136,6 @@ We will need one more unmapped transfer object later in this tutorial to return 
 . Add another btn:[Transfer object] to the `Service` package and name it `LeadSummary`.
 
 . Add an attribute `openLeads` of type `CRM::types::Integer` to `LeadSummary`, and select `Transient` as its attribute type.
-// VERIFY: the attribute dialog of an unmapped transfer object offers Transient as attribute type
 
 . Add an attribute `openValue` of type `CRM::types::Double` to `LeadSummary`, and select `Transient` as its attribute type.
 
@@ -151,54 +150,54 @@ When an operation is invoked, the caller may pass a value to it. This value is t
 
 [NOTE]
 ====
-The input parameter is immutable: you can read its attributes and relations, but you cannot change them. Read more in xref:user-guide/application_modeling/04_jcl.adoc#working-with-input-and-output-parameters[JCL / Working with input and output parameters].
+The input parameter is immutable: you can read its attributes and relations, but you cannot change them. Everything you reach from it is immutable as well, so it cannot be assigned to a stored relation as it is. The `mutable` keyword loads the referenced record from the database and gives you an object you can assign. Read more in xref:user-guide/application_modeling/04_jcl.adoc#working-with-input-and-output-parameters[JCL / Working with input and output parameters].
 ====
 
-Let's add an action `reassignLeads` to the `SalesPerson` transfer object. It takes a `LeadReassignment` as input, moves every open `Lead` of the `SalesPerson` to `newSalesPerson`, and then calls `setInactive`.
+Let's add an action `reassignLeads`. It takes a `LeadReassignment` as input, moves every open `Lead` of the `SalesPerson` to `newSalesPerson`, and then calls `setInactive`.
 
 ****
-. Click the btn:[Action] icon in the Palette, then click the `SalesPerson` transfer object.
+. Click the btn:[Action] icon in the Palette, then click the `SalesPerson` entity.
 
-. Enter `reassignLeads` as the name of the action and click btn:[OK].
+. Enter `reassignLeads` as the name of the action, select "INSTANCE" as the operation type and click btn:[OK].
 
 . Select the new action and open the Input tab in the Properties view.
 
 . Click btn:[New input]. Click the btn:[...] button next to the Target label and select `CRM::Service::LeadReassignment`. Select `1..1` for Cardinality and click btn:[OK].
 // VERIFY: controls on the Input tab of an operation (New input button, Target ... button, Cardinality)
-+
-// SCREENSHOT: t05-new-input-dialog.png — New input dialog with LeadReassignment selected as target and cardinality 1..1
-+
-. Double-click the `reassignLeads` action and paste the following script into the editor.
+
+. Double-click the `reassignLeads` action in the `SalesPerson` entity and paste the following script into the editor.
 +
 ----
-for (lead in this.leads!filter(lead | not lead.closed)) {
-	lead.salesPerson = input.newSalesPerson
+for (openLead in this.leads!filter(lead | not lead.closed)) {
+	openLead.salesPerson = mutable input.newSalesPerson
 }
 this.setInactive()
 ----
-+
-. Press kbd:[Ctrl+S] to save the script, then close the editor and save the model as well.
+
+. Press kbd:[Ctrl+S] to save the script, then close the editor.
+
+. Map the operation to the service layer as you did with `setInactive`: drag the `reassignLeads` operation of the `SalesPerson` entity over the `SalesPerson` transfer object. The mapped operation takes over the `LeadReassignment` input.
+// VERIFY: the mapped operation is created with the input of the entity operation
+
+. Save the model.
 ****
 
-// SCREENSHOT: t05-reassign-leads.png — SalesPerson transfer object with the reassignLeads action
+// SCREENSHOT: t05-reassign-leads.png — SalesPerson entity and SalesPerson transfer object with the reassignLeads action
 
 == Operation Outputs
 
 An operation may also return a value to its caller. This value is the _output_ of the operation. An operation that has an output is called a _function_, and an operation without an output is called an _action_. The output is set with the `return` statement.
 
-Let's add a function `leadSummary` to the `SalesPerson` transfer object that returns the number and the total value of the open `Leads` of the `SalesPerson` in a `LeadSummary`.
+Let's add a function `leadSummary` that returns the number and the total value of the open `Leads` of a `SalesPerson` in a `LeadSummary`. Again, the function is defined on the entity and mapped to the transfer object.
 
 ****
 . Click the btn:[Function] icon in the Palette.
 
-. Click the `SalesPerson` transfer object, then click the `LeadSummary` transfer object, which will be the type of the output.
+. Click the `SalesPerson` entity, then click the `LeadSummary` transfer object, which will be the type of the output.
 
-. Enter `leadSummary` as the name of the function and click btn:[OK].
+. Enter `leadSummary` as the name of the function, select "INSTANCE" as the operation type and click btn:[OK].
 
-. Select the new function, open the Implementation tab in the Properties view and set Stateful to No. The function only reads data, so it does not need to change the database.
-// VERIFY: Stateful flag is on the Implementation tab of an operation
-
-. Double-click the `leadSummary` function and paste the following script into the editor.
+. Double-click the `leadSummary` function in the `SalesPerson` entity and paste the following script into the editor.
 +
 ----
 return new CRM::Service::LeadSummary(
@@ -208,10 +207,12 @@ return new CRM::Service::LeadSummary(
 +
 . Press kbd:[Ctrl+S] to save the script, then close the editor.
 
+. Drag the `leadSummary` function of the `SalesPerson` entity over the `SalesPerson` transfer object to map it.
+
 . Right-click the white area of the Diagram, select "Add features to all representations" and save the model.
 ****
 
-// SCREENSHOT: t05-lead-summary.png — Diagram with the leadSummary function in the SalesPerson transfer object and its output LeadSummary
+// SCREENSHOT: t05-lead-summary.png — Diagram with the leadSummary function in the SalesPerson entity and transfer object and its output LeadSummary
 
 == Test the Application
 
@@ -225,9 +226,7 @@ Start the application as described in xref:tutorial/01_create_a_project.adoc#sta
 // SCREENSHOT: t05-lead-summary-result.png — Result of the leadSummary function for Jordan Belfort
 +
 . Run the `reassignLeads` action. In the input form select `Willy Loman` as `newSalesPerson` and submit.
-+
-// SCREENSHOT: t05-reassign-leads-input.png — Input form of reassignLeads with Willy Loman selected
-+
+
 . Jordan's `Leads` now belong to Willy, and Jordan is no longer active. Run `leadSummary` for Willy: it now shows 3 open `Leads` with a total value of 1232.
 ****
 

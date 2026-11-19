@@ -12,7 +12,7 @@ Since Tutorial 1 you have been generating the graphical user interface of the CR
 Every transfer object has three pages:
 
 * the _View / Edit page_ shows a single instance and lets the user modify it,
-* the _Create page_ is the form used to create a new instance,
+* the _Form page_ is the form used to create a new instance,
 * the _Table page_ lists multiple instances.
 
 Each page has its own page editor in JUDO Designer.
@@ -33,12 +33,9 @@ The page editor shows a page as a tree. The root node is the page itself, and ev
 Let's give the fields of the `Lead` page more readable labels.
 
 ****
-. Select the `Lead` transfer object on the Diagram, then select the TransferObject tab in the Properties view.
+. Right-click the `Lead` transfer object on the Diagram and select menu:Open[View / Edit Page]. The View / Edit page editor of `Lead` opens.
+// VERIFY: item names of the Open submenu of a transfer object (View / Edit Page, Form Page, Table Page)
 
-. In the top right corner of the Properties view click the "Go to View / Edit Page" icon. The View / Edit page editor of `Lead` opens.
-+
-// SCREENSHOT: t07-go-to-page-icons.png — TransferObject tab of Lead with the Go to View / Edit Page, Create Page and Table Page icons
-+
 . Select the `probability` widget in the editor, then select the Widget tab in the Properties view.
 
 . Change the Label to `Probability (%)`.
@@ -79,7 +76,7 @@ The _View / Edit page_ shows the data of a single instance. In view mode the dat
 By default the View / Edit page has no meaningful title. Let's display the last name of the `SalesPerson` as the title of its page.
 
 ****
-. Select the `SalesPerson` transfer object and open its View / Edit page editor.
+. Right-click the `SalesPerson` transfer object on the Diagram and select menu:Open[View / Edit Page].
 
 . Select the root node of the editor and select the "View / Edit Page" tab in the Properties view.
 
@@ -97,18 +94,16 @@ If you configure neither a label nor an attribute as title, the page will not ha
 
 == Form
 
-The _Create page_ is the form that is displayed when the user creates a new instance. New `Leads` are always open, so the `closed` checkbox is not needed when a `Lead` is created. Let's remove it from the form and give the page a title.
+The _Form page_ is displayed when the user creates a new instance. New `Leads` are always open, so the `closed` checkbox is not needed when a `Lead` is created. Let's remove it from the form and give the page a title.
 
 ****
-. Select the `Lead` transfer object and click the "Go to Create Page" icon on its TransferObject tab.
+. Right-click the `Lead` transfer object on the Diagram and select menu:Open[Form Page].
 
 . Select the `closed` widget in the editor and delete it.
-// VERIFY: how a widget is removed from the Create page (Delete key or context menu)
+// VERIFY: how a widget is removed from the Form page (Delete key or context menu)
 +
-. Select the root node, select the "Create Page" tab in the Properties view, and enter `New Lead` as Label.
-+
-// SCREENSHOT: t07-create-page.png — Create page editor of Lead without the closed widget and with the label New Lead
-+
+. Select the root node, select the "Form Page" tab in the Properties view, and enter `New Lead` as Label.
+
 . Save the model.
 ****
 
@@ -119,7 +114,7 @@ The _Table page_ lists the instances of a transfer object. Its widgets are the c
 Let's give the table of `SalesPersons` a title and a more readable column header.
 
 ****
-. Select the `SalesPerson` transfer object and click the "Go to Table Page" icon on its TransferObject tab.
+. Right-click the `SalesPerson` transfer object on the Diagram and select menu:Open[Table Page].
 
 . Select the root node, select the "Table Page" tab in the Properties view, and enter `Sales Team` as Label.
 
@@ -130,27 +125,12 @@ Let's give the table of `SalesPersons` a title and a more readable column header
 . Save the model.
 ****
 
-== Menu Items
-
-When you add an access to an actor, a menu item is generated for it, and its text is derived from the name of the access. Let's rename the `salesPersons` menu item of the `Manager`.
-
-****
-. Open the `Manager Diagram` and select the `salesPersons` access.
-
-. In the Properties view change the label of the access to `Sales Team`.
-// VERIFY: which property of an access sets the menu item label, and whether menu items can be reordered
-+
-// SCREENSHOT: t07-menu-item-label.png — Properties of the salesPersons access with the label Sales Team
-+
-. Save the model.
-****
-
 == Test the Application
 
 Start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1], and check your changes:
 
 ****
-. The menu item of the `SalesPersons` reads `Sales Team`, and the table has the title `Sales Team` and the column `Success rate`.
+. Open the `SalesPersons` table: it has the title `Sales Team` and the column `Success rate`.
 +
 // SCREENSHOT: t07-sales-team-table.png — Sales Team table in the browser
 +
@@ -172,6 +152,5 @@ You have learned
 * how to open the page editors of a transfer object,
 * how to change the labels of widgets,
 * how to arrange widgets in containers,
-* how to set the title of View / Edit, Create and Table pages,
-* how to remove a widget from a page,
-* how to rename menu items.
+* how to set the title of View / Edit, Form and Table pages,
+* how to remove a widget from a page.

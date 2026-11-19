@@ -33,15 +33,19 @@ Tutorial 1 SHALL contain a "Start the Application" section with concrete, number
 Every later-chapter sentence that tells the reader to start the application "as described in Tutorial 1" SHALL be a cross-reference to Tutorial 1's "Start the Application" section.
 
 #### Scenario: Reader follows the start reference
-- **WHEN** a reader clicks "Tutorial 1" in a "start the application as described in Tutorial 1" sentence in Tutorials 3, 4 or 6
+- **WHEN** a reader clicks "Tutorial 1" in a "start the application as described in Tutorial 1" sentence in Tutorials 3, 4, 5, 6, 7 or 8
 - **THEN** the browser lands on the "Start the Application" section of Tutorial 1
 
 ### Requirement: Cross-references target the chapter that covers the topic
 A cross-reference to another tutorial chapter SHALL point to the chapter covering the referenced topic, and its link text SHALL name that chapter's number.
 
 #### Scenario: UI design references
-- **WHEN** a page references designing the user interface or customizing menu items
+- **WHEN** a page references designing the user interface
 - **THEN** the link targets Tutorial 7 (`07_ui_design.adoc`) and reads "Tutorial 7"
+
+#### Scenario: Menu items note
+- **WHEN** Tutorial 1 mentions the generated menu item of an access
+- **THEN** it does not link to Tutorial 7 (no chapter covers menu customization)
 
 #### Scenario: Attribute properties reference
 - **WHEN** a page references learning more about attribute properties

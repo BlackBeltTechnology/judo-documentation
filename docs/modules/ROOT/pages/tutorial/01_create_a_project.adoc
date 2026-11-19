@@ -192,7 +192,7 @@ You may notice that there are notations above and below the name of the access. 
 
 [NOTE]
 ====
-When you add a new access to the model, a menu item is generated for the GUI. Read more about customizing menu items in xref:tutorial/07_ui_design.adoc[Tutorial 7].
+When you add a new access to the model, a menu item is generated for the GUI.
 ====
 
 [#start-the-application]
