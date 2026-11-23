@@ -1,4 +1,17 @@
 = Tutorial 8
+ifndef::env-site,env-github[]
+include::../_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:experimental:
+:idseparator: -
+
+In the previous tutorials you built a complete CRM application. In this last tutorial we take a closer look at some settings that you have already used: the CRUD settings of the model elements and the properties of attributes. Finally, you will learn how to create your own data types.
+
+:prev-chapter: 7
+:prev-zip: crm-tutorial-07.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
 
 == More on CRUD Settings
 
@@ -10,3 +23,132 @@ In JUDO `create`, `read`, `update` and `delete` actions are primarily defined by
 
 There is a shortcut however, which we used in Tutorial 3 when we changed the `CRUD` settings of the `Lead` transfer object. Due to this change the `Lead` transfer object can be created, updated and deleted when accessed via any relation that has its CRUD flags defined by its target.
 ====
+
+Accesses are relations too: they expose their targets to an actor. By changing the CRUD flags of an access you control what the actor can do with the instances it reaches through that access.
+
+In our CRM, `Customers` are long-term partners. We don't want the `Manager` to delete them by accident, but they shall still be able to create and update `Customers`.
+
+****
+. Open the `Manager Diagram` and select the `customers` access.
+
+. Select the CRUD tab in the Properties view.
+
+. Select "No" for "Delete is allowed".
++
+image::tutorial/t08-access-crud-tab.png["CRUD tab of the customers access with Delete is allowed set to No"]
++
+. Save the model.
+****
+
+After restarting the application, the table and the view page of `Customers` no longer offer the btn:[Delete] action to the `Manager`, while btn:[Create] and btn:[Edit] are still available.
+
+== Attribute Properties
+
+In Tutorial 1 you made the `firstName` attribute required, and in Tutorial 6 you made the `email` attribute of `SalesPerson` an identifier. Let's review the most important properties of attributes. You can find them on the Attribute tab of the Properties view when an attribute is selected.
+
+Name:: Identifies the attribute within its entity or transfer object.
+
+Datatype:: The type of the attribute, for example `CRM::types::String`.
+
+Required:: A required attribute must always have a value. A new instance cannot be saved until its required attributes are set.
+
+Identifier:: The values of an identifier attribute are unique: two instances of the entity cannot have the same value. An undefined value is considered different from any value.
+
+Attribute type:: A _stored_ attribute is persisted in the database. A _derived_ attribute is not stored, its value is calculated by its getter expression, and it cannot be set. You created derived attributes in Tutorial 4.
+
+Getter expression:: The expression that calculates the value of a derived attribute.
+
+[NOTE]
+====
+Read the full list of attribute properties in xref:user-guide/application_modeling/01_domain_model.adoc#attribute-properties[Domain Model / Attribute properties] in the Designer Guide.
+====
+
+Let's see the identifier in action.
+
+****
+. Start the application and open it as the `Manager` actor.
++
+
+. Open the `SalesPersons` table and click btn:[Create].
+
+. Enter `Willy` for first name, `Clone` for last name and `loman@crm.com` for email, then click btn:[Save].
+
+. The application rejects the new `SalesPerson`, because `loman@crm.com` already belongs to Willy Loman.
++
+image::tutorial/t08-identifier-error.png["Error message shown when saving a SalesPerson with an email that already exists"]
+****
+
+== Custom Data Types
+
+The `email` attribute of `SalesPerson` is a simple `String` at the moment, so the application accepts any text as an email address. JUDO lets you define your own data types with extra rules. A new model already contains an `Email` type in the `types` package, which accepts any valid email address. Our salespersons all have company addresses, so let's create a `CompanyEmail` type that only accepts addresses ending in `@crm.com`.
+
+Data types are managed in the Datatype Table of the model.
+
+****
+. In the Model Explorer expand `CRM.model` and the `CRM : Model` node. If "Datatype Table" is listed under it, double-click it to open it and continue with the "New string type" step.
+
+. Otherwise right-click `CRM : Model` and select menu:New Representation[DataTypeTable].
++
+. The "New DataTypeTable" dialog opens with the name `Datatype Table`. Keep the name and click btn:[OK]. The Datatype Table appears under `CRM : Model`; double-click it if it does not open automatically.
++
+image::tutorial/t08-datatype-table.png["Model Explorer with the Datatype Table of the CRM model selected"]
++
+. In the Action Bar at the top of the table click the "New string type" icon.
+
+. Enter `CompanyEmail` as the name of the new type and click btn:[OK].
+
+. In the Properties view select `types` as Package, enter `255` as Max length and enter the following regular expression:
++
+----
+^[^@\s]+@crm\.com$
+----
++
+image::tutorial/t08-company-email-type-properties.png["Properties of the CompanyEmail type with the types package, max length 255 and the regular expression"]
++
+. Select the `email` attribute of the `SalesPerson` entity and change its Datatype to `CRM::types::CompanyEmail`.
+
+. The mapped `email` attribute of the `SalesPerson` transfer object still has the old type, so let's map it again. Select the `email` attribute of the `SalesPerson` transfer object and delete it from the model.
++
+. Drag the `email` attribute from the `SalesPerson` entity to the `SalesPerson` transfer object, just like you did in Tutorial 6. The new mapped attribute gets the type `CRM::types::CompanyEmail`.
+
+. Deleting the old attribute also removed the EMAIL claim of the `User` actor, because the claim referred to it. Open the `SalesPerson Diagram`, select the `User` actor, navigate to the tab Realm in the Properties window, click New next to the Claims box, and select the attribute `CRM::Service::SalesPerson.email` and EMAIL as Claim type.
+
+. Deleting the old attribute also removed its widgets from the pages of the `SalesPerson` transfer object, and the new attribute is not added to the pages automatically. Right-click the `SalesPerson` transfer object and select menu:Open[Form Page]. In the page editor right-click the root container and select menu:Create widget...[Feature from transfer object], then select the `email` attribute.
++
+. Add the `email` field to the View / Edit Page the same way (menu:Open[View / Edit Page], then menu:Create widget...[Feature from transfer object]). On the Table Page use menu:Create widget...[Column from transfer object] to add an `email` column.
+
+. Save the model.
+****
+
+[NOTE]
+====
+Read more about custom data types in xref:user-guide/application_modeling/01_domain_model.adoc#adding-custom-data-types[Domain Model / Adding custom Data Types] in the Designer Guide.
+====
+
+== Test the Application
+
+Start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1] and open it as the `Manager` actor.
+
+****
+. Open the `Customers` table: there is no btn:[Delete] action.
+
+. Open the `SalesPersons` table, click btn:[Create] and enter `willy@example.com` as email. The form does not accept the value, because it does not end in `@crm.com`.
++
+image::tutorial/t08-email-validation.png["SalesPerson Form page rejecting the value willy@example.com"]
++
+. Change the email to `clone@crm.com` and save. The new `SalesPerson` is created.
+****
+
+== Conclusion
+
+Congratulations, you finished the JUDO tutorial!
+
+In this tutorial you have learned
+
+* how the CRUD flags of accesses control what an actor can do,
+* what the most important attribute properties mean,
+* how to create a custom data type and use it for an attribute.
+
+You can xref:attachment$tutorial/crm-tutorial-08.zip[download the finished CRM project] to compare it with your own model.
+
+Continue with the xref:user-guide/00_preface.adoc[Designer Guide] to learn more about modeling with JUDO.

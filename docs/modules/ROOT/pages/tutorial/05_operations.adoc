@@ -9,7 +9,9 @@ endif::[]
 
 At this point our CRM application can perform CRUD operations which is great, but what if we want to extend the services of the application by adding some custom functionality to our model? In this tutorial you will learn how to define custom operations. In Tutorial 2 we have already created an initializer operation which is executed upon starting our application. Adding a custom operation will be as easy as that was.
 
-If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+:prev-chapter: 4
+:prev-zip: crm-tutorial-04.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
 
 Let's assume that a `SalesPerson` wants to leave the company, but we want to make sure that all their open `Leads` are taken care of. So we want to assign their open `Leads` to another `SalesPerson`. In this tutorial we will add an operation that handles this.
 
@@ -99,6 +101,143 @@ Save the model and give your application a try.
 
 == Unmapped Transfer Objects
 
+So far every transfer object in our model has been a _mapped_ transfer object: it is backed by an entity, and its data is stored in the database. Sometimes the service layer has to carry data that does not belong to any entity, for example the parameters of a request or a calculated report. For these cases JUDO provides _unmapped_ transfer objects. An unmapped transfer object has no target entity; its data values are set and read by operations only.
+
+[NOTE]
+====
+Read more about mapped and unmapped transfer objects in the xref:user-guide/application_modeling/02_service_model.adoc#transfer-object[Designer Guide].
+====
+
+When a `SalesPerson` leaves the company, we want to hand their open `Leads` over to a colleague. The request "hand over the leads to this colleague" is not stored anywhere, so we model it with an unmapped transfer object called `LeadReassignment`.
+
+In JUDO Designer you create an unmapped transfer object with the btn:[Transfer object] tool of the Palette. A transfer object created this way has no mapping to an entity.
+
+The attributes and relations of a transfer object also have a type that tells JUDO where their values come from. You have already met three of them:
+
+* _Stored_ attributes of entities are persisted in the database (Tutorial 1).
+* _Mapped_ attributes and relations of mapped transfer objects take their values from the corresponding attributes and relations of the mapped entity (Tutorials 2 and 3).
+* _Derived_ attributes and relations are calculated by a getter expression and cannot be set (Tutorial 4).
+
+An unmapped transfer object has no entity, so its members cannot be mapped. Its attributes and relations are either derived or _transient_. A transient attribute or relation is neither stored nor calculated: its value lives only in the transfer object instance while it travels between the user interface and an operation. For example, the user sets it in an input form, and the operation reads it. The colleague who takes over the `Leads` is chosen by the user when the request is made, so the relation pointing to them is transient.
+
+****
+. Select btn:[Transfer object] in the Transfer object group of the Palette and click into the `Service` package.
++
+image::tutorial/t05-transfer-object-palette.png["Transfer object group of the Palette with the Transfer object tool highlighted"]
++
+. In the "Enter new transfer object name" dialog enter `LeadReassignment` as Name and click btn:[OK].
+
+. Select btn:[Unidirectional] in the Structure group of the Palette, then first click the `LeadReassignment` transfer object and then the `SalesPerson` transfer object.
+
+. In the dialog enter `newSalesPerson` as Name, make sure that Cardinality is `1..1`, select `Transient` as Relation type and click btn:[OK].
+****
+
+We will need one more unmapped transfer object later in this tutorial to return a summary of the open `Leads` of a `SalesPerson`. Its values are calculated by an operation and only passed back to the user, so its attributes are transient as well. Create it the same way:
+
+****
+. Add another btn:[Transfer object] to the `Service` package and name it `LeadSummary`.
+
+. Add an attribute `openLeads` of type `CRM::types::Integer` to `LeadSummary`, and select `Transient` as its attribute type.
+
+. Add an attribute `openValue` of type `CRM::types::Double` to `LeadSummary`, and select `Transient` as its attribute type.
+
+. Save the model.
+****
+
+image::tutorial/t05-unmapped-tos.png["Service package with the LeadReassignment and LeadSummary unmapped transfer objects and the newSalesPerson relation"]
+
 == Operation Inputs
 
+When an operation is invoked, the caller may pass a value to it. This value is the _input parameter_ of the operation. The type of the input parameter must be an entity or a transfer object, and in the operation body it is available as `input`.
+
+[NOTE]
+====
+The input parameter is immutable: you can read its attributes and relations, but you cannot change them. Everything you reach from it is immutable as well, so it cannot be assigned to a stored relation as it is. The `mutable` keyword loads the referenced record from the database and gives you an object you can assign. Read more in xref:user-guide/application_modeling/04_jcl.adoc#working-with-input-and-output-parameters[JCL / Working with input and output parameters].
+====
+
+Let's add an action `reassignLeads`. It takes a `LeadReassignment` as input, moves every open `Lead` of the `SalesPerson` to `newSalesPerson`, and then calls `setInactive`.
+
+****
+. Click the btn:[Action] icon in the Palette, then click the `SalesPerson` entity.
+
+. Enter `reassignLeads` as the name of the action, select "INSTANCE" as the operation type and click btn:[OK].
+
+. Select the new action and open the Input tab in the Properties view.
+
+. Click btn:[New input]. Click the btn:[...] button next to the Target label and select `CRM::Service::LeadReassignment`. Select `1..1` for Cardinality and click btn:[OK].
+
+. Double-click the `reassignLeads` action in the `SalesPerson` entity and paste the following script into the editor.
++
+----
+for (openLead in this.leads!filter(lead | not lead.closed)) {
+	openLead.salesPerson = mutable input.newSalesPerson
+}
+this.setInactive()
+----
+
+. Press kbd:[Ctrl+S] to save the script, then close the editor.
+
+. Map the operation to the service layer as you did with `setInactive`: drag the `reassignLeads` operation of the `SalesPerson` entity over the `SalesPerson` transfer object. The mapped operation takes over the `LeadReassignment` input.
+
+. Save the model.
+****
+
+image::tutorial/t05-reassign-leads.png["SalesPerson entity and SalesPerson transfer object with the reassignLeads action"]
+
 == Operation Outputs
+
+An operation may also return a value to its caller. This value is the _output_ of the operation. An operation that has an output is called a _function_, and an operation without an output is called an _action_. The output is set with the `return` statement.
+
+Let's add a function `leadSummary` that returns the number and the total value of the open `Leads` of a `SalesPerson` in a `LeadSummary`. Again, the function is defined on the entity and mapped to the transfer object.
+
+****
+. Click the btn:[Function] icon in the Palette.
+
+. Click the `SalesPerson` entity, then click the `LeadSummary` transfer object, which will be the type of the output.
+
+. Enter `leadSummary` as the name of the function, select "INSTANCE" as the operation type and click btn:[OK].
+
+. Double-click the `leadSummary` function in the `SalesPerson` entity and paste the following script into the editor.
++
+----
+return new CRM::Service::LeadSummary(
+	openLeads = this.leads!filter(lead | not lead.closed)!count(),
+	openValue = this.leads!filter(lead | not lead.closed)!sum(lead | lead.value))
+----
++
+. Press kbd:[Ctrl+S] to save the script, then close the editor.
+
+. Drag the `leadSummary` function of the `SalesPerson` entity over the `SalesPerson` transfer object to map it.
+
+. Right-click the white area of the Diagram, select "Add features to all representations" and save the model.
+****
+
+image::tutorial/t05-lead-summary.png["Diagram with the leadSummary function in the SalesPerson entity and transfer object and its output LeadSummary"]
+
+== Test the Application
+
+Start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1].
+
+****
+. Open the `SalesPersons` table and select `Jordan Belfort`.
+
+. Run the `leadSummary` function. It shows 2 open `Leads` with a total value of 732.
++
+image::tutorial/t05-lead-summary-result.png["Result of the leadSummary function for Jordan Belfort"]
++
+. Run the `reassignLeads` action. In the input form select `Willy Loman` as `newSalesPerson` and submit.
+
+. Jordan's `Leads` now belong to Willy, and Jordan is no longer active. Run `leadSummary` for Willy: it now shows 3 open `Leads` with a total value of 1232.
+****
+
+== Conclusion
+
+Well done, you finished Tutorial 5.
+
+You have learned
+
+* how to add an operation to an entity,
+* how to map an operation to a transfer object,
+* how to create unmapped transfer objects,
+* how to define the input parameter of an operation,
+* how to define the output of an operation and return a value from it.

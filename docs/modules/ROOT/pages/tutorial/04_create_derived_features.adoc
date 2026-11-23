@@ -11,7 +11,9 @@ Using our `CRM` application we can view, create, edit and even delete `SalesPers
 
 In this tutorial you will learn how to create derived features which come in handy if you want to define attributes or relationships that are calculated based on the persisted values of other model elements.
 
-If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+:prev-chapter: 3
+:prev-zip: crm-tutorial-03.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
 
 == Add Derived Attributes
 
@@ -96,7 +98,7 @@ The newly added features do not have visual representations yet, so let's add th
 
 == Test application
 
-Save the model then start the application as described in Tutorial 1.
+Save the model then start the application as described in xref:tutorial/01_create_a_project.adoc#start-the-application[Tutorial 1].
 
 == Conclusion
 

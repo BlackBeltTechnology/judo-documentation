@@ -1,0 +1,34 @@
+ifdef::import-steps[]
+If you didn't follow along with the previous tutorial, you can xref:attachment$tutorial/{prev-zip}[download the result of Tutorial {prev-chapter}] and import the project into your workspace as follows.
+
+[#import-a-project]
+****
+. Download the above zip file into a local folder.
+
+. If you have an existing CRM model in your JUDO Designer
+
+.. select the CRM project in the Model Explorer
+
+.. right click on the CRM project and select menu:Delete[] from the local menu
+
+.. check the "Delete project contents on disk (cannot be undone)" option in the dialog
+
+.. click the btn:[OK] button
+
+. Select menu:File[Import...] in the Menu Bar.
+
+. Select the "Existing Projects into Workspace" wizard in the Import dialog.
+
+. Click the btn:[Next >] button.
+
+. Check the "Select archive file:" option in the Import dialog.
+
+. Click the btn:[Browse...] button and locate the downloaded zip file.
+
+. Click the btn:[Finish] button.
+
+****
+endif::[]
+ifndef::import-steps[]
+If you didn't follow along with the previous tutorial, you can xref:attachment$tutorial/{prev-zip}[download the result of Tutorial {prev-chapter}] and import it into your workspace as described in xref:tutorial/02_create_transfer_objects.adoc#import-a-project[Tutorial 2].
+endif::[]
