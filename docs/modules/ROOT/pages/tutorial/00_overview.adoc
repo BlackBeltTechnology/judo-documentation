@@ -22,6 +22,8 @@ This tutorial has been prepared for beginners to learn the basic concepts and fe
 
 Before you begin the steps of this tutorial, read the xref:getting-started/introduction.adoc[Introduction] and install JUDO Designer on your computer. Apart from reading the JUDO Introduction no specific skill is required as a prerequisite for understanding this tutorial. However, understanding object-oriented concepts and having at least some basic programming practice greatly helps you gain knowledge about application modeling.
 
+The steps of this tutorial were verified with JUDO Designer {tutorial-designer-version}. Some screenshots may show an earlier version of the designer.
+
 == Installation
 
 For JUDO Designer installation read the xref:getting-started/installation.adoc[Installation Guide].

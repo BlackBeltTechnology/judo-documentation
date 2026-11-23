@@ -22,6 +22,10 @@ Each page has its own page editor in JUDO Designer.
 It is a best practice to define the user interface on transfer objects, not on entities. Read more about modeling user interfaces in xref:user-guide/application_modeling/06_user_interface.adoc[User Interface] in the Designer Guide.
 ====
 
+:prev-chapter: 6
+:prev-zip: crm-tutorial-06.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
+
 == Widgets
 
 The page editor shows a page as a tree. The root node is the page itself, and every attribute, relation and operation shown on the page is a _widget_ under it. When you select a widget, its properties appear on the Widget tab of the Properties view:
@@ -34,13 +38,12 @@ Let's give the fields of the `Lead` page more readable labels.
 
 ****
 . Right-click the `Lead` transfer object on the Diagram and select menu:Open[View / Edit Page]. The View / Edit page editor of `Lead` opens.
-// VERIFY: item names of the Open submenu of a transfer object (View / Edit Page, Form Page, Table Page)
 
 . Select the `probability` widget in the editor, then select the Widget tab in the Properties view.
 
 . Change the Label to `Probability (%)`.
 +
-// SCREENSHOT: t07-widget-label.png — Widget tab of the probability widget with the label Probability (%)
+image::tutorial/t07-widget-label.png["Widget tab of the probability widget with the label Probability (%)"]
 +
 . In the same way, change the Label of the `date` widget to `Expected closing date`.
 
@@ -55,16 +58,14 @@ Let's split the `Lead` page into two groups: the deal itself and the parties inv
 
 ****
 . In the View / Edit page editor of `Lead`, right-click the root node and add a new group. Name it `Deal`.
-// VERIFY: exact menu path for adding a group (container) to a page in the current designer
 +
 . Drag the `value`, `probability`, `date` and `closed` widgets into the `Deal` group.
 
 . Add a second group named `Parties` and drag the `salesPerson` and `customer` widgets into it.
 
 . Select the `Deal` group and set its direction to vertical on the Layout tab of the Properties view.
-// VERIFY: where the horizontal/vertical direction of a group is set
 +
-// SCREENSHOT: t07-lead-containers.png — View / Edit page editor of Lead with the Deal and Parties groups
+image::tutorial/t07-lead-containers.png["View / Edit page editor of Lead with the Deal and Parties groups"]
 +
 . Save the model.
 ****
@@ -82,7 +83,7 @@ By default the View / Edit page has no meaningful title. Let's display the last 
 
 . Select "Attribute" in the "Title from" radio group, then select the `lastName` attribute.
 +
-// SCREENSHOT: t07-view-title-from-attribute.png — View / Edit Page tab of SalesPerson with Title from set to the lastName attribute
+image::tutorial/t07-view-title-from-attribute.png["View / Edit Page tab of SalesPerson with Title from set to the lastName attribute"]
 +
 . Save the model.
 ****
@@ -100,7 +101,6 @@ The _Form page_ is displayed when the user creates a new instance. New `Leads` a
 . Right-click the `Lead` transfer object on the Diagram and select menu:Open[Form Page].
 
 . Select the `closed` widget in the editor and delete it.
-// VERIFY: how a widget is removed from the Form page (Delete key or context menu)
 +
 . Select the root node, select the "Form Page" tab in the Properties view, and enter `New Lead` as Label.
 
@@ -120,7 +120,7 @@ Let's give the table of `SalesPersons` a title and a more readable column header
 
 . Select the `successRate` widget, select the Widget tab, and change its Label to `Success rate`.
 +
-// SCREENSHOT: t07-table-page.png — Table page editor of SalesPerson with the Sales Team label and the Success rate column
+image::tutorial/t07-table-page.png["Table page editor of SalesPerson with the Sales Team label and the Success rate column"]
 +
 . Save the model.
 ****
@@ -132,13 +132,13 @@ Start the application as described in xref:tutorial/01_create_a_project.adoc#sta
 ****
 . Open the `SalesPersons` table: it has the title `Sales Team` and the column `Success rate`.
 +
-// SCREENSHOT: t07-sales-team-table.png — Sales Team table in the browser
+image::tutorial/t07-sales-team-table.png["Sales Team table in the browser"]
 +
 . Open a `SalesPerson`: the page title is the last name of the `SalesPerson`.
 
 . Open a `Lead`: its fields are arranged in the `Deal` and `Parties` groups and have the new labels.
 +
-// SCREENSHOT: t07-lead-view.png — Lead view page in the browser with the Deal and Parties groups
+image::tutorial/t07-lead-view.png["Lead view page in the browser with the Deal and Parties groups"]
 +
 . Create a new `Lead`: the form has the title `New Lead` and no `closed` checkbox.
 ****

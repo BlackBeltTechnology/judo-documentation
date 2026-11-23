@@ -12,7 +12,9 @@ The previous tutorial showed you how to create the service layer of your applica
 
 In this tutorial we will add associations to the entities of the `CRM` model and create their mappings in the service layer. We will also update the initializer operation and test the updated application.
 
-If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+:prev-chapter: 2
+:prev-zip: crm-tutorial-02.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
 
 == Add an Association
 

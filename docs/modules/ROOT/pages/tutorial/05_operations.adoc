@@ -9,7 +9,9 @@ endif::[]
 
 At this point our CRM application can perform CRUD operations which is great, but what if we want to extend the services of the application by adding some custom functionality to our model? In this tutorial you will learn how to define custom operations. In Tutorial 2 we have already created an initializer operation which is executed upon starting our application. Adding a custom operation will be as easy as that was.
 
-If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+:prev-chapter: 4
+:prev-zip: crm-tutorial-04.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
 
 Let's assume that a `SalesPerson` wants to leave the company, but we want to make sure that all their open `Leads` are taken care of. So we want to assign their open `Leads` to another `SalesPerson`. In this tutorial we will add an operation that handles this.
 
@@ -121,7 +123,7 @@ An unmapped transfer object has no entity, so its members cannot be mapped. Its 
 ****
 . Select btn:[Transfer object] in the Transfer object group of the Palette and click into the `Service` package.
 +
-// SCREENSHOT: t05-transfer-object-palette.png — Transfer object group of the Palette with the Transfer object tool highlighted
+image::tutorial/t05-transfer-object-palette.png["Transfer object group of the Palette with the Transfer object tool highlighted"]
 +
 . In the "Enter new transfer object name" dialog enter `LeadReassignment` as Name and click btn:[OK].
 
@@ -142,7 +144,7 @@ We will need one more unmapped transfer object later in this tutorial to return 
 . Save the model.
 ****
 
-// SCREENSHOT: t05-unmapped-tos.png — Service package with the LeadReassignment and LeadSummary unmapped transfer objects and the newSalesPerson relation
+image::tutorial/t05-unmapped-tos.png["Service package with the LeadReassignment and LeadSummary unmapped transfer objects and the newSalesPerson relation"]
 
 == Operation Inputs
 
@@ -163,7 +165,6 @@ Let's add an action `reassignLeads`. It takes a `LeadReassignment` as input, mov
 . Select the new action and open the Input tab in the Properties view.
 
 . Click btn:[New input]. Click the btn:[...] button next to the Target label and select `CRM::Service::LeadReassignment`. Select `1..1` for Cardinality and click btn:[OK].
-// VERIFY: controls on the Input tab of an operation (New input button, Target ... button, Cardinality)
 
 . Double-click the `reassignLeads` action in the `SalesPerson` entity and paste the following script into the editor.
 +
@@ -177,12 +178,11 @@ this.setInactive()
 . Press kbd:[Ctrl+S] to save the script, then close the editor.
 
 . Map the operation to the service layer as you did with `setInactive`: drag the `reassignLeads` operation of the `SalesPerson` entity over the `SalesPerson` transfer object. The mapped operation takes over the `LeadReassignment` input.
-// VERIFY: the mapped operation is created with the input of the entity operation
 
 . Save the model.
 ****
 
-// SCREENSHOT: t05-reassign-leads.png — SalesPerson entity and SalesPerson transfer object with the reassignLeads action
+image::tutorial/t05-reassign-leads.png["SalesPerson entity and SalesPerson transfer object with the reassignLeads action"]
 
 == Operation Outputs
 
@@ -212,7 +212,7 @@ return new CRM::Service::LeadSummary(
 . Right-click the white area of the Diagram, select "Add features to all representations" and save the model.
 ****
 
-// SCREENSHOT: t05-lead-summary.png — Diagram with the leadSummary function in the SalesPerson entity and transfer object and its output LeadSummary
+image::tutorial/t05-lead-summary.png["Diagram with the leadSummary function in the SalesPerson entity and transfer object and its output LeadSummary"]
 
 == Test the Application
 
@@ -223,7 +223,7 @@ Start the application as described in xref:tutorial/01_create_a_project.adoc#sta
 
 . Run the `leadSummary` function. It shows 2 open `Leads` with a total value of 732.
 +
-// SCREENSHOT: t05-lead-summary-result.png — Result of the leadSummary function for Jordan Belfort
+image::tutorial/t05-lead-summary-result.png["Result of the leadSummary function for Jordan Belfort"]
 +
 . Run the `reassignLeads` action. In the input form select `Willy Loman` as `newSalesPerson` and submit.
 

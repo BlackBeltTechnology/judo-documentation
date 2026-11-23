@@ -6,7 +6,7 @@ Tutorial 1 leaves its "Start the Application" section as three `. ...` placehold
 
 ## What Changes
 
-- Write the "Start the Application" section of Tutorial 1 (`01_create_a_project.adoc`) around the project's `judo.sh` command-line script, not the designer's Run menu: prerequisites (Docker running, Linux/macOS, `crm-distribution` credentials in `~/.m2/settings.xml`), then `./judo.sh generate` (whenever a new actor is added to the model), `./judo.sh build` (`./judo.sh build -i` when the build stops with checksum errors, e.g. after changing the model), `./judo.sh start`, open `http://localhost:8181`, and `./judo.sh stop`.
+- Write the "Start the Application" section of Tutorial 1 (`01_create_a_project.adoc`) around the project's `judo.sh` command-line script, not the designer's Run menu: prerequisites (Docker running, `judo-ng` server credentials and `judo-ng` mirror in `~/.m2/settings.xml`), then `./judo.sh generate` (whenever a new actor is added to the model), `./judo.sh build` (`./judo.sh build -i` when the build stops with checksum errors, e.g. after changing the model), `./judo.sh start`, open `http://localhost:8181`, and `./judo.sh stop`.
 - Fix mislabelled/mis-targeted xrefs: three links labelled "Tutorial 7" point to `08_advanced_topics.adoc`. The UI-design one retargets to `07_ui_design.adoc`; the attribute-properties one keeps target 08 and is relabelled "Tutorial 8"; the menu-item one is removed, because Tutorial 7 has no Menu Items section (see `tutorial-fill-empty-chapters`).
 - Make "start the application as described in Tutorial 1" sentences in later chapters a real xref to the new section.
 - The new section is text-only (commands in code blocks); no screenshots are added for it (user decision).

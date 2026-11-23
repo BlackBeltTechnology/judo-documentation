@@ -3,5 +3,8 @@ title: Judo
 version: master
 display_version: latest
 start_page: ROOT:getting-started/introduction.adoc
+asciidoc:
+  attributes:
+    tutorial-designer-version: '1.0.0.20260511'
 nav:
 - modules/ROOT/nav.adoc

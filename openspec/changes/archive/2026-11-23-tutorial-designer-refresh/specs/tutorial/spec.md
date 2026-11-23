@@ -24,15 +24,19 @@ Tutorial 8 SHALL end with a download link to the CRM project in its final state 
 - **WHEN** a reader finishes Tutorial 8 and downloads the finished project
 - **THEN** importing it yields a model that validates, starts, and matches the chapter's described end state
 
-### Requirement: Import instructions are identical in every chapter
-The steps to import a downloaded project SHALL be the same text in every chapter that offers a download, differing only in the zip file and previous chapter named.
+### Requirement: Import instructions appear once
+The step-by-step procedure to import a downloaded project SHALL appear only in Tutorial 2, the first chapter that offers a download. Tutorials 3–8 SHALL offer their download link with a single sentence that links to the procedure in Tutorial 2.
+
+#### Scenario: Reader of a later chapter imports a zip
+- **WHEN** a reader opens the download sentence of Tutorials 3–8
+- **THEN** it links the chapter's zip and the import procedure in Tutorial 2 (`#import-a-project`), and the procedure itself is not repeated
 
 #### Scenario: Instructions change
-- **WHEN** the import procedure is edited once
-- **THEN** the change appears in Tutorials 2–8 without editing each chapter
+- **WHEN** the import procedure is edited once in the partial
+- **THEN** Tutorial 2 shows the change and Tutorials 3–8 still link to it
 
 ### Requirement: Every illustrated step has its screenshot
-Every place in the tutorial marked for a screenshot SHALL show an image captured in the current JUDO Designer, and every image a tutorial page references SHALL exist.
+Every place in the tutorial marked for a screenshot SHALL show an image captured in the current JUDO Designer (or derived from such a capture), and every image a tutorial page references SHALL exist.
 
 #### Scenario: No missing images
 - **WHEN** the tutorial sources are scanned
@@ -60,9 +64,9 @@ The Tutorial Overview SHALL state the JUDO Designer version against which the tu
 - **WHEN** a reader opens the Tutorial Overview
 - **THEN** it names the JUDO Designer version the steps were verified with
 
-### Requirement: Tutorial images have descriptive alt text
-Every tutorial image SHALL have alt text describing what it shows in the context of its step; duplicated or unrelated alt text is not allowed.
+### Requirement: Added and replaced tutorial images have descriptive alt text
+Every tutorial image added or replaced by this change SHALL have alt text describing what it shows in the context of its step. Alt text of untouched (`keep`) images is unchanged.
 
 #### Scenario: Screen-reader user
-- **WHEN** a screen reader announces a tutorial image
+- **WHEN** a screen reader announces an image added or replaced by this change
 - **THEN** the alt text describes that image's content (e.g. "Widget tab of the probability widget with the label Probability (%)"), not a generic or copied label

@@ -9,7 +9,9 @@ endif::[]
 
 In the first tutorial you learned about creating an Actor which can be considered as the embodiment of external clients within the application. At this point all `SalesPersons`, `Customers` and `Leads` are exposed to the Actor `Manager`. So let's consider the use case that a `SalesPerson` wants to review their `Leads` or check `Customer` data. We certainly don't want them to access all other `SalesPersons` or `Customers` that they don't have contact with. This means that we have to authenticate our `SalesPersons` before they start using our application.
 
-If you want to use the results of the previous tutorial, you can download the model here and import it into your JUDO Designer.
+:prev-chapter: 5
+:prev-zip: crm-tutorial-05.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
 
 In this tutorial you will learn how authentication can be modeled in JUDO. To avoid chaos on our current diagram, we will add a new Diagram to the model, and we will model our authenticated `SalesPerson` there.
 
@@ -37,7 +39,7 @@ image::tutorial/crm_diagrams.png[crm diagrams]
 
 As described in the first Tutorial add a new actor to the `Service` package. Name it `User`. Select Actor on the Palette than drag it over the `Service` package. This way the new actor will be added to the package.
 
-// SCREENSHOT: crm_new_diagram.png — SalesPerson Diagram (with the Tutorial 5 additions) and the new User actor in the Service package
+image::tutorial/crm_new_diagram.png["SalesPerson Diagram (with the Tutorial 5 additions) and the new User actor in the Service package"]
 
 == Principal and Realm Settings
 The newly created actor is the representation of the `SalesPerson` who is using the CRM application. In order to indicate that only authenticated `SalesPersons` can access the services exposed to this actor, we will define the `SalesPerson` transfer object as principal of the actor `User`.
@@ -55,7 +57,7 @@ Before defining the Principal and the Realm of the authentication we need to add
 
 ****
 
-// SCREENSHOT: email_attribute.png — email identifier on the SalesPerson entity and its mapping in the SalesPerson transfer object
+image::tutorial/email_attribute.png["email identifier on the SalesPerson entity and its mapping in the SalesPerson transfer object"]
 
 Now we can proceed with defining the principal and the realm.
 
@@ -77,7 +79,7 @@ image::tutorial/crm_principal_properties.png[crm principal properties]
 
 The diagram shall now look like the below one.
 
-// SCREENSHOT: crm_principal.png — Principal from User to the SalesPerson transfer object
+image::tutorial/crm_principal.png["Principal from User to the SalesPerson transfer object"]
 
 == Adding new Accesses
 
@@ -101,7 +103,7 @@ CRM::SalesPerson!filter(sp | sp.email == CRM::types::String!getVariable("ACTOR",
 
 The SalesPerson Diagram is now looking like this:
 
-// SCREENSHOT: crm_derived_access_1.png — Derived access from User to the SalesPerson transfer object
+image::tutorial/crm_derived_access_1.png["Derived access from User to the SalesPerson transfer object"]
 
 Before testing the application we shall update the `init` operation script, because the `email` attribute is required now, so every `SalesPerson` must get one. Open the `init` operation script editor window by double-clicking the operation in the `SalesPerson` entity then copy the following script. Don't forget to save your model.
 
@@ -155,7 +157,7 @@ CRM::SalesPerson!filter(sp | sp.email == CRM::types::String!getVariable("ACTOR",
 ```
 ****
 
-// SCREENSHOT: crm_user_leads.png — leads access from User to the Lead transfer object
+image::tutorial/crm_user_leads.png["leads access from User to the Lead transfer object"]
 
 ****
 . Click the Access in the Palette then click the actor `User` and link the access to the `Customer` transfer object. Name the access `customers`.
@@ -173,7 +175,7 @@ CRM::SalesPerson!filter(sp | sp.email == CRM::types::String!getVariable("ACTOR",
 ```
 ****
 
-// SCREENSHOT: crm_user_customers.png — customers access from User to the Customer transfer object
+image::tutorial/crm_user_customers.png["customers access from User to the Customer transfer object"]
 
 == Test application
 

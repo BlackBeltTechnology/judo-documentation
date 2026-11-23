@@ -2,7 +2,7 @@
 
 ## 1. Tutorial 1 start section
 
-- [x] 1.1 Keep the `[#start-the-application]` anchor and write the section with `judo.sh`: prerequisites (Docker running, Linux/macOS, `crm-distribution` credentials in `~/.m2/settings.xml`) → terminal in the `CRM` project directory → `./judo.sh generate` (whenever a new actor was added, e.g. `Manager`) → `./judo.sh build` (`./judo.sh build -i` when the build stops with checksum errors, e.g. after changing the model) → `./judo.sh start` → open `http://localhost:8181` → `./judo.sh stop`; verify no `menu:Run[` / Run-menu wording and no `. ...` steps remain in the section
+- [x] 1.1 Keep the `[#start-the-application]` anchor and write the section with `judo.sh`: prerequisites (Docker running, `judo-ng` server credentials and `judo-ng` mirror in `~/.m2/settings.xml`) → terminal in the `CRM` project directory → `./judo.sh generate` (whenever a new actor was added, e.g. `Manager`) → `./judo.sh build` (`./judo.sh build -i` when the build stops with checksum errors, e.g. after changing the model) → `./judo.sh start` → open `http://localhost:8181` → `./judo.sh stop`; verify no `menu:Run[` / Run-menu wording and no `. ...` steps remain in the section
 - [x] 1.2 Replace the Run-menu NOTE with a TIP on rebuilding after a model change (`./judo.sh build start`) and `./judo.sh` (no arguments) for all options; remove the Run-menu/console `// SCREENSHOT:` markers without replacement (user: no screenshots needed) and regenerate `tutorial-designer-refresh/shot-list.md`; verify `grep -c '// SCREENSHOT:' 01_create_a_project.adoc` is 0
 
 ## 2. Cross-references

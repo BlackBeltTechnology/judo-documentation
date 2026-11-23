@@ -11,7 +11,7 @@ Tutorial 1 SHALL contain a "Start the Application" section with concrete, number
 
 #### Scenario: Prerequisites
 - **WHEN** a reader reaches "Start the Application"
-- **THEN** the section states that Docker must be installed and running, that Linux and macOS are supported, and that `~/.m2/settings.xml` must hold credentials for the `crm-distribution` repository
+- **THEN** the section states that Docker must be installed and running and that `~/.m2/settings.xml` must hold credentials for the `judo-ng` repository and use it as a mirror
 
 #### Scenario: Reader starts the CRM application
 - **WHEN** a reader who completed the earlier Tutorial 1 sections follows the "Start the Application" steps

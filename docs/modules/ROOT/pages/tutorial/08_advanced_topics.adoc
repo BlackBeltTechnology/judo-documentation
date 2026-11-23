@@ -9,6 +9,10 @@ endif::[]
 
 In the previous tutorials you built a complete CRM application. In this last tutorial we take a closer look at some settings that you have already used: the CRUD settings of the model elements and the properties of attributes. Finally, you will learn how to create your own data types.
 
+:prev-chapter: 7
+:prev-zip: crm-tutorial-07.zip
+include::partial$tutorial/import-previous-chapter.adoc[]
+
 == More on CRUD Settings
 
 [NOTE]
@@ -31,7 +35,7 @@ In our CRM, `Customers` are long-term partners. We don't want the `Manager` to d
 
 . Select "No" for "Delete is allowed".
 +
-// SCREENSHOT: t08-access-crud-tab.png — CRUD tab of the customers access with Delete is allowed set to No
+image::tutorial/t08-access-crud-tab.png["CRUD tab of the customers access with Delete is allowed set to No"]
 +
 . Save the model.
 ****
@@ -63,7 +67,6 @@ Let's see the identifier in action.
 
 ****
 . Start the application and open it as the `Manager` actor.
-// VERIFY: how the Manager actor's application is opened once the User actor (Tutorial 6) also exists
 +
 
 . Open the `SalesPersons` table and click btn:[Create].
@@ -72,7 +75,7 @@ Let's see the identifier in action.
 
 . The application rejects the new `SalesPerson`, because `loman@crm.com` already belongs to Willy Loman.
 +
-// SCREENSHOT: t08-identifier-error.png — Error message shown when saving a SalesPerson with an email that already exists
+image::tutorial/t08-identifier-error.png["Error message shown when saving a SalesPerson with an email that already exists"]
 ****
 
 == Custom Data Types
@@ -85,12 +88,10 @@ Data types are managed in the Datatype Table of the model.
 . In the Model Explorer expand `CRM.model` and the `CRM : Model` node. If "Datatype Table" is listed under it, double-click it to open it and continue with the "New string type" step.
 
 . Otherwise right-click `CRM : Model` and select menu:New Representation[DataTypeTable].
-// VERIFY: exact label of the context menu item (user reported "new representation" > datatype)
 +
 . The "New DataTypeTable" dialog opens with the name `Datatype Table`. Keep the name and click btn:[OK]. The Datatype Table appears under `CRM : Model`; double-click it if it does not open automatically.
-// VERIFY: whether the table opens automatically after OK
 +
-// SCREENSHOT: t08-datatype-table.png — Model Explorer with the Datatype Table of the CRM model selected
+image::tutorial/t08-datatype-table.png["Model Explorer with the Datatype Table of the CRM model selected"]
 +
 . In the Action Bar at the top of the table click the "New string type" icon.
 
@@ -102,19 +103,17 @@ Data types are managed in the Datatype Table of the model.
 ^[^@\s]+@crm\.com$
 ----
 +
-// SCREENSHOT: t08-company-email-type-properties.png — Properties of the CompanyEmail type with the types package, max length 255 and the regular expression
+image::tutorial/t08-company-email-type-properties.png["Properties of the CompanyEmail type with the types package, max length 255 and the regular expression"]
 +
 . Select the `email` attribute of the `SalesPerson` entity and change its Datatype to `CRM::types::CompanyEmail`.
 
 . The mapped `email` attribute of the `SalesPerson` transfer object still has the old type, so let's map it again. Select the `email` attribute of the `SalesPerson` transfer object and delete it from the model.
-// VERIFY: menu path for deleting a mapped attribute from the model (not only from the diagram)
 +
 . Drag the `email` attribute from the `SalesPerson` entity to the `SalesPerson` transfer object, just like you did in Tutorial 6. The new mapped attribute gets the type `CRM::types::CompanyEmail`.
 
 . Deleting the old attribute also removed the EMAIL claim of the `User` actor, because the claim referred to it. Open the `SalesPerson Diagram`, select the `User` actor, navigate to the tab Realm in the Properties window, click New next to the Claims box, and select the attribute `CRM::Service::SalesPerson.email` and EMAIL as Claim type.
 
 . Deleting the old attribute also removed its widgets from the pages of the `SalesPerson` transfer object, and the new attribute is not added to the pages automatically. Right-click the `SalesPerson` transfer object and select menu:Open[Form Page]. In the page editor right-click the root container and select menu:Create widget...[Feature from transfer object], then select the `email` attribute.
-// VERIFY: the selection dialog of Feature from transfer object
 +
 . Add the `email` field to the View / Edit Page the same way (menu:Open[View / Edit Page], then menu:Create widget...[Feature from transfer object]). On the Table Page use menu:Create widget...[Column from transfer object] to add an `email` column.
 
@@ -135,7 +134,7 @@ Start the application as described in xref:tutorial/01_create_a_project.adoc#sta
 
 . Open the `SalesPersons` table, click btn:[Create] and enter `willy@example.com` as email. The form does not accept the value, because it does not end in `@crm.com`.
 +
-// SCREENSHOT: t08-email-validation.png — SalesPerson Form page rejecting the value willy@example.com
+image::tutorial/t08-email-validation.png["SalesPerson Form page rejecting the value willy@example.com"]
 +
 . Change the email to `clone@crm.com` and save. The new `SalesPerson` is created.
 ****
@@ -149,5 +148,7 @@ In this tutorial you have learned
 * how the CRUD flags of accesses control what an actor can do,
 * what the most important attribute properties mean,
 * how to create a custom data type and use it for an attribute.
+
+You can xref:attachment$tutorial/crm-tutorial-08.zip[download the finished CRM project] to compare it with your own model.
 
 Continue with the xref:user-guide/00_preface.adoc[Designer Guide] to learn more about modeling with JUDO.

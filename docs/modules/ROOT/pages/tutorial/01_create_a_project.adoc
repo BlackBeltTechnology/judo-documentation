@@ -213,16 +213,27 @@ Now, we are ready to test the first version of our CRM model. Every JUDO project
 Before you build the application for the first time, make sure that
 
 * Docker is installed and running on your computer,
-* you are working on Linux or macOS (Windows with WSL2 may work, but it is not tested),
-* your `~/.m2/settings.xml` file contains the credentials of the `crm-distribution` repository:
+* your `~/.m2/settings.xml` file contains the credentials of the `judo-ng` repository and uses it as a mirror:
 +
 [source,xml]
 ----
-<server>
-    <id>crm-distribution</id>
-    <username>YOURUSER</username>
-    <password>YOURPASS</password>
-</server>
+<settings>
+    <servers>
+        <server>
+            <id>judo-ng</id>
+            <username>YOURUSER</username>
+            <password>YOURPASS</password>
+        </server>
+    </servers>
+    <mirrors>
+        <mirror>
+            <id>judo-ng</id>
+            <name>judo-ng-mirror</name>
+            <url>https://nexus.judo.technology/repository/maven-judong/</url>
+            <mirrorOf>*</mirrorOf>
+        </mirror>
+    </mirrors>
+</settings>
 ----
 ====
 

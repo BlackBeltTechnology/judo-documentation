@@ -116,7 +116,7 @@ Tutorial 6 keeps its authentication logic and is applied to the Tutorial 5 end s
 | 6 | 104 | Adding new Accesses | **replace** | `crm_derived_access_1.png` | Derived access from `User` to the `SalesPerson` transfer object |
 | 7 | 134 | Test the Application | keep | `crm_login.png` | Login page |
 | 8 | 158 | New Accesses | **replace** | `crm_user_leads.png` | `leads` access from `User` to the `Lead` transfer object |
-| 9 | 176 | New Accesses | **replace** | `crm_user_customers.png` | `customers` access from `User` to the `Customer` transfer object |
+| 9 | 176 | New Accesses | **replace** | `crm_user_customers.png` | `customers` access from `User` to the `Customer` transfer object (not captured: derived from the new `crm_user_leads.png` by adding the `customers` access edge and the `Customer` entry of the `User` actor) |
 
 Zip at chapter end: `crm-tutorial-06.zip`
 
