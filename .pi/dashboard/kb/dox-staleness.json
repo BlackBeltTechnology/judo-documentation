@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "files": {
+    "ui/src/helpers/and.js": {
+      "sha256": "5b91d0360b29e2a720549bf9abdb03dbde60f6ef3859674e5969bb839eaa19ab",
+      "size": 252,
+      "mtimeMs": 1795000879269.9858
+    },
+    "ui/src/helpers/detag.js": {
+      "sha256": "17e3a471d43e44f4302db05b43eac3ddd714a2256af44ca19c54f225c9b530a9",
+      "size": 109,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/eq.js": {
+      "sha256": "bc35603adc2d757d385219ca19e83b104e65f94339dc28cc2953f7b1ca7c49e0",
+      "size": 49,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/increment.js": {
+      "sha256": "aaf1f3486e14dca60d0af664219a809737c7f22fab2d154bf15033b53908a2f9",
+      "size": 59,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/ne.js": {
+      "sha256": "92e55afe3e3305f10593ba3c5239cf5c676a2d0f727456f2792b001de8b98e1a",
+      "size": 49,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/not.js": {
+      "sha256": "5d1cd715c0974af108afbf1571c89dd99f7facfa173b1107b062f5a4c6014a02",
+      "size": 45,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/or.js": {
+      "sha256": "ac0c3a66e45f0dd72ec2fad4fd6aff0c165066b42e5e01a4517a83c4fba0724c",
+      "size": 250,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/relativize.js": {
+      "sha256": "3258b19da81f525b17db9c1ebb91291426ee5838140f1b043beb728f579e1488",
+      "size": 691,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/src/helpers/year.js": {
+      "sha256": "5d2b5a961134500a9296417eb8f83c1bed38c4e7f44cf0e254bcbb89d7d0ce99",
+      "size": 73,
+      "mtimeMs": 1795000879271.5132
+    },
+    "ui/gulp.d/tasks/build-preview-pages.js": {
+      "sha256": "8263d38a642c7cc68725d06f11519cc1e11a75ffc819b22169472ac720901ed4",
+      "size": 5166,
+      "mtimeMs": 1795000879261.989
+    },
+    "ui/gulp.d/tasks/build.js": {
+      "sha256": "2d4a882749ea3b14e8fe906a80235f48c7f744745b173c6f03fd9ba8aa550b4a",
+      "size": 5493,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/copy.js": {
+      "sha256": "6c4547105b7bbed98d9a44828538da4c0e78a6aa598845b0f8fc4454c88ca28d",
+      "size": 131,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/format.js": {
+      "sha256": "fe2c0887ed32e543ff62d316c84927dd68e5781e5b11f0ad63133fc15264a7c8",
+      "size": 222,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/index.js": {
+      "sha256": "82dc5e6940f04d248a5083eb0ba5b570096fb2112ed46cace0e0af8de130101f",
+      "size": 203,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/lint-css.js": {
+      "sha256": "aa24200b3c25063b1aef1017cdf06aea077d349b3b5a58c27fb0c21eb781306b",
+      "size": 274,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/lint-js.js": {
+      "sha256": "886c32aa12df8c52efcec117e90fae944057b967cc64dd43ca8b871f06228846",
+      "size": 250,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/pack.js": {
+      "sha256": "f40ce586d885653e32c87a26cff312030b1680417d4f69ce47c4098ace9acbaa",
+      "size": 381,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/remove.js": {
+      "sha256": "69c0278670b0e11e58a0a0222508662a5e8709631dbaaf7a89927ed8439e8ed2",
+      "size": 324,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/tasks/serve.js": {
+      "sha256": "d74c0042bacf07a45fe0264d8c417cc28fe8a9f68ba2bdb0ffb2cf01905f648a",
+      "size": 971,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/gulp.d/lib/create-task.js": {
+      "sha256": "02944b7171744a06abb62997e8c680417a3756f872d4cdc9cc33e166c4855dae",
+      "size": 671,
+      "mtimeMs": 1795000879261.966
+    },
+    "ui/gulp.d/lib/export-tasks.js": {
+      "sha256": "778607c57cd4e6cbe2ae656394393cb107bf9454be53fc13b7f65583b742d0cc",
+      "size": 413,
+      "mtimeMs": 1795000879261.989
+    },
+    "ui/gulp.d/lib/gulp-prettier-eslint.js": {
+      "sha256": "4aef62f1529f3276c4bf76ab3b37a21bd964d89e28bcc67f236d2a185c6a3bd5",
+      "size": 1366,
+      "mtimeMs": 1795000879261.989
+    },
+    "ui/src/js/01-nav.js": {
+      "sha256": "78778e0cab83a837321b7f37f8fc94e11058f88730eec75c423286941283a6d8",
+      "size": 5592,
+      "mtimeMs": 1795000879271.6504
+    },
+    "ui/src/js/02-on-this-page.js": {
+      "sha256": "50093017f4296d954f45fe74c0ac5df62823e5a175fbe3221094d522e76c17a3",
+      "size": 4580,
+      "mtimeMs": 1795000879272.1484
+    },
+    "ui/src/js/03-fragment-jumper.js": {
+      "sha256": "03992e9904a0d2c1cb3763ad6a3485f3ec429d35cb4a8dfa4011e6eedc49a424",
+      "size": 1283,
+      "mtimeMs": 1795000879272.1484
+    },
+    "ui/src/js/04-page-versions.js": {
+      "sha256": "64b3d57d2ba28d45310d1cb67a5a0d5c7c8f4a9dbdc29aa57458554744758268",
+      "size": 448,
+      "mtimeMs": 1795000879272.1484
+    },
+    "ui/src/js/05-mobile-navbar.js": {
+      "sha256": "2793aad6803ba2db0dfc3a41a586556eb8823dd75e4fe4ed21d8566c83584823",
+      "size": 808,
+      "mtimeMs": 1795000879272.1484
+    },
+    "ui/src/js/06-copy-to-clipboard.js": {
+      "sha256": "abf5fb52ce8206afb023b5242bf380350de282c0bd1edb048513b9874bf8a890",
+      "size": 3076,
+      "mtimeMs": 1795000879272.1484
+    },
+    "ui/src/js/vendor/highlight.bundle.js": {
+      "sha256": "f794f4c2763ce884a000c891a3bb3c73c9faff38e60a70f07625a92b627a277a",
+      "size": 1585,
+      "mtimeMs": 1795000879272.1484
+    },
+    "ui/gulpfile.js": {
+      "sha256": "26e2ae3f0dac754ea3785733eb64126e35c411e5190d58cf93b19e03a4d3e945",
+      "size": 3773,
+      "mtimeMs": 1795000879262.0654
+    },
+    "ui/index.js": {
+      "sha256": "826347d7a17126ea116dde96e358f2314a3b1e8a8a23fb4013c9b6e987d494fc",
+      "size": 185,
+      "mtimeMs": 1795000879262.0654
+    },
+    "post-install.js": {
+      "sha256": "c5cfd323318f57c1aca7d8060ba52fea7727bdc31cd6f0e9957fd01b11593a6c",
+      "size": 323,
+      "mtimeMs": 1795000879260.4941
+    },
+    "antora-overrides/site-generator-default/lib/generate-site.js": {
+      "sha256": "1b65bb7068d23caf9d15db0bf3bded797abbc52126d429100faac1c994c5118e",
+      "size": 2262,
+      "mtimeMs": 1795000879216.9534
+    },
+    "docs/modules/ROOT/pages/tutorial/00_overview.adoc": {
+      "sha256": "9f158db314faf849dfabfc73118b7d73cb71903ccab34dc899d32f6ea1b2f667",
+      "size": 1562,
+      "mtimeMs": 1795000879258.4387
+    },
+    "docs/modules/ROOT/pages/tutorial/01_create_a_project.adoc": {
+      "sha256": "42d50d411069a0214eca2460afca9d45a6fa91b01ec96c4db3ca7b6774604d5a",
+      "size": 12908,
+      "mtimeMs": 1795009646316.6135
+    },
+    "docs/modules/ROOT/pages/tutorial/02_create_transfer_objects.adoc": {
+      "sha256": "787d2018ea870947c98c764bda03b94fbba9903ac9f0ce638657651fdbeb1639",
+      "size": 8947,
+      "mtimeMs": 1795000879259.4944
+    },
+    "docs/modules/ROOT/pages/tutorial/03_create_relations.adoc": {
+      "sha256": "24becf36831c861f430fbb813bfff17a687c2642ff92e6725f1ebe440c2e84ad",
+      "size": 7962,
+      "mtimeMs": 1795005591455.2832
+    },
+    "docs/modules/ROOT/pages/tutorial/04_create_derived_features.adoc": {
+      "sha256": "602799f1eba18d615b845bfde41801905f25d6cd75df3e09d6d84c459db2ee10",
+      "size": 5369,
+      "mtimeMs": 1795005591455.6733
+    },
+    "docs/modules/ROOT/pages/tutorial/05_operations.adoc": {
+      "sha256": "433b749c848927cf5cbbdb1ceeac9102d00b8445215910e6291cf50ed7a9a2d3",
+      "size": 11787,
+      "mtimeMs": 1795007011508.4329
+    },
+    "docs/modules/ROOT/pages/tutorial/06_authentication.adoc": {
+      "sha256": "4db514b0c33e4ddc7a3e62b814703346e388fbbde7a4059c965edb2f7f05dec3",
+      "size": 8974,
+      "mtimeMs": 1795007027551.1687
+    },
+    "docs/modules/ROOT/pages/tutorial/07_ui_design.adoc": {
+      "sha256": "bb648578be71817f5969b0292f268ff172af0479e8af7173e5acde490463556b",
+      "size": 7401,
+      "mtimeMs": 1795007067473.357
+    },
+    "docs/modules/ROOT/pages/tutorial/08_advanced_topics.adoc": {
+      "sha256": "10584d7411f0670ab0ace1e80961bdd9eafb6b8b8bbe8b14f12b9d149d57a4d5",
+      "size": 6215,
+      "mtimeMs": 1795007099513.7407
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "sources": [
+    {
+      "kind": "filesystem",
+      "ref": "."
+    },
+    {
+      "kind": "git",
+      "ref": "https://github.com/BlackBeltTechnology/judo-blueprint",
+      "priority": 0,
+      "pin": "feature/JNG-6380_cli_guidance",
+      "refresh": "on-index"
+    }
+  ],
+  "indexAgentsFiles": true,
+  "directoryLevelAgents": {
+    "enabled": true
+  },
+  "doctrine": {
+    "inject": "kb",
+    "write": true
+  },
+  "include": [
+    "**/*.md",
+    "**/*.adoc",
+    "**/*.asciidoc"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/archive/**"
+  ],
+  "dbPath": ".pi/dashboard/kb/index.db"
+}
