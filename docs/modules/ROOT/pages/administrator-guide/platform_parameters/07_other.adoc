@@ -21,7 +21,9 @@ This parameters usaually haven't been changed. Change when the project need some
 
 === defaultZoneId
 
-*Description*:: Set Default zone ID used by current timestamp/current date
+*Description*:: Business time zone of the application, for example `Europe/Budapest`. Used by the current date and current
+time (`Date!now()`, `Time!now()`). The current timestamp is always UTC, it does not depend on this parameter. See
+xref:developer-guide/05_dates_and_time_zones.adoc[Dates, times and time zones] for the other settings.
 
 *Value type*:: string
 

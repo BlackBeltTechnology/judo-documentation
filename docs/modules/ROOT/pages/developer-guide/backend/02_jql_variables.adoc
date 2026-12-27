@@ -24,9 +24,9 @@ This table contains variables provided by JUDO platform:
 [options="header",cols="2a,3a,2a,6a"]
 |===================================================================================
 |Category     |Key                     |Description                |Notes
-|`SYSTEM`     |`current_date`          |Current date               |Shortcut: `Date!now()`
-|`SYSTEM`     |`current_timestamp`     |Current timestamp          |Shortcut: `Timestamp!now()`
-|`SYSTEM`     |`current_time`          |Current time               |Shortcut: `Time!now()`
+|`SYSTEM`     |`current_date`          |Current date in the business zone |Shortcut: `Date!now()`
+|`SYSTEM`     |`current_timestamp`     |Current timestamp in UTC   |Shortcut: `Timestamp!now()`
+|`SYSTEM`     |`current_time`          |Current time in the business zone |Shortcut: `Time!now()`
 |`ENVIRONMENT`|_any_                   |Get OS environment variable|Examples:
 
 * path for the current working directory: `String!getVariable('ENVIRONMENT', 'PWD')`
@@ -40,6 +40,12 @@ This table contains variables provided by JUDO platform:
 
 * Get next *Order* number: `Long!getVariable('SEQUENCE', 'Order')`
 |===================================================================================
+
+[NOTE]
+====
+The current date, time and timestamp do not change during a request. See
+xref:developer-guide/05_dates_and_time_zones.adoc[Dates, times and time zones].
+====
 
 [TIP]
 ====
