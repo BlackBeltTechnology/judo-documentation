@@ -222,7 +222,7 @@ Compare with `LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS)`,
 * REST responses contain timestamps in UTC with an offset, for example `2026-07-15T22:30:00Z`. In requests any offset is
 accepted and converted to UTC. A timestamp without an offset is taken as UTC, so clients have to send the offset.
 * The generated frontend shows timestamps in the zone of the browser. Users in different zones see the same point in time
-with a different clock time.
+with a different clock time. To show it in another zone, see the <<flight-example,flight example>>.
 * A `Date` is sent as `yyyy-MM-dd`. Custom frontend code has to parse it as a local date, for example with `parseISO` of
 `date-fns`. `new Date('2026-07-15')` is midnight in UTC, which is the previous day west of Greenwich.
 +
@@ -232,6 +232,151 @@ these zones until https://blackbelt.atlassian.net/browse/JNG-6486[JNG-6486^] is 
 * Create forms load the default values when they are opened and send them back on save, including the attributes that are
 not visible. A default value of `Timestamp!now()` is the time when the form was opened. To get the time of saving, leave
 the attribute out of the transfer object used for creating: the default value of the entity is applied on insert.
+
+[#flight-example]
+== _Example_: Flight between two time zones
+
+One business zone is not enough when the records belong to different places. The departure of a flight is in the zone of
+one airport, the arrival is in the zone of the other, and these are different for every flight.
+
+=== Model
+
+Store the point in time and the name of the zone separately:
+
+----
+entity Airport
+    name: String
+    zone: String              // for example Europe/Budapest
+
+entity Flight
+    from: Airport
+    to: Airport
+    departsAt: Timestamp      // UTC
+    arrivesAt: Timestamp      // UTC
+----
+
+[options="header",cols="2,3,3,3"]
+|===
+|Attribute |Stored (UTC) |Zone of the airport |Shown
+
+|`departsAt`
+|2026-07-15 10:00
+|Europe/Budapest
+|2026-07-15 12:00
+
+|`arrivesAt`
+|2026-07-15 19:30
+|America/New_York
+|2026-07-15 15:30
+|===
+
+* The flight takes 9.5 hours. This comes from the stored values, the difference of the local times would be 3.5 hours.
+* Comparing, ordering and `self.arrivesAt!elapsedTimeFrom(self.departsAt)` do not need the zones.
+* Store the name of the zone and not the offset. The offset is different in summer and winter.
+
+=== Entering local times
+
+Do not use the timestamp input of the generated form for this. It takes the entered value in the zone of the browser, so
+15:30 entered in Budapest for New York would be stored as 13:30 UTC instead of 19:30.
+
+Use separate `Date` and `Time` attributes in an unmapped transfer object, they are sent without conversion. Convert them
+in a custom operation:
+
+[source,java]
+----
+public final class FlightTimes {
+
+    /** Local time at the airport to the stored UTC value. */
+    static LocalDateTime toUtc(LocalDate date, LocalTime time,
+            String zone) {
+        return LocalDateTime.of(date, time)
+                .atZone(zoneOf(zone))
+                .withLaterOffsetAtOverlap()
+                .withZoneSameInstant(ZoneOffset.UTC)
+                .toLocalDateTime();
+    }
+
+    /** Stored UTC value to the local time at the airport. */
+    static ZonedDateTime toLocal(LocalDateTime utc, String zone) {
+        return utc.atOffset(ZoneOffset.UTC)
+                .atZoneSameInstant(zoneOf(zone));
+    }
+
+    static ZoneId zoneOf(String zone) {
+        if (!ZoneId.getAvailableZoneIds().contains(zone)) {
+            throw new IllegalArgumentException(
+                    "Unknown time zone: " + zone);
+        }
+        return ZoneId.of(zone);
+    }
+}
+----
+
+Check the zone when the airport is saved too, with the same `zoneOf` method.
+
+=== Showing local times
+
+Send the zone with the timestamp in the transfer object, for example as a derived attribute `fromZone = self.from.zone`. In
+custom frontend code:
+
+[source,typescript]
+----
+export const formatInZone = (
+  timestamp: Date, zone: string, locale: string,
+): string =>
+  new Intl.DateTimeFormat(locale, {
+    timeZone: zone,
+    dateStyle: 'medium',
+    timeStyle: 'long',
+  }).format(timestamp);
+
+// 15 Jul 2026, 12:00:00 CEST
+formatInZone(flight.departsAt, flight.fromZone, 'en-GB');
+----
+
+In the backend, for example in an e-mail, use `toLocal(flight.departsAt, zone)`.
+
+=== Clock changes
+
+[options="header",cols="3,3,4"]
+|===
+|Local time in Budapest |Stored (UTC) |Reason
+
+|2026-10-25 02:30
+|2026-10-25 01:30
+|It happens twice, `withLaterOffsetAtOverlap()` selects the second one (winter time). The first one is 00:30 UTC. If both
+can occur, the user has to choose.
+
+|2026-03-29 02:30
+|2026-03-29 01:30
+|It does not exist, the clocks go from 02:00 to 03:00. It becomes 03:30.
+|===
+
+=== Departures of a day
+
+"Departures on 15 July" means the local day of each airport, so there is no common start and end of the day in UTC. Store
+the local day too, in a `Date` attribute, when `departsAt` is saved. It is easy to filter, and the database can use an index
+on it.
+
+A country can change its clock rules after the flight was saved. The local time of the flight stays the same, but its UTC
+value changes. If flights are planned far ahead, store the local time too, and calculate `departsAt` again when the rules
+change.
+
+=== Later: zone in the expressions
+
+[NOTE]
+====
+The following does not work yet, see https://blackbelt.atlassian.net/browse/JNG-6492[JNG-6492^] and
+https://blackbelt.atlassian.net/browse/JNG-6493[JNG-6493^]. The model above does not have to change for it.
+
+----
+departure    = self.departsAt!timezone(self.from.zone)
+arrival      = self.arrivesAt!timezone(self.to.zone)
+departureDay = self.departsAt!timezone(self.from.zone)!date()
+----
+
+The value of `departure` stays in UTC, and its zone is sent beside it in the REST response.
+====
 
 == Upgrading existing applications
 
