@@ -107,6 +107,11 @@ Use region names instead of offsets such as `+01:00`, because an offset ignores 
 |Current wall clock time
 |`Time!now()`
 |`Timestamp!now()!time()`
+
+|Timestamp is today
+|`start_of_today` and `start_of_tomorrow`, see the
+xref:developer-guide/backend/02_jql_variables.adoc#start-of-today[example]
+|`self.created!date() == Date!now()`
 |===
 
 `now()` is constant during a request. The first operation call fixes a point in time, and every `Timestamp!now()`,

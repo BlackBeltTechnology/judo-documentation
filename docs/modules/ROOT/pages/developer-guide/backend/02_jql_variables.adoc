@@ -60,71 +60,119 @@ not be cacheable in this case.
 
 == Adding custom variables
 
-Custom variable providers can be registered easily by creating an OSGi component with the following configuration
-properties:
+Register the variable in `VariableResolverManager` from an OSGi component of the application:
 
-* `judo.environment-variable-provider`: value must be `true`
-* `category`: category of variable
-* `key` (optional): key of variable (provider is used to resolve any key if not specified)
-** OSGi component must be registered as `java.util.function.Supplier` if `key` is defined
-** OSGi component must be registered as `java.util.function.Function` if `key` is not defined
-* `cacheable` (default: `true`): cache variable so not called on evaluating next JQL expression
+* `registerSupplier(category, key, supplier, cacheable)`: a single variable
+* `registerFunction(category, function, cacheable)`: every key of the category, the function gets the key
 
-== _Example_: Random number provider
+The value of a `cacheable` variable is calculated only once in a request. Unregister the variable when the component is
+deactivated. When more models are deployed, select the resolver with a filter, for example
+`@Reference(target = "(judo.model.name=demo)")`.
 
-A new variable provider is registered below to support random numbers in JQL expressions.
+The value is calculated in Java once, and it is the same for every row of the query. A variable cannot use the attributes of
+the row.
+
+`VariableResolverManager` is in the following dependency. Use the version that the platform contains.
+
+[source,xml]
+----
+<dependency>
+    <groupId>hu.blackbelt.judo.runtime</groupId>
+    <artifactId>judo-runtime-core-dispatcher</artifactId>
+    <version>${judo-runtime-core-version}</version>
+    <scope>provided</scope>
+</dependency>
+----
+
+[#start-of-today]
+== _Example_: Start of today and tomorrow
+
+Timestamps are stored in UTC, but a day starts at midnight in the business zone. The following variables are the limits of
+the current day in UTC, so they can be compared with stored timestamps.
 
 ****
-. Create OSGi component returning with random number.
+. Create an OSGi component registering the variables.
 +
 [source,java]
 ----
-@Component(configurationPolicy = ConfigurationPolicy.REQUIRE, property = {
-        "judo.environment-variable-provider=true",
-        "category=SYSTEM",
-        "key=random",
-        "cacheable=false"
-})
-public class RandomProvider implements Supplier<Integer> {
+@Component(immediate = true)
+public class DayLimitVariables {
 
-    @ObjectClassDefinition
-    public @interface Config {
+    // Same as JUDO_PLATFORM_DEFAULT_ZONE_ID
+    private static final ZoneId ZONE = ZoneId.of("Europe/Budapest");
 
-        @AttributeDefinition(name = "Low")
-        int low();
-
-        @AttributeDefinition(name = "High")
-        int high();
-    }
-
-    private int low = 0;
-    private int high = 100;
+    @Reference(policyOption = ReferencePolicyOption.GREEDY)
+    VariableResolverManager variables;
 
     @Activate
-    @Modified
-    void start(Config config) {
-        if (config.low() > config.high()) {
-            throw new IllegalArgumentException("Invalid configuration, low must be less than high.");
-        }
-        low = config.low();
-        high = config.high();
+    void activate() {
+        variables.registerSupplier("SYSTEM", "start_of_today",
+                () -> startOfDay(LocalDate.now(ZONE)), false);
+        variables.registerSupplier("SYSTEM", "start_of_tomorrow",
+                () -> startOfDay(LocalDate.now(ZONE).plusDays(1)), false);
     }
 
-    @Override
-    public Integer get() {
-        Random r = new Random();
-        return r.nextInt(high-low) + low;
+    @Deactivate
+    void deactivate() {
+        variables.unregisterSupplier("SYSTEM", "start_of_today");
+        variables.unregisterSupplier("SYSTEM", "start_of_tomorrow");
+    }
+
+    private static LocalDateTime startOfDay(LocalDate day) {
+        return day.atStartOfDay(ZONE)
+                .withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
     }
 }
 ----
 +
-. Create configuration file (in runtime environment) to instantiate `RandomProvider` OSGi component (`RandomProvider.cfg`):
+. Use them in JQL expressions, for example in a derived attribute telling if the item was created today.
 +
 ----
-low = 0
-high = 1000
+self.created >= Timestamp!getVariable('SYSTEM', 'start_of_today')
+and self.created < Timestamp!getVariable('SYSTEM', 'start_of_tomorrow')
 ----
-// TODO - reference OSGi configuration mapper to configure random provider similar to JUDO application
+****
+
+Use `>=` for the start and `<` for the end, so midnight belongs to one day only.
+
+Daylight saving time is handled by the region name. In Budapest:
+
+[options="header",cols="2,3,3,1"]
+|===
+|Day |`start_of_today` |`start_of_tomorrow` |Length
+|2026-01-15 |2026-01-14T23:00 |2026-01-15T23:00 |24 hours
+|2026-03-29 |2026-03-28T23:00 |2026-03-29T22:00 |23 hours
+|2026-07-15 |2026-07-14T22:00 |2026-07-15T22:00 |24 hours
+|2026-10-25 |2026-10-24T22:00 |2026-10-25T23:00 |25 hours
+|===
+
+The attribute is compared without conversion, so the database can use an index on it.
+
+== _Example_: Random number
+
+****
+. Create an OSGi component registering the variable.
++
+[source,java]
+----
+@Component(immediate = true)
+public class RandomVariable {
+
+    @Reference(policyOption = ReferencePolicyOption.GREEDY)
+    VariableResolverManager variables;
+
+    @Activate
+    void activate() {
+        variables.registerSupplier("SYSTEM", "random",
+                () -> ThreadLocalRandom.current().nextInt(1000), false);
+    }
+
+    @Deactivate
+    void deactivate() {
+        variables.unregisterSupplier("SYSTEM", "random");
+    }
+}
+----
 +
 . Add JQL expression to the model (can be used in static context, i.e. as derived attribute of an unmapped transfer
 object type).
