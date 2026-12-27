@@ -314,6 +314,99 @@ public final class FlightTimes {
 
 Check the zone when the airport is saved too, with the same `zoneOf` method.
 
+[#zoned-input]
+=== Receiving the zone from REST clients
+
+Clients can send an offset, for example `2026-07-15T12:00:00+02:00`, but only the UTC value is kept. The format with the
+name of the zone, `2026-07-15T12:00:00+02:00[Europe/Budapest]`, is not accepted by the platform: saving fails with
+`CONVERSION_FAILED`, and the same value in a filter gives a wrong result without an error.
+
+`OperationCallInterceptor` is too late for this, because it gets the converted values. Use a JAX-RS filter, it can change
+the request before the conversion. The following one converts the value to UTC, and writes the zone to the attribute with
+the same name and the `Zone` suffix:
+
+[source,java]
+----
+@Provider
+@Component(immediate = true, service = ContainerRequestFilter.class)
+public class ZonedTimestampFilter implements ContainerRequestFilter {
+
+    // 2026-07-15T12:00:00+02:00[Europe/Budapest]
+    private static final Pattern ZONED = Pattern.compile(
+            "(\\d{4}-\\d{2}-\\d{2}T[\\d:.]+(?:Z|[+-]\\d{2}:\\d{2}))\\[([^\\]]+)]");
+
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    @Override
+    public void filter(ContainerRequestContext request) throws IOException {
+        if (!request.hasEntity()
+                || !MediaType.APPLICATION_JSON_TYPE.isCompatible(request.getMediaType())) {
+            return;
+        }
+        byte[] body = request.getEntityStream().readAllBytes();
+        if (body.length > 0) {
+            JsonNode root = mapper.readTree(body);
+            convert(root);
+            body = mapper.writeValueAsBytes(root);
+        }
+        request.setEntityStream(new ByteArrayInputStream(body));
+    }
+
+    private void convert(JsonNode node) {
+        if (node.isObject()) {
+            ObjectNode object = (ObjectNode) node;
+            List<Map.Entry<String, JsonNode>> fields = new ArrayList<>();
+            object.fields().forEachRemaining(fields::add);
+            fields.forEach(field -> convertField(object, field.getKey(), field.getValue()));
+        } else if (node.isArray()) {
+            node.forEach(this::convert);
+        }
+    }
+
+    private void convertField(ObjectNode object, String name, JsonNode value) {
+        Matcher matcher = ZONED.matcher(value.asText());
+        if (!value.isTextual() || !matcher.matches()) {
+            convert(value);
+            return;
+        }
+        try {
+            OffsetDateTime timestamp = OffsetDateTime.parse(matcher.group(1));
+            ZoneId zone = ZoneId.of(matcher.group(2));
+            ZoneOffset valid = zone.getRules().getOffset(timestamp.toInstant());
+            if (!timestamp.getOffset().equals(ZoneOffset.UTC)
+                    && !timestamp.getOffset().equals(valid)) {
+                throw new DateTimeException("Offset is not valid in the zone");
+            }
+            object.put(name, timestamp.toInstant().toString());
+            object.put(name + "Zone", zone.getId());
+        } catch (DateTimeException e) {
+            throw new BadRequestException("Invalid timestamp: " + name, e);
+        }
+    }
+}
+----
+
+|===
+|Received |`departsAt` |`departsAtZone`
+
+|`2026-10-25T02:30:00+02:00[Europe/Budapest]`
+|`2026-10-25T00:30:00Z`
+|`Europe/Budapest`
+
+|`2026-10-25T02:30:00+01:00[Europe/Budapest]`
+|`2026-10-25T01:30:00Z`
+|`Europe/Budapest`
+
+|`2026-07-15T12:00:00+01:00[Europe/Budapest]`
+2+|Error 400, the offset is +02:00 in July
+|===
+
+* Add the attribute, for example `departsAtZone`, to the entity and to the transfer object. Without it the zone is ignored.
+* The manifest of the bundle needs the header `X-JAXRS-Provider: true`, see
+xref:developer-guide/backend/06_rest_customization.adoc[Customizing REST Services]. The filter is used for every model of
+the runtime.
+* A `String` attribute is changed too, if its whole value has this format.
+
 === Showing local times
 
 Send the zone with the timestamp in the transfer object, for example as a derived attribute `fromZone = self.from.zone`. In
