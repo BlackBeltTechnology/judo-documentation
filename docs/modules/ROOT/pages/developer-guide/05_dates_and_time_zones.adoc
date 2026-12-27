@@ -31,7 +31,8 @@ configured, and what custom code has to do to work with them correctly.
 |None. The current time is taken in the business zone.
 |===
 
-The *business zone* is the zone that the calendar of the users follows, for example `Europe/Budapest`.
+The *business zone* is the zone that the calendar of the users follows, for example `Europe/Budapest`. It is the platform
+zone, or the zone of the JVM if no platform zone is configured.
 
 * A `LocalDateTime` of a `Timestamp` attribute is always UTC. Nothing marks this in Java, so never fill it with local
 time.
@@ -49,12 +50,23 @@ with a higher precision is not equal to itself after a round trip.
 |Karaf
 |`JUDO_PLATFORM_DEFAULT_ZONE_ID` (xref:administrator-guide/platform_parameters/07_other.adoc#defaultzoneid[defaultZoneId])
 |Business zone
-|Used by `Date!now()` and `Time!now()`. The default is `UTC`, which gives the wrong day around midnight.
+|Used by the expressions that read or build timestamps, `Date!now()`, `Time!now()` and Excel export. The zone of the JVM
+is used if it is not set.
+
+|Spring
+|`judo.platform.default-zone-id` property, or the same environment variable
+|Business zone
+|Same as on Karaf.
+
+|Guice
+|`platformZoneId` of `JudoDefaultModule`
+|Business zone
+|Same as on Karaf. Excel export has its own: `new JxlsExport(zoneId)`.
 
 |JVM of the backend
 |`TZ` environment variable or `-Duser.timezone`
 |Business zone
-|Used by Excel export and logging. Spring and Guice applications have no other setting for `Date!now()` and `Time!now()`.
+|Used by logging, and instead of the platform zone if that is not set. Java does not report a misspelled zone, it uses GMT.
 
 |PostgreSQL server
 |`TZ`, `timezone`
@@ -78,7 +90,12 @@ TZ=Europe/Budapest
 JUDO_PLATFORM_DEFAULT_ZONE_ID=Europe/Budapest
 ----
 
-Use region names instead of offsets such as `+01:00`, because an offset ignores daylight saving time.
+Use region names instead of offsets such as `+01:00`, because an offset ignores daylight saving time. Every node of a
+cluster needs the same zone. The zone and its source is in the log at startup:
+
+----
+Time zone of expressions: Europe/Budapest (configured platform time zone)
+----
 
 [WARNING]
 ====
@@ -102,16 +119,15 @@ Use region names instead of offsets such as `+01:00`, because an offset ignores 
 
 |Today
 |`Date!now()`
-|`Timestamp!now()!date()`
+|
 
 |Current wall clock time
 |`Time!now()`
-|`Timestamp!now()!time()`
+|
 
 |Timestamp is today
-|`start_of_today` and `start_of_tomorrow`, see the
-xref:developer-guide/backend/02_jql_variables.adoc#start-of-today[example]
-|`self.created!date() == Date!now()`
+|`self.created >= Timestamp!of(Date!now()) and self.created < Timestamp!of(Date!now())!plusDays(1)`
+|`self.created!date() == Date!now()`, it is correct, but the database cannot use an index
 |===
 
 `now()` is constant during a request. The first operation call fixes a point in time, and every `Timestamp!now()`,
@@ -119,12 +135,40 @@ xref:developer-guide/backend/02_jql_variables.adoc#start-of-today[example]
 calls. Other threads, and DAO calls made outside of an operation (for example some background jobs and tests), follow the
 system clock.
 
+=== Business zone in expressions
+
+The stored value is UTC, and the following functions use the business zone:
+
+[options="header",cols="3a,4a"]
+|===
+|Function |Example in Budapest
+
+|`!date()`, `!time()`, `!year()`, `!month()`, `!day()`, `!hour()`, `!minute()`, `!second()`, `!asString()`
+|2026-07-15 22:30 UTC is 00:30 on 16 July, so `!date()` is `2026-07-16`
+
+|`Timestamp!of()`
+|`Timestamp!of(2026, 7, 16, 0, 30)` is 2026-07-15 22:30 UTC
+
+|`!plusYears()`, `!plusMonths()`, `!plusDays()`
+|1 March 00:00 plus a month is 1 April 00:00, although the clocks changed in the meantime
+|===
+
 [WARNING]
 ====
-`!date()`, `!time()`, `!year()`, `!month()`, `!day()`, `!hour()`, `!minute()`, `!asString()` and `Timestamp!of()` use the
-UTC value of the timestamp. For example the date of 2026-07-15 22:30 UTC is `2026-07-15`, although it is already 16 July in
-Budapest. They will use the business zone when https://blackbelt.atlassian.net/browse/JNG-6485[JNG-6485^] is done.
+`!time()` is not for durations. `Timestamp!fromMilliseconds(self.end!asMilliseconds() - self.start!asMilliseconds())!time()`
+is a time in the business zone, so an hour and a half is shown as 02:30 in Budapest. Use `self.end!elapsedTimeFrom(self.start)`
+instead, which returns the duration.
 ====
+
+The other functions do not depend on the zone: `!plusHours()` and smaller units, adding a duration, `!elapsedTimeFrom()`,
+`!asMilliseconds()` and `Timestamp!fromMilliseconds()`. When the clocks change, `!plusDays(1)` and `!plusHours(24)` are
+different.
+
+Local times around the clock change:
+
+* A skipped local time is moved forward: 02:30 on 29 March 2026 is 03:30.
+* A repeated local time means the second one: 02:30 on 25 October 2026 is 01:30 UTC. For this reason
+`self.at!plusDays(0)` moves a timestamp from the first 02:30 to the second one.
 
 A timestamp constant without an offset is UTC. Write the offset to avoid misunderstanding:
 
@@ -473,6 +517,19 @@ The value of `departure` stays in UTC, and its zone is sent beside it in the RES
 
 == Upgrading existing applications
 
+=== Expressions in the business zone
+
+Earlier versions used the UTC value in the functions of xref:#business-zone-in-expressions[Business zone in expressions]
+(https://blackbelt.atlassian.net/browse/JNG-6485[JNG-6485^]). Stored values do not change, only the results of the
+expressions.
+
+* If the business zone is not UTC, look for these functions in the model. Remove the corrections that were added because of
+UTC, for example `!plusHours(2)!date()`.
+* Karaf used UTC for `Date!now()` and `Time!now()` when `JUDO_PLATFORM_DEFAULT_ZONE_ID` was not set. Now it uses the zone of
+the JVM. Set `JUDO_PLATFORM_DEFAULT_ZONE_ID=UTC` to keep the old results.
+
+=== Timestamps stored in local time
+
 Earlier versions stored some timestamps in local time instead of UTC
 (https://blackbelt.atlassian.net/browse/JNG-6429[JNG-6429^], https://blackbelt.atlassian.net/browse/JNG-6483[JNG-6483^]).
 The platform does not convert the existing rows, it has to be part of the upgrade of the application. Until then these
@@ -515,7 +572,7 @@ UPDATE my_table
 ----
 . Columns written both by `Timestamp!now()` and by users contain both kinds of values. Select the rows to convert, for
 example the ones that have not been updated since they were created. Updating every row would break the correct ones.
-. Replace `LocalDateTime.now()` and `LocalDate.now()` in custom code, and `Timestamp!now()!date()` in the model.
+. Replace `LocalDateTime.now()` and `LocalDate.now()` in custom code.
 . Check the custom operations that wait for `Timestamp!now()` to advance, or compare it with rows they have just written.
 
 [NOTE]

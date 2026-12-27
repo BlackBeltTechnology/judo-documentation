@@ -22,12 +22,13 @@ This parameters usaually haven't been changed. Change when the project need some
 === defaultZoneId
 
 *Description*:: Business time zone of the application, for example `Europe/Budapest`. Used by the current date and current
-time (`Date!now()`, `Time!now()`). The current timestamp is always UTC, it does not depend on this parameter. See
+time (`Date!now()`, `Time!now()`), and by expressions that read or build timestamps, for example `self.created!date()`.
+Stored timestamps are always UTC. The time zone of the JVM is used if it is empty. See
 xref:developer-guide/05_dates_and_time_zones.adoc[Dates, times and time zones] for the other settings.
 
 *Value type*:: string
 
-*Default:* `UTC`
+*Default:* time zone of the JVM (`UTC` in earlier versions)
 
 === daoChunkSize
 

@@ -87,6 +87,9 @@ the row.
 [#start-of-today]
 == _Example_: Start of today and tomorrow
 
+NOTE: `Timestamp!of(Date!now())` is the start of today, a variable is not needed for it. This example shows how to register
+own variables.
+
 Timestamps are stored in UTC, but a day starts at midnight in the business zone. The following variables are the limits of
 the current day in UTC, so they can be compared with stored timestamps.
 
