@@ -90,7 +90,8 @@ TZ=Europe/Budapest
 JUDO_PLATFORM_DEFAULT_ZONE_ID=Europe/Budapest
 ----
 
-Use region names instead of offsets such as `+01:00`, because an offset ignores daylight saving time. Every node of a
+Use region names instead of offsets such as `+01:00`, because an offset ignores daylight saving time. `CET`, `EET`,
+`MET` and `WET` do not work with PostgreSQL for the same reason, the application does not start with them. Every node of a
 cluster needs the same zone. The zone and its source is in the log at startup:
 
 ----
