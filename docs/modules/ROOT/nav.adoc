@@ -57,6 +57,7 @@
 
 * xref:developer-guide/03_error_codes.adoc[Error Codes]
 * xref:developer-guide/04_access_control.adoc[Access Control]
+* xref:developer-guide/05_dates_and_time_zones.adoc[Dates, times and time zones]
 
 .Administrator Guide
 * xref:administrator-guide/00_preface.adoc[Preface]

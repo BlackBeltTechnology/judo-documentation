@@ -1,0 +1,524 @@
+= Dates, times and time zones
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+This page describes how `Timestamp`, `Date` and `Time` values are stored, compared and shown, which time zones have to be
+configured, and what custom code has to do to work with them correctly.
+
+== Meaning of the types
+
+[options="header",cols="2a,2a,3a,3a"]
+|===
+|Type |Meaning |Stored as |Zone
+
+|`Timestamp`
+|A point in time
+|`timestamp without time zone` in the database, `LocalDateTime` in Java
+|Always *UTC* in the database and in the backend. The browser shows it in the zone of the user.
+
+|`Date`
+|A calendar day
+|`date` in the database, `LocalDate` in Java
+|None. "Today" is taken in the business zone.
+
+|`Time`
+|A wall clock time
+|`time` in the database, `LocalTime` in Java
+|None. The current time is taken in the business zone.
+|===
+
+The *business zone* is the zone that the calendar of the users follows, for example `Europe/Budapest`.
+
+* A `LocalDateTime` of a `Timestamp` attribute is always UTC. Nothing marks this in Java, so never fill it with local
+time.
+* A `Timestamp` can be converted to a `Date` or `Time` only through a zone. A `Date` or `Time` is never converted between
+zones.
+* Use millisecond precision. PostgreSQL rounds nanoseconds to microseconds and browsers cut to milliseconds, so a value
+with a higher precision is not equal to itself after a round trip.
+
+== Configuration
+
+[options="header",cols="2a,3a,2a,5a"]
+|===
+|Where |Setting |Value |Reason
+
+|Karaf
+|`JUDO_PLATFORM_DEFAULT_ZONE_ID` (xref:administrator-guide/platform_parameters/07_other.adoc#defaultzoneid[defaultZoneId])
+|Business zone
+|Used by `Date!now()` and `Time!now()`. The default is `UTC`, which gives the wrong day around midnight.
+
+|JVM of the backend
+|`TZ` environment variable or `-Duser.timezone`
+|Business zone
+|Used by Excel export and logging. Spring and Guice applications have no other setting for `Date!now()` and `Time!now()`.
+
+|PostgreSQL server
+|`TZ`, `timezone`
+|Any, `UTC` is recommended
+|Does not affect the values: the columns have no time zone and the JDBC driver sets the zone of the session.
+
+|PostgreSQL JDBC driver
+|Version
+|42.7 or newer
+|Older drivers shift timestamps by an hour while storing them, if the UTC value falls in the hour skipped by the spring clock change of the JVM zone.
+
+|Browser
+|None
+|
+|Uses the zone of the user's device.
+|===
+
+[source,bash]
+----
+TZ=Europe/Budapest
+JUDO_PLATFORM_DEFAULT_ZONE_ID=Europe/Budapest
+----
+
+Use region names instead of offsets such as `+01:00`, because an offset ignores daylight saving time.
+
+[WARNING]
+====
+`now()` in hand-written SQL gives the local time of the database session when it is stored in a `timestamp` column. Use
+`now() AT TIME ZONE 'UTC'` instead.
+====
+
+== Expressions
+
+[options="header",cols="2a,3a,3a"]
+|===
+|Need |Use |Do not use
+
+|Current point in time
+|`Timestamp!now()`
+|
+
+|Compare with the current time
+|`self.dueAt < Timestamp!now()`
+|
+
+|Today
+|`Date!now()`
+|`Timestamp!now()!date()`
+
+|Current wall clock time
+|`Time!now()`
+|`Timestamp!now()!time()`
+
+|Timestamp is today
+|`start_of_today` and `start_of_tomorrow`, see the
+xref:developer-guide/backend/02_jql_variables.adoc#start-of-today[example]
+|`self.created!date() == Date!now()`
+|===
+
+`now()` is constant during a request. The first operation call fixes a point in time, and every `Timestamp!now()`,
+`Date!now()` and `Time!now()` evaluated on the same thread is derived from it, including the ones in nested operation
+calls. Other threads, and DAO calls made outside of an operation (for example some background jobs and tests), follow the
+system clock.
+
+[WARNING]
+====
+`!date()`, `!time()`, `!year()`, `!month()`, `!day()`, `!hour()`, `!minute()`, `!asString()` and `Timestamp!of()` use the
+UTC value of the timestamp. For example the date of 2026-07-15 22:30 UTC is `2026-07-15`, although it is already 16 July in
+Budapest. They will use the business zone when https://blackbelt.atlassian.net/browse/JNG-6485[JNG-6485^] is done.
+====
+
+A timestamp constant without an offset is UTC. Write the offset to avoid misunderstanding:
+
+----
+self.created > `2026-07-15T10:00:00+02:00`
+----
+
+== Custom operations and interceptors
+
+Get the current values from `VariableResolver`. They are the same values that the expressions see in the request.
+See xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions] for injecting it with a filter
+when more models are deployed.
+
+[source,java]
+----
+@Reference
+VariableResolver variableResolver;
+
+// UTC
+LocalDateTime now = variableResolver
+        .resolve(LocalDateTime.class, "SYSTEM", "current_timestamp");
+// business zone
+LocalDate today = variableResolver
+        .resolve(LocalDate.class, "SYSTEM", "current_date");
+LocalTime time = variableResolver
+        .resolve(LocalTime.class, "SYSTEM", "current_time");
+----
+
+Outside of a request, or in helper classes without the resolver:
+
+[source,java]
+----
+LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC)
+        .truncatedTo(ChronoUnit.MILLIS);
+LocalDate today = LocalDate.now(businessZone);
+----
+
+[WARNING]
+====
+Do not mix the two in a request. `Timestamp!now()` is the start of the request, so a value taken from the system clock is
+later. A row stored with `validFrom = LocalDateTime.now(ZoneOffset.UTC)` does not match
+`validFrom \<= Timestamp!now()` in the same operation.
+====
+
+The current time does not advance during a request. Use `System.nanoTime()` or `Instant.now()` to measure elapsed time or
+to wait for something.
+
+[options="header",cols="2a,3a"]
+|===
+|Avoid |Reason
+
+|`LocalDateTime.now()` stored in a `Timestamp`
+|It is the local time of the JVM, 1 or 2 hours off in Budapest.
+
+|`LocalDate.now()`
+|It uses the zone of the JVM instead of the configured business zone.
+
+|`timestamp.toLocalDate()`
+|It is the day in UTC.
+
+|`java.sql.Timestamp`, `java.util.Date`
+|Converting them to and from `LocalDateTime` uses the zone of the JVM.
+|===
+
+=== Conversions
+
+[source,java]
+----
+// Same as JUDO_PLATFORM_DEFAULT_ZONE_ID
+ZoneId businessZone = ZoneId.of("Europe/Budapest");
+
+// Stored timestamp in the business zone, for reports, e-mails and documents
+ZonedDateTime local = stored.atOffset(ZoneOffset.UTC)
+        .atZoneSameInstant(businessZone);
+
+// Limits of a day in UTC, for "everything created today":
+// from <= created and created < to
+LocalDateTime from = day.atStartOfDay(businessZone)
+        .withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
+LocalDateTime to = day.plusDays(1).atStartOfDay(businessZone)
+        .withZoneSameInstant(ZoneOffset.UTC).toLocalDateTime();
+
+// Value with an offset, received from an external system
+LocalDateTime utc = offsetDateTime
+        .withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime();
+----
+
+=== Tests
+
+Compare with `LocalDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.MILLIS)`, and run the tests with
+`TZ=Europe/Budapest` too. Time zone errors do not show on a machine running in UTC.
+
+== REST and frontend
+
+* REST responses contain timestamps in UTC with an offset, for example `2026-07-15T22:30:00Z`. In requests any offset is
+accepted and converted to UTC. A timestamp without an offset is taken as UTC, so clients have to send the offset.
+* The generated frontend shows timestamps in the zone of the browser. Users in different zones see the same point in time
+with a different clock time. To show it in another zone, see the <<flight-example,flight example>>.
+* A `Date` is sent as `yyyy-MM-dd`. Custom frontend code has to parse it as a local date, for example with `parseISO` of
+`date-fns`. `new Date('2026-07-15')` is midnight in UTC, which is the previous day west of Greenwich.
++
+WARNING: The generated frontend has this error too. In a browser west of Greenwich dates are shown a day earlier, and
+every save of a form stores the earlier day, even if the date was not edited. Do not use forms with editable dates in
+these zones until https://blackbelt.atlassian.net/browse/JNG-6486[JNG-6486^] is fixed.
+* Create forms load the default values when they are opened and send them back on save, including the attributes that are
+not visible. A default value of `Timestamp!now()` is the time when the form was opened. To get the time of saving, leave
+the attribute out of the transfer object used for creating: the default value of the entity is applied on insert.
+
+[#flight-example]
+== _Example_: Flight between two time zones
+
+One business zone is not enough when the records belong to different places. The departure of a flight is in the zone of
+one airport, the arrival is in the zone of the other, and these are different for every flight.
+
+=== Model
+
+Store the point in time and the name of the zone separately:
+
+----
+entity Airport
+    name: String
+    zone: String              // for example Europe/Budapest
+
+entity Flight
+    from: Airport
+    to: Airport
+    departsAt: Timestamp      // UTC
+    arrivesAt: Timestamp      // UTC
+----
+
+[options="header",cols="2,3,3,3"]
+|===
+|Attribute |Stored (UTC) |Zone of the airport |Shown
+
+|`departsAt`
+|2026-07-15 10:00
+|Europe/Budapest
+|2026-07-15 12:00
+
+|`arrivesAt`
+|2026-07-15 19:30
+|America/New_York
+|2026-07-15 15:30
+|===
+
+* The flight takes 9.5 hours. This comes from the stored values, the difference of the local times would be 3.5 hours.
+* Comparing, ordering and `self.arrivesAt!elapsedTimeFrom(self.departsAt)` do not need the zones.
+* Store the name of the zone and not the offset. The offset is different in summer and winter.
+
+=== Entering local times
+
+Do not use the timestamp input of the generated form for this. It takes the entered value in the zone of the browser, so
+15:30 entered in Budapest for New York would be stored as 13:30 UTC instead of 19:30.
+
+Use separate `Date` and `Time` attributes in an unmapped transfer object, they are sent without conversion. Convert them
+in a custom operation:
+
+[source,java]
+----
+public final class FlightTimes {
+
+    /** Local time at the airport to the stored UTC value. */
+    static LocalDateTime toUtc(LocalDate date, LocalTime time,
+            String zone) {
+        return LocalDateTime.of(date, time)
+                .atZone(zoneOf(zone))
+                .withLaterOffsetAtOverlap()
+                .withZoneSameInstant(ZoneOffset.UTC)
+                .toLocalDateTime();
+    }
+
+    /** Stored UTC value to the local time at the airport. */
+    static ZonedDateTime toLocal(LocalDateTime utc, String zone) {
+        return utc.atOffset(ZoneOffset.UTC)
+                .atZoneSameInstant(zoneOf(zone));
+    }
+
+    static ZoneId zoneOf(String zone) {
+        if (!ZoneId.getAvailableZoneIds().contains(zone)) {
+            throw new IllegalArgumentException(
+                    "Unknown time zone: " + zone);
+        }
+        return ZoneId.of(zone);
+    }
+}
+----
+
+Check the zone when the airport is saved too, with the same `zoneOf` method.
+
+[#zoned-input]
+=== Receiving the zone from REST clients
+
+Clients can send an offset, for example `2026-07-15T12:00:00+02:00`, but only the UTC value is kept. The format with the
+name of the zone, `2026-07-15T12:00:00+02:00[Europe/Budapest]`, is not accepted by the platform: saving fails with
+`CONVERSION_FAILED`, and the same value in a filter gives a wrong result without an error.
+
+`OperationCallInterceptor` is too late for this, because it gets the converted values. Use a JAX-RS filter, it can change
+the request before the conversion. The following one converts the value to UTC, and writes the zone to the attribute with
+the same name and the `Zone` suffix:
+
+[source,java]
+----
+@Provider
+@Component(immediate = true, service = ContainerRequestFilter.class)
+public class ZonedTimestampFilter implements ContainerRequestFilter {
+
+    // 2026-07-15T12:00:00+02:00[Europe/Budapest]
+    private static final Pattern ZONED = Pattern.compile(
+            "(\\d{4}-\\d{2}-\\d{2}T[\\d:.]+(?:Z|[+-]\\d{2}:\\d{2}))\\[([^\\]]+)]");
+
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    @Override
+    public void filter(ContainerRequestContext request) throws IOException {
+        if (!request.hasEntity()
+                || !MediaType.APPLICATION_JSON_TYPE.isCompatible(request.getMediaType())) {
+            return;
+        }
+        byte[] body = request.getEntityStream().readAllBytes();
+        if (body.length > 0) {
+            JsonNode root = mapper.readTree(body);
+            convert(root);
+            body = mapper.writeValueAsBytes(root);
+        }
+        request.setEntityStream(new ByteArrayInputStream(body));
+    }
+
+    private void convert(JsonNode node) {
+        if (node.isObject()) {
+            ObjectNode object = (ObjectNode) node;
+            List<Map.Entry<String, JsonNode>> fields = new ArrayList<>();
+            object.fields().forEachRemaining(fields::add);
+            fields.forEach(field -> convertField(object, field.getKey(), field.getValue()));
+        } else if (node.isArray()) {
+            node.forEach(this::convert);
+        }
+    }
+
+    private void convertField(ObjectNode object, String name, JsonNode value) {
+        Matcher matcher = ZONED.matcher(value.asText());
+        if (!value.isTextual() || !matcher.matches()) {
+            convert(value);
+            return;
+        }
+        try {
+            OffsetDateTime timestamp = OffsetDateTime.parse(matcher.group(1));
+            ZoneId zone = ZoneId.of(matcher.group(2));
+            ZoneOffset valid = zone.getRules().getOffset(timestamp.toInstant());
+            if (!timestamp.getOffset().equals(ZoneOffset.UTC)
+                    && !timestamp.getOffset().equals(valid)) {
+                throw new DateTimeException("Offset is not valid in the zone");
+            }
+            object.put(name, timestamp.toInstant().toString());
+            object.put(name + "Zone", zone.getId());
+        } catch (DateTimeException e) {
+            throw new BadRequestException("Invalid timestamp: " + name, e);
+        }
+    }
+}
+----
+
+|===
+|Received |`departsAt` |`departsAtZone`
+
+|`2026-10-25T02:30:00+02:00[Europe/Budapest]`
+|`2026-10-25T00:30:00Z`
+|`Europe/Budapest`
+
+|`2026-10-25T02:30:00+01:00[Europe/Budapest]`
+|`2026-10-25T01:30:00Z`
+|`Europe/Budapest`
+
+|`2026-07-15T12:00:00+01:00[Europe/Budapest]`
+2+|Error 400, the offset is +02:00 in July
+|===
+
+* Add the attribute, for example `departsAtZone`, to the entity and to the transfer object. Without it the zone is ignored.
+* The manifest of the bundle needs the header `X-JAXRS-Provider: true`, see
+xref:developer-guide/backend/06_rest_customization.adoc[Customizing REST Services]. The filter is used for every model of
+the runtime.
+* A `String` attribute is changed too, if its whole value has this format.
+
+=== Showing local times
+
+Send the zone with the timestamp in the transfer object, for example as a derived attribute `fromZone = self.from.zone`. In
+custom frontend code:
+
+[source,typescript]
+----
+export const formatInZone = (
+  timestamp: Date, zone: string, locale: string,
+): string =>
+  new Intl.DateTimeFormat(locale, {
+    timeZone: zone,
+    dateStyle: 'medium',
+    timeStyle: 'long',
+  }).format(timestamp);
+
+// 15 Jul 2026, 12:00:00 CEST
+formatInZone(flight.departsAt, flight.fromZone, 'en-GB');
+----
+
+In the backend, for example in an e-mail, use `toLocal(flight.departsAt, zone)`.
+
+=== Clock changes
+
+[options="header",cols="3,3,4"]
+|===
+|Local time in Budapest |Stored (UTC) |Reason
+
+|2026-10-25 02:30
+|2026-10-25 01:30
+|It happens twice, `withLaterOffsetAtOverlap()` selects the second one (winter time). The first one is 00:30 UTC. If both
+can occur, the user has to choose.
+
+|2026-03-29 02:30
+|2026-03-29 01:30
+|It does not exist, the clocks go from 02:00 to 03:00. It becomes 03:30.
+|===
+
+=== Departures of a day
+
+"Departures on 15 July" means the local day of each airport, so there is no common start and end of the day in UTC. Store
+the local day too, in a `Date` attribute, when `departsAt` is saved. It is easy to filter, and the database can use an index
+on it.
+
+A country can change its clock rules after the flight was saved. The local time of the flight stays the same, but its UTC
+value changes. If flights are planned far ahead, store the local time too, and calculate `departsAt` again when the rules
+change.
+
+=== Later: zone in the expressions
+
+[NOTE]
+====
+The following does not work yet, see https://blackbelt.atlassian.net/browse/JNG-6492[JNG-6492^] and
+https://blackbelt.atlassian.net/browse/JNG-6493[JNG-6493^]. The model above does not have to change for it.
+
+----
+departure    = self.departsAt!timezone(self.from.zone)
+arrival      = self.arrivesAt!timezone(self.to.zone)
+departureDay = self.departsAt!timezone(self.from.zone)!date()
+----
+
+The value of `departure` stays in UTC, and its zone is sent beside it in the REST response.
+====
+
+== Upgrading existing applications
+
+Earlier versions stored some timestamps in local time instead of UTC
+(https://blackbelt.atlassian.net/browse/JNG-6429[JNG-6429^], https://blackbelt.atlassian.net/browse/JNG-6483[JNG-6483^]).
+The platform does not convert the existing rows, it has to be part of the upgrade of the application. Until then these
+rows are 1 or 2 hours in the future in Budapest compared to `Timestamp!now()`.
+
+[options="header",cols="3a,3a,2a"]
+|===
+|Written by |Wrong if |Zone of the old value
+
+|`Timestamp!now()` in Karaf
+|`JUDO_PLATFORM_DEFAULT_ZONE_ID` is not UTC
+|`JUDO_PLATFORM_DEFAULT_ZONE_ID`
+
+|`Timestamp!now()` in Spring and Guice
+|The JVM does not run in UTC
+|JVM
+
+|`CREATE_TIMESTAMP` and `UPDATE_TIMESTAMP` columns
+|The JVM does not run in UTC
+|JVM
+
+|`LocalDateTime.now()` in custom code
+|The JVM does not run in UTC
+|JVM
+
+|Frontend and REST clients
+|Never
+|UTC
+|===
+
+. List the timestamp columns and find out what writes them.
+. Stop the application and create a backup.
+. Convert the wrong columns once, before the new version writes its first row. PostgreSQL example:
++
+[source,sql]
+----
+UPDATE my_table
+   SET created = created AT TIME ZONE 'Europe/Budapest' AT TIME ZONE 'UTC'
+ WHERE created IS NOT NULL;
+----
+. Columns written both by `Timestamp!now()` and by users contain both kinds of values. Select the rows to convert, for
+example the ones that have not been updated since they were created. Updating every row would break the correct ones.
+. Replace `LocalDateTime.now()` and `LocalDate.now()` in custom code, and `Timestamp!now()!date()` in the model.
+. Check the custom operations that wait for `Timestamp!now()` to advance, or compare it with rows they have just written.
+
+[NOTE]
+====
+Values from the hour repeated by the autumn clock change are ambiguous, they may stay an hour off after the conversion.
+====
