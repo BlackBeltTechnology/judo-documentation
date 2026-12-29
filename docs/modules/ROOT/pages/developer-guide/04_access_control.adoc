@@ -98,7 +98,9 @@ A few examples are included below from Northwind model demonstrating access cont
 .. most expensive order this week (`mostExpensiveOrderThisWeek`): `northwind::entities::Order!filter(o | northwind::types::Timestamp!now()!elapsedTimeFrom(o.orderDate) < 1 [week])!head(o | o.price DESC)`
 +
 . Set _updatable_ flag of `ordersInMyRegion` so users can edit orders in their region only. Updating order of other
-region will be rejected because signature of an instance identifier contains access that is used to get it.
+region will be rejected because signature of an instance identifier contains access that is used to get it. Users
+can still move an order to another region by changing its region, see
+xref:#edit-out-of-list[Edits that move a record out of the list].
 +
 . Add transfer object types (`AdminCategory`, `AdminProduct`) and accesses used to manage categories and products. Note
 that using identifier of a `ProductInfo` (above) as identifier of an `AdminProduct` is not supported.
@@ -107,3 +109,71 @@ that using identifier of a `ProductInfo` (above) as identifier of an `AdminProdu
 .. all products (`allProducts`): `northwind::entities::Product`
 // add new transfer object diagram
 ****
+
+[#filter-by-current-user]
+== Filter an access by the current user
+
+The getter expression of an access decides which records the user can list. There are two ways to use the data of the
+current user in it:
+
+* *Start from the user.* If the records are available through a relation of the user, start the expression with `self`. In
+the access of an actor, `self` is the principal, the object that represents the current user: +
+`self.favourites!filter(b | b.color == 'YELLOW')`
+* *Start from all records.* Read the attribute of the user with the `PRINCIPAL` variable: +
+`demo::entities::Ball!filter(b | b.color == 'YELLOW' and demo::types::Boolean!getVariable('PRINCIPAL', 'canSeeYellow'))`
+
+[WARNING]
+====
+Do not use `self` inside a filter, for example `demo::entities::Ball!filter(b | self.canSeeYellow)`. If the expression starts
+from all records, listing them fails with a database error. Use the `PRINCIPAL` variable instead.
+====
+
+See xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions] for the variables.
+
+[#edit-out-of-list]
+== Edits that move a record out of the list
+
+The getter expression is used when the records are listed. It is not checked again when a listed record is changed.
+
+_Example_: the access `openTickets` lists the tickets that are not closed, and it is _updatable_. A user can close a ticket.
+The ticket then disappears from the list. This is often what the application needs, so the platform allows it.
+
+The user can still refresh, change or delete the record with the identifier received earlier, for example on a page that is
+still open, if the access allows these operations.
+
+New records are different: a record created through such an access is rejected if the getter expression does not list it.
+
+=== Reject such an edit
+
+If an edit must not move the record out of the list, use a custom operation instead of the update of the platform:
+
+. Turn off _updatable_ on the access. Otherwise users can still use the update of the platform.
+. Add an instance operation with an input to the transfer object, for example `changeColor`, and mark it as custom
+implementation.
+. Check the change in the operation, and throw an exception to reject it. Every change of the operation is then rolled back.
+
+[source,java]
+----
+@Component(immediate = true, service = ChangeColor.class)
+public class ChangeColorCustomImplementation implements ChangeColor {
+
+    @Reference
+    BallInfoDao ballInfoDao;
+
+    @Override
+    public void accept(BallInfo _this, ColorInput input) {
+        if (!"YELLOW".equals(input.getColor())) {
+            throw new IllegalArgumentException("Only yellow balls are allowed here");
+        }
+        _this.setColor(input.getColor());
+        ballInfoDao.update(_this);
+    }
+}
+----
+
+The user gets a general error for such an exception. To show a message, define a fault for the operation in the model and
+throw that.
+
+Use the same check in every other operation that can change the attributes of the getter expression.
+
+See xref:developer-guide/backend/00_developing_custom_operations.adoc[Implement custom operations].
