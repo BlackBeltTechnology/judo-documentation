@@ -33,9 +33,14 @@ This table contains variables provided by JUDO platform:
 * UID of running OS user: `Integer!getVariable('ENVIRONMENT', 'UID')`
 |`REQUEST`    |_any_                   |Get request variable from HTTP Header or URL Parameter|
 |`ACTOR`      |_claim name_            |Get claim of current actor |
-|`PRINCIPAL`  |_access token attribute_|Get attribute from access token |Examples:
+|`PRINCIPAL`  |_attribute name_        |Get attribute of the principal, the object that represents the current user in the model |Example:
 
-* Username from OAuth 2.0 token: `String!getVariable('PRINCIPAL', 'preferred_username')`
+* Region of the user: `String!getVariable('PRINCIPAL', 'region')`
+
+See xref:developer-guide/04_access_control.adoc#filter-by-current-user[Filter an access by the current user].
+|`USER`       |_claim name_            |Get claim from the access token |Example:
+
+* Username from OAuth 2.0 token: `String!getVariable('USER', 'preferred_username')`
 |`SEQUENCE`   |_sequence name_         |Get next value of the given sequence | Examples:
 
 * Get next *Order* number: `Long!getVariable('SEQUENCE', 'Order')`
