@@ -119,14 +119,29 @@ current user in it:
 * *Start from the user.* If the records are available through a relation of the user, start the expression with `self`. In
 the access of an actor, `self` is the principal, the object that represents the current user: +
 `self.favourites!filter(b | b.color == 'YELLOW')`
-* *Start from all records.* Read the attribute of the user with the `PRINCIPAL` variable: +
-`demo::entities::Ball!filter(b | b.color == 'YELLOW' and demo::types::Boolean!getVariable('PRINCIPAL', 'canSeeYellow'))`
+* *Start from all records.* Use the attributes of the user in the filter, with `self`: +
+`demo::entities::Ball!filter(b | b.color == self.color)`
+
+[NOTE]
+====
+The Designer does not accept `self` inside a filter yet. Until it does, read the attribute of the user with the `PRINCIPAL`
+variable: +
+`demo::entities::Ball!filter(b | b.color == demo::types::String!getVariable('PRINCIPAL', 'color'))`
+====
+
+A comparison with an undefined attribute of `self` does not match, so in the example above a user without a color sees no balls. In
+a filter with `or`, the other conditions can still match.
+
+`self` works in the same way in the derived relations and attributes of an entity, where it means the instance itself.
 
 [WARNING]
 ====
-Do not use `self` inside a filter, for example `demo::entities::Ball!filter(b | self.canSeeYellow)`. If the expression starts
-from all records, listing them fails with a database error. Use the `PRINCIPAL` variable instead.
+An attribute that counts or aggregates such a filter, for example
+`demo::entities::Ball!filter(b | b.color == self.color)!count()`, runs one search for every listed record. Do not use it in long
+lists, and add a database index to the compared column (`color` in the example).
 ====
+
+Sorting by `self` is not supported.
 
 See xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions] for the variables.
 
