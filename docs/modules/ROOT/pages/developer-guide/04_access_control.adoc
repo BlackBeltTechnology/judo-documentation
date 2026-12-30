@@ -126,10 +126,11 @@ the access of an actor, `self` is the principal, the object that represents the 
 ====
 The Designer does not accept `self` inside a filter yet. Until it does, read the attribute of the user with the `PRINCIPAL`
 variable: +
-`demo::entities::Ball!filter(b | b.color == 'YELLOW' and demo::types::Boolean!getVariable('PRINCIPAL', 'canSeeYellow'))`
+`demo::entities::Ball!filter(b | b.color == demo::types::String!getVariable('PRINCIPAL', 'color'))`
 ====
 
-If an attribute of `self` in the filter is undefined, the records are not listed.
+A comparison with an undefined attribute of `self` does not match, so in the example above a user without a color sees no balls. In
+a filter with `or`, the other conditions can still match.
 
 `self` works in the same way in the derived relations and attributes of an entity, where it means the instance itself.
 
