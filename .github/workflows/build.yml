@@ -132,6 +132,20 @@ jobs:
           name: "gcp-token.json"
           json: ${{ secrets.JUDO_DOCUMENTATION_GCP }}
 
+      # A damaged Cloud SDK stays in the tool cache of the runner and breaks every later build there.
+      # setup-gcloud downloads it again if it is missing.
+      - name: Remove damaged Cloud SDK
+        run: |-
+          for sdk in "$RUNNER_TOOL_CACHE"/gcloud/*/; do
+            [ -d "$sdk" ] || continue
+            if "$sdk"x64/bin/gcloud --version > /dev/null 2>&1; then
+              echo "$sdk works"
+            else
+              echo "$sdk is damaged, removing it"
+              rm -rf "$sdk"
+            fi
+          done
+
       - name: 'Set up Cloud SDK'
         uses: 'google-github-actions/setup-gcloud@v1'
         with:
