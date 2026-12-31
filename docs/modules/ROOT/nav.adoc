@@ -58,6 +58,7 @@
 * xref:developer-guide/03_error_codes.adoc[Error Codes]
 * xref:developer-guide/04_access_control.adoc[Access Control]
 * xref:developer-guide/05_dates_and_time_zones.adoc[Dates, times and time zones]
+* xref:developer-guide/06_karaf45_jakarta_migration.adoc[Migrating to Karaf 4.5 and Jakarta]
 
 .Administrator Guide
 * xref:administrator-guide/00_preface.adoc[Preface]

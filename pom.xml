@@ -17,7 +17,7 @@
     </licenses>
 
     <properties>
-        <revision>1.0.0-SNAPSHOT</revision>
+        <revision>2.0.0-SNAPSHOT</revision>
         <maven>3.9.4</maven>
 
         <maven.compiler.source>21</maven.compiler.source>

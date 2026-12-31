@@ -15,7 +15,7 @@ https://github.com/BlackBeltTechnology/cxf-jaxrs-application-manager[CXF JAX-RS 
 
 Providers in https://jcp.org/en/jsr/detail?id=370[JAX-RS] are responsible for various cross-cutting concerns such as filtering requests, converting representations into Java objects, mapping exceptions to responses, etc.
 
-Custom providers of JUDO application must be OSGi components annotated with `@javax.ws.rs.ext.Provider`. Container OSGi bundle must have Manifest header: `X-JAXRS-Provider: true`. They are detected and used by runtime environment. See https://github.com/BlackBeltTechnology/cxf-jaxrs-application-manager[documentation] for more details.
+Custom providers of JUDO application must be OSGi components annotated with `@jakarta.ws.rs.ext.Provider`. Container OSGi bundle must have Manifest header: `X-JAXRS-Provider: true`. They are detected and used by runtime environment. See https://github.com/BlackBeltTechnology/cxf-jaxrs-application-manager[documentation] for more details.
 
 [NOTE]
 ====
