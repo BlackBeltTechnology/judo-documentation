@@ -33,7 +33,7 @@
 
         <judo-tatami-client-version>1.1.0.20261231_101303_26ddb577_develop</judo-tatami-client-version>
         <judo-meta-jql-version>1.0.4.20261229_215947_1339e033_develop</judo-meta-jql-version>
-        <judo-tatami-version>2.0.0.20261231_023210_f4beb8d1_feature_JNG_6548_Karaf45Jakarta</judo-tatami-version>
+        <judo-tatami-version>2.0.0.20261231_164235_3029adf6_feature_JNG_6548_Karaf45Jakarta</judo-tatami-version>
         <judo-meta-jsl-version>1.0.3.20261231_095837_c19fcfd2_develop</judo-meta-jsl-version>
         <judo-tatami-jsl-version>1.1.4.20261231_102130_25c9aa3f_develop</judo-tatami-jsl-version>
     </properties>
