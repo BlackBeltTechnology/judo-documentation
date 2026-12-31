@@ -124,8 +124,9 @@ the access of an actor, `self` is the principal, the object that represents the 
 
 [NOTE]
 ====
-The Designer does not accept `self` inside a filter yet. Until it does, read the attribute of the user with the `PRINCIPAL`
-variable: +
+Using `self` inside a filter needs the platform release of 2026-12-31 or later, both for the Designer and for the application.
+An older Designer reports `Unknown symbol: self`. An older application can list wrong records without an error. With an older
+release read the attribute of the user with the `PRINCIPAL` variable: +
 `demo::entities::Ball!filter(b | b.color == demo::types::String!getVariable('PRINCIPAL', 'color'))`
 ====
 
@@ -141,7 +142,8 @@ An attribute that counts or aggregates such a filter, for example
 lists, and add a database index to the compared column (`color` in the example).
 ====
 
-Sorting by `self` is not supported.
+`self` can be used in every lambda, for example in `!sort()`, `!exists()` or `!sum()`. The variable of an outer lambda cannot be
+used in an inner one: `demo::entities::Box!filter(x | x.balls!exists(b | b.color == x.color))` is rejected.
 
 See xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions] for the variables.
 
