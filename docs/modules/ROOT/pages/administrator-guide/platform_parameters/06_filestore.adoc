@@ -19,6 +19,7 @@ This section contains configuration options for filestore and binary attributes.
 
 - `filesystem`
 - `rdbms`
+- `s3`
 
 *Value type*:: string
 
@@ -30,7 +31,7 @@ This section contains configuration options for filestore and binary attributes.
 
 *Value type*:: int
 
-*Default*:: `0`
+*Default*:: `1440`
 
 === uploadMaxSize
 
@@ -63,3 +64,47 @@ This section contains configuration options for filestore and binary attributes.
 *Value type*:: string
 
 *Default*:: _not set (`$HOME/file-store` used)_
+
+== S3
+
+These parameters are used if the provider is `s3`.
+
+=== s3Bucket
+
+*Description*:: Name of the bucket.
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+=== s3Region
+
+*Description*:: Region of the bucket.
+
+*Value type*:: string
+
+*Default*:: `us-east-1`
+
+=== s3AccessKey
+
+*Description*:: Access key.
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+=== s3SecretKey
+
+*Description*:: Secret key.
+
+*Value type*:: string
+
+*Default*:: _not set_
+
+=== s3Endpoint
+
+*Description*:: URL of an S3 service other than AWS. Use `https://`: with `http://` the files travel unencrypted.
+
+*Value type*:: string
+
+*Default*:: _not set (AWS is used)_
