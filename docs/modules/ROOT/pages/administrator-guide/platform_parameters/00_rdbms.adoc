@@ -51,7 +51,7 @@ endif::[]
 
 === rdbmsDbUser
 
-*Description*:: RDBMS user name
+*Description*:: RDBMS user name. The embedded `hsqldb` database does not use it.
 
 *Value type*:: string
 
@@ -60,7 +60,7 @@ endif::[]
 
 === rdbmsDbPassword
 
-*Description*:: Password of the RDBMS user
+*Description*:: Password of the RDBMS user. The embedded `hsqldb` database does not use it.
 
 *Value type*:: string
 

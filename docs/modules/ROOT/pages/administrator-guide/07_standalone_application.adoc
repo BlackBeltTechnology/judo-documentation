@@ -36,7 +36,7 @@ The archive needs Java 21. The image contains it.
 
 If the application cannot start, it writes the reason to the log and exits with code 1.
 
-After SIGTERM it waits up to 10 seconds for running requests and jobs. `docker stop` kills a container after 10 seconds too, so give it more time: `docker stop -t 20`.
+After SIGTERM it waits up to 10 seconds for running requests and jobs. `docker stop` kills a container after 10 seconds too, so give it more time than `JUDO_PLATFORM_HTTP_STOP_TIMEOUT`, for example `docker stop -t 20 <container>`.
 
 === Settings that exist only here
 
@@ -73,7 +73,13 @@ Change one thing at a time: first run the current application version on Karaf w
 
 === Steps
 
-. Stop the application on Karaf. Do not run both at the same time: each of them runs all scheduled jobs.
+. Only if the directory of the files is not on a volume: copy the files out of the container while it still exists, and use the copy as the volume of the new container. Files in a container are lost when it is removed.
++
+[source,bash]
+----
+docker cp <karaf container>:/root/file-store <directory>
+----
+. Stop the application on Karaf. If you copied the files, copy them again if users uploaded something in the meantime. Do not run both at the same time: each of them runs all scheduled jobs.
 . Back up the database and the directory of the files.
 . Only for files in a directory: give them to the user of the new container. Karaf can still use them afterwards, because it runs as root.
 +
