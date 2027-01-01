@@ -32,7 +32,7 @@ An application for Karaf 4.4 does not run on the new platform, and an applicatio
 
 === Packages to change
 
-Only these packages move, together with their subpackages:
+Only these packages move, together with their subpackages. SOAP clients also change `javax.xml.ws` and `javax.jws`, see <<soap-clients>>.
 
 |===
 | Old package | New package | New Maven artifact
@@ -56,7 +56,7 @@ Some classes and artifacts that depend on them change too:
 
 === Packages that stay
 
-Do not change any other `javax` package. In particular, these stay:
+Do not change any other `javax` package, except in <<soap-clients,SOAP clients>>. In particular, these stay:
 
 * `javax.annotation`, `javax.inject` and `javax.transaction`,
 * `javax.json`, `javax.mail` and `javax.validation`,
@@ -81,6 +81,8 @@ Projects of the ESM template have a `judo.sh` script. Run these commands in the 
 <1> Writes the new versions into `judo-version.properties`.
 <2> Regenerates the project root.
 <3> Regenerates the application from the model.
+
+If `update` stops and lists generated files that were changed by hand, for example `pom.xml`, look at these changes first. Then run `./judo.sh update -i`, which overwrites the files. Compare the result with Git and put back the changes you still need.
 
 If your project does not have this script, set the new versions in its `pom.xml` and run the JUDO generator the way you normally do.
 
@@ -114,6 +116,17 @@ Check these places, because the script does not convert them:
 * *`mvn:` URLs in feature files.* See <<karaf-features>>.
 * *Class names in documentation and scripts*, and in file types that the script does not read.
 * *Third-party libraries* that use one of the three old packages. Look for a version that supports Jakarta.
+* *Fixed versions of JUDO libraries* in your own `pom.xml` files, for example of `osgi-email-api`, `filestore-api` or `i18n-api`. Use the version properties of the project instead. With an old version the build succeeds, but Karaf reports a missing `osgi.wiring.package` requirement at the start.
+* *Libraries that came through another library before.* If the compiler does not find these classes any more, add the library to the module:
++
+|===
+| Missing class | Maven artifact | Scope
+
+| `org.ops4j.pax.web.service.http.HttpService` | `org.ops4j.pax.web:pax-web-api:11.1.4` | `provided`
+| `javax.transaction.UserTransaction` | `javax.transaction:javax.transaction-api:1.2` | `provided`, in a test module `test`
+|===
+* *Guava in tests.* If tests fail with `NoSuchMethodError: ImmutableMap$Builder.buildOrThrow`, an old Guava is on the classpath. Set `com.google.guava:guava` to `33.4.8-jre` in `dependencyManagement`, and remove older versions that a module sets directly.
+* *`DynamicImport-Package: *`.* See <<dynamic-import>>.
 
 === 4. Rebuild and test
 
@@ -123,6 +136,8 @@ Check these places, because the script does not convert them:
 ----
 
 Rebuild every jar of the application, also the ones without a source change, and jars that you share between applications. An application jar that was built for Karaf 4.4 has to be rebuilt.
+
+Tests that create a record through an access of the actor can fail with `Created instance is not accepted by getter of access`. JUDO now checks that the filter of the access returns the new record. If the filter uses the current actor, the test has to set an actor who is allowed to see the record.
 
 A wrong or missing `Import-Package` only shows when the bundle starts. A successful build is therefore not enough: start the application and call its REST services, including your custom operations, interceptors and servlets.
 
@@ -146,6 +161,70 @@ Spring stays on version 5.3, but Karaf 4.5 does not contain it. If you use the `
 ----
 
 Do not install the feature files of Karaf 4.4 next to Karaf 4.5. They bring an old web server into the container.
+
+=== Karaf hangs at the start without an error
+
+Do not install your own bundles of these libraries:
+
+* `jakarta.xml.bind-api`,
+* `jakarta.activation-api`,
+* `stax-ex`.
+
+The installer of Karaf uses JAXB itself. If one of your bundles matches an import of this JAXB, Karaf restarts its own installer while it is running. The start then stops without an error, and the application never appears.
+
+Karaf and the CXF features already contain the first two. If a library needs `stax-ex`, embed it into your own bundle with `Embed-Dependency`.
+
+[#dynamic-import]
+=== Bundles with DynamicImport-Package
+
+Do not use `DynamicImport-Package: *`. On Karaf 4.5 another bundle exports the package `META-INF.services`, and `*` matches it too. Your bundle then reads the service files of the other bundle instead of its own. Libraries that look up their own implementation fail, for example RESTEasy in a Keycloak client with `RESTEASY003215`.
+
+List the prefixes that you need:
+
+[source,xml]
+----
+<DynamicImport-Package>com.*,hu.*,io.*,jakarta.*,javax.*,org.*</DynamicImport-Package>
+----
+
+[#soap-clients]
+== SOAP clients
+
+CXF 4 has no Karaf feature for SOAP, and JUDO does not publish one. A SOAP client needs these steps:
+
+. Change `javax.xml.ws` to `jakarta.xml.ws` and `javax.jws` to `jakarta.jws`, and generate the client again with the `cxf-codegen-plugin` of CXF 4.2.5. The conversion script does not change these packages. JAXB binding files need `version="3.0"` and the namespace `https://jakarta.ee/xml/ns/jaxb`.
+. Install the features `cxf-http` and, if you log messages, `cxf-features-logging`. Add the other modules of CXF as bundles, in the version of the platform:
++
+[source,xml]
+----
+<bundle>mvn:org.apache.cxf/cxf-rt-frontend-simple/4.2.5</bundle>
+<bundle>mvn:org.apache.cxf/cxf-rt-frontend-jaxws/4.2.5</bundle>
+<bundle>mvn:org.apache.cxf/cxf-rt-bindings-xml/4.2.5</bundle>
+<bundle>mvn:org.apache.cxf/cxf-rt-bindings-soap/4.2.5</bundle>
+<bundle>mvn:org.apache.cxf/cxf-rt-wsdl/4.2.5</bundle>
+<bundle>mvn:org.apache.cxf/cxf-rt-databinding-jaxb/4.2.5</bundle>
+----
+. Embed `com.sun.xml.messaging.saaj:saaj-impl:3.0.4`, `org.jvnet.staxex:stax-ex:2.1.0` and `org.eclipse.angus:angus-activation:2.0.3` into the bundle of the client, and import the package `org.glassfish.jaxb.runtime.v2`:
++
+[source,xml]
+----
+<Embed-Dependency>saaj-impl;inline=true,stax-ex;inline=true,angus-activation;inline=true</Embed-Dependency>
+----
+. Set the class loader of the bundle as the context class loader of the thread when you create the client, and also around every call. Otherwise JAXB, SAAJ and the activation API do not find their implementation:
++
+[source,java]
+----
+Thread thread = Thread.currentThread();
+ClassLoader original = thread.getContextClassLoader();
+thread.setContextClassLoader(MyClient.class.getClassLoader());
+try {
+    return service.getExchangeRates(request);
+} finally {
+    thread.setContextClassLoader(original);
+}
+----
+. Replace `org.apache.cxf.interceptor.LoggingInInterceptor` and `LoggingOutInterceptor` with the classes of the same name in `org.apache.cxf.ext.logging`, from the artifact `cxf-rt-features-logging`.
+
+If the client fails with `Cannot create a secure XMLInputFactory`, the CXF features install a Woodstox version older than 7.3. Update JUDO, or add the bundle `mvn:com.fasterxml.woodstox/woodstox-core/7.3.0` to your feature file and build the distribution again.
 
 == Transaction manager transx
 
