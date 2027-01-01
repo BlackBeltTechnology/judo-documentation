@@ -150,9 +150,10 @@ used in an inner one: `demo::entities::Box!filter(x | x.balls!exists(b | b.color
 
 [NOTE]
 ====
-In the platform release of 2027-01-01 and in older ones `!contains()` can give a wrong result without an error, or fail
-with a database error, if its argument is a record selected with `!any()`, `!head()` or `!tail()`, for example
-`self.favourites!contains(self.favourites!any())`. Use `!memberOf()` instead: `self.favourites!any()!memberOf(self.favourites)`.
+In platform releases older than 2027-01-01-2 `!contains()` can give a wrong result without an error, or fail with a
+database error, if its argument is a record selected with `!any()`, `!head()` or `!tail()`, for example
+`self.favourites!contains(self.favourites!any())`. In these releases, including the one of 2027-01-01, use `!memberOf()`
+instead: `self.favourites!any()!memberOf(self.favourites)`.
 ====
 
 See xref:developer-guide/backend/02_jql_variables.adoc[Variable usage in JQL expressions] for the variables.
