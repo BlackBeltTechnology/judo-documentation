@@ -1,0 +1,121 @@
+= Standalone application
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+A JUDO application can run as one Java process, without Karaf. The project decides this with `targetPlatform=guice` in `generator-parameter.properties`. The default is `karaf`.
+
+Both run the same application on the same database, files and Keycloak realm. You can switch a running installation to the standalone application, and back to Karaf.
+
+== Differences from Karaf
+
+|===
+| | Karaf | Standalone
+
+| Delivery | `karaf-offline` archive or Docker image | `standalone` archive or Docker image
+| Start | `bin/karaf` | `bin/judo`, stays in the foreground
+| Settings | `JUDO_PLATFORM_...` variables, `etc/*.cfg` | The same variables, `etc/judo.properties`
+| Log | `data/log/karaf.log` | Standard output
+| User in the container | root | 1000
+| Ports of the image | 8181, and ports for JMX and debugging | 8181
+| Log of REST requests | Usually on | Off. To switch it on: `JUDO_PLATFORM_CXF_LOGGING_ENABLED=true`
+| Database schema of another version | Waits for the migration | The start fails
+| Karaf console, hot deployment | Yes | No
+|===
+
+== Start and stop
+
+The archive needs Java 21. The image contains it.
+
+. Set the `JUDO_PLATFORM_...` variables, see xref:administrator-guide/03_platform_parameters.adoc[Platform parameters].
+. Start `bin/judo`, or the container.
+. Wait until the log contains `is ready on port`, and `http://localhost:8181/system/health` answers with status 200.
+
+If the application cannot start, it writes the reason to the log and exits with code 1.
+
+After SIGTERM it waits up to 10 seconds for running requests and jobs. `docker stop` kills a container after 10 seconds too, so give it more time: `docker stop -t 20`.
+
+=== Settings that exist only here
+
+|===
+| Variable | Default | Description
+
+| `JUDO_PLATFORM_HTTP_PORT` | `8181` | On Karaf the port is in `etc/org.ops4j.pax.web.cfg`.
+| `JUDO_PLATFORM_HTTP_STOP_TIMEOUT` | `10` | Seconds to wait for running requests and jobs after SIGTERM.
+| `JUDO_LOG_LEVEL` | `INFO` | Level of the log.
+|===
+
+`JAVA_OPTS` and `EXTRA_JAVA_OPTS` work as on Karaf. Without `-Xmx`, the heap can use 70% of the memory of the container.
+
+=== Settings that work only on Karaf
+
+Some settings select a part of the platform, for example `JUDO_PLATFORM_SECURITY_PROVIDER`. The standalone application supports only their usual value. With another value the start fails, and the log lists every such setting. Remove them, or ask the developers of the application.
+
+These settings have no effect: `JUDO_PLATFORM_BUNDLE_WATCHER`, `JUDO_PLATFORM_MODEL_PIPELINE...`, `JUDO_PLATFORM_APPLICATION_BANNER...`, `JUDO_PLATFORM_INFLUX...`.
+
+== Switch from Karaf
+
+Change one thing at a time: first run the current application version on Karaf with the JUDO version that you will use for the standalone application. Switch when this works.
+
+=== Before the switch
+
+* Build the same application version for both. The database has to match this version, and the standalone application does not wait for a schema migration.
+* Keep the Karaf image or archive. You need it to go back.
+* Look for settings in files. If you changed files in the `etc` directory of Karaf, set the matching variables instead. The developers move the configurations of their own components from `feature.xml` to `etc/<name>.cfg` of the standalone application.
+* Check that `JUDO_PLATFORM_IDENTIFIER_SIGNER_SECRET` is set, and keep its value.
+* Check where uploaded files are stored (`JUDO_PLATFORM_FILESTORE`):
+** `rdbms`: nothing to do.
+** `s3`: keep the settings.
+** `filesystem`: set `JUDO_PLATFORM_FILESTORE_DIRECTORY`. Without it, the files are in `file-store` in the home directory of the user, which is `/root` in the Karaf container and the temporary `/tmp` in the standalone one.
+
+=== Steps
+
+. Stop the application on Karaf. Do not run both at the same time: each of them runs all scheduled jobs.
+. Back up the database and the directory of the files.
+. Only for files in a directory: give them to the user of the new container. Karaf can still use them afterwards, because it runs as root.
++
+[source,bash]
+----
+docker run --rm -v <volume>:/filestore alpine chown -R 1000:1000 /filestore
+----
+. Start the standalone application with the same variables, network and volume.
+. Check it:
+** `/system/health` answers with status 200,
+** you can log in,
+** you can open an old file and upload a new one.
+
+If the user cannot write the directory of the files, the start fails with this message:
+
+----
+JUDO_PLATFORM_FILESTORE_DIRECTORY: the user of this process cannot write the directory /filestore
+----
+
+NOTE: Versions of the platform before JNG-6587 start without this message, and every upload fails with status 500.
+
+=== Other things to adapt
+
+* *Health checks* of Docker or Kubernetes stay the same: port 8181, `/system/health`.
+* *Log collection*: read the standard output of the container. There is no `karaf.log`.
+* *Read-only container*: possible. The process writes only to `/tmp` and to the directory of the files.
+* *Embedded database*: it is lost with the container. Use PostgreSQL.
+
+== Back to Karaf
+
+. Stop the standalone application.
+. Start the Karaf version of the *same application version*, with the same variables and volumes.
+
+Data and files that were created in the meantime stay. There is nothing to convert, and you do not have to change the owner of the files.
+
+To return to an older application version, restore the backup of the database, as with any other downgrade.
+
+If Karaf ran outside of a container, it may not be root. Then its user has to be able to read and write the files.
+
+== Tested
+
+The switch was tried in both directions on PostgreSQL:
+
+* Kopogtató: same tables and number of rows, all browser tests pass on both.
+* ParkHere in Docker, with files in a directory: Karaf, standalone, Karaf, standalone. After each switch a new file was uploaded, and all earlier files could be opened.

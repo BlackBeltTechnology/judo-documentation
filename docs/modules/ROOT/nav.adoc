@@ -76,6 +76,7 @@
 * xref:administrator-guide/04_schema_migration.adoc[Schema migration]
 * xref:administrator-guide/05_healthcheck.adoc[Application health-check]
 * xref:administrator-guide/06_application_metrics.adoc[Publishing application metrics/KPIs]
+* xref:administrator-guide/07_standalone_application.adoc[Standalone application]
 
 .Contributing
 * xref:contributing/00-glossary.adoc[Glossary]

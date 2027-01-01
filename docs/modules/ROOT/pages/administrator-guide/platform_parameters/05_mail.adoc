@@ -36,7 +36,7 @@ IMPORTANT: Do not use on production envirionment.
 
 *Value type*:: integer
 
-*Default*: `1025`
+*Default*:: `10025`
 
 
 === mailSmtpUser

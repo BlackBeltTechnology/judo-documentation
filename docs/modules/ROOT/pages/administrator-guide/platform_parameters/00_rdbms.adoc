@@ -49,6 +49,24 @@ endif::[]
 *Default*:: Depends on dialect
 
 
+=== rdbmsDbUser
+
+*Description*:: RDBMS user name
+
+*Value type*:: string
+
+*Default*:: `judo`
+
+
+=== rdbmsDbPassword
+
+*Description*:: Password of the RDBMS user
+
+*Value type*:: string
+
+*Default*:: `judo`
+
+
 === rdbmsDbXa
 
 *Description*:: RDBMS XA supported
