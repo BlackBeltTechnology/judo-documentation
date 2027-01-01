@@ -1,0 +1,185 @@
+= Migrating to Karaf 4.5 and Jakarta
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+// Last releases for Karaf 4.4, before the merge of JNG-6548 on 2026-12-31.
+:last-javax-platform-version: 2.0.1.20261231_194452_ff7a1a01_develop
+:last-javax-runtime-core-version: 1.0.6.20261231_203349_b825e464_develop
+:last-javax-esm-template-version: 1.0.0.20261231_102448_744f0e3d_develop
+:last-javax-jsl-template-version: 1.0.0.20261231_103656_eacbe5ac_develop
+
+JUDO Platform 3.0 runs on Apache Karaf 4.5.1 and uses the Jakarta versions of the REST, servlet and JAXB APIs. This guide describes how to move an existing application to it.
+
+An application for Karaf 4.4 does not run on the new platform, and an application for the new platform does not run on Karaf 4.4. You have to regenerate the project, convert your own code, and rebuild everything.
+
+== What changes
+
+|===
+| Component | Before | Now
+
+| JUDO Platform | 2.0 | 3.0
+| JUDO Runtime Core | 1.0 | 2.0
+| Apache Karaf | 4.4 | 4.5.1
+| Apache CXF | 3.6 | 4.2.5
+| Jetty of an application without Karaf | 10 | 12 (EE 10)
+| Jackson on Karaf | 2.19 | 2.23.1
+| Java | 21 | 21
+| Spring | 5.3 | 5.3
+|===
+
+=== Packages to change
+
+Only these packages move, together with their subpackages:
+
+|===
+| Old package | New package | New Maven artifact
+
+| `javax.ws.rs` | `jakarta.ws.rs` | `jakarta.ws.rs:jakarta.ws.rs-api:4.0.0`
+| `javax.servlet` | `jakarta.servlet` | `jakarta.servlet:jakarta.servlet-api:6.1.0`
+| `javax.xml.bind` | `jakarta.xml.bind` | `jakarta.xml.bind:jakarta.xml.bind-api:4.0.6`
+|===
+
+Some classes and artifacts that depend on them change too:
+
+|===
+| Old | New
+
+| `org.osgi.service.http.HttpService`, `HttpContext` and `NamespaceException` | The same class in `org.ops4j.pax.web.service.http`
+| Package `com.fasterxml.jackson.jaxrs` | `com.fasterxml.jackson.jakarta.rs`
+| Class `JacksonJaxbJsonProvider` | `JacksonXmlBindJsonProvider`
+| Artifact `jackson-module-jaxb-annotations` | `jackson-module-jakarta-xmlbind-annotations`
+| Artifacts `swagger-jaxrs2` and `swagger-maven-plugin` | `swagger-jaxrs2-jakarta` and `swagger-maven-plugin-jakarta`
+|===
+
+=== Packages that stay
+
+Do not change any other `javax` package. In particular, these stay:
+
+* `javax.annotation`, `javax.inject` and `javax.transaction`,
+* `javax.json`, `javax.mail` and `javax.validation`,
+* the packages of the JDK, for example `javax.sql`, `javax.net`, `javax.security` and `javax.transaction.xa`.
+
+A custom operation that only uses `javax.inject.Inject` needs no change in its source, but it has to be rebuilt.
+
+== Migrating a project
+
+Start with a clean Git working copy, so that you can review every step.
+
+=== 1. Update and regenerate the project
+
+Projects of the ESM template have a `judo.sh` script. Run these commands in the project root:
+
+[source,bash]
+----
+./judo.sh update <1>
+./judo.sh generate-root <2>
+./judo.sh generate <3>
+----
+<1> Writes the new versions into `judo-version.properties`.
+<2> Regenerates the project root.
+<3> Regenerates the application from the model.
+
+If your project does not have this script, set the new versions in its `pom.xml` and run the JUDO generator the way you normally do.
+
+Files listed in a `.generator-ignore` file are not regenerated. Compare them with the newly generated version of a project and take over the changes by hand. The files that matter most are the `pom.xml` files of the project root and of the modules `rest`, `karaf-features` and `karaf-offline`.
+
+Commit the result before you continue.
+
+=== 2. Convert your own code
+
+xref:attachment$migration/convert-jakarta.py[Download the conversion script]. It needs Python 3.9 or later and Git, and only looks at files that Git tracks. Run it with the path of your project:
+
+[source,bash]
+----
+python3 convert-jakarta.py path/to/project
+----
+
+The script changes the packages and Maven artifacts of the tables above, except the class name `JacksonJaxbJsonProvider` and the Swagger artifacts. It also sets the version properties of Karaf and CXF, and removes the CXF features from `test-features.xml` files. It prints every file it changed, and every place it found but could not convert. You can run it again at any time. To only list the places that are left, run:
+
+[source,bash]
+----
+python3 convert-jakarta.py --check path/to/project
+----
+
+A line that has to keep the old package is skipped when it contains the word `keep-javax`, for example in a comment.
+
+=== 3. Change the rest by hand
+
+Check these places, because the script does not convert them:
+
+* *Version ranges in `Import-Package`.* A range such as `javax.ws.rs;version="[2.1,3)"` does not match the new package. The script reports these lines after it renamed the package. Use the version of the new API, for example `jakarta.ws.rs;version="[4.0,5)"`.
+* *`mvn:` URLs in feature files.* See <<karaf-features>>.
+* *Class names in documentation and scripts*, and in file types that the script does not read.
+* *Third-party libraries* that use one of the three old packages. Look for a version that supports Jakarta.
+
+=== 4. Rebuild and test
+
+[source,bash]
+----
+./judo.sh build
+----
+
+Rebuild every jar of the application, also the ones without a source change, and jars that you share between applications. An application jar that was built for Karaf 4.4 has to be rebuilt.
+
+A wrong or missing `Import-Package` only shows when the bundle starts. A successful build is therefore not enough: start the application and call its REST services, including your custom operations, interceptors and servlets.
+
+== Karaf features
+
+CXF 4 has no Karaf features any more, so JUDO publishes its own. If you use CXF features in your own feature file, replace the repository `mvn:org.apache.cxf.karaf/apache-cxf/...` with these two:
+
+[source,xml]
+----
+<repository>mvn:hu.blackbelt.karaf.features/apache-cxf-features/${karaf-features-version}/xml/features</repository>
+<repository>mvn:hu.blackbelt.karaf.features/jackson-features/${karaf-features-version}/xml/features</repository>
+----
+
+The feature names are the same as before, but only these exist: `cxf-specs`, `cxf-core`, `cxf-http`, `cxf-jaxrs`, `cxf-jackson`, `cxf-rs-security-cors`, `cxf-features-logging` and `cxf-features-metrics`.
+
+Spring stays on version 5.3, but Karaf 4.5 does not contain it. If you use the `spring-legacy` features of Karaf, take them from JUDO Platform:
+
+[source,xml]
+----
+<repository>mvn:hu.blackbelt.judo.platform/judo-platform-karaf-features/${judo-platform-version}/xml/features-spring-legacy</repository>
+----
+
+Do not install the feature files of Karaf 4.4 next to Karaf 4.5. They bring an old web server into the container.
+
+== Applications with docx4j
+
+docx4j 8, which JUDO uses to convert Word reports to PDF, still needs the old `javax.xml.bind` package.
+
+* *On Karaf*, the feature `xdocreport-converter-docx-docx4j` installs it. Your distribution must not list `javax.xml.bind` in `etc/jre.properties`, because Karaf 4.5 lists these packages but does not contain them.
+* *In an application without Karaf* (standalone), add the old implementation yourself, because the standalone archive only contains the Jakarta version:
++
+[source,xml]
+----
+<!-- keep-javax: docx4j 8 uses javax.xml.bind -->
+<dependency>
+    <groupId>com.sun.xml.bind</groupId>
+    <artifactId>jaxb-impl</artifactId>
+    <version>2.3.9</version>
+</dependency>
+----
+
+== Staying on Karaf 4.4
+
+[WARNING]
+====
+Karaf 4.4 and the `javax` versions of JUDO get no more fixes, not even security fixes. There are no maintenance branches.
+====
+
+The published versions stay available. These are the last ones for Karaf 4.4:
+
+|===
+| Artifact | Last version
+
+| `judo-platform` | `{last-javax-platform-version}`
+| `judo-runtime-core` | `{last-javax-runtime-core-version}`
+| `judo-esm-fullstack-project-template` | `{last-javax-esm-template-version}`
+| `judo-jsl-fullstack-karaf-project-template` | `{last-javax-jsl-template-version}`
+|===
+
+Do not run `./judo.sh update` in an application that stays on Karaf 4.4, because it selects the latest versions.

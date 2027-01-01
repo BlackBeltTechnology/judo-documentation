@@ -66,15 +66,14 @@ npm run test:local                   # serve build/
 ```
 
 **Does not work inside a git submodule or worktree** ([Antora issue 895](https://gitlab.com/antora/antora/-/issues/895)):
-check the project out on its own. Maven installs Node 18.12.1 and npm 9.1.1 itself
-(`.nvmrc` still says 14.18.1).
+check the project out on its own. Maven installs Node 18.12.1 and npm 9.1.1 itself.
 
 There are no tests. The proof of a change is a build without new Antora warnings.
 
 ## OpenSpec
 
 This project uses OpenSpec for spec-driven changes. Place change artifacts at
-`openspec/changes/<name>/`. Prefer `openspec change new <name>` to scaffold.
+`openspec/changes/<name>/`. Prefer `openspec new change <name>` to scaffold.
 
 When authoring a proposal, add a `## Discipline Skills` line to `proposal.md`
 naming the `eng-disciplines` skills its tasks will trigger (mapped via the
