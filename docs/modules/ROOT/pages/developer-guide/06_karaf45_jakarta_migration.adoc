@@ -32,7 +32,7 @@ An application for Karaf 4.4 does not run on the new platform, and an applicatio
 
 === Packages to change
 
-Only these packages move, together with their subpackages:
+Only these packages move, together with their subpackages. SOAP clients also change `javax.xml.ws` and `javax.jws`, see <<soap-clients>>.
 
 |===
 | Old package | New package | New Maven artifact
@@ -56,7 +56,7 @@ Some classes and artifacts that depend on them change too:
 
 === Packages that stay
 
-Do not change any other `javax` package. In particular, these stay:
+Do not change any other `javax` package, except in <<soap-clients,SOAP clients>>. In particular, these stay:
 
 * `javax.annotation`, `javax.inject` and `javax.transaction`,
 * `javax.json`, `javax.mail` and `javax.validation`,
@@ -125,7 +125,7 @@ Check these places, because the script does not convert them:
 | `org.ops4j.pax.web.service.http.HttpService` | `org.ops4j.pax.web:pax-web-api:11.1.4` | `provided`
 | `javax.transaction.UserTransaction` | `javax.transaction:javax.transaction-api:1.2` | `provided`, in a test module `test`
 |===
-* *Guava in tests.* If tests fail with `NoSuchMethodError: ImmutableMap$Builder.buildOrThrow`, an old Guava is on the classpath. Set `com.google.guava:guava` to `33.4.8-jre` in `dependencyManagement`.
+* *Guava in tests.* If tests fail with `NoSuchMethodError: ImmutableMap$Builder.buildOrThrow`, an old Guava is on the classpath. Set `com.google.guava:guava` to `33.4.8-jre` in `dependencyManagement`, and remove older versions that a module sets directly.
 * *`DynamicImport-Package: *`.* See <<dynamic-import>>.
 
 === 4. Rebuild and test
@@ -186,6 +186,7 @@ List the prefixes that you need:
 <DynamicImport-Package>com.*,hu.*,io.*,jakarta.*,javax.*,org.*</DynamicImport-Package>
 ----
 
+[#soap-clients]
 == SOAP clients
 
 CXF 4 has no Karaf feature for SOAP, and JUDO does not publish one. A SOAP client needs these steps:
@@ -223,7 +224,7 @@ try {
 ----
 . Replace `org.apache.cxf.interceptor.LoggingInInterceptor` and `LoggingOutInterceptor` with the classes of the same name in `org.apache.cxf.ext.logging`, from the artifact `cxf-rt-features-logging`.
 
-If the client fails with `Cannot create a secure XMLInputFactory`, the CXF features install a Woodstox version older than 7.3. Update JUDO, or install the bundle `mvn:com.fasterxml.woodstox/woodstox-core/7.3.0`.
+If the client fails with `Cannot create a secure XMLInputFactory`, the CXF features install a Woodstox version older than 7.3. Update JUDO, or add the bundle `mvn:com.fasterxml.woodstox/woodstox-core/7.3.0` to your feature file and build the distribution again.
 
 == Transaction manager transx
 
