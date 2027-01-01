@@ -5,9 +5,9 @@ endif::[]
 // Settings
 :idprefix:
 :idseparator: -
-// Last releases for Karaf 4.4. Check them when the Jakarta pull requests are merged.
-:last-javax-platform-version: 2.0.1.20261231_102507_126beb51_develop
-:last-javax-runtime-core-version: 1.0.6.20261231_105851_239f1a73_develop
+// Last releases for Karaf 4.4, before the merge of JNG-6548 on 2026-12-31.
+:last-javax-platform-version: 2.0.1.20261231_194452_ff7a1a01_develop
+:last-javax-runtime-core-version: 1.0.6.20261231_203349_b825e464_develop
 :last-javax-esm-template-version: 1.0.0.20261231_102448_744f0e3d_develop
 :last-javax-jsl-template-version: 1.0.0.20261231_103656_eacbe5ac_develop
 
