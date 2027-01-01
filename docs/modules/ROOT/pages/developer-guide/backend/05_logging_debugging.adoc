@@ -146,7 +146,7 @@ Java Management Extensions (JMX) framework provides an easily configurable, scal
 The following runtime metrics are available via JMX:
 
 * standard Java metrics, i.e. memory usage, threads, garbage collector statistics,
-* 3rd party library (Jetty, CXF, TransX) and runtime container metrics,
+* 3rd party library (Jetty, CXF) and runtime container metrics,
 * application metrics (Apache Felix Healthcheck, custom JMX MBeans).
 
 [NOTE]

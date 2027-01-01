@@ -147,6 +147,12 @@ Spring stays on version 5.3, but Karaf 4.5 does not contain it. If you use the `
 
 Do not install the feature files of Karaf 4.4 next to Karaf 4.5. They bring an old web server into the container.
 
+== Transaction manager transx
+
+JUDO Platform no longer contains the transaction manager `transx` and its feature `judo-services-transaction-transx`. If your configuration has `managedDatasourceFactory=transx` (environment variable `JUDO_PLATFORM_MANAGED_DATASOURCE_FACTORY`), remove it before the update. Otherwise the database is not configured, and the log has the error `Unknown managedDatasourceFactory`.
+
+The settings that start with `narayana` or `transxPool` have no effect any more. You can remove them.
+
 == Applications with docx4j
 
 docx4j 8, which JUDO uses to convert Word reports to PDF, still needs the old `javax.xml.bind` package.
