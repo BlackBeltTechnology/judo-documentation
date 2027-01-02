@@ -30,7 +30,7 @@ The generator parameter `sdkmanJava` selects the Java version of a project:
 
 If the project still uses Karaf 4.4, follow xref:developer-guide/06_karaf45_jakarta_migration.adoc[Migrating to Karaf 4.5 and Jakarta] first. Start with a clean Git working copy.
 
-. Update the project to the latest JUDO versions. Older versions of the project template always use Java 21 in the Docker images.
+. Update the project to the latest JUDO versions. Older versions of the project template ignore `sdkmanJava` in the Docker images and use a fixed Java version there.
 +
 [source,bash]
 ----
