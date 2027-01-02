@@ -1,0 +1,75 @@
+= Java versions
+ifndef::env-site,env-github[]
+include::_attributes.adoc[]
+endif::[]
+// Settings
+:idprefix:
+:idseparator: -
+
+JUDO applications can be built and run with Java 21 or Java 25. New projects use Java 21. Java 25 is optional, and you can switch an existing project to it.
+
+== Supported versions
+
+|===
+| | Java 21 | Java 25
+
+| JUDO Platform 3.0 (Karaf 4.5, or standalone) | Yes, default | Yes
+| JUDO Platform 2.0 (Karaf 4.4) | Yes | No, Karaf 4.4 does not start on it
+|===
+
+Other Java versions are not supported.
+
+The libraries of JUDO and the generated projects are compiled to Java 21 bytecode, which runs on both versions. The switch therefore only changes the JDK that builds the application and the Java that runs it.
+
+== Switch a project to Java 25
+
+The generator parameter `sdkmanJava` selects the Java version of a project:
+
+* its value is the JDK in `.sdkmanrc`, which `./judo.sh` installs and uses for the build,
+* its major version selects the base image of the Docker images, for example `azul/zulu-openjdk-debian:25-latest`.
+
+If the project still uses Karaf 4.4, follow xref:developer-guide/06_karaf45_jakarta_migration.adoc[Migrating to Karaf 4.5 and Jakarta] first. Start with a clean Git working copy.
+
+. Update the project to the latest JUDO versions. Older versions of the project template always use Java 21 in the Docker images.
++
+[source,bash]
+----
+./judo.sh update
+----
+. Set the JDK in `generator-parameter.properties`. Use a version that `sdk list java` offers:
++
+[source,properties]
+----
+sdkmanJava=25.0.1-zulu
+----
+. Regenerate the project root, then the application:
++
+[source,bash]
+----
+./judo.sh generate-root
+./judo.sh generate
+----
+. Check that `.sdkmanrc` and the Docker base images in `application/docker/pom.xml` and `application/schema/pom.xml` have the new version. Files listed in a `.generator-ignore` file are not regenerated, change them by hand.
+. Build the application, start it, and test it on Java 25:
++
+[source,bash]
+----
+./judo.sh build
+----
+
+If the major version is not 21 or 25, the generation fails with `Invalid sdkmanJava`.
+
+These places do not follow `sdkmanJava`, change them yourself:
+
+* *CI.* If the CI machine provides the JDK and `JUDO_SDKMAN=0` is set, install JDK 25 there.
+* *Servers without Docker.* Install Java 25 where the Karaf or standalone archive runs.
+* *IDE.* Select JDK 25 for the project.
+* *Direct Maven calls.* Run `sdk env` in the project root before `./mvnw`.
+
+To go back, remove `sdkmanJava` or set it to a Java 21 version, and repeat the steps from the regeneration.
+
+== Differences on Java 25
+
+* Java 25 writes warnings about `sun.misc.Unsafe` and native access at the start. They come from libraries and do not affect the application.
+* The Security Manager no longer exists. Remove `-Djava.security.manager` from your own JVM options, otherwise Java does not start.
+* Your own code stays at the Java 21 language level. The compiler may still accept classes and methods that are new in Java 25. Do not use them if the application also has to run on Java 21, because it then fails with `NoSuchMethodError` or `NoClassDefFoundError`.
