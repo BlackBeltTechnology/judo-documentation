@@ -28,7 +28,7 @@ Both run the same application on the same database, files and Keycloak realm. Yo
 
 == Start and stop
 
-The archive needs Java 21. The image contains it.
+The archive needs Java 21 or 25. The image contains Java.
 
 . Set the `JUDO_PLATFORM_...` variables, see xref:administrator-guide/03_platform_parameters.adoc[Platform parameters].
 . Start `bin/judo`, or the container.
